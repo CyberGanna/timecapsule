@@ -1420,7 +1420,7 @@ About|Σχετικά
 Manifesto|Μανιφέστο
 The table is digital.|Το τραπέζι είναι ψηφιακό.
 The people are real.|Οι άνθρωποι είναι αληθινοί.
-Small tables, real people, every corner of the world. Talk, listen and think together.|Μικρά τραπέζια, αληθινοί άνθρωποι, σε κάθε γωνιά του κόσμου. Μιλάμε, ακούμε και σκεφτόμαστε μαζί.
+Small tables, real people, every corner of the world. Talk, listen and share ideas.|Μικρά τραπέζια, αληθινοί άνθρωποι, σε κάθε γωνιά του κόσμου. Μιλάμε, ακούμε και μοιραζόμαστε ιδέες.
 Read the manifesto|Διάβασε το μανιφέστο
 What is TimeCapsule|Τι είναι το TimeCapsule
 What it is|Τι είναι
@@ -2172,7 +2172,7 @@ Share with people you've met|Μοιράσου το με ανθρώπους πο�
 Sent to|Στάλθηκε σε
 Anyone with the link can read this conversation.|Όποιος έχει τον σύνδεσμο μπορεί να διαβάσει αυτή τη συζήτηση.
 Link to this conversation|Σύνδεσμος σε αυτή τη συζήτηση
-Talk, listen and think together.|Μιλάμε, ακούμε και σκεφτόμαστε μαζί.
+Talk, listen and share ideas.|Μιλάμε, ακούμε και μοιραζόμαστε ιδέες.
 TimeCoins received|TimeCoins που έλαβε
 Tips|Φιλοδωρήματα
 The books and films that shaped how you think, sorted by topic. Add one and it joins the map on your profile.|Τα βιβλία και οι ταινίες που διαμόρφωσαν τη σκέψη σου, ταξινομημένα ανά θέμα. Πρόσθεσε ένα και θα εμφανιστεί στον χάρτη του προφίλ σου.
