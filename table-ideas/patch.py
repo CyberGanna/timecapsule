@@ -43,8 +43,10 @@ DICT = {
  "Who would you like to host it?": ["Chi vorresti come host?", "¿A quién te gustaría como anfitrión?", "Ποιον θα ήθελες για οικοδεσπότη;"],
  "Anyone": ["Chiunque", "Cualquiera", "Οποιοσδήποτε"],
  "Only they will know.": ["Lo saprà solo questa persona.", "Solo esa persona lo sabrá.", "Θα το ξέρει μόνο αυτό το άτομο."],
- "Back with": ["Sostieni con", "Apoya con", "Στήριξε με"],
- "Suggest with": ["Suggerisci con", "Sugiere con", "Πρότεινε με"],
+ "Suggest": ["Suggerisci", "Sugerir", "Πρότεινε"],
+ "You are pledging": ["Stai impegnando", "Vas a comprometer", "Δεσμεύεις"],
+ "They stay on hold until the table happens. You can take them back until a host says yes.": ["Restano in sospeso finché il tavolo non si fa. Puoi riprenderle finché un host non dice sì.", "Quedan en espera hasta que se celebre la mesa. Puedes recuperarlas hasta que un anfitrión diga que sí.", "Μένουν σε αναμονή μέχρι να γίνει το τραπέζι. Μπορείς να τα πάρεις πίσω μέχρι να πει ναι ένας οικοδεσπότης."],
+ "OK": ["OK", "OK", "OK"],
  "Suggest a topic": ["Suggerisci un argomento", "Sugiere un tema", "Πρότεινε ένα θέμα"],
  "Can't find your table?": ["Non trovi il tuo tavolo?", "¿No encuentras tu mesa?", "Δεν βρίσκεις το τραπέζι σου;"],
  "Name a subject, pick a topic, put 5 to 20 coins behind it.": ["Scrivi un argomento, scegli un tema, mettici da 5 a 20 monete.", "Escribe un asunto, elige un tema, pon de 5 a 20 monedas.", "Γράψε ένα θέμα, διάλεξε κατηγορία, βάλε από 5 έως 20 νομίσματα."],
@@ -200,6 +202,11 @@ textarea.tci-f{resize:none;height:58px}
 .tci-none{font-size:13.5px;color:var(--mute);margin:0 0 12px}
 .ev .tci-asked{font-size:12.5px;color:var(--mute);margin-top:3px}
 .ev .tci-asked b{color:var(--text);font-weight:500}
+.tci-scrim{position:fixed;inset:0;z-index:200;background:rgba(8,11,30,.6);display:grid;place-items:center;padding:16px}
+.tci-dlg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;width:min(360px,100%);box-shadow:0 18px 40px rgba(5,8,25,.5);display:grid;gap:10px}
+.tci-cft{margin:0;font-size:17px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tci-dlg .tci-sm{margin:0}
+.tci-dlg .tci-act{justify-content:flex-end;margin-top:6px;gap:18px}
 @media (max-width:640px){.tci-c{flex-basis:78vw}}
 </style><script id="tc-ideas-js">
 /* tc-ideas: "Tables people are asking for" (Gabriele 2026-11-28). Rules: table-ideas/proposal.html */
@@ -218,7 +225,7 @@ const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"
 const col=t=>(THEMES[t]||"#A9B0D6");
 function step(){return `<div class="tci-step"><button type="button" data-tci-s="-5" aria-label="Fewer">−</button><output>${amt}</output>${COIN}<button type="button" data-tci-s="5" aria-label="More">+</button></div>`}
 function hostSel(){return `<label class="tci-sm" for="tci-h">Who would you like to host it?</label><select class="tci-f" id="tci-h" data-tci-h><option value="">Anyone</option>${HOSTS.map(h=>`<option${h===host?" selected":""}>${h}</option>`).join("")}</select>${host?`<span class="tci-sm">Only they will know.</span>`:""}`}
-function hold(){return `<button type="button" class="tci-b pri" data-tci-hold><span>${asking?"Suggest with":"Back with"}</span> <b>${amt}</b> <span>TimeCoins</span></button><button type="button" class="tci-l" data-tci-x>Cancel</button>`}
+function hold(){return `<button type="button" class="tci-b pri" data-tci-hold>${asking?"Suggest":"Back it"}</button><button type="button" class="tci-l" data-tci-x>Cancel</button>`}
 function card(d,i){
   const who=`<span class="tci-who"><b>${d.n}</b> <span>${d.n===1?"person asked":"people asked"}</span></span>`;
   let body;
@@ -247,11 +254,22 @@ document.addEventListener("click",e=>{
   if(b.hasAttribute("data-tci-ask")){asking=true;open=-1;amt=10;host="";askT="";askTh=S.topic||"Philosophy";paint("#tci-q");return}
   if(b.hasAttribute("data-tci-hold")){
     if(asking){const q=document.getElementById("tci-q"),t=q?q.value.trim():"";if(!t){say("Write what you'd like to talk about first.");q&&q.focus();return}
-      const th=document.getElementById("tci-th").value;IDEAS.unshift({title:t,theme:th,n:1,backed:amt,mine:true,host});asking=false;
-      paint();say("Asked. Your coins are on hold until the table happens.");return}
-    const x=IDEAS[open];if(x){x.backed=amt;x.host=host;x.n++}open=-1;paint();say("Backed. Your coins are on hold until the table happens.");return}
+      const th=document.getElementById("tci-th").value;
+      confirmPledge(()=>{IDEAS.unshift({title:t,theme:th,n:1,backed:amt,mine:true,host});asking=false;paint();say("Asked. Your coins are on hold until the table happens.")});return}
+    confirmPledge(()=>{const x=IDEAS[open];if(x){x.backed=amt;x.host=host;x.n++}open=-1;paint();say("Backed. Your coins are on hold until the table happens.")});return}
   if(d.tciBack!=null){const x=IDEAS[+d.tciBack];if(x){if(x.mine)IDEAS.splice(+d.tciBack,1);else{x.backed=0;x.n--}}paint();say("Your coins are back in To use.");return}
 },true);
+/* confirm before coins move (Gabriele 2026-11-28: "you are pledging 10 TimeCoins, OK, Cancel") */
+function confirmPledge(go){
+  const back=document.activeElement;
+  document.body.insertAdjacentHTML("beforeend",`<div class="tci-scrim" id="tci-cf"><div class="tci-dlg" role="dialog" aria-modal="true" aria-labelledby="tci-cft"><p class="tci-cft" id="tci-cft"><span>You are pledging</span> <b>${amt}</b> ${COIN} <span>TimeCoins</span></p><p class="tci-sm">They stay on hold until the table happens. You can take them back until a host says yes.</p><div class="tci-act"><button type="button" class="tci-l" data-cf="0">Cancel</button><button type="button" class="tci-b pri" data-cf="1">OK</button></div></div></div>`);
+  const el=document.getElementById("tci-cf");
+  const close=ok=>{el.remove();document.removeEventListener("keydown",key,true);if(ok)go();else if(back&&back.isConnected)back.focus()};
+  const key=e=>{if(e.key==="Escape"){e.stopPropagation();close(false)}};
+  document.addEventListener("keydown",key,true);
+  el.addEventListener("click",e=>{e.stopPropagation();const c=e.target.closest("[data-cf]");if(c)close(c.dataset.cf==="1");else if(e.target===el)close(false)});
+  el.querySelector('[data-cf="1"]').focus();
+}
 document.addEventListener("change",e=>{
   if(e.target.matches&&e.target.matches("#tc-ideas [data-tci-h]")){host=e.target.value;const q=document.getElementById("tci-q");if(q)askT=q.value;const th=document.getElementById("tci-th");if(th)askTh=th.value;paint("#tci-h")}
   else if(e.target.id==="tci-th")askTh=e.target.value;
