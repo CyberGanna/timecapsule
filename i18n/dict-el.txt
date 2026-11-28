@@ -2234,3 +2234,23 @@ Wellbeing|Ευεξία
 Books & Films|Βιβλία και ταινίες
 Work & Tech|Εργασία και τεχνολογία
 Languages|Γλώσσες
+Film this table|Βιντεοσκόπησε αυτό το τραπέζι
+Everyone sees it's filmed before they sit down. After the table, each person decides if their part is kept.|Όλοι βλέπουν ότι βιντεοσκοπείται πριν καθίσουν. Μετά το τραπέζι, ο καθένας αποφασίζει αν θα κρατηθεί το κομμάτι του.
+Video|Βίντεο
+Filmed|Βιντεοσκοπείται
+After the table, you decide if your part is kept.|Μετά το τραπέζι, αποφασίζεις εσύ αν θα κρατηθεί το κομμάτι σου.
+3 of 6 people have chosen so far.|Μέχρι τώρα έχουν επιλέξει 3 από 6 άτομα.
+Each person decides about their own part. Anyone who hasn't chosen within 7 days is left out of the video.|Ο καθένας αποφασίζει για το δικό του κομμάτι. Όποιος δεν επιλέξει μέσα σε 7 ημέρες μένει εκτός βίντεο.
+This table was filmed. Nothing of you is kept unless you choose it.|Αυτό το τραπέζι βιντεοσκοπήθηκε. Δεν κρατιέται τίποτα από σένα αν δεν το επιλέξεις.
+Your part in the video|Το κομμάτι σου στο βίντεο
+Face and voice|Πρόσωπο και φωνή
+You appear as you were at the table.|Εμφανίζεσαι όπως ήσουν στο τραπέζι.
+Voice only|Μόνο φωνή
+Your face is hidden. Your tile shows your initial.|Το πρόσωπό σου κρύβεται. Το πλαίσιό σου δείχνει το αρχικό σου.
+Not in the video|Εκτός βίντεο
+Your face and voice are removed. Your words follow your transcript choice.|Αφαιρούνται το πρόσωπο και η φωνή σου. Τα λόγια σου ακολουθούν την επιλογή σου για την απομαγνητοφώνηση.
+People outside this table may watch my part|Όσοι δεν ήταν στο τραπέζι μπορούν να δουν το κομμάτι μου
+Otherwise only the people at this table can watch it.|Αλλιώς μπορούν να το δουν μόνο όσοι ήταν σε αυτό το τραπέζι.
+Your face and voice are in the video.|Το πρόσωπο και η φωνή σου είναι στο βίντεο.
+Your voice is in the video.|Η φωνή σου είναι στο βίντεο.
+You are not in the video.|Δεν είσαι στο βίντεο.
