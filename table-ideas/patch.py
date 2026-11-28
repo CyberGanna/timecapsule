@@ -78,6 +78,7 @@ DICT = {
  "6 days to answer": ["6 giorni per rispondere", "6 días para responder", "6 μέρες για να απαντήσεις"],
  "They backed it with 140 TimeCoins. You receive them after the table, from each person who sits or listens for 10 minutes.": ["L'hanno sostenuto con 140 TimeCoins. Li ricevi dopo il tavolo, da ogni persona che si siede o ascolta per 10 minuti.", "La apoyaron con 140 TimeCoins. Los recibes después de la mesa, de cada persona que se siente o escuche durante 10 minutos.", "Το στήριξαν με 140 TimeCoins. Τα παίρνεις μετά το τραπέζι, από κάθε άτομο που κάθεται ή ακούει για 10 λεπτά."],
  "Host it": ["Ospitalo", "Organízala", "Φιλοξένησέ το"],
+ "Not this time. Others can still pick it up.": ["Non questa volta. Altri possono ancora sceglierlo.", "Esta vez no. Otros todavía pueden elegirla.", "Όχι αυτή τη φορά. Άλλοι μπορούν ακόμα να το αναλάβουν."],
  "Not this time": ["Non questa volta", "Esta vez no", "Όχι αυτή τη φορά"],
  "Nobody will be told. Other hosts can take it up now.": ["Nessuno lo saprà. Ora altri host possono prenderlo.", "Nadie lo sabrá. Ahora otros anfitriones pueden asumirla.", "Κανείς δεν θα το μάθει. Τώρα μπορούν να το αναλάβουν άλλοι οικοδεσπότες."],
  "A table you backed is happening": ["Un tavolo che hai sostenuto si farà", "Una mesa que apoyaste se va a celebrar", "Ένα τραπέζι που στήριξες θα γίνει"],
@@ -397,9 +398,26 @@ BELL_SKIP = ("profile-options/", "invite/pages/", "table-detail/src/", "landing/
              "landing/", "world/")  # landing + globe belong to the landing thread
 POP = 'data-tchp="ntf" hidden>'
 
-def bell_li(rel):
-    return ('<li class="un tch-rate" data-href="%s" tabindex="0"><!--tc-ideas-bell--><i class="tch-av k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="currentColor"/><circle cx="12" cy="12" r="5" fill="none" stroke="#20264A" stroke-width="1.5"/></svg></i>'
-            '<div class="tch-tx"><b>12 people would like you to host</b><span class="w"><span>“Why do we keep old letters?”</span> <span>Only you can see this</span></span><a class="tch-cta" href="%s" target="_top">Host it</a></div><time>now</time></li>\n    ') % (rel, rel)
+def bell_li(rel, nrel):
+    return ('<li class="un tch-rate" data-tci-bell="%s" tabindex="0"><!--tc-ideas-bell--><i class="tch-av k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="currentColor"/><circle cx="12" cy="12" r="5" fill="none" stroke="#20264A" stroke-width="1.5"/></svg></i>'
+            '<div class="tch-tx"><b>12 people would like you to host</b><span class="w"><span>“Why do we keep old letters?”</span> <span>Only you can see this</span></span><span class="tci-bact"><a class="tch-cta" href="%s" target="_top">Host it</a><button type="button" class="tci-bno" data-tci-bno>Not this time</button></span></div><time>now</time></li>\n    ') % (nrel, rel)
+
+DROP_JS = """<style>
+.tci-bact{display:flex;align-items:center;gap:14px;margin-top:6px;pointer-events:auto}
+.tci-bact>*{pointer-events:auto}
+.tci-bact .tch-cta{margin-top:0;text-decoration:none}
+.tci-bno{background:none;border:0;padding:4px 0;font:inherit;font-size:12.5px;color:var(--tch-mute,#A9B0D6);cursor:pointer}
+.tci-bno:hover{color:inherit}
+li[data-tci-bell]{cursor:pointer}
+</style><script>
+document.addEventListener("click",function(e){var li=e.target.closest&&e.target.closest("li[data-tci-bell]");if(!li)return;
+  if(e.target.closest("a"))return;
+  e.preventDefault();e.stopPropagation();
+  if(e.target.closest("[data-tci-bno]")){li.classList.remove("un");li.removeAttribute("data-tci-bell");li.style.cursor="default";
+    li.querySelector(".tch-tx").innerHTML='<span class="w"><span>Not this time. Others can still pick it up.</span></span>';return}
+  location.href=li.getAttribute("data-tci-bell")},true);
+document.addEventListener("keydown",function(e){var li=e.target.matches&&e.target.matches("li[data-tci-bell]")?e.target:null;if(li&&e.key==="Enter"){e.preventDefault();e.stopPropagation();location.href=li.getAttribute("data-tci-bell")}},true);
+</script>"""
 
 def patch_dropdowns():
     for dp, dn, fn in os.walk(ROOT):
@@ -411,16 +429,23 @@ def patch_dropdowns():
             s = open(p, encoding="utf-8").read()
             i = s.find(POP)
             if i < 0: continue
-            if "<!--tc-ideas-bell-->" in s: continue
+            m = s.find("<!--tc-ideas-bell-->")
+            if m >= 0:  # replace the previous version of the item
+                st = s.rfind("<li", 0, m); en = s.index("</li>\n    ", m) + len("</li>\n    ")
+                s = s[:st] + s[en:]
             u = s.find("<ul>\n    ", i)
             if u < 0 or u - i > 400: continue
-            rel = os.path.relpath(os.path.join(ROOT, "help/live-pages/create.html"), os.path.dirname(p)) + "#asked"
-            s = s[:u + len("<ul>\n    ")] + bell_li(rel) + s[u + len("<ul>\n    "):]
-            if DICT_MARK not in s:
-                if s.count(CORE) == 1: s = add_dict(s)
-                elif '<script id="tc-i18n">' in s:
-                    k = s.index('</script>', s.index('<script id="tc-i18n">')) + len('</script>')
-                    s = s[:k] + '<script>' + DICT_MARK + '(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,' + json.dumps(DICT, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ');\n</script>' + s[k:]
+            d = os.path.dirname(p)
+            rel = os.path.relpath(os.path.join(ROOT, "help/live-pages/create.html"), d) + "#asked"
+            nrel = os.path.relpath(os.path.join(ROOT, "notifications/notifications.html"), d)
+            s = s[:u + len("<ul>\n    ")] + bell_li(rel, nrel) + s[u + len("<ul>\n    "):]
+            s = block(s, "tc-ideas-drop", DROP_JS)
+            if s.count(CORE) == 1: s = add_dict(s)
+            elif '<script id="tc-i18n">' in s:
+                o = s.find('<script>' + DICT_MARK)
+                if o >= 0: s = s[:o] + s[s.index('</script>', o) + len('</script>'):]
+                k = s.index('</script>', s.index('<script id="tc-i18n">')) + len('</script>')
+                s = s[:k] + '<script>' + DICT_MARK + '(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,' + json.dumps(DICT, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ');\n</script>' + s[k:]
             open(p, "w", encoding="utf-8").write(s); print("bell", r)
 
 if __name__ == "__main__":
