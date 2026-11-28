@@ -134,7 +134,7 @@ CREATE_HEAD = r"""<style id="tc-ideas-create">
 #cpage [data-tci-off]{opacity:.35;pointer-events:none}
 </style><script id="tc-ideas-create-js">
 /* tc-ideas: Asked-for ideas in the Create a table Suggestions menu (Gabriele 2026-11-28) */
-window.TCI_ASKED=[["Why do we keep old letters?","History",12,140],["What would a four-day week change?","Work & Tech",15,160],["Can a city be built for walking?","Travel",7,65]];
+window.TCI_ASKED=[["Why do we keep old letters?","History",12,140],["What would a four-day week change?","Work & Tech",15,160],["Can a city be built for walking?","Travel",7,65],["Is there music everyone understands?","Music",4,35],["Should we still learn languages when machines translate?","Languages",9,90]];
 window.tcAskedHTML=function(){
   var C='__COIN__',E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   return '<div class="sgg">Asked for</div>'+TCI_ASKED.map(function(a){return '<button role="menuitem" data-spark="'+E(a[0])+'" data-sth="'+E(a[1])+'" data-asked="1"><i style="background:'+((typeof THEMES!=="undefined"?THEMES:{})[a[1]]||"#A9B0D6")+'"></i><span>'+E(a[0])+'</span><small class="tci-n"><b>'+a[2]+'</b> <span>people</span> · <b>'+a[3]+'</b>'+C+'</small></button>'}).join("")+'<div class="sgg">Suggestions</div>';
@@ -160,9 +160,9 @@ window.tcAskedHTML=function(){
     if(b.hasAttribute("data-asked"))setTimeout(function(){lock(q)},60);else unlock();
   },true);
   /* create.html#asked: opened from the host invitation in the bell */
-  var fromBell=/asked/.test(location.hash);
+  var fromBell=/asked/.test(location.hash),askedQ=(location.hash.match(/asked=([^&]+)/)||[])[1];askedQ=askedQ?decodeURIComponent(askedQ):TCI_ASKED[0][0];
   window.addEventListener("load",function(){if(!fromBell)return;setTimeout(function(){
-    var b=document.querySelector('#cpage [data-asked][data-spark="'+TCI_ASKED[0][0]+'"]');if(b)b.click()},500)});
+    var b=document.querySelector('#cpage [data-asked][data-spark="'+askedQ.replace(/"/g,'\\"')+'"]');if(b)b.click()},500)});
 })();
 </script>""".replace("__COIN__", COIN.replace("'", "\\'"))
 
@@ -194,6 +194,7 @@ ROW = r"""<style id="tc-ideas-css">
 .tci-act{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .tci-b{font:inherit;font-size:13.5px;font-weight:500;height:34px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
 .tci-b:hover{border-color:rgba(238,241,255,.35)}
+.tci-b.tci-h{display:inline-flex;align-items:center;text-decoration:none;border-color:var(--teal);color:var(--teal)}
 .tci-b.pri{background:var(--teal);border-color:var(--teal);color:#0E1430}
 .tci-l{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--teal);cursor:pointer}
 .tci-b:focus-visible,.tci-l:focus-visible,.tci-step button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
@@ -247,7 +248,7 @@ function card(d,i){
   let body;
   if(d.backed) body=`<span class="tci-done">✓ <span>${d.mine?"You asked for it":"You backed it"}</span></span><span class="tci-sm"><b>${d.backed}</b> <span>TimeCoins on hold</span></span><div class="tci-act"><button type="button" class="tci-l" data-tci-back="${i}">Take them back</button></div>`;
   else if(open===i) body=`<span class="tci-sm">Put coins behind it. You can take them back until a host says yes.</span>${step()}${hostSel()}<div class="tci-act">${hold()}</div>`;
-  else body=`<div class="tci-act"><button type="button" class="tci-b" data-tci-o="${i}">Back it</button></div>`;
+  else body=`<div class="tci-act"><button type="button" class="tci-b" data-tci-o="${i}">Back it</button><a class="tci-b tci-h" href="create.html#asked=${encodeURIComponent(d.title)}" target="_top">Host it</a></div>`;
   return `<div class="tci-c${open===i?" on":""}" style="--c:${col(d.theme)}"><span class="tci-tag"><i></i><span>${E(d.theme)}</span></span><span class="tci-t">${E(d.title)}</span>${who}${body}</div>`;
 }
 function askCard(){
