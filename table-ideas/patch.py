@@ -41,7 +41,10 @@ DICT = {
  "Take them back": ["Riprendili", "Recupéralos", "Πάρ' τα πίσω"],
  "Put coins behind it. You can take them back until a host says yes.": ["Mettici delle monete. Puoi riprenderle finché un host non dice sì.", "Pon monedas. Puedes recuperarlas hasta que un anfitrión diga que sí.", "Βάλε νομίσματα. Μπορείς να τα πάρεις πίσω μέχρι να πει ναι ένας οικοδεσπότης."],
  "Who would you like to host it?": ["Chi vorresti come host?", "¿A quién te gustaría como anfitrión?", "Ποιον θα ήθελες για οικοδεσπότη;"],
- "Anyone": ["Chiunque", "Cualquiera", "Οποιοσδήποτε"],
+ "Search people (optional)": ["Cerca persone (facoltativo)", "Busca personas (opcional)", "Αναζήτηση ατόμων (προαιρετικό)"],
+ "Only people who have hosted a table can be asked.": ["Si può chiedere solo a chi ha già ospitato un tavolo.", "Solo se puede pedir a quien ya organizó una mesa.", "Μπορείς να ζητήσεις μόνο από όσους έχουν ήδη φιλοξενήσει τραπέζι."],
+ "Nobody found who has hosted before.": ["Nessuno trovato tra chi ha già ospitato.", "No se encontró a nadie que haya organizado antes.", "Δεν βρέθηκε κανείς που έχει φιλοξενήσει ξανά."],
+ "Remove": ["Rimuovi", "Quitar", "Αφαίρεση"],
  "Only they will know.": ["Lo saprà solo questa persona.", "Solo esa persona lo sabrá.", "Θα το ξέρει μόνο αυτό το άτομο."],
  "Suggest": ["Suggerisci", "Sugerir", "Πρότεινε"],
  "You are pledging": ["Stai impegnando", "Vas a comprometer", "Δεσμεύεις"],
@@ -103,7 +106,9 @@ def add_dict(s):
 def block(s, name, html):
     a, b = "<!--%s-->" % name, "<!--/%s-->" % name
     if a in s:
-        s = s[:s.index(a)] + s[s.index(b) + len(b):]
+        e = s.index(b) + len(b)
+        if s[e:e+1] == "\n": e += 1
+        s = s[:s.index(a)] + s[e:]
     i = s.rindex("</body>")
     return s[:i] + a + html + b + "\n" + s[i:]
 
@@ -207,12 +212,19 @@ textarea.tci-f{resize:none;height:58px}
 .tci-cft{margin:0;font-size:17px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tci-dlg .tci-sm{margin:0}
 .tci-dlg .tci-act{justify-content:flex-end;margin-top:6px;gap:18px}
+.tci-hl{display:grid;gap:2px}
+.tci-hi{display:flex;align-items:center;gap:10px;background:none;border:0;border-radius:10px;padding:6px 8px;color:var(--text);font:inherit;font-size:13.5px;cursor:pointer;text-align:left}
+.tci-hi:hover,.tci-hi:focus-visible{background:rgba(255,255,255,.06);outline:none}
+.tci-pick{display:flex;align-items:center;gap:10px;background:var(--raise,#252B52);border-radius:10px;padding:6px 10px;font-size:13.5px;color:var(--text)}
+.tci-pick .tci-l{margin-left:auto;color:var(--mute)}
+.tci-pav{width:24px;height:24px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center}
+.tci-pav>*{width:100%;height:100%}
 @media (max-width:640px){.tci-c{flex-basis:78vw}}
 </style><script id="tc-ideas-js">
 /* tc-ideas: "Tables people are asking for" (Gabriele 2026-11-28). Rules: table-ideas/proposal.html */
 (function(){
 const COIN='__COIN__';
-const HOSTS=["Gregory","Lena","Sofia","Omar","Priya","Marco"];
+const HOSTS=["Ana","David","Elif","Gregory","Jonas","Kofi","Lena","Marco","Mia","Omar","Priya","Sofia","Tom","Yuki"]; /* people who have hosted before */
 const IDEAS=[
  {title:"Why do we keep old letters?",theme:"History",n:12},
  {title:"What would a four-day week change?",theme:"Work & Tech",n:15},
@@ -224,7 +236,11 @@ let open=-1, amt=10, host="", asking=false, askT="", askTh="Philosophy";
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const col=t=>(THEMES[t]||"#A9B0D6");
 function step(){return `<div class="tci-step"><button type="button" data-tci-s="-5" aria-label="Fewer">−</button><output>${amt}</output>${COIN}<button type="button" data-tci-s="5" aria-label="More">+</button></div>`}
-function hostSel(){return `<label class="tci-sm" for="tci-h">Who would you like to host it?</label><select class="tci-f" id="tci-h" data-tci-h><option value="">Anyone</option>${HOSTS.map(h=>`<option${h===host?" selected":""}>${h}</option>`).join("")}</select>${host?`<span class="tci-sm">Only they will know.</span>`:""}`}
+function hostSel(){
+  if(host) return `<span class="tci-sm">Who would you like to host it?</span><div class="tci-pick"><span class="tci-pav">${typeof av==="function"?av(host):""}</span><span>${E(host)}</span><button type="button" class="tci-l" data-tci-unhost aria-label="Remove">✕</button></div><span class="tci-sm">Only they will know.</span>`;
+  return `<label class="tci-sm" for="tci-h">Who would you like to host it?</label><input class="tci-f" id="tci-h" type="search" placeholder="Search people (optional)" autocomplete="off"><div class="tci-hl" id="tci-hl"></div><span class="tci-sm">Only people who have hosted a table can be asked.</span>`}
+function hostList(q){q=q.trim().toLowerCase();if(!q)return "";const m=HOSTS.filter(h=>h.toLowerCase().includes(q)).slice(0,5);
+  return m.length?m.map(h=>`<button type="button" class="tci-hi" data-tci-host="${E(h)}"><span class="tci-pav">${typeof av==="function"?av(h):""}</span><span>${E(h)}</span></button>`).join(""):`<span class="tci-sm">Nobody found who has hosted before.</span>`}
 function hold(){return `<button type="button" class="tci-b pri" data-tci-hold>${asking?"Suggest":"Back it"}</button><button type="button" class="tci-l" data-tci-x>Cancel</button>`}
 function card(d,i){
   const who=`<span class="tci-who"><b>${d.n}</b> <span>${d.n===1?"person asked":"people asked"}</span></span>`;
@@ -250,6 +266,8 @@ document.addEventListener("click",e=>{
   const d=b.dataset;
   if(d.tciO!=null){open=+d.tciO;asking=false;amt=10;host="";paint("[data-tci-hold]");return}
   if(d.tciS!=null){amt=Math.max(5,Math.min(20,amt+ +d.tciS));const q=document.getElementById("tci-q");if(q)askT=q.value;paint('[data-tci-s="'+d.tciS+'"]');return}
+  if(d.tciHost!=null){host=d.tciHost;const q=document.getElementById("tci-q");if(q)askT=q.value;const th=document.getElementById("tci-th");if(th)askTh=th.value;paint("[data-tci-unhost]");return}
+  if(b.hasAttribute("data-tci-unhost")){host="";const q=document.getElementById("tci-q");if(q)askT=q.value;paint("#tci-h");return}
   if(b.hasAttribute("data-tci-x")){open=-1;asking=false;paint();return}
   if(b.hasAttribute("data-tci-ask")){asking=true;open=-1;amt=10;host="";askT="";askTh=S.topic||"Philosophy";paint("#tci-q");return}
   if(b.hasAttribute("data-tci-hold")){
@@ -271,10 +289,9 @@ function confirmPledge(go){
   el.querySelector('[data-cf="1"]').focus();
 }
 document.addEventListener("change",e=>{
-  if(e.target.matches&&e.target.matches("#tc-ideas [data-tci-h]")){host=e.target.value;const q=document.getElementById("tci-q");if(q)askT=q.value;const th=document.getElementById("tci-th");if(th)askTh=th.value;paint("#tci-h")}
-  else if(e.target.id==="tci-th")askTh=e.target.value;
+  if(e.target.id==="tci-th")askTh=e.target.value;
 });
-document.addEventListener("input",e=>{if(e.target.id==="tci-q")askT=e.target.value});
+document.addEventListener("input",e=>{if(e.target.id==="tci-q")askT=e.target.value;if(e.target.id==="tci-h"){const l=document.getElementById("tci-hl");if(l)l.innerHTML=hostList(e.target.value)}});
 /* a table that came from an idea, in the normal list */
 if(!T.some(t=>t.asked))T.push({id:41,title:"Wind and the future of energy",theme:"Energy",host:"Lena",country:"Germany",lang:"English",at:at(3,19,0),seats:8,people:["Lena","Kofi","Ana"],asked:12});
 render();
@@ -372,3 +389,38 @@ if __name__ == "__main__":
     patch_bell(NOTIF)
     patch_coins(COINS)
     patch_coins(COINS_BODY, body=True)
+
+# ---------- Header bell dropdown on every page: the host invitation on top ----------
+BELL_SKIP = ("profile-options/", "invite/pages/", "table-detail/src/", "landing/world-base.html",
+             "help/live-pages/notifications.html", "help/live-pages/world.html", "edge-states/",
+             "landing/", "world/")  # landing + globe belong to the landing thread
+POP = 'data-tchp="ntf" hidden>'
+
+def bell_li(rel):
+    return ('<li class="un tch-rate" data-href="%s" tabindex="0"><!--tc-ideas-bell--><i class="tch-av k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="currentColor"/><circle cx="12" cy="12" r="5" fill="none" stroke="#20264A" stroke-width="1.5"/></svg></i>'
+            '<div class="tch-tx"><b>12 people would like you to host</b><span class="w"><span>“Why do we keep old letters?”</span> <span>Only you can see this</span></span><a class="tch-cta" href="%s" target="_top">Host it</a></div><time>now</time></li>\n    ') % (rel, rel)
+
+def patch_dropdowns():
+    for dp, dn, fn in os.walk(ROOT):
+        if "/.git" in dp: continue
+        for f in fn:
+            if not f.endswith(".html"): continue
+            p = os.path.join(dp, f); r = os.path.relpath(p, ROOT)
+            if r.startswith(BELL_SKIP): continue
+            s = open(p, encoding="utf-8").read()
+            i = s.find(POP)
+            if i < 0: continue
+            if "<!--tc-ideas-bell-->" in s: continue
+            u = s.find("<ul>\n    ", i)
+            if u < 0 or u - i > 400: continue
+            rel = os.path.relpath(os.path.join(ROOT, "help/live-pages/create.html"), os.path.dirname(p)) + "#asked"
+            s = s[:u + len("<ul>\n    ")] + bell_li(rel) + s[u + len("<ul>\n    "):]
+            if DICT_MARK not in s:
+                if s.count(CORE) == 1: s = add_dict(s)
+                elif '<script id="tc-i18n">' in s:
+                    k = s.index('</script>', s.index('<script id="tc-i18n">')) + len('</script>')
+                    s = s[:k] + '<script>' + DICT_MARK + '(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,' + json.dumps(DICT, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ');\n</script>' + s[k:]
+            open(p, "w", encoding="utf-8").write(s); print("bell", r)
+
+if __name__ == "__main__":
+    patch_dropdowns()
