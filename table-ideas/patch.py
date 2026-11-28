@@ -1,0 +1,349 @@
+"""Table ideas (pledges) in the product, as agreed with Gabriele 2026-11-28.
+Rules and picture: table-ideas/proposal.html.
+
+- Tables page (agenda.html): row "Tables people are asking for" after the last day,
+  in-card "Back it" picker (5-20 coins, optional named host), "Ask for a table" card,
+  follows the topic filter, #ideas scrolls to it; sample table "Wind and the future
+  of energy" shows "Asked for by 12 people".
+- Create a table (agenda.html + create.html): "Asked for" group at the top of the
+  Suggestions menu; picking one locks the subject, forces Open + a later date and
+  shows the payout note. create.html#asked opens the invited idea directly.
+- Bell (notifications.html): private host invitation, backed table happening, coins paid.
+- TimeCoins page: "Back a table idea" goes to the row on the Tables page; wording.
+
+Usage: python3 table-ideas/patch.py   (from the repo root; idempotent)
+After rebuilding any of these pages, run this again.
+"""
+import json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AGENDA = os.path.join(ROOT, "help/live-pages/agenda.html")
+CREATE = os.path.join(ROOT, "help/live-pages/create.html")
+NOTIF = os.path.join(ROOT, "notifications/notifications.html")
+COINS = os.path.join(ROOT, "timecoins/timecapsule-timecoins.html")
+COINS_BODY = os.path.join(ROOT, "timecoins/body.html")
+
+# English | Italian | Spanish | Greek
+DICT = {
+ "Tables people are asking for": ["Tavoli che le persone chiedono", "Mesas que la gente pide", "Τραπέζια που ζητά ο κόσμος"],
+ "Back one with TimeCoins. The host receives them after the table.": ["Sostienine uno con i TimeCoins. Chi ospita li riceve dopo il tavolo.", "Apoya una con TimeCoins. Quien la organice los recibe después de la mesa.", "Στήριξε ένα με TimeCoins. Ο οικοδεσπότης τα παίρνει μετά το τραπέζι."],
+ "people asked": ["persone l'hanno chiesto", "personas lo pidieron", "άτομα το ζήτησαν"],
+ "person asked": ["persona l'ha chiesto", "persona lo pidió", "άτομο το ζήτησε"],
+ "Back it": ["Sostienilo", "Apóyalo", "Στήριξέ το"],
+ "You backed it": ["L'hai sostenuto", "Lo apoyaste", "Το στήριξες"],
+ "You asked for it": ["L'hai chiesto tu", "Lo pediste tú", "Το ζήτησες εσύ"],
+ "TimeCoins on hold": ["TimeCoins in sospeso", "TimeCoins en espera", "TimeCoins σε αναμονή"],
+ "Take them back": ["Riprendili", "Recupéralos", "Πάρ' τα πίσω"],
+ "Put coins behind it. You can take them back until a host says yes.": ["Mettici delle monete. Puoi riprenderle finché un host non dice sì.", "Pon monedas. Puedes recuperarlas hasta que un anfitrión diga que sí.", "Βάλε νομίσματα. Μπορείς να τα πάρεις πίσω μέχρι να πει ναι ένας οικοδεσπότης."],
+ "Who would you like to host it?": ["Chi vorresti come host?", "¿A quién te gustaría como anfitrión?", "Ποιον θα ήθελες για οικοδεσπότη;"],
+ "Anyone": ["Chiunque", "Cualquiera", "Οποιοσδήποτε"],
+ "Only they will know.": ["Lo saprà solo questa persona.", "Solo esa persona lo sabrá.", "Θα το ξέρει μόνο αυτό το άτομο."],
+ "Hold": ["Blocca", "Reservar", "Δέσμευσε"],
+ "Can't find your table?": ["Non trovi il tuo tavolo?", "¿No encuentras tu mesa?", "Δεν βρίσκεις το τραπέζι σου;"],
+ "Name a subject, pick a topic, put 5 to 20 coins behind it.": ["Scrivi un argomento, scegli un tema, mettici da 5 a 20 monete.", "Escribe un asunto, elige un tema, pon de 5 a 20 monedas.", "Γράψε ένα θέμα, διάλεξε κατηγορία, βάλε από 5 έως 20 νομίσματα."],
+ "Ask for a table": ["Chiedi un tavolo", "Pide una mesa", "Ζήτησε ένα τραπέζι"],
+ "e.g. Is boredom good for us?": ["es. La noia ci fa bene?", "p. ej. ¿Nos sienta bien el aburrimiento?", "π.χ. Μας κάνει καλό η βαρεμάρα;"],
+ "Nobody has asked for a table on this topic yet.": ["Nessuno ha ancora chiesto un tavolo su questo tema.", "Nadie ha pedido todavía una mesa sobre este tema.", "Κανείς δεν έχει ζητήσει ακόμα τραπέζι σε αυτό το θέμα."],
+ "Backed. Your coins are on hold until the table happens.": ["Sostenuto. Le tue monete restano in sospeso finché il tavolo non si fa.", "Apoyada. Tus monedas quedan en espera hasta que se celebre la mesa.", "Το στήριξες. Τα νομίσματά σου μένουν σε αναμονή μέχρι να γίνει το τραπέζι."],
+ "Asked. Your coins are on hold until the table happens.": ["Chiesto. Le tue monete restano in sospeso finché il tavolo non si fa.", "Pedida. Tus monedas quedan en espera hasta que se celebre la mesa.", "Το ζήτησες. Τα νομίσματά σου μένουν σε αναμονή μέχρι να γίνει το τραπέζι."],
+ "Your coins are back in To use.": ["Le tue monete sono tornate in Da usare.", "Tus monedas han vuelto a Para usar.", "Τα νομίσματά σου επέστρεψαν στο Προς χρήση."],
+ "Write what you'd like to talk about first.": ["Scrivi prima di cosa vorresti parlare.", "Escribe primero de qué te gustaría hablar.", "Γράψε πρώτα για τι θα ήθελες να μιλήσεις."],
+ "Asked for by": ["Chiesto da", "Pedida por", "Το ζήτησαν"],
+ "people": ["persone", "personas", "άτομα"],
+ "Listeners welcome": ["Ascoltatori benvenuti", "Oyentes bienvenidos", "Ακροατές ευπρόσδεκτοι"],
+ "Listen in": ["Ascolta", "Escuchar", "Άκου"],
+ # Create a table
+ "Asked for": ["Richiesti", "Pedidas", "Ζητημένα"],
+ "People asked for this table and put TimeCoins behind it.": ["Alcune persone hanno chiesto questo tavolo e ci hanno messo dei TimeCoins.", "Hay personas que pidieron esta mesa y pusieron TimeCoins.", "Κάποιοι ζήτησαν αυτό το τραπέζι και έβαλαν TimeCoins."],
+ "After the table you receive the coins of each person who sat or listened for 10 minutes. The table needs at least 30 minutes and 3 guests.": ["Dopo il tavolo ricevi le monete di ogni persona che si è seduta o ha ascoltato per 10 minuti. Il tavolo deve durare almeno 30 minuti, con almeno 3 ospiti.", "Después de la mesa recibes las monedas de cada persona que se sentó o escuchó durante 10 minutos. La mesa necesita al menos 30 minutos y 3 invitados.", "Μετά το τραπέζι παίρνεις τα νομίσματα κάθε ατόμου που κάθισε ή άκουσε για 10 λεπτά. Το τραπέζι χρειάζεται τουλάχιστον 30 λεπτά και 3 καλεσμένους."],
+ "Open with listeners, at least a day ahead. The people who asked get first call on the chairs.": ["Aperto, con ascoltatori, almeno un giorno prima. Chi l'ha chiesto ha la precedenza sulle sedie.", "Abierta, con oyentes, con al menos un día de antelación. Quienes la pidieron tienen prioridad en las sillas.", "Ανοιχτό, με ακροατές, τουλάχιστον μία μέρα πριν. Όσοι το ζήτησαν έχουν προτεραιότητα στις καρέκλες."],
+ "The subject stays as people asked for it.": ["L'argomento resta come le persone l'hanno chiesto.", "El asunto se queda como lo pidieron.", "Το θέμα μένει όπως το ζήτησαν."],
+ "Choose another subject": ["Scegli un altro argomento", "Elige otro asunto", "Διάλεξε άλλο θέμα"],
+ "Asked-for tables are Open and at least a day ahead.": ["I tavoli richiesti sono aperti e almeno un giorno dopo.", "Las mesas pedidas son abiertas y con al menos un día de antelación.", "Τα ζητημένα τραπέζια είναι ανοιχτά και τουλάχιστον μία μέρα μετά."],
+ # Bell
+ "12 people would like you to host": ["12 persone vorrebbero che fossi tu a ospitare", "12 personas quieren que seas el anfitrión", "12 άτομα θα ήθελαν να είσαι οικοδεσπότης"],
+ "Only you can see this": ["Lo vedi solo tu", "Solo tú puedes verlo", "Το βλέπεις μόνο εσύ"],
+ "6 days to answer": ["6 giorni per rispondere", "6 días para responder", "6 μέρες για να απαντήσεις"],
+ "They backed it with 140 TimeCoins. You receive them after the table, from each person who sits or listens for 10 minutes.": ["L'hanno sostenuto con 140 TimeCoins. Li ricevi dopo il tavolo, da ogni persona che si siede o ascolta per 10 minuti.", "La apoyaron con 140 TimeCoins. Los recibes después de la mesa, de cada persona que se siente o escuche durante 10 minutos.", "Το στήριξαν με 140 TimeCoins. Τα παίρνεις μετά το τραπέζι, από κάθε άτομο που κάθεται ή ακούει για 10 λεπτά."],
+ "Host it": ["Ospitalo", "Organízala", "Φιλοξένησέ το"],
+ "Not this time": ["Non questa volta", "Esta vez no", "Όχι αυτή τη φορά"],
+ "Nobody will be told. Other hosts can take it up now.": ["Nessuno lo saprà. Ora altri host possono prenderlo.", "Nadie lo sabrá. Ahora otros anfitriones pueden asumirla.", "Κανείς δεν θα το μάθει. Τώρα μπορούν να το αναλάβουν άλλοι οικοδεσπότες."],
+ "A table you backed is happening": ["Un tavolo che hai sostenuto si farà", "Una mesa que apoyaste se va a celebrar", "Ένα τραπέζι που στήριξες θα γίνει"],
+ "Hosted by Lena": ["Ospitato da Lena", "Organizada por Lena", "Οικοδεσπότης: Lena"],
+ "Your chair is held until tomorrow": ["La tua sedia è tenuta fino a domani", "Tu silla está reservada hasta mañana", "Η καρέκλα σου κρατιέται μέχρι αύριο"],
+ "Your 10 TimeCoins are on hold until the table ends. No chair? You can listen in.": ["I tuoi 10 TimeCoins restano in sospeso fino alla fine del tavolo. Niente sedia? Puoi ascoltare.", "Tus 10 TimeCoins quedan en espera hasta que termine la mesa. ¿Sin silla? Puedes escuchar.", "Τα 10 TimeCoins σου μένουν σε αναμονή μέχρι να τελειώσει το τραπέζι. Δεν βρήκες καρέκλα; Μπορείς να ακούσεις."],
+ "Your coins went to the host": ["Le tue monete sono andate a chi ha ospitato", "Tus monedas fueron para el anfitrión", "Τα νομίσματά σου πήγαν στον οικοδεσπότη"],
+ "Not the table you asked for? Tell us within 2 days and your coins come back.": ["Non era il tavolo che avevi chiesto? Diccelo entro 2 giorni e le monete tornano a te.", "¿No era la mesa que pediste? Dínoslo en 2 días y te devolvemos las monedas.", "Δεν ήταν το τραπέζι που ζήτησες; Πες μας μέσα σε 2 μέρες και τα νομίσματα επιστρέφουν."],
+ "You backed it with 10 TimeCoins": ["L'hai sostenuto con 10 TimeCoins", "La apoyaste con 10 TimeCoins", "Το στήριξες με 10 TimeCoins"],
+ # TimeCoins page
+ "Ask for a table, or back one someone asked for. The host receives your coins after you sit or listen for 10 minutes.": ["Chiedi un tavolo, o sostieni uno chiesto da altri. Chi ospita riceve le tue monete dopo che ti sei seduto o hai ascoltato per 10 minuti.", "Pide una mesa, o apoya una que otra persona pidió. Quien la organice recibe tus monedas después de que te sientes o escuches durante 10 minutos.", "Ζήτησε ένα τραπέζι ή στήριξε ένα που ζήτησε κάποιος άλλος. Ο οικοδεσπότης παίρνει τα νομίσματά σου αφού καθίσεις ή ακούσεις για 10 λεπτά."],
+ "When you host a table people asked for, you receive the coins of each person who sat or listened for 10 minutes. To use only.": ["Quando ospiti un tavolo che altri hanno chiesto, ricevi le monete di ogni persona che si è seduta o ha ascoltato per 10 minuti. Solo in Da usare.", "Cuando organizas una mesa que otros pidieron, recibes las monedas de cada persona que se sentó o escuchó durante 10 minutos. Solo en Para usar.", "Όταν φιλοξενείς ένα τραπέζι που ζήτησαν άλλοι, παίρνεις τα νομίσματα κάθε ατόμου που κάθισε ή άκουσε για 10 λεπτά. Μόνο Προς χρήση."],
+}
+
+DICT_MARK = "/*tc-ideas-dict*/"
+CORE = "};\n(function(){\nvar W=window;if(W.TCI18N)return"
+
+def add_dict(s):
+    if DICT_MARK in s:
+        a = s.index(DICT_MARK); b = s.index("\n", a)
+        s = s[:a] + s[b+1:]
+    assert s.count(CORE) == 1, "i18n core marker"
+    js = DICT_MARK + "(function(D,N){for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT," + json.dumps(DICT, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ");\n"
+    return s.replace(CORE, "};\n" + js + "(function(){\nvar W=window;if(W.TCI18N)return", 1)
+
+def block(s, name, html):
+    a, b = "<!--%s-->" % name, "<!--/%s-->" % name
+    if a in s:
+        s = s[:s.index(a)] + s[s.index(b) + len(b):]
+    i = s.rindex("</body>")
+    return s[:i] + a + html + b + "\n" + s[i:]
+
+def rep_once(s, old, new, done_marker):
+    if done_marker in s:
+        return s
+    assert s.count(old) == 1, ("not unique", old[:80], s.count(old))
+    return s.replace(old, new, 1)
+
+COIN = '<svg class="tci-coin" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#E2AC3C"/><circle cx="20" cy="20" r="15" fill="#F5D166" stroke="#B07A1C" stroke-width="1.2"/><path d="M20 12V20L25.5 23.2" fill="none" stroke="#9A6614" stroke-width="2.4" stroke-linecap="round"/></svg>'
+
+# ---------- Create a table: "Asked for" group (agenda.html and create.html) ----------
+CREATE_HEAD = r"""<style id="tc-ideas-create">
+#cpage .sgl .sgg{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:8px 16px 4px}
+#cpage .sgl .sgg+button{margin-top:0}
+#cpage .sgl small.tci-n{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#cpage .sgl small.tci-n b{font-weight:500;color:var(--text)}
+.tci-coin{width:13px;height:13px;flex:none}
+#cpage .tci-note{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--mute);display:grid;gap:6px}
+#cpage .tci-note b{color:var(--text);font-weight:500}
+#cpage .tci-note button{justify-self:start;background:none;border:0;padding:0;color:var(--teal);font:inherit;font-size:13px;cursor:pointer}
+#cpage textarea.tci-locked{opacity:.85;cursor:not-allowed}
+#cpage [data-tci-off]{opacity:.35;pointer-events:none}
+</style><script id="tc-ideas-create-js">
+/* tc-ideas: Asked-for ideas in the Create a table Suggestions menu (Gabriele 2026-11-28) */
+window.TCI_ASKED=[["Why do we keep old letters?","History",12,140],["What would a four-day week change?","Work & Tech",15,160],["Can a city be built for walking?","Travel",7,65]];
+window.tcAskedHTML=function(){
+  var C='__COIN__',E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  return '<div class="sgg">Asked for</div>'+TCI_ASKED.map(function(a){return '<button role="menuitem" data-spark="'+E(a[0])+'" data-sth="'+E(a[1])+'" data-asked="1"><i style="background:'+((typeof THEMES!=="undefined"?THEMES:{})[a[1]]||"#A9B0D6")+'"></i><span>'+E(a[0])+'</span><small class="tci-n"><b>'+a[2]+'</b> <span>people</span> · <b>'+a[3]+'</b>'+C+'</small></button>'}).join("")+'<div class="sgg">Suggestions</div>';
+};
+(function(){
+  function sh(){return document.getElementById("cpage")}
+  function unlock(){var p=sh();if(!p)return;var q=p.querySelector("#ntq");if(q){q.readOnly=false;q.classList.remove("tci-locked")}
+    p.querySelectorAll("[data-tci-off]").forEach(function(b){b.removeAttribute("data-tci-off");b.removeAttribute("aria-disabled")});
+    var n=p.querySelector(".tci-note");if(n)n.remove()}
+  function lock(q){var p=sh();if(!p)return;unlock();var a=TCI_ASKED.filter(function(x){return x[0]===q})[0];if(!a)return;
+    var t=p.querySelector("#ntq");if(t){t.readOnly=true;t.classList.add("tci-locked")}
+    var w=p.querySelector('[data-nw="date"]'),o=p.querySelector('[data-nv="open"]');
+    if(typeof nt!=="undefined"){if(nt.whenK!=="date"&&w)w.click();if(nt.vis!=="open"&&o)o.click()}
+    ['[data-nw="now"]','[data-nw="today"]','[data-nv="private"]'].forEach(function(s){var b=p.querySelector(s);if(b){b.setAttribute("data-tci-off","");b.setAttribute("aria-disabled","true");b.title="Asked-for tables are Open and at least a day ahead."}});
+    var g=p.querySelector(".sparks.sgm");if(!g)return;
+    g.insertAdjacentHTML("afterend",'<div class="tci-note"><span><b><span>People asked for this table and put TimeCoins behind it.</span></b></span><span>After the table you receive the coins of each person who sat or listened for 10 minutes. The table needs at least 30 minutes and 3 guests.</span><span>Open with listeners, at least a day ahead. The people who asked get first call on the chairs.</span><span>The subject stays as people asked for it.</span><button type="button" data-tci-unlock>Choose another subject</button></div>');
+  }
+  document.addEventListener("click",function(e){
+    var u=e.target.closest&&e.target.closest("[data-tci-unlock]");
+    if(u){e.stopPropagation();unlock();var t=sh()&&sh().querySelector("#ntq");if(t){t.value="";if(typeof nt!=="undefined")nt.title="";t.focus();if(typeof ntPreview==="function")ntPreview()}return}
+    var b=e.target.closest&&e.target.closest("#cpage [data-spark]");if(!b)return;
+    var q=b.dataset.spark;
+    if(b.hasAttribute("data-asked"))setTimeout(function(){lock(q)},60);else unlock();
+  },true);
+  /* create.html#asked: opened from the host invitation in the bell */
+  var fromBell=/asked/.test(location.hash);
+  window.addEventListener("load",function(){if(!fromBell)return;setTimeout(function(){
+    var b=document.querySelector('#cpage [data-asked][data-spark="'+TCI_ASKED[0][0]+'"]');if(b)b.click()},500)});
+})();
+</script>""".replace("__COIN__", COIN.replace("'", "\\'"))
+
+SPARK_OLD = '<div class="sgl" role="menu" hidden>${SPARKS.map('
+SPARK_NEW = '<div class="sgl" role="menu" hidden>${window.tcAskedHTML?tcAskedHTML():""}${SPARKS.map('
+
+def patch_create_part(s):
+    s = rep_once(s, SPARK_OLD, SPARK_NEW, "tcAskedHTML?tcAskedHTML()")
+    a, b = "<!--tc-ideas-create-->", "<!--/tc-ideas-create-->"
+    if a in s:
+        s = s[:s.index(a)] + s[s.index(b) + len(b):]
+    i = s.index('</script>', s.index('<script id="tc-i18n">')) + len('</script>')
+    return s[:i] + a + CREATE_HEAD + b + s[i:]
+
+# ---------- Tables page row ----------
+ROW = r"""<style id="tc-ideas-css">
+#tc-ideas{scroll-margin-top:180px}
+#tc-ideas .sh{flex-wrap:wrap}
+.tci-row{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.tci-c{flex:0 0 250px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:9px;min-width:0;min-height:178px;box-sizing:border-box}
+.tci-c.on{border-color:var(--teal)}
+.tci-c.ask{background:none;border-style:dashed}
+.tci-tag{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--soft,#C9CFF0)}
+.tci-tag i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tci-t{font-weight:500;font-size:15.5px;line-height:1.35;color:var(--text)}
+.tci-who{font-size:12.5px;color:var(--mute)}
+.tci-who b{color:var(--text);font-weight:500}
+.tci-sm{font-size:12.5px;line-height:1.45;color:var(--mute)}
+.tci-act{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tci-b{font:inherit;font-size:13.5px;font-weight:500;height:34px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.tci-b:hover{border-color:rgba(238,241,255,.35)}
+.tci-b.pri{background:var(--teal);border-color:var(--teal);color:#0E1430}
+.tci-l{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--teal);cursor:pointer}
+.tci-b:focus-visible,.tci-l:focus-visible,.tci-step button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tci-step{display:flex;align-items:center;gap:10px;background:var(--raise,#252B52);border-radius:12px;padding:6px 8px;align-self:flex-start}
+.tci-step button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:16px;cursor:pointer}
+.tci-step output{font-weight:600;font-size:17px;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.tci-coin{width:15px;height:15px;flex:none;vertical-align:-3px}
+.tci-f{width:100%;box-sizing:border-box;background:var(--raise,#252B52);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:13.5px;padding:8px 10px}
+textarea.tci-f{resize:none;height:58px}
+.tci-done{color:var(--teal);font-size:13.5px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.tci-none{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.ev .tci-asked{font-size:12.5px;color:var(--mute);margin-top:3px}
+.ev .tci-asked b{color:var(--text);font-weight:500}
+@media (max-width:640px){.tci-c{flex-basis:78vw}}
+</style><script id="tc-ideas-js">
+/* tc-ideas: "Tables people are asking for" (Gabriele 2026-11-28). Rules: table-ideas/proposal.html */
+(function(){
+const COIN='__COIN__';
+const HOSTS=["Gregory","Lena","Sofia","Omar","Priya","Marco"];
+const IDEAS=[
+ {title:"Why do we keep old letters?",theme:"History",n:12},
+ {title:"What would a four-day week change?",theme:"Work & Tech",n:15},
+ {title:"Can a city be built for walking?",theme:"Travel",n:7},
+ {title:"Is there music everyone understands?",theme:"Music",n:4},
+ {title:"Should we still learn languages when machines translate?",theme:"Languages",n:9}
+];
+let open=-1, amt=10, host="", asking=false, askT="", askTh="Philosophy";
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const col=t=>(THEMES[t]||"#A9B0D6");
+function step(){return `<div class="tci-step"><button type="button" data-tci-s="-5" aria-label="Fewer">−</button><output>${amt}</output>${COIN}<button type="button" data-tci-s="5" aria-label="More">+</button></div>`}
+function hostSel(){return `<label class="tci-sm" for="tci-h">Who would you like to host it?</label><select class="tci-f" id="tci-h" data-tci-h><option value="">Anyone</option>${HOSTS.map(h=>`<option${h===host?" selected":""}>${h}</option>`).join("")}</select>${host?`<span class="tci-sm">Only they will know.</span>`:""}`}
+function hold(){return `<button type="button" class="tci-b pri" data-tci-hold><span>Hold</span> <b>${amt}</b> <span>TimeCoins</span></button><button type="button" class="tci-l" data-tci-x>Cancel</button>`}
+function card(d,i){
+  const who=`<span class="tci-who"><b>${d.n}</b> <span>${d.n===1?"person asked":"people asked"}</span></span>`;
+  let body;
+  if(d.backed) body=`<span class="tci-done">✓ <span>${d.mine?"You asked for it":"You backed it"}</span></span><span class="tci-sm"><b>${d.backed}</b> <span>TimeCoins on hold</span></span><div class="tci-act"><button type="button" class="tci-l" data-tci-back="${i}">Take them back</button></div>`;
+  else if(open===i) body=`<span class="tci-sm">Put coins behind it. You can take them back until a host says yes.</span>${step()}${hostSel()}<div class="tci-act">${hold()}</div>`;
+  else body=`<div class="tci-act"><button type="button" class="tci-b" data-tci-o="${i}">Back it</button></div>`;
+  return `<div class="tci-c${open===i?" on":""}" style="--c:${col(d.theme)}"><span class="tci-tag"><i></i><span>${E(d.theme)}</span></span><span class="tci-t">${E(d.title)}</span>${who}${body}</div>`;
+}
+function askCard(){
+  if(!asking) return `<div class="tci-c ask"><span class="tci-t">Can't find your table?</span><span class="tci-sm">Name a subject, pick a topic, put 5 to 20 coins behind it.</span><div class="tci-act"><button type="button" class="tci-b" data-tci-ask>Ask for a table</button></div></div>`;
+  return `<div class="tci-c ask on"><label class="tci-sm" for="tci-q">What would you like to talk about?</label><textarea class="tci-f" id="tci-q" maxlength="90" placeholder="e.g. Is boredom good for us?">${E(askT)}</textarea><label class="tci-sm" for="tci-th">Topic</label><select class="tci-f" id="tci-th">${Object.keys(THEMES).map(t=>`<option value="${E(t)}"${t===askTh?" selected":""}>${E(t)}</option>`).join("")}</select>${step()}${hostSel()}<div class="tci-act">${hold()}</div></div>`;
+}
+window.tcIdeasHTML=function(){
+  const list=IDEAS.map((d,i)=>[d,i]).filter(([d])=>!S.topic||d.theme===S.topic);
+  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><span>Back one with TimeCoins. The host receives them after the table.</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${list.map(([d,i])=>card(d,i)).join("")}${askCard()}</div></section>`;
+};
+function paint(focusSel){const el=document.getElementById("tc-ideas");if(!el)return;const sc=el.querySelector(".tci-row").scrollLeft;el.outerHTML=tcIdeasHTML();const n=document.getElementById("tc-ideas");n.querySelector(".tci-row").scrollLeft=sc;if(focusSel){const f=n.querySelector(focusSel);if(f)f.focus()}}
+function say(s){if(typeof toast==="function")toast(s)}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("#tc-ideas button");if(!b)return;
+  e.stopPropagation();
+  const d=b.dataset;
+  if(d.tciO!=null){open=+d.tciO;asking=false;amt=10;host="";paint("[data-tci-hold]");return}
+  if(d.tciS!=null){amt=Math.max(5,Math.min(20,amt+ +d.tciS));const q=document.getElementById("tci-q");if(q)askT=q.value;paint('[data-tci-s="'+d.tciS+'"]');return}
+  if(b.hasAttribute("data-tci-x")){open=-1;asking=false;paint();return}
+  if(b.hasAttribute("data-tci-ask")){asking=true;open=-1;amt=10;host="";askT="";askTh=S.topic||"Philosophy";paint("#tci-q");return}
+  if(b.hasAttribute("data-tci-hold")){
+    if(asking){const q=document.getElementById("tci-q"),t=q?q.value.trim():"";if(!t){say("Write what you'd like to talk about first.");q&&q.focus();return}
+      const th=document.getElementById("tci-th").value;IDEAS.unshift({title:t,theme:th,n:1,backed:amt,mine:true,host});asking=false;
+      document.getElementById("tc-ideas").querySelector(".tci-row").scrollLeft=0;paint();say("Asked. Your coins are on hold until the table happens.");return}
+    const x=IDEAS[open];if(x){x.backed=amt;x.host=host;x.n++}open=-1;paint();say("Backed. Your coins are on hold until the table happens.");return}
+  if(d.tciBack!=null){const x=IDEAS[+d.tciBack];if(x){if(x.mine)IDEAS.splice(+d.tciBack,1);else{x.backed=0;x.n--}}paint();say("Your coins are back in To use.");return}
+},true);
+document.addEventListener("change",e=>{
+  if(e.target.matches&&e.target.matches("#tc-ideas [data-tci-h]")){host=e.target.value;const q=document.getElementById("tci-q");if(q)askT=q.value;const th=document.getElementById("tci-th");if(th)askTh=th.value;paint("#tci-h")}
+  else if(e.target.id==="tci-th")askTh=e.target.value;
+});
+document.addEventListener("input",e=>{if(e.target.id==="tci-q")askT=e.target.value});
+/* a table that came from an idea, in the normal list */
+if(!T.some(t=>t.asked))T.push({id:41,title:"Wind and the future of energy",theme:"Energy",host:"Lena",country:"Germany",lang:"English",at:at(3,19,0),seats:8,people:["Lena","Kofi","Ana"],asked:12});
+render();
+if(/ideas/.test(location.hash))setTimeout(()=>{const el=document.getElementById("tc-ideas");if(el)el.scrollIntoView({block:"start"})},300);
+})();
+</script>""".replace("__COIN__", COIN.replace("'", "\\'"))
+
+RENDER_OLD = '  h+=`<div class="host-cta">'
+RENDER_NEW = '  if(window.tcIdeasHTML&&S.day!=="live"&&S.day!=="mine")h+=tcIdeasHTML();\n  h+=`<div class="host-cta">'
+EVMID_OLD = '${t.lang!=="English"?` · ${t.lang}`:""}</div></div></div>\n    ${chairs(t)}`}'
+EVMID_NEW = '${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Asked for by</span> <b>${t.asked}</b> <span>people</span> · <span>Listeners welcome</span></div>`:""}</div></div>\n    ${chairs(t)}`}'
+
+ROW_OLD = '${t.lang!=="English"?` · ${t.lang}`:""}</div></div></div>\n    ${chairs(t)}\n    ${t.mine?'
+ROW_NEW = '${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Asked for by</span> <b>${t.asked}</b> <span>people</span> · <span>Listeners welcome</span></div>`:""}</div></div>\n    ${chairs(t)}\n    ${t.mine?'
+
+def patch_rows(s):
+    if "tci-asked" in s.split("function evRow",1)[1][:3000]:
+        return s
+    if ROW_OLD in s:
+        assert s.count(ROW_OLD)==1
+        s=s.replace(ROW_OLD,ROW_NEW,1)
+    return s
+
+def patch_agenda(p):
+    s = open(p, encoding="utf-8").read()
+    s = add_dict(s)
+    s = patch_create_part(s)
+    s = rep_once(s, RENDER_OLD, RENDER_NEW, "window.tcIdeasHTML&&S.day")
+    s = rep_once(s, EVMID_OLD, EVMID_NEW, 'class="tci-asked"')
+    s = patch_rows(s)
+    s = block(s, "tc-ideas", ROW)
+    open(p, "w", encoding="utf-8").write(s); print("patched", p)
+
+def patch_create(p):
+    s = open(p, encoding="utf-8").read()
+    s = add_dict(s)
+    s = patch_create_part(s)
+    if RENDER_OLD in s: s = rep_once(s, RENDER_OLD, RENDER_NEW, "window.tcIdeasHTML&&S.day")
+    if EVMID_OLD in s: s = s.replace(EVMID_OLD, EVMID_NEW, 1)
+    s = patch_rows(s)
+    s = block(s, "tc-ideas", ROW)
+    open(p, "w", encoding="utf-8").write(s); print("patched", p)
+
+# ---------- Bell ----------
+N_OLD = "const N=[\n"
+N_NEW = """const N=[
+ {id:40,g:'today',f:'tables',un:1,ic:['k','coin'],t:'12 people would like you to host',d:[{q:'Why do we keep old letters?'}],meta:[{tag:'History'},'Only you can see this','6 days to answer'],say2:'They backed it with 140 TimeCoins. You receive them after the table, from each person who sits or listens for 10 minutes.',time:'18:55',go:'hostidea',acts:[{l:'Host it',c:'pri',go:'hostidea'},{l:'Not this time',c:'',ideano:1}]},/*tc-ideas*/
+ {id:41,g:'today',f:'tables',un:1,ic:['t','chair'],t:'A table you backed is happening',d:[{q:'Wind and the future of energy'},' ','Hosted by Lena'],meta:[{tag:'Energy'},'Your chair is held until tomorrow'],say2:'Your 10 TimeCoins are on hold until the table ends. No chair? You can listen in.',time:'18:52',go:'agenda',acts:[{l:'Save a chair',c:'',save:1}]},
+ {id:42,g:'earlier',f:'tips',un:0,ic:['k','coin'],t:'Your coins went to the host',d:[{q:'Is boredom good for us?'},' ','Hosted by Gregory'],meta:['You backed it with 10 TimeCoins'],say2:'Not the table you asked for? Tell us within 2 days and your coins come back.',time:'Yesterday',go:'mytables'},
+"""
+URL_OLD = 'URL_={savelater:'
+URL_NEW = 'URL_={hostidea:"../help/live-pages/create.html#asked",savelater:'
+ACT_OLD = "function actHtml(n){"
+ACT_NEW = "function actHtml(n){if(n.state==='ideano')return `<span class=\"btn done\" style=\"color:var(--mute)\"><span>Nobody will be told. Other hosts can take it up now.</span></span>`;/*tc-ideas*/"
+BELL_JS = r"""<script id="tc-ideas-bell">
+/* tc-ideas: "Not this time" on a host invitation (Gabriele 2026-11-28) */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.it [data-a]');if(!b)return;const li=b.closest('.it'),n=N.find(x=>String(x.id)===li.dataset.id);if(!n||!n.acts)return;const a=n.acts[+b.dataset.a];if(!a||!a.ideano)return;e.stopPropagation();e.preventDefault();n.state='ideano';n.un=0;render()},true);
+</script>"""
+
+def patch_bell(p):
+    s = open(p, encoding="utf-8").read()
+    s = add_dict(s)
+    s = rep_once(s, N_OLD, N_NEW, "id:40,g:'today'")
+    s = rep_once(s, URL_OLD, URL_NEW, "hostidea:")
+    s = rep_once(s, ACT_OLD, ACT_NEW, "n.state==='ideano'")
+    if "History:" not in s[s.index("const TOP={"):s.index("const TOP={")+300]:
+        s = s.replace('const TOP={', 'const TOP={History:"#E8B577",', 1)
+    s = block(s, "tc-ideas", BELL_JS)
+    open(p, "w", encoding="utf-8").write(s); print("patched", p)
+
+# ---------- TimeCoins page ----------
+C_TXT = [
+ ("Pledge coins to a topic you want to talk about. Whoever hosts it receives them.", "Ask for a table, or back one someone asked for. The host receives your coins after you sit or listen for 10 minutes."),
+ ("When you host a topic people pledged coins to, you receive the pledges. To use only.", "When you host a table people asked for, you receive the coins of each person who sat or listened for 10 minutes. To use only."),
+]
+COINS_JS = r"""<script id="tc-ideas-coins">
+/* tc-ideas: Back a table idea happens on the Tables page (Gabriele 2026-11-28) */
+document.addEventListener('click',e=>{const u=e.target.closest&&e.target.closest('[data-use="idea"]');if(!u)return;e.stopPropagation();e.preventDefault();location.href='../help/live-pages/agenda.html#ideas'},true);
+</script>"""
+
+def patch_coins(p, body=False):
+    s = open(p, encoding="utf-8").read()
+    for a, b in C_TXT:
+        s = s.replace('"' + a + '"', '"\u0000' + a + '"')  # keep dict keys
+        s = s.replace(a, b)
+        s = s.replace('"\u0000' + a + '"', '"' + a + '"')
+    if not body:
+        s = add_dict(s)
+        s = block(s, "tc-ideas", COINS_JS)
+    open(p, "w", encoding="utf-8").write(s); print("patched", p)
+
+if __name__ == "__main__":
+    patch_agenda(AGENDA)
+    patch_create(CREATE)
+    patch_bell(NOTIF)
+    patch_coins(COINS)
+    patch_coins(COINS_BODY, body=True)
