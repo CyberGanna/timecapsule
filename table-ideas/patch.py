@@ -25,7 +25,7 @@ COINS_BODY = os.path.join(ROOT, "timecoins/body.html")
 
 # English | Italian | Spanish | Greek
 DICT = {
- "Not ready to host, yet? Just suggest a topic!": ["Non ancora pronto a ospitare? Suggerisci un argomento!", "¿Aún no estás listo para organizar? ¡Sugiere un tema!", "Δεν είσαι ακόμα έτοιμος να φιλοξενήσεις; Απλώς πρότεινε ένα θέμα!"],
+ "Ready to host? Pick one up. Not ready yet? Back one, or suggest your own topic.": ["Pronto a ospitare? Scegline uno. Non ancora? Sostienine uno o suggerisci il tuo argomento.", "¿Listo para organizar? Elige una. ¿Aún no? Apoya una o sugiere tu propio tema.", "Έτοιμος να φιλοξενήσεις; Διάλεξε ένα. Όχι ακόμα; Στήριξε ένα ή πρότεινε το δικό σου θέμα."],
  "Have a topic in mind?": ["Hai un argomento in mente?", "¿Tienes un tema en mente?", "Έχεις κάποιο θέμα στο μυαλό σου;"],
  "Write it, choose 5 to 20 coins, and name a host if you like. You take a chair or listen in.": ["Scrivilo, scegli da 5 a 20 monete e, se vuoi, indica chi ospita. Tu prendi una sedia o ascolti.", "Escríbelo, elige de 5 a 20 monedas y, si quieres, nombra a quien la organice. Tú tomas una silla o escuchas.", "Γράψ' το, διάλεξε από 5 έως 20 νομίσματα και, αν θέλεις, πρότεινε οικοδεσπότη. Εσύ παίρνεις μια καρέκλα ή ακούς."],
  "Not ready to host?": ["Non te la senti di ospitare?", "¿No te sientes listo para organizar?", "Δεν είσαι έτοιμος να φιλοξενήσεις;"],
@@ -257,7 +257,7 @@ function askCard(){
 }
 window.tcIdeasHTML=function(){
   const list=IDEAS.map((d,i)=>[d,i]).filter(([d])=>!S.topic||d.theme===S.topic);
-  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><span>Not ready to host, yet? Just suggest a topic!</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${askCard()}${list.map(([d,i])=>card(d,i)).join("")}</div></section>`;
+  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><span>Ready to host? Pick one up. Not ready yet? Back one, or suggest your own topic.</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${askCard()}${list.map(([d,i])=>card(d,i)).join("")}</div></section>`;
 };
 function paint(focusSel){const el=document.getElementById("tc-ideas");if(!el)return;const sc=el.querySelector(".tci-row").scrollLeft;el.outerHTML=tcIdeasHTML();const n=document.getElementById("tc-ideas");n.querySelector(".tci-row").scrollLeft=sc;if(focusSel){const f=n.querySelector(focusSel);if(f)f.focus()}}
 function say(s){if(typeof toast==="function")toast(s)}
