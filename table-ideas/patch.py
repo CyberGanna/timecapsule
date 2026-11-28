@@ -62,6 +62,8 @@ DICT = {
  "Write what you'd like to talk about first.": ["Scrivi prima di cosa vorresti parlare.", "Escribe primero de qué te gustaría hablar.", "Γράψε πρώτα για τι θα ήθελες να μιλήσεις."],
  "Asked for by": ["Chiesto da", "Pedida por", "Το ζήτησαν"],
  "people": ["persone", "personas", "άτομα"],
+ "Backed by": ["Sostenuto da", "Apoyada por", "Το στηρίζουν"],
+ "person": ["persona", "persona", "άτομο"],
  "Listeners welcome": ["Ascoltatori benvenuti", "Oyentes bienvenidos", "Ακροατές ευπρόσδεκτοι"],
  "Listen in": ["Ascolta", "Escuchar", "Άκου"],
  # Create a table
@@ -270,7 +272,7 @@ function hostList(q){q=q.trim().toLowerCase();if(!q)return "";const m=HOSTS.filt
   return m.length?m.map(h=>`<button type="button" class="tci-hi" data-tci-host="${E(h)}"><span class="tci-pav">${typeof av==="function"?av(h):""}</span><span>${E(h)}</span></button>`).join(""):`<span class="tci-sm">Nobody found who has hosted before.</span>`}
 function hold(){return `<button type="button" class="tci-b pri" data-tci-hold>${asking?"Suggest":"Back it"}</button><button type="button" class="tci-l" data-tci-x>Cancel</button>`}
 function card(d,i){
-  const who=`<span class="tci-who"><b>${d.n}</b> <span>${d.n===1?"person asked":"people asked"}</span></span>`;
+  const who=`<span class="tci-who"><span>Backed by</span> <b>${d.n}</b> <span>${d.n===1?"person":"people"}</span></span>`;
   let body;
   if(d.backed) body=`<span class="tci-done">✓ <span>${d.mine?"You asked for it":"You backed it"}</span></span><span class="tci-sm"><b>${d.backed}</b> <span>TimeCoins on hold</span></span><div class="tci-act"><button type="button" class="tci-l" data-tci-back="${i}">Take them back</button></div>`;
   else if(open===i) body=`<span class="tci-sm">Pledge a few TimeCoins. Cancel any time before someone hosts it.</span>${step()}${hostSel()}<div class="tci-act">${hold()}</div>`;
@@ -329,10 +331,10 @@ if(/ideas/.test(location.hash))setTimeout(()=>{const el=document.getElementById(
 RENDER_OLD = '  h+=`<div class="host-cta">'
 RENDER_NEW = '  if(window.tcIdeasHTML&&S.day!=="live"&&S.day!=="mine")h+=tcIdeasHTML();\n  h+=`<div class="host-cta">'
 EVMID_OLD = '${t.lang!=="English"?` · ${t.lang}`:""}</div></div></div>\n    ${chairs(t)}`}'
-EVMID_NEW = '${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Asked for by</span> <b>${t.asked}</b> <span>people</span> · <span>Listeners welcome</span></div>`:""}</div></div>\n    ${chairs(t)}`}'
+EVMID_NEW = '${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Backed by</span> <b>${t.asked}</b> <span>people</span> · <span>Listeners welcome</span></div>`:""}</div></div>\n    ${chairs(t)}`}'
 
 ROW_OLD = '${t.lang!=="English"?` · ${t.lang}`:""}</div></div></div>\n    ${chairs(t)}\n    ${t.mine?'
-ROW_NEW = '${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Asked for by</span> <b>${t.asked}</b> <span>people</span> · <span>Listeners welcome</span></div>`:""}</div></div>\n    ${chairs(t)}\n    ${t.mine?'
+ROW_NEW = '${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Backed by</span> <b>${t.asked}</b> <span>people</span> · <span>Listeners welcome</span></div>`:""}</div></div>\n    ${chairs(t)}\n    ${t.mine?'
 
 def patch_rows(s):
     if "tci-asked" in s.split("function evRow",1)[1][:3000]:
@@ -410,7 +412,14 @@ def patch_coins(p, body=False):
         s = block(s, "tc-ideas", COINS_JS)
     open(p, "w", encoding="utf-8").write(s); print("patched", p)
 
+def migrate_backed(p):
+    # 2026-11-28 Gabriele: "Asked for by N people" -> "Backed by N people" on already-patched pages
+    t = open(p, encoding="utf-8").read()
+    u = t.replace('<span>Asked for by</span> <b>${t.asked}</b>', '<span>Backed by</span> <b>${t.asked}</b>')
+    if u != t: open(p, "w", encoding="utf-8").write(u)
+
 if __name__ == "__main__":
+    migrate_backed(AGENDA); migrate_backed(CREATE)
     patch_agenda(AGENDA)
     patch_create(CREATE)
     patch_bell(NOTIF)
