@@ -2,8 +2,8 @@
 """Video for filmed tables (Gabriele 2026-11-28: "host chooses, keep if agreed").
 
 Idempotent, marker "tc-video". Usage: python3 video-record/patch.py   (patches the three pages below)
-- Create a table (create.html and the Tables page, which opens the same form): a "Film this table" switch under "Keep a transcript", with a one-line hint when on.
-- Table page: a "Video  Filmed" line in Details for filmed tables (sample: the open table).
+- Create a table (create.html and the Tables page, which opens the same form): a "Video recording" switch under "Keep a transcript", with a one-line hint when on.
+- Table page: a "Video recording" line in Details for filmed tables (sample: the open table).
 - After the table (library): host and guest each choose their own part of the video
   (Face and voice / Voice only / Not in the video), nothing preselected; anyone who doesn't
   choose within 7 days is left out; a separate tick lets people outside the table watch their part.
@@ -14,13 +14,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARK = 'tc-video'
 
 T = [  # English, Italian, Spanish, Greek
- ("Film this table", "Filma questo tavolo", "Grabar esta mesa en vídeo", "Βιντεοσκόπησε αυτό το τραπέζι"),
- ("Everyone sees it's filmed before they sit down. After the table, each person decides if their part is kept.",
-  "Tutti sanno che viene filmato prima di sedersi. Dopo il tavolo, ognuno decide se la sua parte resta.",
+ ("Video recording", "Registrazione video", "Grabación de vídeo", "Βιντεοσκόπηση"),
+ ("Everyone sees it's recorded before they sit down. After the table, each person decides if their part is kept.",
+  "Tutti sanno che viene registrato prima di sedersi. Dopo il tavolo, ognuno decide se la sua parte resta.",
   "Todos ven que se graba antes de sentarse. Después de la mesa, cada persona decide si su parte se guarda.",
-  "Όλοι βλέπουν ότι βιντεοσκοπείται πριν καθίσουν. Μετά το τραπέζι, ο καθένας αποφασίζει αν θα κρατηθεί το κομμάτι του."),
- ("Video", "Video", "Vídeo", "Βίντεο"),
- ("Filmed", "Filmato", "Se graba", "Βιντεοσκοπείται"),
+  "Όλοι βλέπουν ότι καταγράφεται σε βίντεο πριν καθίσουν. Μετά το τραπέζι, ο καθένας αποφασίζει αν θα κρατηθεί το κομμάτι του."),
+ ("This table is recorded", "Questo tavolo viene registrato", "Esta mesa se graba", "Αυτό το τραπέζι βιντεοσκοπείται"),
  ("After the table, you decide if your part is kept.", "Dopo il tavolo, decidi tu se la tua parte resta.",
   "Después de la mesa, decides si tu parte se guarda.", "Μετά το τραπέζι, αποφασίζεις εσύ αν θα κρατηθεί το κομμάτι σου."),
  ("3 of 6 people have chosen so far.", "Finora hanno scelto 3 persone su 6.", "Hasta ahora han elegido 3 de 6 personas.",
@@ -29,8 +28,8 @@ T = [  # English, Italian, Spanish, Greek
   "Ognuno decide sulla propria parte. Chi non sceglie entro 7 giorni resta fuori dal video.",
   "Cada persona decide sobre su propia parte. Quien no elija en 7 días queda fuera del vídeo.",
   "Ο καθένας αποφασίζει για το δικό του κομμάτι. Όποιος δεν επιλέξει μέσα σε 7 ημέρες μένει εκτός βίντεο."),
- ("This table was filmed. Nothing of you is kept unless you choose it.",
-  "Questo tavolo è stato filmato. Di te non resta nulla se non lo scegli.",
+ ("This table was recorded on video. Nothing of you is kept unless you choose it.",
+  "Questo tavolo è stato registrato in video. Di te non resta nulla se non lo scegli.",
   "Esta mesa se grabó en vídeo. No se guarda nada de ti si no lo eliges.",
   "Αυτό το τραπέζι βιντεοσκοπήθηκε. Δεν κρατιέται τίποτα από σένα αν δεν το επιλέξεις."),
  ("Your part in the video", "La tua parte nel video", "Tu parte en el vídeo", "Το κομμάτι σου στο βίντεο"),
@@ -86,8 +85,8 @@ def create(f):
     if MARK in h: return print('already patched', f)
     h = rep(h, '<label class="tog">Keep a transcript of the conversation<input type="checkbox" id="ntcap" ${nt.capsule?"checked":""}></label>',
         '<label class="tog">Keep a transcript of the conversation<input type="checkbox" id="ntcap" ${nt.capsule?"checked":""}></label>'
-        '<!--tc-video--><label class="tog">Film this table<input type="checkbox" id="ntvid" ${nt.video?"checked":""}></label>'
-        '<p class="nvh" id="ntvidh" ${nt.video?"":"hidden"}>Everyone sees it\'s filmed before they sit down. After the table, each person decides if their part is kept.</p>', f)
+        '<!--tc-video--><label class="tog">Video recording<input type="checkbox" id="ntvid" ${nt.video?"checked":""}></label>'
+        '<p class="nvh" id="ntvidh" ${nt.video?"":"hidden"}>Everyone sees it\'s recorded before they sit down. After the table, each person decides if their part is kept.</p>', f)
     h = rep(h, 'pg.querySelector("#ntcap").addEventListener("change",e=>{nt.capsule=e.target.checked});',
         'pg.querySelector("#ntcap").addEventListener("change",e=>{nt.capsule=e.target.checked});'
         'pg.querySelector("#ntvid").addEventListener("change",e=>{nt.video=e.target.checked;document.getElementById("ntvidh").hidden=!nt.video});', f)
@@ -100,7 +99,7 @@ def table(f):
     h = rep(h, 'open:{title:"Is free will an illusion?",topic:"Philosophy",host:"Gregory",seats:8,lang:"English",transcript:true,',
         'open:{title:"Is free will an illusion?",topic:"Philosophy",host:"Gregory",seats:8,lang:"English",transcript:true,video:true,/*tc-video*/', f)
     old = '<div>${I.doc}<div><dt>Transcript</dt><dd>${t.transcript?"Kept":"Not kept"}<span>${t.transcript?"Anyone at the table can leave their words out of it.":"Nothing is recorded or written down."}</span></dd></div></div>'
-    h = rep(h, old, old + '\n   ${t.video?`<div>${I.cam}<div><dt>Video</dt><dd>Filmed<span>After the table, you decide if your part is kept.</span></dd></div></div>`:""}', f)
+    h = rep(h, old, old + '\n   ${t.video?`<div>${I.cam}<div><dt>Video recording</dt><dd>This table is recorded<span>After the table, you decide if your part is kept.</span></dd></div></div>`:""}', f)
     h = add_dict(h)
     open(f, 'w', encoding='utf8').write(h); print('patched', f)
 
@@ -110,7 +109,7 @@ def library(f):
     # host: Video section after the transcript section
     h = rep(h, '<p class="hint" style="margin:12px 0 0">Anyone at the table can take their words out later, too. Their part then shows as left out.</p>\n      </div>',
         '<p class="hint" style="margin:12px 0 0">Anyone at the table can take their words out later, too. Their part then shows as left out.</p>\n      </div>\n'
-        '      <div class="sec"><!--tc-video-->\n        <h2>Video</h2>\n'
+        '      <div class="sec"><!--tc-video-->\n        <h2>Video recording</h2>\n'
         '        <p class="status"><i></i><span>3 of 6 people have chosen so far.</span></p>\n'
         '        <p class="hint">Each person decides about their own part. Anyone who hasn\'t chosen within 7 days is left out of the video.</p>\n'
         '        <p class="sublbl" style="margin-top:0">Your part in the video</p>\n        ' + choice('vidH') + '\n      </div>', f)
@@ -118,7 +117,7 @@ def library(f):
     h = rep(h, '<p class="hint" style="margin:12px 0 0">You can change this any time from the conversation page.</p>\n      </div>',
         '<p class="hint" style="margin:12px 0 0">You can change this any time from the conversation page.</p>\n      </div>\n'
         '      <div class="sec">\n        <h2>Your part in the video</h2>\n'
-        '        <p class="hint">This table was filmed. Nothing of you is kept unless you choose it.</p>\n        ' + choice('vidG') +
+        '        <p class="hint">This table was recorded on video. Nothing of you is kept unless you choose it.</p>\n        ' + choice('vidG') +
         '\n      </div>', f)
     h = rep(h, '<p class="fnote" id="gSavedTx">Your words are in the transcript.</p>',
         '<p class="fnote" id="gSavedTx">Your words are in the transcript.</p><p class="fnote" id="gVidTx" style="margin-top:4px">You are not in the video.</p>', f)

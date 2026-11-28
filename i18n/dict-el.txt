@@ -2234,14 +2234,13 @@ Wellbeing|Ευεξία
 Books & Films|Βιβλία και ταινίες
 Work & Tech|Εργασία και τεχνολογία
 Languages|Γλώσσες
-Film this table|Βιντεοσκόπησε αυτό το τραπέζι
-Everyone sees it's filmed before they sit down. After the table, each person decides if their part is kept.|Όλοι βλέπουν ότι βιντεοσκοπείται πριν καθίσουν. Μετά το τραπέζι, ο καθένας αποφασίζει αν θα κρατηθεί το κομμάτι του.
-Video|Βίντεο
-Filmed|Βιντεοσκοπείται
+Video recording|Βιντεοσκόπηση
+Everyone sees it's recorded before they sit down. After the table, each person decides if their part is kept.|Όλοι βλέπουν ότι καταγράφεται σε βίντεο πριν καθίσουν. Μετά το τραπέζι, ο καθένας αποφασίζει αν θα κρατηθεί το κομμάτι του.
+This table is recorded|Αυτό το τραπέζι βιντεοσκοπείται
 After the table, you decide if your part is kept.|Μετά το τραπέζι, αποφασίζεις εσύ αν θα κρατηθεί το κομμάτι σου.
 3 of 6 people have chosen so far.|Μέχρι τώρα έχουν επιλέξει 3 από 6 άτομα.
 Each person decides about their own part. Anyone who hasn't chosen within 7 days is left out of the video.|Ο καθένας αποφασίζει για το δικό του κομμάτι. Όποιος δεν επιλέξει μέσα σε 7 ημέρες μένει εκτός βίντεο.
-This table was filmed. Nothing of you is kept unless you choose it.|Αυτό το τραπέζι βιντεοσκοπήθηκε. Δεν κρατιέται τίποτα από σένα αν δεν το επιλέξεις.
+This table was recorded on video. Nothing of you is kept unless you choose it.|Αυτό το τραπέζι βιντεοσκοπήθηκε. Δεν κρατιέται τίποτα από σένα αν δεν το επιλέξεις.
 Your part in the video|Το κομμάτι σου στο βίντεο
 Face and voice|Πρόσωπο και φωνή
 You appear as you were at the table.|Εμφανίζεσαι όπως ήσουν στο τραπέζι.
