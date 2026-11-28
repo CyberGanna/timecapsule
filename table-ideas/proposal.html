@@ -1,0 +1,263 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table ideas with pledges</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap">
+<style>
+/* Layout: one calm reading column; product mockups sit in framed "screens" beside the rules they belong to */
+:root{
+  --bg:#1B2144; --panel:#20264A; --raise:#252B52; --line:#3A4175;
+  --fg:#EEF1FF; --soft:#C9CFF0; --mute:#A9B0D6;
+  --teal:#17C3C8; --gold:#F2C14E; --violet:#7C5CFF; --live:#3DDC84;
+  --body:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Literata",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);margin:0}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:500 clamp(30px,5vw,42px)/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+h2{font:500 24px/1.25 var(--display);margin:56px 0 8px;text-wrap:balance}
+h3{font:600 15px/1.4 var(--body);margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch;color:var(--soft)}
+.lead{font-size:17px;color:var(--fg)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.band{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0;display:flex;gap:16px;align-items:flex-start}
+.band b{color:var(--fg)}
+.band p{margin:0;color:var(--fg);font-size:16px}
+.coin{width:1.05em;height:1.05em;vertical-align:-.17em;flex:none}
+.coin.big{width:30px;height:30px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rules li{padding-left:22px;position:relative;color:var(--soft);max-width:60ch}
+.rules li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.rules li b{color:var(--fg);font-weight:500}
+.why{font-size:13px;color:var(--mute);margin-top:4px;display:block}
+/* mock screen */
+.screen{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(5,8,25,.4);min-width:0}
+.cap{font-size:12px;color:var(--mute);margin:10px 2px 0}
+.shead{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.shead h4{font:500 18px/1.3 var(--display);margin:0}
+.shead span{font-size:12px;color:var(--mute)}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.idea{flex:0 0 210px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.tag{font-size:12px;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.idea .t{font-weight:500;line-height:1.35}
+.idea .who{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.faces{display:flex}
+.faces b{width:20px;height:20px;border-radius:50%;border:2px solid var(--panel);margin-left:-6px;background:var(--f);display:block}
+.faces b:first-child{margin-left:0}
+.idea .act{margin-top:auto;display:flex;gap:8px}
+.btn{font:500 13px var(--body);border-radius:999px;padding:7px 14px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#0E1430}
+.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.idea.ask{border-style:dashed;background:transparent;justify-content:center;align-items:flex-start;color:var(--soft)}
+.idea.open{flex-basis:270px;border-color:var(--teal)}
+.step{display:flex;align-items:center;gap:10px;background:var(--raise);border-radius:12px;padding:8px 10px}
+.step button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font:500 16px var(--body);cursor:pointer}
+.step output{font:600 18px var(--body);min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.small{font-size:12px;color:var(--mute);line-height:1.5}
+/* create form mock */
+.lab{font-size:13px;color:var(--mute);margin:0 0 6px}
+.field{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--fg);margin-bottom:12px}
+.sug{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:8px 0;box-shadow:0 18px 40px rgba(5,8,25,.4)}
+.sug .g{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:8px 16px 4px}
+.sug .it{display:flex;align-items:center;gap:10px;padding:9px 16px}
+.sug .it.on{background:rgba(23,195,200,.10)}
+.sug .it i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.sug .it span{flex:1;min-width:0}
+.sug .it em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.sug hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.note{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13px;color:var(--soft);display:grid;gap:6px}
+.note b{color:var(--fg);font-weight:500}
+.lock{font-size:12px;color:var(--mute)}
+/* bell mock */
+.bell{display:grid;gap:10px}
+.n{display:flex;gap:12px;background:var(--panel);border-radius:12px;padding:12px 14px}
+.n .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:8px;flex:none}
+.n .dot.off{background:transparent}
+.n p{margin:0;font-size:14px;color:var(--fg)}
+.n small{color:var(--mute);font-size:12px}
+/* decisions */
+.dec{display:grid;gap:14px;margin-top:16px}
+.dec>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.dec p{margin:0;color:var(--soft)}
+.dec .rec{color:var(--teal);font-size:13px;margin-top:6px}
+.where{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+@media (max-width:760px){.where{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.where div{border-top:2px solid var(--teal);padding-top:10px}
+.where b{display:block;font-weight:500;margin-bottom:4px}
+.where span{font-size:13px;color:var(--mute)}
+.seq{counter-reset:s;list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.seq{grid-template-columns:minmax(0,1fr)}}
+.seq li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--soft)}
+.seq li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--teal);color:var(--teal);font-size:12px;margin-bottom:8px}
+.seq b{display:block;color:var(--fg);font-weight:500;margin-bottom:2px}
+.pick{display:flex;align-items:center;gap:8px;background:var(--raise);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--soft)}
+.pick .av{width:22px;height:22px;border-radius:50%;background:var(--f);flex:none}
+.pick .x{margin-left:auto;color:var(--mute)}
+.live{color:var(--live);font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live)}
+.facts{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.never{columns:2;column-gap:28px}
+@media (max-width:760px){.never{columns:1}}
+.never li{break-inside:avoid;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9DA74"/><stop offset="1" stop-color="#F0C858"/></linearGradient><symbol id="coin" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19.2" fill="#E2AC3C" stroke="#B07A1C" stroke-width="1.4"/><circle cx="20" cy="20" r="17.6" fill="none" stroke="#FFE38A" stroke-width="1.6" stroke-dasharray="1 1.4"/><circle cx="20" cy="20" r="15.2" fill="url(#cg)" stroke="#B07A1C" stroke-width="1.1"/><circle cx="20" cy="20" r="12.4" fill="none" stroke="#C98F22" stroke-opacity=".6" stroke-width=".9"/><path d="M20 12V20L25.5 23.2" fill="none" stroke="#9A6614" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="1.8" fill="#9A6614"/></symbol></defs></svg>
+
+<main class="wrap">
+  <p class="eyebrow">Proposal · TimeCoins · version 3</p>
+  <h1>Table ideas: ask for a conversation, name who you'd like to hear</h1>
+  <p class="lead">You ask for a table nobody is hosting yet, put a few TimeCoins behind it, and can name the person you'd like to host it. When it happens, a few people sit at the table and everyone else who asked listens in. The host receives the coins of the people who came.</p>
+
+  <div class="band"><svg class="coin big" aria-hidden="true"><use href="#coin"/></svg>
+    <p><b>The rule that stops banking:</b> pledged coins are held, never paid when the table is created. After the table, each person's coins go to the host only if that person sat or listened for at least 10 minutes. Create a table and close it straight away, and nothing is paid.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <ol class="seq">
+    <li><b>Ask</b>Pick a topic, write the subject in one line, put 5 to 20 TimeCoins behind it. Name a host if you like.</li>
+    <li><b>The host is asked privately</b>The person you named gets a quiet invitation and has 7 days to say yes. If not, any host can take it up.</li>
+    <li><b>The table happens</b>An Open table with listeners. People who asked get first call on the chairs; everyone else listens in.</li>
+    <li><b>The coins move</b>2 days after the table, the host receives the coins of each person who sat or listened for 10 minutes.</li>
+  </ol>
+
+  <h2>No new kind of table, and no new tab</h2>
+  <p>Tables stay Open or Private. A table built from an idea is an Open table with listeners switched on, the same Listen in already designed for the World globe. Ideas show up only in places that already exist.</p>
+  <div class="where">
+    <div><b>Tables page</b><span>One quiet row at the end: "Tables people are asking for". Hidden when empty. Follows the topic filter.</span></div>
+    <div><b>Create a table</b><span>Suggestions gets an "Asked for" group at the top. This is where hosts find ideas.</span></div>
+    <div><b>Bell</b><span>The named host's invitation, and news for the people who asked.</span></div>
+    <div><b>Table card</b><span>"2 chairs left · Listen in". Listening is audio only, so it costs little.</span></div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="screen" aria-label="Mockup: end of the Tables page">
+        <div class="shead"><h4>Tables people are asking for</h4><span>Ask for a table, or join someone who did</span></div>
+        <div class="row">
+          <div class="idea open">
+            <span class="tag" style="--c:#6CB8FF"><i></i>Energy</span>
+            <span class="t">Wind and the future of energy</span>
+            <span class="small">Put coins behind it. You can take them back until a host says yes.</span>
+            <div class="step"><button type="button" id="dn" aria-label="Fewer">−</button><output id="amt">10</output><svg class="coin" aria-hidden="true"><use href="#coin"/></svg><button type="button" id="up" aria-label="More">+</button></div>
+            <span class="small">Who would you like to host it? Optional</span>
+            <div class="pick"><span class="av" style="--f:#17C3C8"></span>Gabriele<span class="x">✕</span></div>
+            <div class="act"><button class="btn pri" type="button">Hold <span id="amt2">10</span> TimeCoins</button></div>
+          </div>
+          <div class="idea">
+            <span class="tag" style="--c:#F29BD0"><i></i>Philosophy</span>
+            <span class="t">Is boredom good for us?</span>
+            <span class="who"><span class="faces"><b style="--f:#7C5CFF"></b><b style="--f:#E58FB5"></b><b style="--f:#F2C14E"></b></span>23 people asked</span>
+            <div class="act"><button class="btn" type="button">Back it</button></div>
+          </div>
+          <div class="idea ask">
+            <span class="t">Can't find your table?</span>
+            <span class="small">Name a subject, pick a topic, put 5 to 20 coins behind it.</span>
+            <button class="btn" type="button">Ask for a table</button>
+          </div>
+        </div>
+      </div>
+      <p class="cap">End of the Tables page. "Back it" opens the picker inside the card, with no pop-up. The named host is never shown on the card.</p>
+    </div>
+    <div>
+      <h3>Asking</h3>
+      <ul class="rules">
+        <li><b>Anyone can ask:</b> a topic, a one-line subject, and 5 to 20 TimeCoins from To use.<span class="why">Received is never touched, so asking costs no reputation.</span></li>
+        <li><b>Others join with "Back it"</b> and their own 5 to 20 coins. The card shows how many people asked, never the coins.</li>
+        <li><b>Take your coins back any time</b> until a host says yes.</li>
+        <li><b>An idea lasts 30 days.</b> If nobody hosts it, every coin goes back.</li>
+        <li><b>You can back up to 3 ideas at once.</b></li>
+      </ul>
+      <h3 style="margin-top:22px">Naming a host</h3>
+      <ul class="rules">
+        <li><b>Optional.</b> You can name anyone who has hosted a table before.</li>
+        <li><b>Private.</b> The card never shows who was named, and nobody sees whether they said yes or no. No public requests, so no popularity contest and nobody looks ignored.</li>
+        <li><b>The named host has 7 days.</b> If they decline or don't answer, the idea opens to any host, and the people who asked are told kindly.</li>
+        <li><b>Anyone can turn this off</b> in Settings with "Let people ask me to host".</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <h3>Taking it up</h3>
+      <ul class="rules">
+        <li><b>From the invitation or from Create a table,</b> under Suggestions, "Asked for". Picking it fills in the topic and the subject, and the subject is locked.</li>
+        <li><b>Always an Open table with listeners on.</b> The host can't make it Private or turn listeners off before it starts.</li>
+        <li><b>At least 24 hours away and within 14 days,</b> so the people who asked can come.</li>
+        <li><b>People who asked get first call on the chairs</b> for 24 hours. Then the chairs open to anyone. Everyone else who asked is told when it starts and can listen in.</li>
+        <li><b>Pull up a chair:</b> a listener can take a chair if one frees up, as on the globe.</li>
+        <li><b>One idea at a time per host.</b></li>
+      </ul>
+    </div>
+    <div>
+      <div class="screen bell" aria-label="Mockup: notifications">
+        <div class="n"><span class="dot"></span><div><p><b>12 people would like you to host</b> "Wind and the future of energy". They put 140 TimeCoins behind it.</p><small>Only you can see this · 6 days to answer</small><div class="act" style="margin-top:10px;display:flex;gap:8px"><button class="btn pri" type="button">Host it</button><button class="btn" type="button">Not this time</button></div></div></div>
+        <div class="n"><span class="dot"></span><div><p>Gabriele will host <b>Wind and the future of energy</b>, Thu 10 Dec at 7 PM. Your chair is held until tomorrow at 7 PM, or you can listen in.</p><small>Your 10 TimeCoins are on hold until the table ends</small></div></div>
+        <div class="n"><span class="dot off"></span><div><p>The table you asked for happened. Your 10 TimeCoins went to Gabriele.</p><small>Not the table you asked for? Tell us within 2 days and your coins come back.</small></div></div>
+      </div>
+      <p class="cap">The bell. The first card is what only the named host sees. "Not this time" sends nothing to anyone; the idea simply opens to other hosts.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="screen" aria-label="Mockup: table card on the Tables page">
+        <div class="idea" style="flex:none">
+          <span class="tag" style="--c:#6CB8FF"><i></i>Energy</span>
+          <span class="t" style="font-size:17px">Wind and the future of energy</span>
+          <span class="who"><span class="faces"><b style="--f:#17C3C8"></b><b style="--f:#7C5CFF"></b><b style="--f:#E58FB5"></b><b style="--f:#F2C14E"></b></span>Hosted by Gabriele · asked for by 12 people</span>
+          <span class="facts"><span class="live">Live · 18 min in</span><span>2 chairs left</span><span>Listeners welcome</span></span>
+          <div class="act"><button class="btn pri" type="button">Pull up a chair</button><button class="btn" type="button">Listen in</button></div>
+        </div>
+      </div>
+      <p class="cap">On the Tables page it is an ordinary table card, with "asked for by 12 people" and Listen in. No listener count is shown, only the host sees it.</p>
+    </div>
+    <div>
+      <h3>When the host receives the coins</h3>
+      <ul class="rules">
+        <li><b>After the table ends,</b> if it lasted at least 30 minutes with at least 3 guests at the table.</li>
+        <li><b>Person by person.</b> The host receives the coins of each person who asked and sat or listened for 10 minutes or more. The others' coins stay with the idea for a next table, or go back after 30 days.<span class="why">The same 10 minutes that already decide who can rate a table.</span></li>
+        <li><b>Paid 2 days later.</b> In those 2 days, anyone who asked and came can say "This wasn't the table I asked for", and their own coins go back.</li>
+        <li><b>To use only.</b> Never Received, never on a profile, never part of the Trusted badge.</li>
+      </ul>
+      <h3 style="margin-top:22px">When it doesn't happen</h3>
+      <ul class="rules">
+        <li><b>Too short, too few guests, cancelled, or no show:</b> nothing is paid, and the idea goes back on the list with 7 more days.</li>
+        <li><b>A host who lets an idea fall through twice</b> can't take up ideas for 30 days. Private.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Limits against friends paying friends</h2>
+  <p>Listeners make it possible for many people to pay one host, so the guard moves to who counts as a listener.</p>
+  <ul class="rules never">
+    <li><b>At most 20 coins per person per idea,</b> and at most 3 ideas backed at once.</li>
+    <li><b>Coins from new accounts don't count</b> until the account is a Member, the same rule the trust meter already uses.</li>
+    <li><b>3 real guests at the table</b> for the table to count at all.</li>
+    <li><b>A host receives at most 300 pledged coins a month.</b> Anything above waits for the next month.</li>
+    <li><b>Backing your own idea is pointless:</b> if you host it, your own pledge comes back to you.</li>
+    <li><b>No ranking by coins</b> and no public "asked to host" lists.</li>
+  </ul>
+
+  <h2>Things for you to decide</h2>
+  <div class="dec">
+    <div><h3>Who can be named as host?</h3><p>Anyone who has hosted once, or only Trusted hosts? Trusted only is safer at launch but leaves out new voices.</p><p class="rec">Recommended: anyone who has hosted at least once.</p></div>
+    <div><h3>Do listeners' coins count?</h3><p>Yes keeps it fair for the people who could not get a chair. No would make banking even harder, but then most people's coins would never reach the host.</p><p class="rec">Recommended: yes, with the 10 minute rule and the Member rule.</p></div>
+    <div><h3>The numbers</h3><p>5 to 20 coins per pledge, 7 days for the named host, 30 days for an idea, 30 minutes and 3 guests, 2 days before payment, 300 a month per host. Placeholders, like the other TimeCoins prices.</p><p class="rec">Recommended: keep them for the pilot and adjust after a month.</p></div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var n=10,o=document.getElementById('amt'),o2=document.getElementById('amt2');
+  function set(v){n=Math.max(5,Math.min(20,v));o.textContent=n;o2.textContent=n;}
+  document.getElementById('dn').addEventListener('click',function(){set(n-5)});
+  document.getElementById('up').addEventListener('click',function(){set(n+5)});
+})();
+</script>
