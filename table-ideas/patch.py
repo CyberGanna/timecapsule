@@ -39,7 +39,7 @@ DICT = {
  "You asked for it": ["L'hai chiesto tu", "Lo pediste tú", "Το ζήτησες εσύ"],
  "TimeCoins on hold": ["TimeCoins in sospeso", "TimeCoins en espera", "TimeCoins σε αναμονή"],
  "Take them back": ["Riprendili", "Recupéralos", "Πάρ' τα πίσω"],
- "Put coins behind it. You can take them back until a host says yes.": ["Mettici delle monete. Puoi riprenderle finché un host non dice sì.", "Pon monedas. Puedes recuperarlas hasta que un anfitrión diga que sí.", "Βάλε νομίσματα. Μπορείς να τα πάρεις πίσω μέχρι να πει ναι ένας οικοδεσπότης."],
+ "Pledge a few TimeCoins. Cancel any time before someone hosts it.": ["Impegna qualche TimeCoin. Puoi annullare in qualsiasi momento prima che qualcuno lo ospiti.", "Compromete unas TimeCoins. Cancela cuando quieras antes de que alguien la organice.", "Δέσμευσε μερικά TimeCoins. Ακύρωσε όποτε θέλεις πριν το φιλοξενήσει κάποιος."],
  "Who would you like to host it?": ["Chi vorresti come host?", "¿A quién te gustaría como anfitrión?", "Ποιον θα ήθελες για οικοδεσπότη;"],
  "Search people (optional)": ["Cerca persone (facoltativo)", "Busca personas (opcional)", "Αναζήτηση ατόμων (προαιρετικό)"],
  "Only people who have hosted a table can be asked.": ["Si può chiedere solo a chi ha già ospitato un tavolo.", "Solo se puede pedir a quien ya organizó una mesa.", "Μπορείς να ζητήσεις μόνο από όσους έχουν ήδη φιλοξενήσει τραπέζι."],
@@ -273,7 +273,7 @@ function card(d,i){
   const who=`<span class="tci-who"><b>${d.n}</b> <span>${d.n===1?"person asked":"people asked"}</span></span>`;
   let body;
   if(d.backed) body=`<span class="tci-done">✓ <span>${d.mine?"You asked for it":"You backed it"}</span></span><span class="tci-sm"><b>${d.backed}</b> <span>TimeCoins on hold</span></span><div class="tci-act"><button type="button" class="tci-l" data-tci-back="${i}">Take them back</button></div>`;
-  else if(open===i) body=`<span class="tci-sm">Put coins behind it. You can take them back until a host says yes.</span>${step()}${hostSel()}<div class="tci-act">${hold()}</div>`;
+  else if(open===i) body=`<span class="tci-sm">Pledge a few TimeCoins. Cancel any time before someone hosts it.</span>${step()}${hostSel()}<div class="tci-act">${hold()}</div>`;
   else body=`<div class="tci-act"><button type="button" class="tci-b" data-tci-o="${i}">Back it</button><a class="tci-b tci-h" href="create.html#asked=${encodeURIComponent(d.title)}" target="_top">Host it</a></div>`;
   return `<div class="tci-c${open===i?" on":""}" style="--c:${col(d.theme)}"><span class="tci-tag"><i></i><span>${E(d.theme)}</span></span><span class="tci-t">${E(d.title)}</span>${who}${body}</div>`;
 }
