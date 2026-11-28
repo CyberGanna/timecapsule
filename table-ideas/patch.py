@@ -220,6 +220,10 @@ ROW = r"""<style id="tc-ideas-css">
 .tci-b.pri{background:var(--teal);border-color:var(--teal);color:#0E1430}
 .tci-l{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--teal);cursor:pointer}
 .tci-b:focus-visible,.tci-l:focus-visible,.tci-step button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tci-amts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tci-amts button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:14px;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums}
+.tci-amts button[aria-pressed="true"]{border-color:var(--teal);background:rgba(23,195,200,.12)}
+.tci-amts button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .tci-step{display:flex;align-items:center;gap:10px;background:var(--raise,#252B52);border-radius:12px;padding:6px 8px;align-self:flex-start}
 .tci-step button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:16px;cursor:pointer}
 .tci-step output{font-weight:600;font-size:17px;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
@@ -258,7 +262,7 @@ const IDEAS=[
 let open=-1, amt=10, host="", asking=false, askT="", askTh="Philosophy";
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const col=t=>(THEMES[t]||"#A9B0D6");
-function step(){return `<div class="tci-step"><button type="button" data-tci-s="-5" aria-label="Fewer">−</button><output>${amt}</output>${COIN}<button type="button" data-tci-s="5" aria-label="More">+</button></div>`}
+function step(){return `<div class="tci-amts" role="group" aria-label="TimeCoins">${[5,10,20].map(v=>`<button type="button" data-tci-amt="${v}" aria-pressed="${v===amt}">${COIN}<span>${v}</span></button>`).join("")}</div>`}
 function hostSel(){
   if(host) return `<span class="tci-sm">Who would you like to host it?</span><div class="tci-pick"><span class="tci-pav">${typeof av==="function"?av(host):""}</span><span>${E(host)}</span><button type="button" class="tci-l" data-tci-unhost aria-label="Remove">✕</button></div><span class="tci-sm">Only they will know.</span>`;
   return `<label class="tci-sm" for="tci-h">Who would you like to host it?</label><input class="tci-f" id="tci-h" type="search" placeholder="Search people (optional)" autocomplete="off"><div class="tci-hl" id="tci-hl"></div><span class="tci-sm">Only people who have hosted a table can be asked.</span>`}
@@ -288,7 +292,7 @@ document.addEventListener("click",e=>{
   e.stopPropagation();
   const d=b.dataset;
   if(d.tciO!=null){open=+d.tciO;asking=false;amt=10;host="";paint("[data-tci-hold]");return}
-  if(d.tciS!=null){amt=Math.max(5,Math.min(20,amt+ +d.tciS));const q=document.getElementById("tci-q");if(q)askT=q.value;paint('[data-tci-s="'+d.tciS+'"]');return}
+  if(d.tciAmt!=null){amt=+d.tciAmt;const q=document.getElementById("tci-q");if(q)askT=q.value;const th=document.getElementById("tci-th");if(th)askTh=th.value;paint('[data-tci-amt="'+d.tciAmt+'"]');return}
   if(d.tciHost!=null){host=d.tciHost;const q=document.getElementById("tci-q");if(q)askT=q.value;const th=document.getElementById("tci-th");if(th)askTh=th.value;paint("[data-tci-unhost]");return}
   if(b.hasAttribute("data-tci-unhost")){host="";const q=document.getElementById("tci-q");if(q)askT=q.value;paint("#tci-h");return}
   if(b.hasAttribute("data-tci-x")){open=-1;asking=false;paint();return}
