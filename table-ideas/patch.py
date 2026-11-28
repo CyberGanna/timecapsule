@@ -25,6 +25,9 @@ COINS_BODY = os.path.join(ROOT, "timecoins/body.html")
 
 # English | Italian | Spanish | Greek
 DICT = {
+ "Would you like a conversation on something but don't feel ready to host? Ask for it, put a few TimeCoins behind it, and let someone else host it.": ["Vorresti una conversazione su qualcosa ma non ti senti pronto a ospitarla? Chiedila, mettici qualche TimeCoin e lascia che sia qualcun altro a ospitarla.", "¿Te gustaría una conversación sobre algo pero no te sientes listo para organizarla? Pídela, pon unos TimeCoins y deja que otra persona la organice.", "Θα ήθελες μια συζήτηση για κάτι αλλά δεν νιώθεις έτοιμος να τη φιλοξενήσεις; Ζήτησέ τη, βάλε μερικά TimeCoins και άφησε κάποιον άλλο να τη φιλοξενήσει."],
+ "Not ready to host?": ["Non te la senti di ospitare?", "¿No te sientes listo para organizar?", "Δεν είσαι έτοιμος να φιλοξενήσεις;"],
+ "Say what you'd like to talk about and put 5 to 20 coins behind it. Someone else hosts it, and you take a chair or listen in.": ["Di' di cosa vorresti parlare e mettici da 5 a 20 monete. Qualcun altro lo ospita, e tu prendi una sedia o ascolti.", "Di de qué te gustaría hablar y pon de 5 a 20 monedas. Otra persona la organiza, y tú tomas una silla o escuchas.", "Πες για τι θα ήθελες να μιλήσεις και βάλε από 5 έως 20 νομίσματα. Κάποιος άλλος το φιλοξενεί κι εσύ παίρνεις μια καρέκλα ή ακούς."],
  "Tables people are asking for": ["Tavoli che le persone chiedono", "Mesas que la gente pide", "Τραπέζια που ζητά ο κόσμος"],
  "Back one with TimeCoins. The host receives them after the table.": ["Sostienine uno con i TimeCoins. Chi ospita li riceve dopo il tavolo.", "Apoya una con TimeCoins. Quien la organice los recibe después de la mesa.", "Στήριξε ένα με TimeCoins. Ο οικοδεσπότης τα παίρνει μετά το τραπέζι."],
  "people asked": ["persone l'hanno chiesto", "personas lo pidieron", "άτομα το ζήτησαν"],
@@ -221,12 +224,12 @@ function card(d,i){
   return `<div class="tci-c${open===i?" on":""}" style="--c:${col(d.theme)}"><span class="tci-tag"><i></i><span>${E(d.theme)}</span></span><span class="tci-t">${E(d.title)}</span>${who}${body}</div>`;
 }
 function askCard(){
-  if(!asking) return `<div class="tci-c ask"><span class="tci-t">Can't find your table?</span><span class="tci-sm">Name a subject, pick a topic, put 5 to 20 coins behind it.</span><div class="tci-act"><button type="button" class="tci-b" data-tci-ask>Ask for a table</button></div></div>`;
+  if(!asking) return `<div class="tci-c ask"><span class="tci-t">Not ready to host?</span><span class="tci-sm">Say what you'd like to talk about and put 5 to 20 coins behind it. Someone else hosts it, and you take a chair or listen in.</span><div class="tci-act"><button type="button" class="tci-b" data-tci-ask>Ask for a table</button></div></div>`;
   return `<div class="tci-c ask on"><label class="tci-sm" for="tci-q">What would you like to talk about?</label><textarea class="tci-f" id="tci-q" maxlength="90" placeholder="e.g. Is boredom good for us?">${E(askT)}</textarea><label class="tci-sm" for="tci-th">Topic</label><select class="tci-f" id="tci-th">${Object.keys(THEMES).map(t=>`<option value="${E(t)}"${t===askTh?" selected":""}>${E(t)}</option>`).join("")}</select>${step()}${hostSel()}<div class="tci-act">${hold()}</div></div>`;
 }
 window.tcIdeasHTML=function(){
   const list=IDEAS.map((d,i)=>[d,i]).filter(([d])=>!S.topic||d.theme===S.topic);
-  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><span>Back one with TimeCoins. The host receives them after the table.</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${list.map(([d,i])=>card(d,i)).join("")}${askCard()}</div></section>`;
+  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><span>Would you like a conversation on something but don't feel ready to host? Ask for it, put a few TimeCoins behind it, and let someone else host it.</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${list.map(([d,i])=>card(d,i)).join("")}${askCard()}</div></section>`;
 };
 function paint(focusSel){const el=document.getElementById("tc-ideas");if(!el)return;const sc=el.querySelector(".tci-row").scrollLeft;el.outerHTML=tcIdeasHTML();const n=document.getElementById("tc-ideas");n.querySelector(".tci-row").scrollLeft=sc;if(focusSel){const f=n.querySelector(focusSel);if(f)f.focus()}}
 function say(s){if(typeof toast==="function")toast(s)}
