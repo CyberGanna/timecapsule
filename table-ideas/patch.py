@@ -41,7 +41,9 @@ DICT = {
  "Who would you like to host it?": ["Chi vorresti come host?", "¿A quién te gustaría como anfitrión?", "Ποιον θα ήθελες για οικοδεσπότη;"],
  "Anyone": ["Chiunque", "Cualquiera", "Οποιοσδήποτε"],
  "Only they will know.": ["Lo saprà solo questa persona.", "Solo esa persona lo sabrá.", "Θα το ξέρει μόνο αυτό το άτομο."],
- "Hold": ["Blocca", "Reservar", "Δέσμευσε"],
+ "Back with": ["Sostieni con", "Apoya con", "Στήριξε με"],
+ "Suggest with": ["Suggerisci con", "Sugiere con", "Πρότεινε με"],
+ "Suggest a topic": ["Suggerisci un argomento", "Sugiere un tema", "Πρότεινε ένα θέμα"],
  "Can't find your table?": ["Non trovi il tuo tavolo?", "¿No encuentras tu mesa?", "Δεν βρίσκεις το τραπέζι σου;"],
  "Name a subject, pick a topic, put 5 to 20 coins behind it.": ["Scrivi un argomento, scegli un tema, mettici da 5 a 20 monete.", "Escribe un asunto, elige un tema, pon de 5 a 20 monedas.", "Γράψε ένα θέμα, διάλεξε κατηγορία, βάλε από 5 έως 20 νομίσματα."],
  "Ask for a table": ["Chiedi un tavolo", "Pide una mesa", "Ζήτησε ένα τραπέζι"],
@@ -214,7 +216,7 @@ const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"
 const col=t=>(THEMES[t]||"#A9B0D6");
 function step(){return `<div class="tci-step"><button type="button" data-tci-s="-5" aria-label="Fewer">−</button><output>${amt}</output>${COIN}<button type="button" data-tci-s="5" aria-label="More">+</button></div>`}
 function hostSel(){return `<label class="tci-sm" for="tci-h">Who would you like to host it?</label><select class="tci-f" id="tci-h" data-tci-h><option value="">Anyone</option>${HOSTS.map(h=>`<option${h===host?" selected":""}>${h}</option>`).join("")}</select>${host?`<span class="tci-sm">Only they will know.</span>`:""}`}
-function hold(){return `<button type="button" class="tci-b pri" data-tci-hold><span>Hold</span> <b>${amt}</b> <span>TimeCoins</span></button><button type="button" class="tci-l" data-tci-x>Cancel</button>`}
+function hold(){return `<button type="button" class="tci-b pri" data-tci-hold><span>${asking?"Suggest with":"Back with"}</span> <b>${amt}</b> <span>TimeCoins</span></button><button type="button" class="tci-l" data-tci-x>Cancel</button>`}
 function card(d,i){
   const who=`<span class="tci-who"><b>${d.n}</b> <span>${d.n===1?"person asked":"people asked"}</span></span>`;
   let body;
@@ -224,12 +226,12 @@ function card(d,i){
   return `<div class="tci-c${open===i?" on":""}" style="--c:${col(d.theme)}"><span class="tci-tag"><i></i><span>${E(d.theme)}</span></span><span class="tci-t">${E(d.title)}</span>${who}${body}</div>`;
 }
 function askCard(){
-  if(!asking) return `<div class="tci-c ask"><span class="tci-t">Not ready to host?</span><span class="tci-sm">Say what you'd like to talk about and put 5 to 20 coins behind it. Someone else hosts it, and you take a chair or listen in.</span><div class="tci-act"><button type="button" class="tci-b" data-tci-ask>Ask for a table</button></div></div>`;
+  if(!asking) return `<div class="tci-c ask"><span class="tci-t">Not ready to host?</span><span class="tci-sm">Say what you'd like to talk about and put 5 to 20 coins behind it. Someone else hosts it, and you take a chair or listen in.</span><div class="tci-act"><button type="button" class="tci-b" data-tci-ask>Suggest a topic</button></div></div>`;
   return `<div class="tci-c ask on"><label class="tci-sm" for="tci-q">What would you like to talk about?</label><textarea class="tci-f" id="tci-q" maxlength="90" placeholder="e.g. Is boredom good for us?">${E(askT)}</textarea><label class="tci-sm" for="tci-th">Topic</label><select class="tci-f" id="tci-th">${Object.keys(THEMES).map(t=>`<option value="${E(t)}"${t===askTh?" selected":""}>${E(t)}</option>`).join("")}</select>${step()}${hostSel()}<div class="tci-act">${hold()}</div></div>`;
 }
 window.tcIdeasHTML=function(){
   const list=IDEAS.map((d,i)=>[d,i]).filter(([d])=>!S.topic||d.theme===S.topic);
-  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><span>Have something you'd love to discuss, but you are not ready to host? Suggest a topic, back it with a few TimeCoins, and let someone else host the conversation!</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${list.map(([d,i])=>card(d,i)).join("")}${askCard()}</div></section>`;
+  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><span>Have something you'd love to discuss, but you are not ready to host? Suggest a topic, back it with a few TimeCoins, and let someone else host the conversation!</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${askCard()}${list.map(([d,i])=>card(d,i)).join("")}</div></section>`;
 };
 function paint(focusSel){const el=document.getElementById("tc-ideas");if(!el)return;const sc=el.querySelector(".tci-row").scrollLeft;el.outerHTML=tcIdeasHTML();const n=document.getElementById("tc-ideas");n.querySelector(".tci-row").scrollLeft=sc;if(focusSel){const f=n.querySelector(focusSel);if(f)f.focus()}}
 function say(s){if(typeof toast==="function")toast(s)}
@@ -244,7 +246,7 @@ document.addEventListener("click",e=>{
   if(b.hasAttribute("data-tci-hold")){
     if(asking){const q=document.getElementById("tci-q"),t=q?q.value.trim():"";if(!t){say("Write what you'd like to talk about first.");q&&q.focus();return}
       const th=document.getElementById("tci-th").value;IDEAS.unshift({title:t,theme:th,n:1,backed:amt,mine:true,host});asking=false;
-      document.getElementById("tc-ideas").querySelector(".tci-row").scrollLeft=0;paint();say("Asked. Your coins are on hold until the table happens.");return}
+      paint();say("Asked. Your coins are on hold until the table happens.");return}
     const x=IDEAS[open];if(x){x.backed=amt;x.host=host;x.n++}open=-1;paint();say("Backed. Your coins are on hold until the table happens.");return}
   if(d.tciBack!=null){const x=IDEAS[+d.tciBack];if(x){if(x.mine)IDEAS.splice(+d.tciBack,1);else{x.backed=0;x.n--}}paint();say("Your coins are back in To use.");return}
 },true);
