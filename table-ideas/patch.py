@@ -168,7 +168,7 @@ window.tcAskedHTML=function(){
     if(typeof nt!=="undefined"){if(nt.whenK!=="date"&&w)w.click();if(nt.vis!=="open"&&o)o.click()}
     ['[data-nw="now"]','[data-nw="today"]','[data-nv="private"]'].forEach(function(s){var b=p.querySelector(s);if(b){b.setAttribute("data-tci-off","");b.setAttribute("aria-disabled","true");b.title="Asked-for tables are Open and at least a day ahead."}});
     var g=p.querySelector(".sparks.sgm");if(!g)return;
-    g.insertAdjacentHTML("afterend",'<div class="tci-note"><span><b><span>People asked for this table and put TimeCoins behind it.</span></b></span><span>After the table you receive the coins of each person who sat or listened for 10 minutes. The table needs at least 30 minutes and 3 guests.</span><span>Open with listeners, at least a day ahead. The people who asked get first call on the chairs.</span><span>The subject stays as people asked for it.</span><button type="button" data-tci-unlock>Choose another subject</button></div>');
+    g.insertAdjacentHTML("afterend",'<div class="tci-note"><span><b><span>People asked for this table and put TimeCoins behind it.</span></b></span><span>After the table you receive the coins of each person who sat or listened for 10 minutes. The table needs at least 30 minutes and 3 guests.</span><span>Open with listeners, at least a day ahead. The people who asked get first call on the chairs.</span><span>The subject stays as people asked for it.</span></div>');
   }
   document.addEventListener("click",function(e){
     var u=e.target.closest&&e.target.closest("[data-tci-unlock]");
