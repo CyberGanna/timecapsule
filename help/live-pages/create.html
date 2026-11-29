@@ -1716,7 +1716,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur) closeSheet()})
 const REP={none:"Just once",weekly:"Every week",biweekly:"Every 2 weeks",monthly:"Every month"};
 const SPARKS=[["Happiness at work, with Camus","Philosophy"],["Stoicism for hard times","Philosophy"],["Rituals without belief","Religion"],["Nuclear or renewables?","Energy"]];
 const pad2=n=>String(n).padStart(2,"0"), ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
-const nt={title:"",theme:"Philosophy",whenK:"today",time:"19:00",date:ymd(new Date(Date.now()+3*864e5)),rep:"none",dur:60,seats:8,lang:"English",capsule:true,img:null,vis:"open"};
+const nt={title:"",theme:"Philosophy",whenK:"today",time:"19:00",date:ymd(new Date(Date.now()+3*864e5)),rep:"none",dur:60,seats:6,lang:"English",capsule:true,img:null,vis:"open"};
 const VISH={open:"Anyone can find it on the Tables page and take a free chair.",private:"Only people you invite with the link can join. It stays off the Tables page."};
 function ntWhen(){
   if(nt.whenK==="now") return -1;
@@ -1819,7 +1819,7 @@ function ntClick(b){
   if(b.dataset.nw){nt.whenK=b.dataset.nw;press("[data-nw]",b);sh.querySelector("#nttime").hidden=nt.whenK==="now";sh.querySelector("#ntdatef").hidden=nt.whenK!=="date";ntPreview();return true}
   if(b.dataset.cv){if(b.dataset.cv==="pick")sh.querySelector("#ntfile").click();else{nt.img=null;sh.querySelector("#ntcover").innerHTML=coverHTML();ntPreview()}return true}
   if(b.dataset.nd){nt.dur=+b.dataset.nd;press("[data-nd]",b);ntPreview();return true}
-  if(b.dataset.ns){nt.seats=Math.min(10,Math.max(3,nt.seats+ +b.dataset.ns));sh.querySelector("#nts").textContent=nt.seats;ntPreview();return true}
+  if(b.dataset.ns){nt.seats=Math.min(8,Math.max(3,nt.seats+ +b.dataset.ns));sh.querySelector("#nts").textContent=nt.seats;ntPreview();return true}
   if(b.id==="create"){if(!b.disabled)doCreate();return true}
   if(b.id==="ntshare"){const o=sh.querySelector("#ntsopts");o.hidden=!o.hidden;if(!o.hidden&&window.tcIPK&&!o.dataset.ok){o.dataset.ok=1;tcIPK(sh.querySelector("#ntipk"))}if(!o.hidden)sh.querySelector("#ipkq").focus();b.setAttribute("aria-expanded",String(!o.hidden));return true}
   if(b.id==="ntnative"){const u=b.dataset.link;if(navigator.share)navigator.share({title:b.dataset.t,url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u).catch(()=>{});toast("Link copied")}return true}
@@ -1877,7 +1877,7 @@ else if(location.hash==="#new")openCreate();
   const h=new URLSearchParams(location.hash.slice(1)); if(!h.has("again")) return;
   const th=h.get("th"); if(th&&THEMES[th]) nt.theme=th;
   const q=(h.get("q")||"").replace(/[<>]/g,"").slice(0,90); if(q) nt.title=q;
-  const s=+h.get("seats"); if(s>=3&&s<=10) nt.seats=s;
+  const s=+h.get("seats"); if(s>=3&&s<=8) nt.seats=s;
   const tl=h.get("tl"); if(["English","Italiano","Deutsch","Français","Español"].includes(tl)) nt.lang=tl;
   const v=h.get("vis"); if(v==="open"||v==="private") nt.vis=v;
   if(h.get("tr")==="0") nt.capsule=false;
