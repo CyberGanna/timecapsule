@@ -9,6 +9,7 @@ Idempotent, marker "tc-vconv". Usage: python3 video-record/patch_conv.py
   visitors see only the parts people agreed to show outside the table; a guest can change
   their own part here. Play runs a simulated clock: the speaking tile gets the teal ring and
   captions follow the transcript.
+Then run appear/patch.py (2026-11-29: As myself / Anonymous replaces these video choices).
 Re-run after rebuilding any of these pages (after patch.py). Strings carry IT/ES/EL inline.
 """
 import json, os, sys

@@ -1306,7 +1306,7 @@ Choose Create a table, pick a topic and write what you want to discuss. Open, sh
 Choose when and who|Διάλεξε πότε και ποιοι
 Start now, later today or on a date you pick. Open tables appear on the Tables page for anyone to join. Private tables stay off the Tables page, and only people with your invite link can join.|Ξεκίνα τώρα, αργότερα σήμερα ή σε μια ημερομηνία που διαλέγεις. Τα ανοιχτά τραπέζια εμφανίζονται στη σελίδα Τραπέζια για όποιον θέλει να μπει. Τα ιδιωτικά τραπέζια δεν εμφανίζονται στη σελίδα Τραπέζια και μπαίνουν μόνο όσοι έχουν τον σύνδεσμο πρόσκλησής σου.
 Set the table|Στρώσε το τραπέζι
-Choose up to eight chairs and the language you will speak. Decide whether to keep a transcript of the conversation. Anyone at the table can leave their words out of it.|Διάλεξε έως οκτώ καρέκλες και τη γλώσσα που θα μιλήσετε. Αποφάσισε αν θα κρατηθεί απομαγνητοφώνηση της συζήτησης. Όποιος είναι στο τραπέζι μπορεί να αφαιρέσει τα λόγια του.
+Choose up to eight chairs and the language you will speak. Decide whether to keep a transcript and a video recording. Afterwards, everyone chooses to appear as themselves or anonymously.|Διάλεξε έως οκτώ θέσεις και τη γλώσσα που θα μιλήσετε. Αποφάσισε αν θα κρατήσεις απομαγνητοφώνηση και βιντεοσκόπηση. Μετά, ο καθένας επιλέγει αν θα εμφανίζεται με το όνομά του ή ανώνυμα.
 Share the table link, or use Invite friends to save a chair for someone next to yours: when you sit together you both gain 5 TimeCoins. Before the table, My tables shows who is coming and lets you message your guests.|Μοιράσου τον σύνδεσμο του τραπεζιού ή χρησιμοποίησε το Κάλεσε φίλους για να κρατήσεις μια καρέκλα για κάποιον δίπλα στη δική σου: όταν κάθεστε μαζί κερδίζετε και οι δύο 5 TimeCoins. Πριν από το τραπέζι, τα Τραπέζια μου δείχνουν ποιοι έρχονται και σου επιτρέπουν να γράψεις στους καλεσμένους σου.
 Lead the conversation|Οδήγησε την κουβέντα
 Open with the question and a short welcome, and bring in the quieter voices. Your one control is the notes: questions guests send with Ask come to you, and you decide when to put them to the table. Private messages between guests are theirs, and you can't see or stop them.|Ξεκίνα με την ερώτηση και ένα σύντομο καλωσόρισμα και φέρε μέσα τις πιο ήσυχες φωνές. Το μόνο που ελέγχεις είναι οι σημειώσεις: οι ερωτήσεις που στέλνουν οι καλεσμένοι με το Ρώτα έρχονται σε σένα και εσύ αποφασίζεις πότε θα τις θέσεις στο τραπέζι. Τα ιδιωτικά μηνύματα μεταξύ καλεσμένων είναι δικά τους και δεν μπορείς να τα δεις ή να τα σταματήσεις.
@@ -1360,7 +1360,7 @@ Two: Open and Private. An Open table is on the Tables page and anyone can take a
 What if I can't make it?|Κι αν δεν μπορώ να έρθω;
 Give up your chair in My tables so someone else can sit. At a live table you can leave at any time with Leave table.|Άφησε την καρέκλα σου στα Τραπέζια μου για να κάτσει κάποιος άλλος. Σε ένα live τραπέζι μπορείς να φύγεις όποτε θέλεις με το Φύγε από το τραπέζι.
 Is there a transcript?|Υπάρχει απομαγνητοφώνηση;
-Only when the host turns it on, and the table page tells you before you sit down. If you'd rather not be in it, leave your words out: your part is removed and shows only as left out. You can change this any time.|Μόνο όταν την ενεργοποιήσει ο οικοδεσπότης, και η σελίδα του τραπεζιού σού το λέει πριν κάτσεις. Αν δεν θέλεις να είσαι μέσα, αφαίρεσε τα λόγια σου: το κομμάτι σου αφαιρείται και φαίνεται μόνο ως αφαιρεμένο. Μπορείς να το αλλάξεις όποτε θέλεις.
+Only when the host turns it on, and the table page tells you before you sit down. If you'd rather not be named, choose Anonymous: your words stay without your name, and you're not in any video. You can change this any time.|Μόνο αν την ενεργοποιήσει ο οικοδεσπότης, και η σελίδα του τραπεζιού σού το λέει πριν καθίσεις. Αν δεν θέλεις να εμφανίζεσαι με το όνομά σου, επίλεξε Ανώνυμα: τα λόγια σου μένουν χωρίς όνομα και δεν εμφανίζεσαι σε κανένα βίντεο. Μπορείς να το αλλάξεις όποτε θέλεις.
 Who can see my notes?|Ποιος βλέπει τις σημειώσεις μου;
 Only you. A note leaves your Notes tab only when you choose Ask, which sends it to the host, or Transcript.|Μόνο εσύ. Μια σημείωση φεύγει από την καρτέλα Σημειώσεις μόνο όταν διαλέξεις Ρώτα, που τη στέλνει στον οικοδεσπότη, ή Απομαγνητοφώνηση.
 How do I host a table?|Πώς φιλοξενώ ένα τραπέζι;
@@ -1441,7 +1441,7 @@ Talk, face to face|Μίλα πρόσωπο με πρόσωπο
 Meet live, on camera, with a handful of people. Guests can message each other privately, and the notes you take are yours alone.|Συναντηθείτε live, με κάμερα, λίγοι άνθρωποι μαζί. Οι καλεσμένοι μπορούν να γράφουν ιδιωτικά ο ένας στον άλλον και οι σημειώσεις που κρατάς είναι μόνο δικές σου.
 When the table ends, give TimeCoins to the people who made it worth it. The coins you receive become your reputation, and reputation can never be bought.|Όταν τελειώσει το τραπέζι, δώσε TimeCoins σε όσους το έκαναν να αξίζει. Τα νομίσματα που λαμβάνεις γίνονται η φήμη σου, και η φήμη δεν αγοράζεται ποτέ.
 Keep the record|Κράτα την καταγραφή
-The transcript is kept, every line with its author and its context, for whoever comes next. Anyone can leave their words out of it.|Η απομαγνητοφώνηση κρατιέται, κάθε φράση με τον δημιουργό και το πλαίσιό της, για όποιον έρθει μετά. Όποιος θέλει μπορεί να αφαιρέσει τα λόγια του.
+The transcript is kept, every line with its author and its context, for whoever comes next. Anyone can take part anonymously.|Η απομαγνητοφώνηση κρατιέται, κάθε φράση με τον συγγραφέα και το πλαίσιό της, για όποιον έρθει μετά. Ο καθένας μπορεί να συμμετέχει ανώνυμα.
 More on how to use TimeCapsule|Περισσότερα για το πώς χρησιμοποιείς το TimeCapsule
 Transcript · line 214|Απομαγνητοφώνηση · γραμμή 214
 What we promise|Τι υποσχόμαστε
@@ -1452,7 +1452,7 @@ Join with your first name or an alias. No surname needed.|Μπες με το μ�
 Your data is never sold|Τα δεδομένα σου δεν πωλούνται ποτέ
 We never sell or mine what you share.|Δεν πουλάμε ούτε εκμεταλλευόμαστε ποτέ ό,τι μοιράζεσαι.
 Your words, your choice|Τα λόγια σου, η επιλογή σου
-Anyone at the table can leave their words out of a transcript, any time.|Όποιος είναι στο τραπέζι μπορεί να αφαιρέσει τα λόγια του από μια απομαγνητοφώνηση, όποτε θέλει.
+Anyone at the table can appear anonymously, and change it any time.|Όποιος είναι στο τραπέζι μπορεί να εμφανίζεται ανώνυμα και να το αλλάξει όποτε θέλει.
 Why safety and trust come first|Γιατί η ασφάλεια και η εμπιστοσύνη έρχονται πρώτες
 Our roots|Οι ρίζες μας
 TimeCapsule comes from the team behind TimeRepublik, the largest time bank in the world, founded in 2012. We carry the same belief here: everyone's time is worth the same, and the best of it is what we give each other.|Το TimeCapsule προέρχεται από την ομάδα πίσω από το TimeRepublik, τη μεγαλύτερη τράπεζα χρόνου στον κόσμο, που ιδρύθηκε το 2012. Φέρνουμε εδώ την ίδια πεποίθηση: ο χρόνος του καθενός αξίζει το ίδιο, και ο καλύτερος χρόνος είναι αυτός που δίνουμε ο ένας στον άλλον.
@@ -1949,7 +1949,7 @@ Nuclear|Πυρηνική ενέργεια
 Road trips|Οδικά ταξίδια
 Belonging|Το ανήκειν
 Left out of the transcript:|Εκτός απομαγνητοφώνησης:
-Kept · you can leave your words out|Κρατιέται · μπορείς να αφαιρέσεις τα λόγια σου
+Kept · you can stay anonymous|Κρατιέται · μπορείς να μείνεις ανώνυμος
 Summary|Περίληψη
 AI summary, written after the table|Περίληψη AI, γραμμένη μετά το τραπέζι
 AI summary, edited by Gregory|Περίληψη AI, με αλλαγές του Gregory
@@ -2025,7 +2025,7 @@ said|είπε
 Nothing matches.|Δεν βρέθηκε τίποτα.
 Try another word or topic.|Δοκίμασε άλλη λέξη ή θέμα.
 Every table can keep its record|Κάθε τραπέζι μπορεί να κρατήσει το αρχείο του
-At the end of a table, the host can save the transcript and notes here. Anyone can leave their words out.|Στο τέλος ενός τραπεζιού, ο οικοδεσπότης μπορεί να αποθηκεύσει εδώ την απομαγνητοφώνηση και τις σημειώσεις. Όποιος θέλει μπορεί να αφήσει έξω τα λόγια του.
+At the end of a table, the host can save the transcript and notes here. Anyone can appear anonymously.|Στο τέλος ενός τραπεζιού, ο οικοδεσπότης μπορεί να αποθηκεύσει εδώ την απομαγνητοφώνηση και τις σημειώσεις. Ο καθένας μπορεί να εμφανίζεται ανώνυμα.
 Notes by the host|Σημειώσεις του οικοδεσπότη
 Ask the host for another round|Ζήτα από τον οικοδεσπότη άλλον έναν γύρο
 This conversation is still going. Ask the host for a chair at the next round.|Αυτή η συζήτηση συνεχίζεται. Ζήτα από τον οικοδεσπότη μια θέση στον επόμενο γύρο.
@@ -2235,9 +2235,9 @@ Books & Films|Βιβλία και ταινίες
 Work & Tech|Εργασία και τεχνολογία
 Languages|Γλώσσες
 Video recording|Βιντεοσκόπηση
-Everyone sees it's recorded before they sit down. After the table, each person decides if their part is kept.|Όλοι βλέπουν ότι καταγράφεται σε βίντεο πριν καθίσουν. Μετά το τραπέζι, ο καθένας αποφασίζει αν θα κρατηθεί το κομμάτι του.
+Everyone sees it before they sit down. Afterwards, each person appears as themselves, or anonymously and out of the video.|Όλοι το βλέπουν πριν καθίσουν. Μετά, ο καθένας εμφανίζεται με το όνομά του ή ανώνυμα και εκτός βίντεο.
 This table is recorded|Αυτό το τραπέζι βιντεοσκοπείται
-After the table, you decide if your part is kept.|Μετά το τραπέζι, αποφασίζεις εσύ αν θα κρατηθεί το κομμάτι σου.
+If you choose Anonymous, you're not in the video.|Αν επιλέξεις Ανώνυμα, δεν εμφανίζεσαι στο βίντεο.
 3 of 6 people have chosen so far.|Μέχρι τώρα έχουν επιλέξει 3 από 6 άτομα.
 Each person decides about their own part. Anyone who hasn't chosen within 7 days is left out of the video.|Ο καθένας αποφασίζει για το δικό του κομμάτι. Όποιος δεν επιλέξει μέσα σε 7 ημέρες μένει εκτός βίντεο.
 This table was recorded on video. Nothing of you is kept unless you choose it.|Αυτό το τραπέζι βιντεοσκοπήθηκε. Δεν κρατιέται τίποτα από σένα αν δεν το επιλέξεις.
@@ -2253,3 +2253,29 @@ Otherwise only the people at this table can watch it.|Αλλιώς μπορού�
 Your face and voice are in the video.|Το πρόσωπο και η φωνή σου είναι στο βίντεο.
 Your voice is in the video.|Η φωνή σου είναι στο βίντεο.
 You are not in the video.|Δεν είσαι στο βίντεο.
+How do you appear in this Conversation?|Πώς εμφανίζεσαι σε αυτή τη Συζήτηση;
+as a Conversation, with its transcript and video.|ως Συζήτηση, με την απομαγνητοφώνηση και το βίντεο.
+as a Conversation, with its transcript.|ως Συζήτηση, με την απομαγνητοφώνησή της.
+As myself|Με το όνομά μου
+Your name is on your words, and you're in the video.|Το όνομά σου είναι στα λόγια σου και εμφανίζεσαι στο βίντεο.
+Anonymous|Ανώνυμα
+Your words stay, without your name. You're not in the video.|Τα λόγια σου μένουν, χωρίς το όνομά σου. Δεν εμφανίζεσαι στο βίντεο.
+If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from the Conversation.|Αν δεν επιλέξεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τη Συζήτηση.
+Something you'd rather not keep?|Κάτι που προτιμάς να μην κρατηθεί;
+A Conversation relies on every voice in it, so please keep this for what really matters. Others will see “A participant's words are left out”, and the host can add a short line so the exchange still reads.|Μια Συζήτηση στηρίζεται σε κάθε φωνή, γι' αυτό κράτησέ το για ό,τι πραγματικά μετράει. Οι άλλοι θα δουν «Τα λόγια ενός συμμετέχοντα έχουν αφαιρεθεί» και ο οικοδεσπότης μπορεί να προσθέσει μια σύντομη φράση ώστε η κουβέντα να διαβάζεται.
+Remove one passage|Αφαίρεσε ένα απόσπασμα
+Remove all my words|Αφαίρεσε όλα τα λόγια μου
+All your words will be left out.|Όλα τα λόγια σου θα αφαιρεθούν.
+You appear as yourself, in the transcript and the video.|Εμφανίζεσαι με το όνομά σου, στην απομαγνητοφώνηση και στο βίντεο.
+You appear anonymously. You're not in the video.|Εμφανίζεσαι ανώνυμα. Δεν εμφανίζεσαι στο βίντεο.
+You haven't chosen yet, so you're saved as Anonymous for now.|Δεν έχεις επιλέξει ακόμα, οπότε προς το παρόν αποθηκεύεσαι ως Ανώνυμα.
+One passage of yours is left out.|Ένα απόσπασμά σου έχει αφαιρεθεί.
+3 of 6 people have chosen so far: 2 as themselves, 1 anonymous.|Μέχρι τώρα έχουν επιλέξει 3 από 6 άτομα: 2 με το όνομά τους, 1 ανώνυμα.
+Anyone who hasn't chosen within 7 days is saved as Anonymous. Where someone's words are left out, you can add one short line so the exchange still reads.|Όποιος δεν επιλέξει μέσα σε 7 ημέρες αποθηκεύεται ως Ανώνυμα. Όπου έχουν αφαιρεθεί τα λόγια κάποιου, μπορείς να προσθέσεις μια σύντομη φράση ώστε η κουβέντα να διαβάζεται.
+People who chose Anonymous aren't in the video.|Όσοι επέλεξαν Ανώνυμα δεν εμφανίζονται στο βίντεο.
+How you appear in this Conversation|Πώς εμφανίζεσαι σε αυτή τη Συζήτηση
+Your name is on your words.|Το όνομά σου είναι στα λόγια σου.
+Your words stay, without your name.|Τα λόγια σου μένουν, χωρίς το όνομά σου.
+Your words in Conversations|Τα λόγια σου στις Συζητήσεις
+To remove a passage or all your words, open the Conversation and choose “Something you'd rather not keep?”.|Για να αφαιρέσεις ένα απόσπασμα ή όλα τα λόγια σου, άνοιξε τη Συζήτηση και επίλεξε «Κάτι που προτιμάς να μην κρατηθεί;».
+Afterwards, everyone chooses to appear as themselves or anonymously.|Μετά, ο καθένας επιλέγει αν θα εμφανίζεται με το όνομά του ή ανώνυμα.

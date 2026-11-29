@@ -24,7 +24,7 @@ Nothing matches.|Δεν βρέθηκε τίποτα.
 Try another word or topic.|Δοκίμασε άλλη λέξη ή θέμα.
 Show all|Δείξε όλα
 Every table can keep its record|Κάθε τραπέζι μπορεί να κρατήσει το αρχείο του
-At the end of a table, the host can save the transcript and notes here. Anyone can leave their words out.|Στο τέλος ενός τραπεζιού, ο οικοδεσπότης μπορεί να αποθηκεύσει εδώ την απομαγνητοφώνηση και τις σημειώσεις. Όποιος θέλει μπορεί να αφήσει έξω τα λόγια του.
+At the end of a table, the host can save the transcript and notes here. Anyone can appear anonymously.|Στο τέλος ενός τραπεζιού, ο οικοδεσπότης μπορεί να αποθηκεύσει εδώ την απομαγνητοφώνηση και τις σημειώσεις. Ο καθένας μπορεί να εμφανίζεται ανώνυμα.
 Find a table|Βρες ένα τραπέζι
 Philosophy|Φιλοσοφία
 Religion|Θρησκεία
