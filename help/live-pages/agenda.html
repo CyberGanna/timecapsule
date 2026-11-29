@@ -2503,4 +2503,15 @@ main .live .tbl.cc .cc-foot .lsw{width:100%;gap:8px}
 main .live .tbl.cc .cc-foot .lsw .jbtn{flex:1 1 0;min-width:0}
 main .live .tbl.cc .cc-foot .lsw a.jbtn.lsn.ghost{flex:1 1 0;padding:0 12px!important;background:transparent!important;box-shadow:inset 0 0 0 1px var(--line)!important;border:0!important}
 </style>
-</body></html>
+<style id="tc-toprow">@media (max-width:640px){
+body .ev{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t t" "i i" "c b"!important;gap:8px 12px!important;padding:16px 0!important}
+body .ev:has(.lsw){grid-template-areas:"t t" "i i" "c c" "b b"!important}
+body .ev .tm{grid-area:t;display:flex;align-items:center;gap:8px;min-width:0}
+body .ev .tm b,body .ev .tm.lv b{display:flex;align-items:center;gap:6px;font-size:14px!important;line-height:1.2}
+body .ev .tm.lv b i{width:7px;height:7px}
+body .ev .tm span{font-size:13px!important}
+body .ev .tm span::before{content:"\00B7";margin-right:8px;color:var(--mute)}
+body .ev .tm.lv b{text-transform:none}
+body .ev .ei{margin-top:-2px}
+body .ev .lsw{margin-top:4px!important}
+}</style></body></html>
