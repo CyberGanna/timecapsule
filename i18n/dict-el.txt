@@ -2300,3 +2300,5 @@ It goes in the same Conversation, and everyone from round 3 is invited.|Μπαί
 Keep it separate|Κράτα το χωριστά
 Asked to join you on this question|Ζήτησε να συμμετάσχει μαζί σου σε αυτή την ερώτηση
 Show the whole transcript|Δείξε όλη την απομαγνητοφώνηση
+Invited:|Προσκεκλημένοι:
+A chair is theirs once they say yes.|Η καρέκλα είναι δική τους μόλις πουν ναι.

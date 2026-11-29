@@ -33,6 +33,8 @@ NEW = [
  ("Asked to join you on this question", "Ha chiesto di unirsi a te su questa domanda",
   "Pidió unirse a ti en esta pregunta", "Ζήτησε να συμμετάσχει μαζί σου σε αυτή την ερώτηση"),
  ("Invited", "Invitati", "Invitados", "Προσκλήθηκαν"),
+ ("Invited:", "Invitati:", "Invitados:", "Προσκεκλημένοι:"),
+ ("A chair is theirs once they say yes.", "Il posto è loro quando dicono di sì.", "La silla es suya cuando digan que sí.", "Η καρέκλα είναι δική τους μόλις πουν ναι."),
  ("They get it in their notifications.", "Lo ricevono nelle notifiche.", "Lo reciben en sus notificaciones.", "Το λαμβάνουν στις ειδοποιήσεις τους."),
 ]
 
@@ -91,7 +93,7 @@ JS = r'''/*tc-asked*/(function(){
     if(document.getElementById("again-note")&&conv())round=4;
     ta.addEventListener("input",upd);
     pg.addEventListener("click",function(ev){var b=ev.target.closest("[data-rnd]");if(b){round=+b.dataset.rnd?4:0;upd();return}setTimeout(upd,0)});
-    upd();
+    upd();if(typeof ntPreview==="function")ntPreview();
   };
   var dc=doCreate;doCreate=function(L){
     var pg=document.getElementById("cpage"),c=conv(),r=round,
@@ -112,6 +114,30 @@ if 'tc-asked' not in h:
     h = add_dict(h)
     open(CRE, 'w', encoding='utf8').write(h); print('create done')
 
+d = os.path.join(ROOT, 'i18n/dict-el.txt'); t = open(d, encoding='utf8').read()
+for en, it, es, el in NEW:
+    if ('\n' + en + '|') not in t: t = t.rstrip('\n') + '\n' + en + '|' + el + '\n'
+open(d, 'w', encoding='utf8').write(t)
+
+# ---------- preview card: who is invited (marker tc-asked-pv) ----------
+PV = r"""/*tc-asked-pv*/(function(){var AC={"Amara":"#E07A5F","Yuki":"#3D9BE9"};
+  function e(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  var np=ntPreview;ntPreview=function(){np.apply(this,arguments);var pv=document.getElementById("ntprev"),f=pv&&pv.querySelector(".pvc-foot");if(!f)return;
+    var box=document.getElementById("tcasked");if(!box||box.hidden)return;
+    var n=[].slice.call(box.querySelectorAll("input:checked")).map(function(i){return i.dataset.n});if(!n.length)return;
+    f.insertAdjacentHTML("afterend",'<p class="tcpinv"><span class="tcpf">'+n.map(function(x){return '<i style="--a:'+(AC[x]||"#7C5CFF")+'">'+e(x[0])+'</i>'}).join("")+'</span><span><span>Invited:</span> <b data-noi18n>'+e(n.join(", "))+'</b><small>A chair is theirs once they say yes.</small></span></p>')};
+  document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest("#tcasked"))ntPreview()});
+  document.addEventListener("input",function(ev){if(ev.target.id==="ntq")setTimeout(ntPreview,0)});
+  document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#cpage"))setTimeout(ntPreview,0)});
+})();
+"""
+PVCSS = '<style id="tc-asked-pv-css">#cpage .tcpinv{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px dashed rgba(169,176,214,.25);font-size:13px;color:#C9CFF0;text-align:left}#cpage .tcpinv b{font-weight:600;color:#EEF1FF}#cpage .tcpinv small{display:block;font-size:12px;color:#8E96C4}#cpage .tcpf{display:flex;flex:none}#cpage .tcpf i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:600;border:2px solid #20264A;margin-left:-6px}#cpage .tcpf i:first-child{margin-left:0}</style>'
+h = open(CRE, encoding='utf8').read()
+if 'tc-asked-pv' not in h:
+    h = rep(h, '/* standalone create page: opens straight on the form;', PV + '/* standalone create page: opens straight on the form;')
+    h = rep(h, '<style id="tcf-css">', PVCSS + '<style id="tcf-css">')
+    h = add_dict(h)
+    open(CRE, 'w', encoding='utf8').write(h); print('preview done')
 d = os.path.join(ROOT, 'i18n/dict-el.txt'); t = open(d, encoding='utf8').read()
 for en, it, es, el in NEW:
     if ('\n' + en + '|') not in t: t = t.rstrip('\n') + '\n' + en + '|' + el + '\n'
