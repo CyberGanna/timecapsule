@@ -2310,3 +2310,9 @@ Use 8 TimeCoins?|Να χρησιμοποιηθούν 8 TimeCoins;
 2 chairs added.|Προστέθηκαν 2 καρέκλες.
 30 minutes added.|Προστέθηκαν 30 λεπτά.
 90 minutes|90 λεπτά
+Add more chairs|Πρόσθεσε καρέκλες
+chairs|καρέκλες
+chair|καρέκλα
+chairs added.|καρέκλες προστέθηκαν.
+chair added.|καρέκλα προστέθηκε.
+Free chair|Ελεύθερη καρέκλα
