@@ -67,6 +67,11 @@ CH = [
   "Se non scegli entro 7 giorni, vieni salvato come Anonimo. Puoi cambiarlo quando vuoi da Le mie conversazioni.",
   "Si no eliges en 7 días, se te guarda como Anónimo. Puedes cambiarlo cuando quieras desde Mis conversaciones.",
   "Αν δεν επιλέξεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου."),
+ ("Your words stay, without your name. You're not in the video.",
+  "Your words stay in the transcript, without your name. Your face and voice are left out of the video.",
+  "Le tue parole restano nella trascrizione, senza il tuo nome. Volto e voce vengono tolti dal video.",
+  "Tus palabras se quedan en la transcripción, sin tu nombre. Tu cara y tu voz se quitan del vídeo.",
+  "Τα λόγια σου μένουν στην απομαγνητοφώνηση, χωρίς το όνομά σου. Το πρόσωπο και η φωνή σου αφαιρούνται από το βίντεο."),
 ]
 
 # ---------- 2. new strings (en, it, es, el) ----------
@@ -77,7 +82,7 @@ NEW = [
  ("As myself", "Con il mio nome", "Con mi nombre", "Με το όνομά μου"),
  ("Your name is on your words, and you're in the video.", "Il tuo nome è sulle tue parole e sei nel video.", "Tu nombre aparece con tus palabras y sales en el vídeo.", "Το όνομά σου είναι στα λόγια σου και εμφανίζεσαι στο βίντεο."),
  ("Anonymous", "Anonimo", "Anónimo", "Ανώνυμα"),
- ("Your words stay, without your name. You're not in the video.", "Le tue parole restano, senza il tuo nome. Non sei nel video.", "Tus palabras se quedan, sin tu nombre. No sales en el vídeo.", "Τα λόγια σου μένουν, χωρίς το όνομά σου. Δεν εμφανίζεσαι στο βίντεο."),
+ ("Your words stay in the transcript, without your name. Your face and voice are left out of the video.", "Le tue parole restano nella trascrizione, senza il tuo nome. Volto e voce vengono tolti dal video.", "Tus palabras se quedan en la transcripción, sin tu nombre. Tu cara y tu voz se quitan del vídeo.", "Τα λόγια σου μένουν στην απομαγνητοφώνηση, χωρίς το όνομά σου. Το πρόσωπο και η φωνή σου αφαιρούνται από το βίντεο."),
  ("If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from My conversations.",
   "Se non scegli entro 7 giorni, vieni salvato come Anonimo. Puoi cambiarlo quando vuoi da Le mie conversazioni.",
   "Si no eliges en 7 días, se te guarda como Anónimo. Puedes cambiarlo cuando quieras desde Mis conversaciones.",
@@ -170,7 +175,7 @@ RM_HTML = ('<button type="button" class="rmq" data-rmq>Something you\'d rather n
 
 CHOICE = ('<div class="choice">'
   '<label><input type="radio" name="me" value="in"><span>As myself<small>Your name is on your words, and you\'re in the video.</small></span></label>'
-  '<label><input type="radio" name="me" value="anon"><span>Anonymous<small>Your words stay, without your name. You\'re not in the video.</small></span></label>'
+  '<label><input type="radio" name="me" value="anon"><span>Anonymous<small>Your words stay in the transcript, without your name. Your face and voice are left out of the video.</small></span></label>'
   '</div>')
 
 CSS = '''<style id="tc-appear-css">
