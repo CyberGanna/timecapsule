@@ -3,7 +3,7 @@
 # "Join table". When a live table is full, "Join table" is gone and "Listen in" becomes the
 # teal button. Upcoming tables don't get it. No listener count. Links to the Live Table as a
 # listener (live-table/timecapsule-live-table.html#listen).
-# List view (2026-11-29, Gabriele): the outlined button is the speaker icon only (label/tooltip
+# List view (2026-11-29, Gabriele): on desktop the outlined button reads "Listen in"; up to 900px it is the speaker icon only (label/tooltip
 # "Listen in"), just before Join; on phones the chairs line sits below the avatars.
 # A full table shows a teal speaker + "Listen in" in place of Join. "Go back in" rows unchanged.
 # Re-run after rebuilding help/live-pages/agenda.html (before pills-scroll/patch.py). Idempotent.
@@ -31,14 +31,14 @@ a.jbtn.lsn{display:inline-flex;align-items:center;justify-content:center;gap:7px
 a.jbtn.lsn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 a.jbtn.lsn.ghost{color:var(--fg)}
 .lsw{display:flex;align-items:center;gap:10px}
-@media(min-width:901px){.ev{grid-template-columns:110px minmax(0,1fr) 210px 190px}}
+@media(min-width:901px){.ev{grid-template-columns:110px minmax(0,1fr) 210px 290px}}
 .ev .lsw{justify-self:end}
 .ev a.jbtn.lsn.solo:not(.on),a.jbtn.lsn.solo{background:var(--lamp)!important;border:0!important;color:var(--lamp-ink)!important}
 .ev a.jbtn.lsn.solo:hover{filter:brightness(1.06)}
 @media(max-width:900px){.ev .lsw{grid-area:b}}
 @media(max-width:640px){.ev .chairs{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}.ev .lsw{gap:8px}}
-.ev a.jbtn.lsn.ghost{aspect-ratio:1;width:auto;padding:0!important;gap:0}.ev a.jbtn.lsn.ghost span{display:none}
-.ev a.jbtn.lsn.ghost svg{width:19px!important;height:19px!important}
+@media(max-width:900px){.ev a.jbtn.lsn.ghost{aspect-ratio:1;width:auto;padding:0!important;gap:0}.ev a.jbtn.lsn.ghost span{display:none}
+.ev a.jbtn.lsn.ghost svg{width:19px!important;height:19px!important}}
  .ev a.jbtn.lsn.ghost{height:34px;padding:0 12px;font-size:13px;gap:6px}.ev a.jbtn.lsn.ghost svg{width:14px;height:14px}}
 main .live .tbl.cc .cc-foot .lsw{width:100%;gap:8px}
 main .live .tbl.cc .cc-foot .lsw .jbtn{flex:1 1 0;min-width:0}
