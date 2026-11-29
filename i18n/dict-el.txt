@@ -2302,3 +2302,4 @@ Asked to join you on this question|Ζήτησε να συμμετάσχει μα
 Show the whole transcript|Δείξε όλη την απομαγνητοφώνηση
 Invited:|Προσκεκλημένοι:
 A chair is theirs once they say yes.|Η καρέκλα είναι δική τους μόλις πουν ναι.
+Pending|Σε αναμονή
