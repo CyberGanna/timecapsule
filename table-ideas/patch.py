@@ -25,6 +25,14 @@ COINS_BODY = os.path.join(ROOT, "timecoins/body.html")
 
 # English | Italian | Spanish | Greek
 DICT = {
+ "How backed tables work": ["Come funzionano i tavoli sostenuti", "Cómo funcionan las mesas apoyadas", "Πώς λειτουργούν τα τραπέζια με στήριξη"],
+ "Back a topic you'd like to talk about with 5, 10 or 20 TimeCoins. You can cancel any time before someone hosts it.": ["Sostieni un tema di cui vorresti parlare con 5, 10 o 20 TimeCoins. Puoi annullare in qualsiasi momento prima che qualcuno lo ospiti.", "Apoya un tema del que te gustaría hablar con 5, 10 o 20 TimeCoins. Puedes cancelar en cualquier momento antes de que alguien la organice.", "Στήριξε ένα θέμα που θα ήθελες να συζητήσεις με 5, 10 ή 20 TimeCoins. Μπορείς να ακυρώσεις οποιαδήποτε στιγμή πριν το φιλοξενήσει κάποιος."],
+ "We notify you as soon as a host sets the date and time.": ["Ti avvisiamo appena chi ospita fissa data e ora.", "Te avisamos en cuanto un anfitrión fije la fecha y la hora.", "Σε ειδοποιούμε μόλις ένας οικοδεσπότης ορίσει ημερομηνία και ώρα."],
+ "Backers get the first 24 hours to take a chair. Anyone can listen in and send the host a question.": ["Chi ha sostenuto ha le prime 24 ore per prendere una sedia. Chiunque può ascoltare e mandare una domanda a chi ospita.", "Quienes la apoyaron tienen las primeras 24 horas para tomar una silla. Cualquiera puede escuchar y enviar una pregunta al anfitrión.", "Οι υποστηρικτές έχουν τις πρώτες 24 ώρες για να πάρουν καρέκλα. Όλοι μπορούν να ακούσουν και να στείλουν ερώτηση στον οικοδεσπότη."],
+ "After the table, you answer one question: Was this the table you backed? Yes sends your coins to the host. Not really keeps them on the topic for the next host.": ["Dopo il tavolo rispondi a una domanda: Era il tavolo che hai sostenuto? Sì manda le monete a chi ha ospitato. Non proprio le lascia sul tema per il prossimo host.", "Después de la mesa respondes una pregunta: ¿Era la mesa que apoyaste? Sí envía tus monedas al anfitrión. No del todo las deja en el tema para el próximo anfitrión.", "Μετά το τραπέζι απαντάς σε μία ερώτηση: Ήταν το τραπέζι που στήριξες; Το Ναι στέλνει τα νομίσματα στον οικοδεσπότη. Το Όχι ακριβώς τα κρατά στο θέμα για τον επόμενο οικοδεσπότη."],
+ "To host one, you need at least 3 tables hosted with good ratings.": ["Per ospitarne uno servono almeno 3 tavoli ospitati con buone valutazioni.", "Para organizar una necesitas al menos 3 mesas organizadas con buenas valoraciones.", "Για να φιλοξενήσεις ένα, χρειάζεσαι τουλάχιστον 3 τραπέζια που φιλοξένησες με καλές αξιολογήσεις."],
+ "Read the full FAQ": ["Leggi tutte le FAQ", "Leer todas las preguntas", "Διάβασε όλες τις ερωτήσεις"],
+ "Got it": ["Ho capito", "Entendido", "Κατάλαβα"],
  "Not ready to host yet? Back one, or suggest your own topic. Or host it, if you like.": ["Non ancora pronto a ospitare? Sostienine uno o suggerisci il tuo argomento. Oppure ospitalo tu, se ti va.", "¿Aún no estás listo para organizar? Apoya una o sugiere tu propio tema. O organízala tú, si quieres.", "Δεν είσαι ακόμα έτοιμος να φιλοξενήσεις; Στήριξε ένα ή πρότεινε το δικό σου θέμα. Ή φιλοξένησέ το εσύ, αν θέλεις."],
  "Have a topic in mind?": ["Hai un argomento in mente?", "¿Tienes un tema en mente?", "Έχεις κάποιο θέμα στο μυαλό σου;"],
  "Write it, choose 5 to 20 coins, and name a host if you like. You take a chair or listen in.": ["Scrivilo, scegli da 5 a 20 monete e, se vuoi, indica chi ospita. Tu prendi una sedia o ascolti.", "Escríbelo, elige de 5 a 20 monedas y, si quieres, nombra a quien la organice. Tú tomas una silla o escuchas.", "Γράψ' το, διάλεξε από 5 έως 20 νομίσματα και, αν θέλεις, πρότεινε οικοδεσπότη. Εσύ παίρνεις μια καρέκλα ή ακούς."],
@@ -243,6 +251,12 @@ textarea.tci-f{resize:none;height:58px}
 .tci-dlg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;width:min(360px,100%);box-shadow:0 18px 40px rgba(5,8,25,.5);display:grid;gap:10px}
 .tci-cft{margin:0;font-size:17px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tci-dlg .tci-sm{margin:0}
+.tci-hw{margin:0;padding:0 0 0 18px;display:grid;gap:8px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.tci-hw li::marker{color:var(--teal)}
+.tci-dlg .tci-act.tci-hwa{justify-content:space-between;align-items:center}
+.tci-hwa a{color:var(--teal);font-size:13.5px;text-decoration:none}
+.tci-hwa a:hover{text-decoration:underline}
+@media (min-width:560px){#tci-hw .tci-dlg{width:min(420px,100%)}}
 .tci-dlg .tci-act{justify-content:flex-end;margin-top:6px;gap:18px}
 .tci-hl{display:grid;gap:2px}
 .tci-hi{display:flex;align-items:center;gap:10px;background:none;border:0;border-radius:10px;padding:6px 8px;color:var(--text);font:inherit;font-size:13.5px;cursor:pointer;text-align:left}
@@ -288,7 +302,7 @@ function askCard(){
 }
 window.tcIdeasHTML=function(){
   const list=IDEAS.map((d,i)=>[d,i]).filter(([d])=>!S.topic||d.theme===S.topic);
-  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><a class="tci-help" href="../timecapsule-faq.html#ideas" target="_top" aria-label="How this works" title="How this works">?</a><span>Not ready to host yet? Back one, or suggest your own topic. Or host it, if you like.</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${askCard()}${list.map(([d,i])=>card(d,i)).join("")}</div></section>`;
+  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><a class="tci-help" href="../timecapsule-faq.html#ideas" target="_top" aria-label="How this works" aria-haspopup="dialog" title="How this works">?</a><span>Not ready to host yet? Back one, or suggest your own topic. Or host it, if you like.</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${askCard()}${list.map(([d,i])=>card(d,i)).join("")}</div></section>`;
 };
 function paint(focusSel){const el=document.getElementById("tc-ideas");if(!el)return;const sc=el.querySelector(".tci-row").scrollLeft;el.outerHTML=tcIdeasHTML();const n=document.getElementById("tc-ideas");n.querySelector(".tci-row").scrollLeft=sc;if(focusSel){const f=n.querySelector(focusSel);if(f)f.focus()}}
 function say(s){if(typeof toast==="function")toast(s)}
@@ -320,6 +334,18 @@ function confirmPledge(go){
   el.addEventListener("click",e=>{e.stopPropagation();const c=e.target.closest("[data-cf]");if(c)close(c.dataset.cf==="1");else if(e.target===el)close(false)});
   el.querySelector('[data-cf="1"]').focus();
 }
+/* "?" opens a small explanation (Gabriele 2026-11-29) */
+function howItWorks(href){
+  const back=document.activeElement;
+  document.body.insertAdjacentHTML("beforeend",`<div class="tci-scrim" id="tci-hw"><div class="tci-dlg" role="dialog" aria-modal="true" aria-labelledby="tci-hwt"><p class="tci-cft" id="tci-hwt">How backed tables work</p><ul class="tci-hw"><li>Back a topic you'd like to talk about with 5, 10 or 20 TimeCoins. You can cancel any time before someone hosts it.</li><li>We notify you as soon as a host sets the date and time.</li><li>Backers get the first 24 hours to take a chair. Anyone can listen in and send the host a question.</li><li>After the table, you answer one question: Was this the table you backed? Yes sends your coins to the host. Not really keeps them on the topic for the next host.</li><li>To host one, you need at least 3 tables hosted with good ratings.</li></ul><div class="tci-act tci-hwa"><a href="${href}" target="_top">Read the full FAQ</a><button type="button" class="tci-b pri" data-hw="1">Got it</button></div></div></div>`);
+  const el=document.getElementById("tci-hw");
+  const close=()=>{el.remove();document.removeEventListener("keydown",key,true);if(back&&back.isConnected)back.focus()};
+  const key=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};
+  document.addEventListener("keydown",key,true);
+  el.addEventListener("click",e=>{if(e.target.closest("a"))return;e.stopPropagation();if(e.target.closest("[data-hw]")||e.target===el)close()});
+  el.querySelector("[data-hw]").focus();
+}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(".tci-help");if(!a)return;e.preventDefault();e.stopPropagation();howItWorks(a.getAttribute("href"))},true);
 document.addEventListener("change",e=>{
   if(e.target.id==="tci-th")askTh=e.target.value;
 });
