@@ -2323,3 +2323,4 @@ minutes|λεπτά
 minutes added.|λεπτά προστέθηκαν.
 Less time|Λιγότερος χρόνος
 More time|Περισσότερος χρόνος
+You don't have enough TimeCoins.|Δεν έχεις αρκετά TimeCoins.
