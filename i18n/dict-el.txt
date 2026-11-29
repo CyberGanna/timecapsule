@@ -2303,3 +2303,10 @@ Show the whole transcript|Δείξε όλη την απομαγνητοφώνη�
 Invited:|Προσκεκλημένοι:
 A chair is theirs once they say yes.|Η καρέκλα είναι δική τους μόλις πουν ναι.
 Pending|Σε αναμονή
+Add 2 chairs · 10 TimeCoins|Πρόσθεσε 2 καρέκλες · 10 TimeCoins
+Add 30 minutes · 8 TimeCoins|Πρόσθεσε 30 λεπτά · 8 TimeCoins
+Use 10 TimeCoins?|Να χρησιμοποιηθούν 10 TimeCoins;
+Use 8 TimeCoins?|Να χρησιμοποιηθούν 8 TimeCoins;
+2 chairs added.|Προστέθηκαν 2 καρέκλες.
+30 minutes added.|Προστέθηκαν 30 λεπτά.
+90 minutes|90 λεπτά
