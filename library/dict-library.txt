@@ -132,7 +132,7 @@ Private. Only you see them in Conversations.|Private. Solo tu le vedi in Convers
 Where it goes in Conversations|Dove va in Conversazioni|Dónde va en Conversaciones
 Shown in Conversations on your profile. Others can ask to join the next round.|Appare in Conversazioni sul tuo profilo. Altri possono chiedere di partecipare al prossimo giro.|Aparece en Conversaciones de tu perfil. Otros pueden pedir unirse a la próxima ronda.
 Save to Conversations|Salva in Conversazioni|Guardar en Conversaciones
-to the conversations on the profile. Choose how you appear in it.|tra le conversazioni del profilo. Scegli come ci appari.|en las conversaciones del perfil. Elige cómo apareces.
+as a Conversation. Choose how you appear in it.|come Conversazione. Scegli come ci appari.|como Conversación. Elige cómo apareces.
 Save my 3 kept notes to Conversations|Salva le mie 3 note tenute in Conversazioni|Guardar mis 3 notas en Conversaciones
 Saved to Conversations, in|Salvato in Conversazioni, in|Guardada en Conversaciones, en
 See Conversations|Vedi Conversazioni|Ver Conversaciones

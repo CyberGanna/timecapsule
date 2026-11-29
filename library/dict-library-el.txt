@@ -132,7 +132,7 @@ Private. Only you see them in Conversations.|Ιδιωτικές. Μόνο εσύ
 Where it goes in Conversations|Πού μπαίνει στις Συζητήσεις
 Shown in Conversations on your profile. Others can ask to join the next round.|Φαίνεται στις Συζητήσεις στο προφίλ. Άλλοι μπορούν να ζητήσουν να μπουν στον επόμενο γύρο.
 Save to Conversations|Αποθήκευση στις Συζητήσεις
-to the conversations on the profile. Choose how you appear in it.|στις συζητήσεις του προφίλ. Διάλεξε πώς εμφανίζεσαι.
+as a Conversation. Choose how you appear in it.|ως Συζήτηση. Διάλεξε πώς εμφανίζεσαι.
 Save my 3 kept notes to Conversations|Αποθήκευσε τις 3 σημειώσεις μου στις Συζητήσεις
 Saved to Conversations, in|Αποθηκεύτηκε στις Συζητήσεις, στο
 See Conversations|Δες τις Συζητήσεις
