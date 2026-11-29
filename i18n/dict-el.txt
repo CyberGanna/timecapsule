@@ -2279,4 +2279,11 @@ Your words stay, without your name.|Τα λόγια σου μένουν, χωρ�
 Your words in Conversations|Τα λόγια σου στις Συζητήσεις
 To remove a passage or all your words, open the Conversation and choose “Something you'd rather not keep?”.|Για να αφαιρέσεις ένα απόσπασμα ή όλα τα λόγια σου, άνοιξε τη Συζήτηση και επίλεξε «Κάτι που προτιμάς να μην κρατηθεί;».
 Afterwards, everyone chooses to appear as themselves or anonymously.|Μετά, ο καθένας επιλέγει αν θα εμφανίζεται με το όνομά του ή ανώνυμα.
+If you don't confirm within 7 days, you're saved as Anonymous. You can change this any time from My conversations.|Αν δεν επιβεβαιώσεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου.
 If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from My conversations.|Αν δεν επιλέξεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου.
+Sat as|Κάθισε ως
+Your alias|Το ψευδώνυμό σου
+is on your words, and you're in the video.|είναι στα λόγια σου και εμφανίζεσαι στο βίντεο.
+You appear as|Εμφανίζεσαι ως
+, in the transcript and the video.|, στην απομαγνητοφώνηση και στο βίντεο.
+Your alias is on your words.|Το ψευδώνυμό σου είναι στα λόγια σου.
