@@ -256,7 +256,7 @@ body{font-family:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-se
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
 [hidden]{display:none!important}
-</style><style id="tc-coins-link">#tch .tch-who small a.tch-coins,.tch-who small a.tch-coins{display:inline;min-height:0;padding:0;border-radius:0;font-size:inherit;line-height:inherit;color:var(--tch-gold,#E8C468)!important;background:none!important;box-shadow:none;text-decoration:none}#tch .tch-who small a.tch-coins:hover,#tch .tch-who small a.tch-coins:focus-visible{text-decoration:underline;text-underline-offset:3px}</style></head><body>
+</style><style id="tc-coins-link">#tch .tch-who small a.tch-coins,.tch-who small a.tch-coins{display:inline;min-height:0;padding:0;border-radius:0;font-size:inherit;line-height:inherit;color:var(--tch-gold,#E8C468)!important;background:none!important;box-shadow:none;text-decoration:none}#tch .tch-who small a.tch-coins:hover,#tch .tch-who small a.tch-coins:focus-visible{text-decoration:underline;text-underline-offset:3px}</style><script id="tc-coins-sync">(function(){var K="tc-coins",D=42;window.tcCoinsGet=function(){try{var v=localStorage.getItem(K);return v===null?D:Math.max(0,parseInt(v,10)||0)}catch(e){return D}};function show(){var n=tcCoinsGet();document.querySelectorAll(".tch-coins").forEach(function(a){a.textContent="● "+n+" TimeCoins"})}window.tcCoinsSet=function(n){try{localStorage.setItem(K,String(n))}catch(e){}show()};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();addEventListener("pageshow",show);addEventListener("storage",function(e){if(e.key===K)show()});new MutationObserver(function(){var n="● "+tcCoinsGet()+" TimeCoins";document.querySelectorAll(".tch-coins").forEach(function(a){if(a.textContent!==n)a.textContent=n})}).observe(document.documentElement,{childList:true,subtree:true})})();</script></head><body>
 <style>
 /* Shared TimeCapsule header */
 #tch{--tch-bg:#1B2144;--tch-panel:#20264A;--tch-field:#252B52;--tch-line:#3A4175;--tch-fg:#EEF1FF;--tch-mute:#A9B0D6;--tch-soft:#C9CFF0;--tch-teal:#17C3C8;--tch-violet:#7C5CFF;--tch-gold:#F2C14E;
@@ -725,7 +725,7 @@ body:not(.newbie) .only-new{display:none!important}
     </div>
     <div class="pk use">
       <span class="lb">To use</span>
-      <div class="num"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg><span id="useN">640</span></div>
+      <div class="num"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg><span id="useN">42</span></div>
       <p>Spend them on extras for your tables. They never expire.</p>
       <small>Later you may also buy coins for extras. Bought coins never count as reputation.</small>
     </div>
@@ -877,7 +877,7 @@ let H=[
  ['in','Fri 30 Oct','Pledges for “Wind and the future of energy”','From 4 people who asked for this table · Not counted as reputation',12],
  ['out','Thu 29 Oct','Table recap','“Where is home?”',3]
 ];
-let use=640,rec=4820,newbie=false,hf='all',cur=null;
+let use=(window.tcCoinsGet?tcCoinsGet():42),rec=4820,newbie=false,hf='all',cur=null;
 const fmt=n=>n.toLocaleString('en-US');
 function paint(){
  $('#useN').textContent=fmt(newbie?0:use);$('#recN').textContent=fmt(newbie?0:rec);
@@ -914,7 +914,7 @@ document.addEventListener('click',e=>{
   if(cur.pick==='up'||cur.pick==='past'){const i=+(document.querySelector('input[name=tb]:checked')||{value:0}).value;what='“'+(cur.pick==='up'?UP:PAST)[i][0]+'”';msg=T(cur.ok)+' '+what}
   else if(cur.pick==='idea'){what='“'+$('#idea').value.trim()+'”';msg=T(cur.ok)+' '+what}
   else{what=T('For a class or a first-time host');msg=T(cur.ok)}
-  use-=c;const r=['out','Today',cur.n,what,c];r.n=1;H.unshift(r);close();paint();toast(msg);return}
+  use-=c;window.tcCoinsSet&&tcCoinsSet(use);const r=['out','Today',cur.n,what,c];r.n=1;H.unshift(r);close();paint();toast(msg);return}
  const v=e.target.closest('[data-v],[data-go]');if(v){e.preventDefault();show(v.dataset.v||v.dataset.go);return}
  const w=e.target.closest('[data-who]');if(w){newbie=w.dataset.who==='new';$$('[data-who]').forEach(b=>b.setAttribute('aria-pressed',b===w));document.body.classList.toggle('newbie',newbie);paint();return}
  const h=e.target.closest('[data-h]');if(h){hf=h.dataset.h;$$('[data-h]').forEach(b=>b.setAttribute('aria-pressed',b===h));paint();return}
