@@ -7,10 +7,10 @@ import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'library/timecapsule-library.html')
 NEW = [
- ("Open table, so everyone can read it on your profile. Others can ask to join the next round.",
-  "Tavolo aperto, quindi tutti possono leggerla sul tuo profilo. Altri possono chiedere di unirsi al prossimo giro.",
-  "Mesa abierta, así que todos pueden leerla en tu perfil. Otras personas pueden pedir unirse a la próxima ronda.",
-  "Ανοιχτό τραπέζι, οπότε όλοι μπορούν να τη διαβάσουν στο προφίλ σου. Άλλοι μπορούν να ζητήσουν να συμμετάσχουν στον επόμενο γύρο."),
+ ("Open table, so everyone can read it in Conversations. Others can ask to join the next round.",
+  "Tavolo aperto, quindi tutti possono leggerla in Conversazioni. Altri possono chiedere di unirsi al prossimo giro.",
+  "Mesa abierta, así que todos pueden leerla en Conversaciones. Otras personas pueden pedir unirse a la próxima ronda.",
+  "Ανοιχτό τραπέζι, οπότε όλοι μπορούν να τη διαβάσουν στις Συζητήσεις. Άλλοι μπορούν να ζητήσουν να συμμετάσχουν στον επόμενο γύρο."),
 ]
 h = open(F, encoding='utf8').read()
 if 'tc-visline' in h:
