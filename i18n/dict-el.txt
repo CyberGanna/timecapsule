@@ -2325,3 +2325,10 @@ Less time|Λιγότερος χρόνος
 More time|Περισσότερος χρόνος
 You don't have enough TimeCoins.|Δεν έχεις αρκετά TimeCoins.
 From My universe|Από το σύμπαν μου
+Read the whole transcript|Διάβασε όλη την απομαγνητοφώνηση
+Back to the Conversation|Πίσω στη συζήτηση
+Search the transcript|Αναζήτηση στην απομαγνητοφώνηση
+Chapter|Κεφάλαιο
+Previous|Προηγούμενο
+No lines match|Καμία γραμμή δεν ταιριάζει
+Whole conversation|Όλη η συζήτηση
