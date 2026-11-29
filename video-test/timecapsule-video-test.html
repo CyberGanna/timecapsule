@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeCapsule Video Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap">
+<style>
+:root{--bg:#1B2144;--surface:#20264A;--raise:#252B52;--line:#3A4175;--fg:#EEF1FF;--soft:#C9CFF0;--mute:#A9B0D6;--lamp:#17C3C8;--lamp-ink:#0E1430;--violet:#7C5CFF;--gold:#F2C14E;--live:#3DDC84;--danger:#FF6B6B;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 Sora,system-ui,sans-serif;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.logo{font-weight:300;font-size:18px;letter-spacing:.2px;color:var(--fg);text-decoration:none}
+.logo b{font-weight:600}
+.tag{font-size:12px;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:2px 10px}
+.live{display:none;align-items:center;gap:7px;color:var(--live);font-weight:600;font-size:13px;letter-spacing:.6px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #3DDC8488}70%{box-shadow:0 0 0 8px #3DDC8400}100%{box-shadow:0 0 0 0 #3DDC8400}}
+.top .sp{flex:1}
+.top .meta{font-size:13px;color:var(--mute)}
+body.in .live{display:flex}
+
+/* Lobby */
+.lobby{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.card h1{font-weight:500;font-size:22px;margin:0 0 6px}
+.card p.lead{color:var(--soft);margin:0 0 22px;font-size:14px}
+label.f{display:block;font-size:13px;color:var(--mute);margin:16px 0 6px}
+input.t{width:100%;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:11px 13px;outline:none}
+input.t:focus{border-color:var(--lamp)}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seat{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:left}
+.seat b{display:block;font-weight:500;font-size:14px}
+.seat span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.seat[aria-pressed=true]{border-color:var(--lamp);box-shadow:inset 0 0 0 1px var(--lamp)}
+.preview{margin-top:18px;aspect-ratio:16/9;border-radius:12px;background:var(--raise);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;text-align:center;padding:0 20px}
+.preview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.go{margin-top:22px;width:100%;background:var(--lamp);color:var(--lamp-ink);border:0;border-radius:12px;padding:13px;font-weight:600}
+.go:disabled{opacity:.5;cursor:default}
+.msg{margin-top:14px;font-size:13px;color:var(--gold);min-height:1em}
+.small{font-size:12px;color:var(--mute);margin-top:14px}
+
+/* Table */
+.room{flex:1;display:none;min-height:0}
+body.in .room{display:flex}
+body.in .lobby{display:none}
+.stage{flex:1;display:flex;flex-direction:column;min-width:0;padding:16px}
+.banner{display:none;background:var(--raise);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.banner small{display:block;color:var(--gold);font-size:12px;margin-bottom:2px}
+.grid{flex:1;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,440px));justify-content:center;align-content:center;min-height:0;overflow:auto}
+.tile{position:relative;aspect-ratio:4/3;background:var(--surface);border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .2s}
+.tile.speaking{border-color:var(--lamp)}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.me video{transform:scaleX(-1)}
+.tile .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.tile .ini span{width:72px;height:72px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:500}
+.tile .nm{position:absolute;left:10px;bottom:10px;background:#0E1430cc;border-radius:8px;padding:3px 9px;font-size:13px;display:flex;gap:6px;align-items:center}
+.tile .nm em{font-style:normal;color:var(--gold);font-size:11px}
+.tile .nm svg{width:14px;height:14px;color:var(--danger)}
+.empty{color:var(--mute);text-align:center;grid-column:1/-1}
+.bar{display:flex;justify-content:center;gap:10px;padding-top:14px;flex-wrap:wrap}
+.btn{background:var(--raise);border:1px solid var(--line);border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:14px}
+.btn svg{width:18px;height:18px}
+.btn.off{color:var(--danger);border-color:#FF6B6B66}
+.btn.leave{background:var(--danger);border-color:var(--danger);color:#fff}
+.side{width:320px;border-left:1px solid var(--line);display:none;flex-direction:column;padding:16px;gap:10px;overflow:auto}
+body.show-side .side{display:flex}
+.side h2{font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--mute);margin:0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.q small{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}
+.q button{margin-top:8px;background:none;border:1px solid var(--lamp);color:var(--lamp);border-radius:999px;padding:4px 12px;font-size:12px}
+.ask textarea{width:100%;min-height:90px;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--fg);font:inherit;resize:vertical}
+.ask button{margin-top:8px;background:var(--lamp);color:var(--lamp-ink);border:0;border-radius:999px;padding:8px 16px;font-weight:600}
+.note{font-size:12px;color:var(--mute)}
+@media (max-width:760px){
+  .room{flex-direction:column}
+  .side{width:auto;border-left:0;border-top:1px solid var(--line);max-height:40vh}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .seats{grid-template-columns:1fr}
+  .card{padding:22px 18px}
+  .btn span{display:none}
+  .top .meta{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html" target="_top"><b>time</b>capsule</a>
+  <span class="tag">Video test</span>
+  <span class="live"><i></i>LIVE</span>
+  <span class="sp"></span>
+  <span class="meta" id="meta"></span>
+</header>
+
+<section class="lobby">
+  <div class="card">
+    <h1>Sit at a real table</h1>
+    <p class="lead">This page uses real cameras and microphones. Open it on two devices, or send the link to a friend, and sit at the same table.</p>
+
+    <label class="f" for="name">Your name</label>
+    <input class="t" id="name" maxlength="40" autocomplete="name" placeholder="How others will see you">
+
+    <label class="f">Where you sit</label>
+    <div class="seats" role="group">
+      <button class="seat" data-role="host" aria-pressed="false"><b>Host</b><span>Opens the table, reads the questions</span></button>
+      <button class="seat" data-role="chair" aria-pressed="true"><b>Take a chair</b><span>Camera and microphone</span></button>
+      <button class="seat" data-role="listen" aria-pressed="false"><b>Listen in</b><span>Hear and see, send the host a question</span></button>
+    </div>
+
+    <label class="f" for="table">Table</label>
+    <input class="t" id="table" maxlength="48" value="test-table" autocapitalize="off" spellcheck="false">
+
+    <div class="preview" id="preview">Your camera will show here</div>
+
+    <button class="go" id="go">Sit down</button>
+    <div class="msg" id="msg" role="status"></div>
+    <p class="small">Up to 8 people sit with camera and microphone. Anyone else can listen in. Nothing is recorded.</p>
+  </div>
+</section>
+
+<section class="room">
+  <div class="stage">
+    <div class="banner" id="banner"><small>The host asks the table</small><span id="bannerText"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="bar">
+      <button class="btn" id="mic" title="Microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Microphone</span></button>
+      <button class="btn" id="cam" title="Camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><span>Camera</span></button>
+      <button class="btn" id="askBtn" title="Ask the host"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask the host</span></button>
+      <button class="btn leave" id="leave">Leave table</button>
+    </div>
+  </div>
+  <aside class="side" id="side">
+    <div id="hostSide" hidden>
+      <h2>Questions from listeners</h2>
+      <p class="note" id="qEmpty">When someone listening in writes a question, it shows here. Only you see it.</p>
+      <div id="qList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+    <div id="askSide" class="ask" hidden>
+      <h2>Ask the host</h2>
+      <p class="note">Only the host sees your question. They may ask it to the table.</p>
+      <textarea id="askText" maxlength="400" placeholder="Your question"></textarea>
+      <button id="askSend">Send to the host</button>
+      <p class="note" id="askDone"></p>
+    </div>
+  </aside>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.18.6/dist/livekit-client.umd.js"></script>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const LK = window.LivekitClient;
+  let role = "chair", room = null, previewTracks = [];
+
+  // Table from the link: video-test/timecapsule-video-test.html?table=free-will
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("table")) $("table").value = qs.get("table");
+  try { $("name").value = localStorage.getItem("tc-video-name") || ""; } catch (e) {}
+
+  document.querySelectorAll(".seat").forEach((b) => b.addEventListener("click", () => {
+    role = b.dataset.role;
+    document.querySelectorAll(".seat").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    if (role === "listen") stopPreview(); else startPreview();
+  }));
+
+  async function startPreview() {
+    if (!LK || previewTracks.length) return;
+    try {
+      previewTracks = await LK.createLocalTracks({ audio: true, video: { resolution: LK.VideoPresets.h540.resolution } });
+      const v = previewTracks.find((t) => t.kind === "video");
+      const box = $("preview"); box.textContent = "";
+      if (v) box.appendChild(v.attach());
+    } catch (e) {
+      $("preview").textContent = "Camera or microphone not allowed. Check your browser settings.";
+    }
+  }
+  function stopPreview() {
+    previewTracks.forEach((t) => { t.detach().forEach((el) => el.remove()); t.stop(); });
+    previewTracks = [];
+    $("preview").textContent = role === "listen" ? "Listening in: your camera and microphone stay off" : "Your camera will show here";
+  }
+
+  const errors = {
+    not_configured: "Video isn't switched on yet. The video keys still need to be added to the site.",
+    table_full: "All the chairs are taken. You can still listen in.",
+    host_taken: "This table already has a host. Take a chair or listen in.",
+    bad_name: "Write your name first.",
+    bad_table: "The table name can use letters, numbers and dashes.",
+  };
+
+  $("go").addEventListener("click", async () => {
+    const name = $("name").value.trim();
+    const table = $("table").value.trim().toLowerCase();
+    if (!name) { $("msg").textContent = errors.bad_name; $("name").focus(); return; }
+    if (!LK) { $("msg").textContent = "The video library didn't load. Check the connection and reload."; return; }
+    try { localStorage.setItem("tc-video-name", name); } catch (e) {}
+    $("go").disabled = true; $("msg").textContent = "Finding your seat…";
+    let pass;
+    try {
+      const res = await fetch("../api/video-token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, table, role }) });
+      pass = await res.json();
+      if (!res.ok) throw new Error(pass.error || "error");
+    } catch (e) {
+      $("msg").textContent = errors[e.message] || "Couldn't reach the table. Try again in a moment.";
+      $("go").disabled = false; return;
+    }
+    try { await join(pass, name); }
+    catch (e) { console.error(e); $("msg").textContent = "Couldn't connect to the video. Try again."; $("go").disabled = false; }
+  });
+
+  async function join(pass, name) {
+    room = new LK.Room({ adaptiveStream: true, dynacast: true });
+    const E = LK.RoomEvent;
+    room
+      .on(E.ParticipantConnected, render)
+      .on(E.ParticipantDisconnected, render)
+      .on(E.TrackSubscribed, render)
+      .on(E.TrackUnsubscribed, render)
+      .on(E.TrackMuted, render)
+      .on(E.TrackUnmuted, render)
+      .on(E.LocalTrackPublished, render)
+      .on(E.LocalTrackUnpublished, render)
+      .on(E.ActiveSpeakersChanged, speaking)
+      .on(E.DataReceived, onData)
+      .on(E.Disconnected, () => { document.body.classList.remove("in", "show-side"); $("go").disabled = false; $("msg").textContent = "You left the table."; });
+
+    await room.connect(pass.url, pass.token);
+    room.startAudio().catch(() => {});
+    if (pass.role !== "listen") {
+      if (previewTracks.length) { for (const t of previewTracks) await room.localParticipant.publishTrack(t); previewTracks = []; }
+      else { await room.localParticipant.enableCameraAndMicrophone().catch(() => {}); }
+    }
+    $("preview").textContent = "Your camera will show here";
+    document.body.classList.add("in");
+    $("mic").hidden = $("cam").hidden = pass.role === "listen";
+    $("askBtn").hidden = pass.role !== "listen";
+    $("hostSide").hidden = pass.role !== "host";
+    $("askSide").hidden = pass.role !== "listen";
+    document.body.classList.toggle("show-side", pass.role === "host");
+    render();
+  }
+
+  function roleOf(p) { try { return JSON.parse(p.metadata || "{}").role || ""; } catch (e) { return ""; } }
+
+  function render() {
+    if (!room) return;
+    const people = [room.localParticipant, ...room.remoteParticipants.values()];
+    const seated = people.filter((p) => roleOf(p) !== "listen").sort((a, b) => (roleOf(b) === "host") - (roleOf(a) === "host"));
+    const listening = people.length - seated.length;
+    $("meta").textContent = $("table").value + " · " + seated.length + (seated.length === 1 ? " at the table" : " at the table") + (listening ? " · " + listening + " listening" : "");
+    people.forEach((p) => p.trackPublications.forEach((pub) => pub.track && pub.track.detach()));
+    const grid = $("grid"); grid.textContent = "";
+    if (!seated.length) { grid.innerHTML = '<p class="empty">Nobody is at the table yet.</p>'; }
+    seated.forEach((p) => {
+      const tile = document.createElement("div");
+      tile.className = "tile" + (p === room.localParticipant ? " me" : "") + (p.isSpeaking ? " speaking" : "");
+      tile.dataset.id = p.identity;
+      const cam = p.getTrackPublication(LK.Track.Source.Camera);
+      if (cam && cam.track && !cam.isMuted) { tile.appendChild(cam.track.attach()); }
+      else { const i = document.createElement("div"); i.className = "ini"; i.innerHTML = "<span></span>"; i.firstChild.textContent = (p.name || "?").trim().charAt(0).toUpperCase(); tile.appendChild(i); }
+      const mic = p.getTrackPublication(LK.Track.Source.Microphone);
+      if (mic && mic.track && p !== room.localParticipant) { const a = mic.track.attach(); a.hidden = true; tile.appendChild(a); }
+      const nm = document.createElement("div"); nm.className = "nm";
+      nm.textContent = (p.name || "Guest") + (p === room.localParticipant ? " (you)" : "");
+      if (roleOf(p) === "host") { const em = document.createElement("em"); em.textContent = "Host"; nm.appendChild(em); }
+      if (!mic || mic.isMuted) nm.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2M15 10V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11 5.7M19 11a7 7 0 0 1-.6 2.8M12 18v3"/></svg>');
+      tile.appendChild(nm);
+      grid.appendChild(tile);
+    });
+    const lp = room.localParticipant;
+    $("mic").classList.toggle("off", !lp.isMicrophoneEnabled);
+    $("cam").classList.toggle("off", !lp.isCameraEnabled);
+  }
+
+  function speaking(list) {
+    const ids = new Set(list.map((p) => p.identity));
+    document.querySelectorAll(".tile").forEach((t) => t.classList.toggle("speaking", ids.has(t.dataset.id)));
+  }
+
+  $("mic").addEventListener("click", async () => { await room.localParticipant.setMicrophoneEnabled(!room.localParticipant.isMicrophoneEnabled); render(); });
+  $("cam").addEventListener("click", async () => { await room.localParticipant.setCameraEnabled(!room.localParticipant.isCameraEnabled); render(); });
+  $("leave").addEventListener("click", () => room && room.disconnect());
+  $("askBtn").addEventListener("click", () => { document.body.classList.toggle("show-side"); $("askText").focus(); });
+
+  // Written questions: a listener sends to the host only; the host can ask it to everyone.
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  $("askSend").addEventListener("click", async () => {
+    const text = $("askText").value.trim();
+    if (!text) return;
+    const hosts = [...room.remoteParticipants.values()].filter((p) => roleOf(p) === "host").map((p) => p.identity);
+    if (!hosts.length) { $("askDone").textContent = "There's no host at the table right now."; return; }
+    await room.localParticipant.publishData(enc.encode(JSON.stringify({ type: "question", text })), { reliable: true, destinationIdentities: hosts, topic: "question" });
+    $("askText").value = ""; $("askDone").textContent = "Sent. The host will see it.";
+  });
+
+  function onData(payload, from, kind, topic) {
+    let m; try { m = JSON.parse(dec.decode(payload)); } catch (e) { return; }
+    if (m.type === "question" && roleOf(room.localParticipant) === "host") addQuestion(m.text, from ? from.name : "A listener");
+    if (m.type === "ask" && from && roleOf(from) === "host") showBanner(m.text);
+  }
+
+  function addQuestion(text, who) {
+    $("qEmpty").hidden = true;
+    const q = document.createElement("div"); q.className = "q";
+    const s = document.createElement("small"); s.textContent = who; q.appendChild(s);
+    q.appendChild(document.createTextNode(text));
+    const b = document.createElement("button"); b.textContent = "Ask the table";
+    b.addEventListener("click", async () => {
+      await room.localParticipant.publishData(enc.encode(JSON.stringify({ type: "ask", text })), { reliable: true, topic: "ask" });
+      showBanner(text); b.remove();
+    });
+    q.appendChild(b); $("qList").prepend(q);
+  }
+
+  function showBanner(text) { $("bannerText").textContent = text; $("banner").style.display = "block"; }
+
+  window.addEventListener("beforeunload", () => room && room.disconnect());
+  startPreview();
+})();
+</script>
+</body>
+</html>
