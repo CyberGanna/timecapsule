@@ -1355,7 +1355,7 @@ function liveCard(t){ /* card-v2 */
     btn=t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?`<button class="jbtn on" data-id="${t.id}">Chair saved</button>`:left>0?`<button class="jbtn" data-id="${t.id}">Save chair</button>`:`<button class="jbtn ghost" data-id="${t.id}">Join waitlist</button>`;
   }else{
     when=`<span class="cc-live">LIVE<span>${t.live} of 60 min</span></span>`;
-    btn=t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?`<button class="jbtn on back" data-id="${t.id}">Go back in</button>`:left>0?`<button class="jbtn" data-id="${t.id}">Join table</button>`:`<button class="jbtn ghost" data-id="${t.id}">Listen in</button>`;
+    btn=t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?`<button class="jbtn on back" data-id="${t.id}">Go back in</button>`:left>0?`<span class="lsw"><a class="jbtn ghost lsn" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a><button class="jbtn" data-id="${t.id}">Join table</button></span>`:`<span class="lsw"><a class="jbtn lsn solo" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a></span>`;
   }
   return `<article class="tbl cc${soon?" soon":""}""" data-cp="1" style="--c:${c}">${hd}<div class="cc-in">${soon?"":`<div class="cc-hour"><i style="width:${Math.min(100,t.live/60*100)}%"></i></div>`}
     <div class="cc-top"><span class="cc-topic"><i></i>${t.theme}</span>${when}</div>
@@ -1386,7 +1386,7 @@ function evRow(t){
   const c=THEMES[t.theme], mine=S.joined.has(t.id), full=t.people.length>=t.seats&&!mine, u=dayKey(t.at)===0?until(t.at):"";
   if(t.live){const l2=t.seats-t.people.length-(mine?1:0);
     return `<article class="ev" style="--c:${c}"><div class="tm lv"><b><i></i>Live</b><span>${t.live} min in</span></div>`+evMid(t,c)
-    +`${t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?(t.live?`<button class="jbtn on" data-id="${t.id}">Go back in</button>`:`<button class="jbtn on" data-id="${t.id}">You're in</button>`):l2>0?`<button class="jbtn go" data-id="${t.id}">Join<span class="lg"> table</span></button>`:`<button class="jbtn ghost" data-id="${t.id}">Listen in</button>`}</article>`;}
+    +`${t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?(t.live?`<button class="jbtn on" data-id="${t.id}">Go back in</button>`:`<button class="jbtn on" data-id="${t.id}">You're in</button>`):l2>0?`<span class="lsw"><a class="jbtn ghost lsn" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a><button class="jbtn go" data-id="${t.id}">Join<span class="lg"> table</span></button></span>`:`<span class="lsw"><a class="jbtn lsn solo" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a></span>`}</article>`;}
   return `<article class="ev" style="--c:${c}"><div class="tm"><b>${hhmm(t.at)}</b>${u?`<span class="cdn" data-at="${+t.at}">${u}</span>`:""}</div>
     <div class="ei"><div class="th" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:TICON[t.theme]?`<svg class="ticon" viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]}</svg>`:""}</div><div class="et"><h3><a class="tdl" href="${tdUrl(t)}" target="_top">${esc(t.title)}</a></h3>
       <div class="meta"><span class="topic"><i></i>${t.theme}</span> · with <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Backed by</span> <b>${t.asked}</b> <span>people</span> · <span>Anyone can listen and ask</span></div>`:""}</div></div>
@@ -2487,4 +2487,22 @@ function go(){setup(document.getElementById("tc-ideas"))}
 new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();window.addEventListener("load",go);
 })();</script><!--/tc-ideas-rowscroll-->
+<style id="tc-listen-row">
+a.jbtn.lsn{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;text-decoration:none}
+a.jbtn.lsn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.jbtn.lsn.ghost{color:var(--fg)}
+.lsw{display:flex;align-items:center;gap:10px}
+@media(min-width:901px){.ev{grid-template-columns:110px minmax(0,1fr) 210px 290px}}
+.ev .lsw{justify-self:end}
+.ev a.jbtn.lsn.solo:not(.on),a.jbtn.lsn.solo{background:var(--lamp)!important;border:0!important;color:var(--lamp-ink)!important}
+.ev a.jbtn.lsn.solo:hover{filter:brightness(1.06)}
+@media(max-width:900px){.ev .lsw{grid-area:b}}
+@media(max-width:640px){.ev .chairs{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}.ev .lsw{gap:8px}}
+@media(max-width:900px){.ev a.jbtn.lsn.ghost{aspect-ratio:1;width:auto;padding:0!important;gap:0}.ev a.jbtn.lsn.ghost span{display:none}
+.ev a.jbtn.lsn.ghost svg{width:19px!important;height:19px!important}}
+ .ev a.jbtn.lsn.ghost{height:34px;padding:0 12px;font-size:13px;gap:6px}.ev a.jbtn.lsn.ghost svg{width:14px;height:14px}}
+main .live .tbl.cc .cc-foot .lsw{width:100%;gap:8px}
+main .live .tbl.cc .cc-foot .lsw .jbtn{flex:1 1 0;min-width:0}
+main .live .tbl.cc .cc-foot .lsw a.jbtn.lsn.ghost{flex:1 1 0;padding:0 12px!important;background:transparent!important;box-shadow:inset 0 0 0 1px var(--line)!important;border:0!important}
+</style>
 </body></html>
