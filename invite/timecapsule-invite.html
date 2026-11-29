@@ -255,7 +255,7 @@ body{font-family:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-se
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
 [hidden]{display:none!important}
-</style></head><body>
+</style><style id="tc-coins-link">#tch .tch-who small a.tch-coins,.tch-who small a.tch-coins{display:inline;min-height:0;padding:0;border-radius:0;font-size:inherit;line-height:inherit;color:var(--tch-gold,#E8C468)!important;background:none!important;box-shadow:none;text-decoration:none}#tch .tch-who small a.tch-coins:hover,#tch .tch-who small a.tch-coins:focus-visible{text-decoration:underline;text-underline-offset:3px}</style></head><body>
 <style>
 /* Shared TimeCapsule header */
 #tch{--tch-bg:#1B2144;--tch-panel:#20264A;--tch-field:#252B52;--tch-line:#3A4175;--tch-fg:#EEF1FF;--tch-mute:#A9B0D6;--tch-soft:#C9CFF0;--tch-teal:#17C3C8;--tch-violet:#7C5CFF;--tch-gold:#F2C14E;
@@ -462,7 +462,7 @@ body .fl[aria-pressed=true] .c{color:#0E7F83}
  </div>
 </div>
 <div class="tch-menu" data-tchp="menu" hidden>
-  <div class="tch-who"><i class="tch-mav"></i><div><b>You</b><small>● 42 TimeCoins</small></div></div>
+  <div class="tch-who"><i class="tch-mav"></i><div><b>You</b><small><a class="tch-coins" href="../timecoins/timecapsule-timecoins.html" target="_top">● 42 TimeCoins</a></small></div></div>
   <a class="ph" href="../help/live-pages/agenda.html" target="_top">Tables</a><a class="ph" href="../help/live-pages/discussions.html" target="_top">Conversations</a><a class="ph" href="../help/live-pages/people.html" target="_top">People</a><a class="ph" href="../world/timecapsule-world.html" target="_top">World</a>
   <a href="../profile/timecapsule-profile-v2.html" target="_top">My profile</a><a href="../help/live-pages/mytables.html" target="_top">My tables</a><a href="../help/live-pages/myuniverse.html" target="_top">My universe</a><a href="../help/live-pages/myconversations.html" target="_top">My conversations</a><a href="#" aria-current="page" data-tch="close">Invite friends</a><a href="../help/live-pages/settings.html" target="_top">Settings</a><a href="../help/timecapsule-guides.html" target="_top">Help</a><hr><a href="#" data-tch="noop">Sign out</a>
 </div>
@@ -1063,7 +1063,7 @@ function friendAct(k){if(k==='no')fstate='no';if(k==='back')fstate='open';friend
 /* ---------- where it appears ---------- */
 function where(){
  const W=[
-  {h:'Avatar menu',p:'Always one tap away, under My tables.',go:null,mk:`<div class="mm"><div class="me"><i></i><div><b>You</b><small>● 42 TimeCoins</small></div></div><div class="r">My profile</div><div class="r">My tables</div><div class="r h hl2"><span>Invite friends</span><em>+2</em></div><div class="r">Settings</div></div>`},
+  {h:'Avatar menu',p:'Always one tap away, under My tables.',go:null,mk:`<div class="mm"><div class="me"><i></i><div><b>You</b><small><a class="tch-coins" href="../timecoins/timecapsule-timecoins.html" target="_top">● 42 TimeCoins</a></small></div></div><div class="r">My profile</div><div class="r">My tables</div><div class="r h hl2"><span>Invite friends</span><em>+2</em></div><div class="r">Settings</div></div>`},
   {h:'Onboarding, last screen',p:'A quiet line under the one button.',go:U.onb,mk:`<div class="ob"><div class="big">You're in.</div><span class="bt">Join the conversation</span><div class="ln hl2"><span>Know someone who'd love this?</span> <u>Save them a chair</u></div></div>`},
   {h:'Rate and Tip, after awarding',p:'Right after a good table, invite someone to the next one.',go:U.rate,mk:`<div class="rt"><div class="ok">Thanks, your TimeCoins are on their way.<small>Gregory hosts again on Thursday.</small></div><div class="nx hl2"><div class="tx"><span>Bring a friend to the next one</span><small data-noi18n>Is free will an illusion?</small></div><span class="b">Invite</span></div></div>`},
   {h:'Table page, Share',p:'Saving a chair for a friend sits next to Copy link.',go:U.table,mk:`<div class="sh"><div class="o"><i>⧉</i><span>Copy link</span></div><div class="o h hl2"><i>+</i><span>Save a chair for a friend<small>Kept next to yours until two hours before</small></span></div><div class="o"><i>✉</i><span>Email</span></div></div>`},
