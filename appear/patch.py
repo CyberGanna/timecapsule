@@ -298,4 +298,47 @@ def greek():
     add += ''.join('%s|%s\n' % (c[1], c[4]) for c in CH if c[4] and c[1] not in have and c[1] not in add)
     if add: open(p, 'a', encoding='utf8').write(('' if s.endswith('\n') else '\n') + add); print('dict-el +', add.count('\n'))
 
-library(); settings(); everywhere(); greek()
+# ---------- 6. joined with an alias (Gabriele 2026-11-29: show only the one that applies) ----------
+ALIAS_NEW = [
+ ("Sat as", "Seduto come", "Sentado como", "Κάθισε ως"),
+ ("Name", "Nome", "Nombre", "Όνομα"),
+ ("Alias", "Alias", "Alias", "Ψευδώνυμο"),
+ ("Your alias", "Il tuo alias", "Tu alias", "Το ψευδώνυμό σου"),
+ ("is on your words, and you're in the video.", "è sulle tue parole e sei nel video.", "aparece con tus palabras y sales en el vídeo.", "είναι στα λόγια σου και εμφανίζεσαι στο βίντεο."),
+ ("You appear as", "Appari come", "Apareces como", "Εμφανίζεσαι ως"),
+ (", in the transcript and the video.", ", nella trascrizione e nel video.", ", en la transcripción y en el vídeo.", ", στην απομαγνητοφώνηση και στο βίντεο."),
+ ("Your alias is on your words.", "Il tuo alias è sulle tue parole.", "Tu alias aparece con tus palabras.", "Το ψευδώνυμό σου είναι στα λόγια σου."),
+]
+ALIAS_JS = r"""/* tc-alias: guest who sat under an alias */
+S.alias=/[#&]alias=1\b/.test(location.hash);var ALN="Quiet Heron";AC[ALN]="#6F7FA8";
+function aliasUI(){var g=S.role=="guest";$("aliasLbl").hidden=!g;document.querySelectorAll("[data-al]").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.al=="1")==String(S.alias))});
+ var sm=document.querySelector('#gForm input[name=me][value=in]');sm=sm&&sm.parentNode.querySelector("small");
+ if(sm)sm.innerHTML=S.alias?'<span>Your alias</span><span data-noi18n>, '+ALN+', </span><span>is on your words, and you\'re in the video.</span>':'<span>Your name is on your words, and you\'re in the video.</span>';
+ if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}}
+document.querySelectorAll("[data-al]").forEach(function(b){b.onclick=function(){S.alias=b.dataset.al=="1";aliasUI();syncMine();render()}});
+var _r2=render;render=function(){_r2.apply(this,arguments);try{aliasUI()}catch(e){}};
+var _sm=syncMine;syncMine=function(){_sm();var hi=$("mineHint");if(hi&&S.alias&&S.mine=="in")hi.textContent="Your alias is on your words."};
+aliasUI();
+"""
+def alias_variant():
+    f = 'library/timecapsule-library.html'; h = rd(f); o = h
+    if 'tc-alias' in h: return print('already patched (alias)', f)
+    h = rep(h, '<button type="button" data-role="visitor" aria-pressed="false">Gabriele (wasn\'t there)</button></span></label>',
+            '<button type="button" data-role="visitor" aria-pressed="false">Gabriele (wasn\'t there)</button></span></label>\n  <label id="aliasLbl" hidden>Sat as <span class="pseg"><button type="button" data-al="0" aria-pressed="true">Name</button><button type="button" data-al="1" aria-pressed="false">Alias</button></span></label>', f)
+    h = rep(h, 'function who(n){return n=="Gabriele"&&S.role=="visitor"?"Elias":n}',
+            'function who(n){return n=="Gabriele"&&S.role=="visitor"?"Elias":n=="Gabriele"&&S.role=="guest"&&S.alias?"Quiet Heron":n}', f)
+    h = re.sub(r'S\.mine=="in"\?"You appear as yourself, in the transcript and the video\."',
+               lambda m: 'S.mine=="in"&&S.alias?"":S.mine=="in"?"You appear as yourself, in the transcript and the video."', h, count=1)
+    h = rep(h, '$("gVidTx").hidden=!n;', 'if(S.mine=="in"&&S.alias&&c)$("gSavedTx").innerHTML=\'<span>You appear as</span><span data-noi18n> \'+ALN+\'</span><span>, in the transcript and the video.</span>\';$("gVidTx").hidden=!n;', f)
+    i = h.find('function render(){'); jx = h.find('</script>', i); e = h.rfind('})();', i, jx)
+    h = h[:e] + ALIAS_JS + h[e:]
+    global NEW
+    keep = NEW; NEW = ALIAS_NEW; h = add_dict(h); NEW = keep
+    wr(f, h, o)
+
+def greek_alias():
+    p = os.path.join(ROOT, 'i18n/dict-el.txt'); s = open(p, encoding='utf8').read(); have = {l.split('|', 1)[0] for l in s.splitlines()}
+    add = ''.join('%s|%s\n' % (e, el) for e, it, es, el in ALIAS_NEW if e not in have)
+    if add: open(p, 'a', encoding='utf8').write(('' if s.endswith('\n') else '\n') + add)
+
+library(); alias_variant(); settings(); everywhere(); greek(); greek_alias()
