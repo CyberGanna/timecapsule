@@ -62,6 +62,16 @@ CH = [
  ("Gabriele can include his words or leave them out. Others then see “A participant’s words are left out”.",
   "Gabriele chooses to appear as himself or anonymously. Rarely, he can take a passage out; others then see “A participant’s words are left out”.",
   None, None, None),
+ ("If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from the Conversation.",
+  "If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from My conversations.",
+  "Se non scegli entro 7 giorni, vieni salvato come Anonimo. Puoi cambiarlo quando vuoi da Le mie conversazioni.",
+  "Si no eliges en 7 días, se te guarda como Anónimo. Puedes cambiarlo cuando quieras desde Mis conversaciones.",
+  "Αν δεν επιλέξεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου."),
+ ("Your words stay, without your name. You're not in the video.",
+  "Your words stay in the transcript, without your name. Your face and voice are left out of the video.",
+  "Le tue parole restano nella trascrizione, senza il tuo nome. Volto e voce vengono tolti dal video.",
+  "Tus palabras se quedan en la transcripción, sin tu nombre. Tu cara y tu voz se quitan del vídeo.",
+  "Τα λόγια σου μένουν στην απομαγνητοφώνηση, χωρίς το όνομά σου. Το πρόσωπο και η φωνή σου αφαιρούνται από το βίντεο."),
 ]
 
 # ---------- 2. new strings (en, it, es, el) ----------
@@ -72,11 +82,11 @@ NEW = [
  ("As myself", "Con il mio nome", "Con mi nombre", "Με το όνομά μου"),
  ("Your name is on your words, and you're in the video.", "Il tuo nome è sulle tue parole e sei nel video.", "Tu nombre aparece con tus palabras y sales en el vídeo.", "Το όνομά σου είναι στα λόγια σου και εμφανίζεσαι στο βίντεο."),
  ("Anonymous", "Anonimo", "Anónimo", "Ανώνυμα"),
- ("Your words stay, without your name. You're not in the video.", "Le tue parole restano, senza il tuo nome. Non sei nel video.", "Tus palabras se quedan, sin tu nombre. No sales en el vídeo.", "Τα λόγια σου μένουν, χωρίς το όνομά σου. Δεν εμφανίζεσαι στο βίντεο."),
- ("If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from the Conversation.",
-  "Se non scegli entro 7 giorni, vieni salvato come Anonimo. Puoi cambiarlo quando vuoi dalla Conversazione.",
-  "Si no eliges en 7 días, se te guarda como Anónimo. Puedes cambiarlo cuando quieras desde la Conversación.",
-  "Αν δεν επιλέξεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τη Συζήτηση."),
+ ("Your words stay in the transcript, without your name. Your face and voice are left out of the video.", "Le tue parole restano nella trascrizione, senza il tuo nome. Volto e voce vengono tolti dal video.", "Tus palabras se quedan en la transcripción, sin tu nombre. Tu cara y tu voz se quitan del vídeo.", "Τα λόγια σου μένουν στην απομαγνητοφώνηση, χωρίς το όνομά σου. Το πρόσωπο και η φωνή σου αφαιρούνται από το βίντεο."),
+ ("If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from My conversations.",
+  "Se non scegli entro 7 giorni, vieni salvato come Anonimo. Puoi cambiarlo quando vuoi da Le mie conversazioni.",
+  "Si no eliges en 7 días, se te guarda como Anónimo. Puedes cambiarlo cuando quieras desde Mis conversaciones.",
+  "Αν δεν επιλέξεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου."),
  ("Something you'd rather not keep?", "C'è qualcosa che preferisci non conservare?", "¿Algo que prefieres no guardar?", "Κάτι που προτιμάς να μην κρατηθεί;"),
  ("A Conversation relies on every voice in it, so please keep this for what really matters. Others will see “A participant's words are left out”, and the host can add a short line so the exchange still reads.",
   "Una Conversazione vive di ogni voce, quindi usalo solo per ciò che conta davvero. Gli altri vedranno “Le parole di un partecipante sono escluse” e l'host può aggiungere una breve frase perché lo scambio resti leggibile.",
@@ -165,7 +175,7 @@ RM_HTML = ('<button type="button" class="rmq" data-rmq>Something you\'d rather n
 
 CHOICE = ('<div class="choice">'
   '<label><input type="radio" name="me" value="in"><span>As myself<small>Your name is on your words, and you\'re in the video.</small></span></label>'
-  '<label><input type="radio" name="me" value="anon"><span>Anonymous<small>Your words stay, without your name. You\'re not in the video.</small></span></label>'
+  '<label><input type="radio" name="me" value="anon"><span>Anonymous<small>Your words stay in the transcript, without your name. Your face and voice are left out of the video.</small></span></label>'
   '</div>')
 
 CSS = '''<style id="tc-appear-css">
@@ -208,7 +218,7 @@ def library():
     h = rep(h, '<h1>Your words in the transcript</h1>', '<h1>How do you appear in this Conversation?</h1><!--tc-appear-->', f)
     h = rep(h, '</span> as a Conversation. Choose how you appear in it.</p>', '</span> as a Conversation, with its transcript and video.</p>', f)
     h = re.sub(r'(<div id="gForm">\s*<div class="sec">)\s*<div class="choice">.*?</div>\s*<p class="hint" style="margin:12px 0 0">You can change this any time from the conversation page.</p>',
-               lambda m: m.group(1) + '\n        ' + CHOICE + '\n        <p class="hint" style="margin:12px 0 0">If you don\'t choose within 7 days, you\'re saved as Anonymous. You can change this any time from the Conversation.</p>\n        <div class="rmwrap">' + RM_HTML + '</div>',
+               lambda m: m.group(1) + '\n        ' + CHOICE + '\n        <p class="hint" style="margin:12px 0 0">If you don\'t choose within 7 days, you\'re saved as Anonymous. You can change this any time from My conversations.</p>\n        <div class="rmwrap">' + RM_HTML + '</div>',
                h, count=1, flags=re.S)
     # guest: drop the separate video step
     h, nn = re.subn(r'\s*<div class="sec">\s*<h2>Your part in the video</h2>.*?(?=\s*<div class="sec">\s*<h2>Your notes</h2>)', '', h, count=1, flags=re.S)
@@ -274,7 +284,7 @@ def everywhere():
             if not any(c[0] in s or c[0].replace("'", "\\'") in s for c in CH): continue
             n = change_txt(s) if fn.endswith('.txt') else change_html(s)
             if n != s:
-                if 'TCI18N_DICT' in n: n = add_dict(n)
+                if 'TCI18N_DICT' in n and not fn.endswith('.py'): n = add_dict(n)
                 open(p, 'w', encoding='utf8').write(n); print('text', rel)
 
 def greek():
