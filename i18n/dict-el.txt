@@ -2316,3 +2316,4 @@ chair|καρέκλα
 chairs added.|καρέκλες προστέθηκαν.
 chair added.|καρέκλα προστέθηκε.
 Free chair|Ελεύθερη καρέκλα
+Extra chairs|Επιπλέον καρέκλες
