@@ -2317,3 +2317,9 @@ chairs added.|καρέκλες προστέθηκαν.
 chair added.|καρέκλα προστέθηκε.
 Free chair|Ελεύθερη καρέκλα
 Extra chairs|Επιπλέον καρέκλες
+Add more time|Πρόσθεσε χρόνο
+Extra time|Επιπλέον χρόνος
+minutes|λεπτά
+minutes added.|λεπτά προστέθηκαν.
+Less time|Λιγότερος χρόνος
+More time|Περισσότερος χρόνος
