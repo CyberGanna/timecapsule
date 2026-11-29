@@ -145,3 +145,29 @@ d = os.path.join(ROOT, 'i18n/dict-el.txt'); t = open(d, encoding='utf8').read()
 for en, it, es, el in NEW:
     if ('\n' + en + '|') not in t: t = t.rstrip('\n') + '\n' + en + '|' + el + '\n'
 open(d, 'w', encoding='utf8').write(t)
+
+# ---------- Show table: pass invited names; table page shows them as pending (marker tc-asked-tbl) ----------
+NEW2 = [("Pending", "In attesa", "Pendiente", "Σε αναμονή")]
+h = open(CRE, encoding='utf8').read()
+if 'tc-asked-nav' not in h:
+    h = rep(h, '''    if(out)sh.insertAdjacentHTML("beforebegin",out);''',
+               '''    if(out)sh.insertAdjacentHTML("beforebegin",out);
+    /*tc-asked-nav*/if(names.length&&window.tcNewTable)window.tcNewTable+="&inv="+encodeURIComponent(names.join(","));''')
+    open(CRE, 'w', encoding='utf8').write(h); print('create nav done')
+TBL = os.path.join(ROOT, 'table-detail/timecapsule-table.html')
+h = open(TBL, encoding='utf8').read()
+if 'tc-asked-tbl' not in h:
+    h = rep(h, 'st.kind="host";st.isNew=1;',
+               'st.kind="host";st.isNew=1;/*tc-asked-tbl*/TABLES.host.pending=(h.get("inv")||"").split(",").filter(Boolean).slice(0,9);')
+    h = rep(h, 'const frees=Array.from({length:free},()=>`<li class="free"><span class="pa"></span><div><b>Free chair</b></div></li>`).join("");',
+               'const PAC={"Amara":"#E07A5F","Yuki":"#3D9BE9"},pend=(t.pending||[]).slice(0,Math.max(0,free));'
+               'const frees=pend.map(n=>`<li class="free pend"><span class="pa" style="--a:${PAC[n]||"#7C5CFF"}">${n[0]}</span><div><b data-noi18n>${n}</b><small>Pending</small></div></li>`).join("")'
+               '+Array.from({length:free-pend.length},()=>`<li class="free"><span class="pa"></span><div><b>Free chair</b></div></li>`).join("");')
+    h = rep(h, '</head>', '<style id="tc-asked-tbl-css">.who2 li.pend .pa{display:grid;place-items:center;background:var(--a);color:#fff;font-size:13.5px;font-weight:600;opacity:.6;border:1.5px dashed rgba(238,241,255,.55);cursor:default}.who2 li.pend b{color:var(--mute)}</style></head>')
+    k = h.find('window.TCI18N_DICT={') + len('window.TCI18N_DICT={')
+    h = h[:k] + ''.join(json.dumps(en, ensure_ascii=False) + ':' + json.dumps([it, es, el], ensure_ascii=False) + ',' for en, it, es, el in NEW2) + h[k:]
+    open(TBL, 'w', encoding='utf8').write(h); print('table done')
+d = os.path.join(ROOT, 'i18n/dict-el.txt'); t = open(d, encoding='utf8').read()
+for en, it, es, el in NEW2:
+    if ('\n' + en + '|') not in t: t = t.rstrip('\n') + '\n' + en + '|' + el + '\n'
+open(d, 'w', encoding='utf8').write(t)

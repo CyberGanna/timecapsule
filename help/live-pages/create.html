@@ -1922,6 +1922,7 @@ else if(location.hash==="#new")openCreate();
     if(r&&c)out+='<p class="ckwhen"><span>Round 4 of</span> <span data-noi18n>“'+e(c.q)+'”</span></p>';
     if(names.length)out+='<p class="tcinv"><i>✓</i><span>Invited</span> <span data-noi18n>'+e(names.join(", "))+'</span>. <small>They get it in their notifications.</small></p>';
     if(out)sh.insertAdjacentHTML("beforebegin",out);
+    /*tc-asked-nav*/if(names.length&&window.tcNewTable)window.tcNewTable+="&inv="+encodeURIComponent(names.join(","));
   };
 })();
 /*tc-asked-pv*/(function(){var AC={"Amara":"#E07A5F","Yuki":"#3D9BE9"};
