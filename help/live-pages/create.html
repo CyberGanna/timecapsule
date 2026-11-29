@@ -1916,6 +1916,8 @@ else if(location.hash==="#new")openCreate();
         names=pg?[].slice.call(pg.querySelectorAll("#tcasked:not([hidden]) input:checked")).map(function(i){return i.dataset.n}):[];
     dc(L);
     var sh=document.getElementById("ntshare");if(!sh)return;
+    var AC={"Amara":"#E07A5F","Yuki":"#3D9BE9"},ce=document.querySelectorAll(".ckfaces>em");
+    names.slice(0,ce.length).forEach(function(x,k){var m=ce[k];m.className="tcpi";m.style.setProperty("--a",AC[x]||"#7C5CFF");m.textContent=x[0];m.title=x});
     var out="";
     if(r&&c)out+='<p class="ckwhen"><span>Round 4 of</span> <span data-noi18n>“'+e(c.q)+'”</span></p>';
     if(names.length)out+='<p class="tcinv"><i>✓</i><span>Invited</span> <span data-noi18n>'+e(names.join(", "))+'</span>. <small>They get it in their notifications.</small></p>';
@@ -1942,7 +1944,7 @@ if(location.hash!=="#created")openCreate();
 #cpage .tcr button{all:unset;cursor:pointer;color:#17C3C8;font-weight:500;text-decoration:underline;text-underline-offset:3px}#cpage .tcr button:focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:3px}
 #cpage .tca{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;font-size:14.5px}#cpage .tca input{width:18px;height:18px;accent-color:#17C3C8;margin:0}
 #cpage .tca .tcav{width:30px;height:30px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
-#cpage .tca small{display:block;font-size:12.5px;color:var(--mute,#A9B0D6)}#cpage .tcinv{margin:14px 0 0;font-size:13.5px;color:#EEF1FF}#cpage .tcinv i{font-style:normal;color:#3DDC97;margin-right:6px}#cpage .tcinv small{color:#8E96C4;font-size:13px}</style><style id="tc-asked-pv-css">#cpage .pvc-faces>em.tcpi{font-style:normal;display:grid;place-items:center;background:var(--a);color:#fff;font-size:13px;font-weight:600;opacity:.6;border:1.5px dashed rgba(238,241,255,.55)}</style><style id="tcf-css">
+#cpage .tca small{display:block;font-size:12.5px;color:var(--mute,#A9B0D6)}#cpage .tcinv{margin:14px 0 0;font-size:13.5px;color:#EEF1FF}#cpage .tcinv i{font-style:normal;color:#3DDC97;margin-right:6px}#cpage .tcinv small{color:#8E96C4;font-size:13px}</style><style id="tc-asked-pv-css">#cpage .pvc-faces>em.tcpi,#cpage .ckfaces>em.tcpi{font-style:normal;display:grid;place-items:center;background:var(--a);color:#fff;font-size:13px;font-weight:600;opacity:.6;border:1.5px dashed rgba(238,241,255,.55)}</style><style id="tcf-css">
 /* Shared TimeCapsule footer */
 .tcf{margin-top:72px;border-top:1px solid #3A4175;background:#1B2144;color:#A9B0D6;font-family:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;line-height:1.5}
 .tcf *{box-sizing:border-box}
