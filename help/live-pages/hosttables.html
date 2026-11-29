@@ -785,10 +785,10 @@ function allNames(r){const POOL=["Nikos","Mia","Omar","Priya","Kofi","Ines","May
 function row(r,kind){
   const c=r.col,show=allNames(r).slice(0,6),more=Math.max(0,r.people-show.length);
   const tm=kind==="live"?`<div class="tm lv"><b><i></i>LIVE</b><span>${r.since}</span></div>`:kind==="up"?`<div class="tm"><b>${r.day} <span>${esc(r.mon)}</span></b><span>${esc(r.wd)} ${r.time}</span></div>`:`<div class="tm past"><b>${r.day} <span>${esc(r.mon)}</span></b><span>${esc(r.wd)}</span></div>`;
-  const href=kind==="past"?(r.saved?lib(r):""):"table.html";
+  const href=kind==="past"?(r.saved?lib(r):""):(kind==="live"?"../../table-detail/timecapsule-table.html#live":"../../table-detail/timecapsule-table.html");
   const inner=`<div class="th" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)"><svg viewBox="0 0 24 24" aria-hidden="true">${TICON[r.topic]||""}</svg></div>
     <div class="et"><h3 data-noi18n>${esc(r.title)}</h3><div class="meta"><span class="topic" style="--c:${c}"><i></i><span>${esc(r.topic)}</span></span>${r.round>1?`<span class="rn"><span>Round</span> ${r.round}</span>`:""}${kind==="past"&&r.saved?`<span class="saved">${DOC}<span>Conversation saved</span></span>`:""}</div></div>`;
-  const act=kind==="live"?`<a class="btn go" href="table.html" target="_top">Join</a>`:kind==="up"?`<a class="btn go" href="table.html" target="_top">Save a chair</a>`:(r.saved?`<a class="btn" href="${lib(r)}" target="_top">Read</a>`:"");
+  const act=kind==="live"?`<a class="btn go" href="../../table-detail/timecapsule-table.html#live" target="_top">Join</a>`:kind==="up"?`<a class="btn go" href="../../table-detail/timecapsule-table.html" target="_top">Save a chair</a>`:(r.saved?`<a class="btn" href="${lib(r)}" target="_top">Read</a>`:"");
   return `<article class="row" style="--c:${c}">${tm}
   ${href?`<a class="ei" href="${href}" target="_top" style="color:inherit;text-decoration:none">${inner}</a>`:`<div class="ei" style="cursor:default">${inner}</div>`}
   <div class="ppl"><span class="fc">${show.map((p,i)=>`<span class="${i===0?"mod":""}" style="z-index:${10-i}">${av(p)}</span>`).join("")}${more>0?`<em>+${more}</em>`:""}</span><small><button type="button" class="pcount" data-k="${ROWS.push({r,kind})-1}" aria-haspopup="dialog"><b>${r.people} <span>people</span></b></button>${kind==="up"?` · ${r.free} <span>chairs free</span>`:""}</small></div>
