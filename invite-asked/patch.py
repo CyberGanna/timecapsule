@@ -100,6 +100,8 @@ JS = r'''/*tc-asked*/(function(){
         names=pg?[].slice.call(pg.querySelectorAll("#tcasked:not([hidden]) input:checked")).map(function(i){return i.dataset.n}):[];
     dc(L);
     var sh=document.getElementById("ntshare");if(!sh)return;
+    var AC={"Amara":"#E07A5F","Yuki":"#3D9BE9"},ce=document.querySelectorAll(".ckfaces>em");
+    names.slice(0,ce.length).forEach(function(x,k){var m=ce[k];m.className="tcpi";m.style.setProperty("--a",AC[x]||"#7C5CFF");m.textContent=x[0];m.title=x});
     var out="";
     if(r&&c)out+='<p class="ckwhen"><span>Round 4 of</span> <span data-noi18n>“'+e(c.q)+'”</span></p>';
     if(names.length)out+='<p class="tcinv"><i>✓</i><span>Invited</span> <span data-noi18n>'+e(names.join(", "))+'</span>. <small>They get it in their notifications.</small></p>';
@@ -132,7 +134,7 @@ PV = r"""/*tc-asked-pv*/(function(){var AC={"Amara":"#E07A5F","Yuki":"#3D9BE9"};
   document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#cpage"))setTimeout(ntPreview,0)});
 })();
 """
-PVCSS = '<style id="tc-asked-pv-css">#cpage .pvc-faces>em.tcpi{font-style:normal;display:grid;place-items:center;background:var(--a);color:#fff;font-size:13px;font-weight:600;opacity:.6;border:1.5px dashed rgba(238,241,255,.55)}</style>'
+PVCSS = '<style id="tc-asked-pv-css">#cpage .pvc-faces>em.tcpi,#cpage .ckfaces>em.tcpi{font-style:normal;display:grid;place-items:center;background:var(--a);color:#fff;font-size:13px;font-weight:600;opacity:.6;border:1.5px dashed rgba(238,241,255,.55)}</style>'
 h = open(CRE, encoding='utf8').read()
 if 'tc-asked-pv' not in h:
     h = rep(h, '/* standalone create page: opens straight on the form;', PV + '/* standalone create page: opens straight on the form;')
