@@ -34,7 +34,7 @@ DICT = {
  "Your TimeCoins go to the host only after the table has happened.": ["Le tue TimeCoins vanno a chi ospita solo dopo che il tavolo si è svolto.", "Tus TimeCoins van al anfitrión solo después de que la mesa haya tenido lugar.", "Τα TimeCoins σου πάνε στον οικοδεσπότη μόνο αφού γίνει το τραπέζι."],
  "Read the full FAQ": ["Leggi tutte le FAQ", "Leer todas las preguntas", "Διάβασε όλες τις ερωτήσεις"],
  "Got it": ["Ho capito", "Entendido", "Κατάλαβα"],
- "Not ready to host yet? Back one, or suggest your own topic. Or host it, if you like.": ["Non ancora pronto a ospitare? Sostienine uno o suggerisci il tuo argomento. Oppure ospitalo tu, se ti va.", "¿Aún no estás listo para organizar? Apoya una o sugiere tu propio tema. O organízala tú, si quieres.", "Δεν είσαι ακόμα έτοιμος να φιλοξενήσεις; Στήριξε ένα ή πρότεινε το δικό σου θέμα. Ή φιλοξένησέ το εσύ, αν θέλεις."],
+ "Not ready to host yet? Back one, or suggest your own topic.": ["Non ancora pronto a ospitare? Sostienine uno o suggerisci il tuo argomento.", "¿Aún no estás listo para organizar? Apoya una o sugiere tu propio tema.", "Δεν είσαι ακόμα έτοιμος να φιλοξενήσεις; Στήριξε ένα ή πρότεινε το δικό σου θέμα."],
  "Have a topic in mind?": ["Hai un argomento in mente?", "¿Tienes un tema en mente?", "Έχεις κάποιο θέμα στο μυαλό σου;"],
  "Write it, choose 5 to 20 coins, and name a host if you like. You take a chair or listen in.": ["Scrivilo, scegli da 5 a 20 monete e, se vuoi, indica chi ospita. Tu prendi una sedia o ascolti.", "Escríbelo, elige de 5 a 20 monedas y, si quieres, nombra a quien la organice. Tú tomas una silla o escuchas.", "Γράψ' το, διάλεξε από 5 έως 20 νομίσματα και, αν θέλεις, πρότεινε οικοδεσπότη. Εσύ παίρνεις μια καρέκλα ή ακούς."],
  "Not ready to host?": ["Non te la senti di ospitare?", "¿No te sientes listo para organizar?", "Δεν είσαι έτοιμος να φιλοξενήσεις;"],
@@ -306,7 +306,7 @@ function askCard(){
 }
 window.tcIdeasHTML=function(){
   const list=IDEAS.map((d,i)=>[d,i]).filter(([d])=>!S.topic||d.theme===S.topic);
-  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><a class="tci-help" href="../timecapsule-faq.html#ideas" target="_top" aria-label="How this works" aria-haspopup="dialog" title="How this works">?</a><span>Not ready to host yet? Back one, or suggest your own topic. Or host it, if you like.</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${askCard()}${list.map(([d,i])=>card(d,i)).join("")}</div></section>`;
+  return `<section class="sec" id="tc-ideas"><div class="sh"><h2>Tables people are asking for</h2><a class="tci-help" href="../timecapsule-faq.html#ideas" target="_top" aria-label="How this works" aria-haspopup="dialog" title="How this works">?</a><span>Not ready to host yet? Back one, or suggest your own topic.</span></div>${list.length?"":`<p class="tci-none">Nobody has asked for a table on this topic yet.</p>`}<div class="tci-row">${askCard()}${list.map(([d,i])=>card(d,i)).join("")}</div></section>`;
 };
 function paint(focusSel){const el=document.getElementById("tc-ideas");if(!el)return;const sc=el.querySelector(".tci-row").scrollLeft;el.outerHTML=tcIdeasHTML();const n=document.getElementById("tc-ideas");n.querySelector(".tci-row").scrollLeft=sc;if(focusSel){const f=n.querySelector(focusSel);if(f)f.focus()}}
 function say(s){if(typeof toast==="function")toast(s)}
