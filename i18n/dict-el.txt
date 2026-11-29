@@ -2287,3 +2287,4 @@ is on your words, and you're in the video.|είναι στα λόγια σου �
 You appear as|Εμφανίζεσαι ως
 , in the transcript and the video.|, στην απομαγνητοφώνηση και στο βίντεο.
 Your alias is on your words.|Το ψευδώνυμό σου είναι στα λόγια σου.
+Open table, so everyone can read it on your profile. Others can ask to join the next round.|Ανοιχτό τραπέζι, οπότε όλοι μπορούν να τη διαβάσουν στο προφίλ σου. Άλλοι μπορούν να ζητήσουν να συμμετάσχουν στον επόμενο γύρο.
