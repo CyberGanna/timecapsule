@@ -122,16 +122,17 @@ open(d, 'w', encoding='utf8').write(t)
 # ---------- preview card: who is invited (marker tc-asked-pv) ----------
 PV = r"""/*tc-asked-pv*/(function(){var AC={"Amara":"#E07A5F","Yuki":"#3D9BE9"};
   function e(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  var np=ntPreview;ntPreview=function(){np.apply(this,arguments);var pv=document.getElementById("ntprev"),f=pv&&pv.querySelector(".pvc-foot");if(!f)return;
+  var np=ntPreview;ntPreview=function(){np.apply(this,arguments);var pv=document.getElementById("ntprev");if(!pv)return;
     var box=document.getElementById("tcasked");if(!box||box.hidden)return;
-    var n=[].slice.call(box.querySelectorAll("input:checked")).map(function(i){return i.dataset.n});if(!n.length)return;
-    f.insertAdjacentHTML("afterend",'<p class="tcpinv"><span class="tcpf">'+n.map(function(x){return '<i style="--a:'+(AC[x]||"#7C5CFF")+'">'+e(x[0])+'</i>'}).join("")+'</span><span><span>Invited:</span> <b data-noi18n>'+e(n.join(", "))+'</b><small>A chair is theirs once they say yes.</small></span></p>')};
+    var n=[].slice.call(box.querySelectorAll("input:checked")).map(function(i){return i.dataset.n});
+    var ems=pv.querySelectorAll(".pvc-faces>em");
+    n.slice(0,ems.length).forEach(function(x,k){var m=ems[k];m.className="tcpi";m.style.setProperty("--a",AC[x]||"#7C5CFF");m.textContent=x[0];m.title=x})};
   document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest("#tcasked"))ntPreview()});
   document.addEventListener("input",function(ev){if(ev.target.id==="ntq")setTimeout(ntPreview,0)});
   document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#cpage"))setTimeout(ntPreview,0)});
 })();
 """
-PVCSS = '<style id="tc-asked-pv-css">#cpage .tcpinv{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px dashed rgba(169,176,214,.25);font-size:13px;color:#C9CFF0;text-align:left}#cpage .tcpinv b{font-weight:600;color:#EEF1FF}#cpage .tcpinv small{display:block;font-size:12px;color:#8E96C4}#cpage .tcpf{display:flex;flex:none}#cpage .tcpf i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:600;border:2px solid #20264A;margin-left:-6px}#cpage .tcpf i:first-child{margin-left:0}</style>'
+PVCSS = '<style id="tc-asked-pv-css">#cpage .pvc-faces>em.tcpi{font-style:normal;display:grid;place-items:center;background:var(--a);color:#fff;font-size:13px;font-weight:600;opacity:.6;border:1.5px dashed rgba(238,241,255,.55)}</style>'
 h = open(CRE, encoding='utf8').read()
 if 'tc-asked-pv' not in h:
     h = rep(h, '/* standalone create page: opens straight on the form;', PV + '/* standalone create page: opens straight on the form;')
