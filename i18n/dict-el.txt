@@ -2260,7 +2260,7 @@ As myself|Με το όνομά μου
 Your name is on your words, and you're in the video.|Το όνομά σου είναι στα λόγια σου και εμφανίζεσαι στο βίντεο.
 Anonymous|Ανώνυμα
 Your words stay in the transcript, without your name. Your face and voice are left out of the video.|Τα λόγια σου μένουν στην απομαγνητοφώνηση, χωρίς το όνομά σου. Το πρόσωπο και η φωνή σου αφαιρούνται από το βίντεο.
-If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from My conversations.|Αν δεν επιλέξεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου.
+If you don't confirm within 7 days, you're saved as Anonymous. You can change this any time from My conversations.|Αν δεν επιβεβαιώσεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου.
 Something you'd rather not keep?|Κάτι που προτιμάς να μην κρατηθεί;
 A Conversation relies on every voice in it, so please keep this for what really matters. Others will see “A participant's words are left out”, and the host can add a short line so the exchange still reads.|Μια Συζήτηση στηρίζεται σε κάθε φωνή, γι' αυτό κράτησέ το για ό,τι πραγματικά μετράει. Οι άλλοι θα δουν «Τα λόγια ενός συμμετέχοντα έχουν αφαιρεθεί» και ο οικοδεσπότης μπορεί να προσθέσει μια σύντομη φράση ώστε η κουβέντα να διαβάζεται.
 Remove one passage|Αφαίρεσε ένα απόσπασμα
@@ -2279,3 +2279,4 @@ Your words stay, without your name.|Τα λόγια σου μένουν, χωρ�
 Your words in Conversations|Τα λόγια σου στις Συζητήσεις
 To remove a passage or all your words, open the Conversation and choose “Something you'd rather not keep?”.|Για να αφαιρέσεις ένα απόσπασμα ή όλα τα λόγια σου, άνοιξε τη Συζήτηση και επίλεξε «Κάτι που προτιμάς να μην κρατηθεί;».
 Afterwards, everyone chooses to appear as themselves or anonymously.|Μετά, ο καθένας επιλέγει αν θα εμφανίζεται με το όνομά του ή ανώνυμα.
+If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from My conversations.|Αν δεν επιλέξεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου.
