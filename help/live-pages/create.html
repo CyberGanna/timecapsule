@@ -1790,6 +1790,7 @@ function openCreate(){
   if(matchMedia("(hover:hover)").matches) document.getElementById("ntq").focus({preventScroll:true});
 }
 function showPage(on,push=true){
+  /*tc-nolist*/if(!on){top.location.replace((window.TCI18N?TCI18N.u:(x=>x))("agenda.html"));return}
   const pg=document.getElementById("cpage");
   pg.hidden=!on; document.querySelectorAll("main,.nav,.hero").forEach(x=>x.hidden=on); scrollTo(0,0);
   if(on&&push&&location.hash!=="#new") try{history.pushState({c:1},"","#new")}catch(e){}
