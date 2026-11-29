@@ -24,7 +24,7 @@ Nothing matches.|Nessun risultato.|No hay resultados.
 Try another word or topic.|Prova un'altra parola o un altro argomento.|Prueba otra palabra u otro tema.
 Show all|Mostra tutto|Mostrar todo
 Every table can keep its record|Ogni tavolo può conservare la sua traccia|Cada mesa puede guardar su registro
-At the end of a table, the host can save the transcript and notes here. Anyone can leave their words out.|Alla fine di un tavolo, l'host può salvare qui la trascrizione e le note. Chiunque può lasciare fuori le proprie parole.|Al final de una mesa, el anfitrión puede guardar aquí la transcripción y las notas. Cualquiera puede dejar fuera sus palabras.
+At the end of a table, the host can save the transcript and notes here. Anyone can appear anonymously.|Alla fine di un tavolo, l'host può salvare qui la trascrizione e le note. Chiunque può apparire in forma anonima.|Al final de una mesa, el anfitrión puede guardar aquí la transcripción y las notas. Cualquiera puede aparecer de forma anónima.
 Find a table|Trova un tavolo|Encuentra una mesa
 Philosophy|Filosofia|Filosofía
 Religion|Religione|Religión

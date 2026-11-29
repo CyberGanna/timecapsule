@@ -7,6 +7,7 @@ Idempotent, marker "tc-video". Usage: python3 video-record/patch.py   (patches t
 - After the table (library): host and guest each choose their own part of the video
   (Face and voice / Voice only / Not in the video), nothing preselected; anyone who doesn't
   choose within 7 days is left out; a separate tick lets people outside the table watch their part.
+Then run appear/patch.py (2026-11-29: As myself / Anonymous replaces these video choices).
 Re-run after rebuilding any of these pages. Strings carry IT/ES/EL inline (also added to i18n/dict-el.txt).
 """
 import json, os, sys
