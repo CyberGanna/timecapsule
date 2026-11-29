@@ -2324,3 +2324,4 @@ minutes added.|λεπτά προστέθηκαν.
 Less time|Λιγότερος χρόνος
 More time|Περισσότερος χρόνος
 You don't have enough TimeCoins.|Δεν έχεις αρκετά TimeCoins.
+From My universe|Από το σύμπαν μου
