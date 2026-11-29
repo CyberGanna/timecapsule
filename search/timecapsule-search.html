@@ -861,7 +861,7 @@ function row(t,W){
     :st==="past"?`<div class="tm ps"><b>${dayName(dayKey(t.at))}</b><span>${hhmm(t.at)}</span></div>`
     :`<div class="tm"><b>${hhmm(t.at)}</b><span>${dayKey(t.at)===0?until(t.at):dayName(dayKey(t.at))}</span></div>`;
   let btn;
-  if(st==="live")btn=full?`<button class="jbtn ghost" data-wait="${t.id}">Join waitlist</button>`:`<a class="jbtn" href="${LIVE_TABLE}" target="_top">Join</a>`;
+  if(st==="live")btn=full?`<button class="jbtn ghost" data-wait="${t.id}">Join waitlist</button>`:`<a class="jbtn" href="../table-detail/timecapsule-table.html#live" target="_top">Join</a>`;
   else if(st==="past")btn=t.kept?`<button class="jbtn ghost" data-kept="${t.id}" aria-expanded="${S.open.has(t.id)}">${S.open.has(t.id)?"Hide":"Transcript"}</button>`:`<span class="meta" style="justify-self:end">No transcript</span>`;
   else btn=S.wait.has(t.id)?`<button class="jbtn on" data-wait="${t.id}">On the waitlist</button>`:full?`<button class="jbtn ghost" data-wait="${t.id}">Join waitlist</button>`:S.saved.has(t.id)?`<button class="jbtn on" data-save="${t.id}">Chair saved</button>`:`<button class="jbtn ghost" data-save="${t.id}">Save a chair</button>`;
   const kept=st==="past"&&t.kept&&S.open.has(t.id)?`<div class="kept"><small>From the transcript</small>${t.kept.map(([w,q])=>`<p><b>${w}</b><span data-noi18n>${mk(q,W)}</span></p>`).join("")}</div>`:"";

@@ -780,7 +780,7 @@ document.addEventListener("click",e=>{
   const f=e.target.closest("[data-f]");if(f){S.f=S.f===f.dataset.f&&f.dataset.f!=="all"?"all":f.dataset.f;render();return}
   const fo=e.target.closest("[data-fol]");if(fo){const n=fo.dataset.fol;if(S.follow.has(n)){S.follow.delete(n);toast(`You stopped following ${n}`)}else{S.follow.add(n);toast(`We'll tell you when ${n} hosts next`)}render();return}
   const sv=e.target.closest("[data-save]");if(sv){const n=sv.dataset.save;S.saved.has(n)?S.saved.delete(n):S.saved.add(n);if(S.saved.has(n))toast("Saved. You'll get a reminder 10 minutes before");render();return}
-  const j=e.target.closest("[data-join]");if(j){top.location.href=TCI18N.u("agenda.html");return}
+  const j=e.target.closest("[data-join]");if(j){top.location.href=TCI18N.u("../../table-detail/timecapsule-table.html#live");return}
 });
 document.getElementById("sort").addEventListener("change",e=>{S.sort=e.target.value;render()});
 const qi=document.getElementById("q");if(qi)qi.addEventListener("input",()=>{S.q=qi.value;render()});

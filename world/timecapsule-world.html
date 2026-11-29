@@ -1062,7 +1062,7 @@ function draw(now){
   const shownNow=new Set();
   const taken=[];if(!card.hidden){const r=card.getBoundingClientRect();taken.push([r.left,r.top,r.right,r.bottom])}
   const maxQ=Math.min(300,W-60), QF='400 14px Sora, system-ui, sans-serif', HF='500 11px "JetBrains Mono", ui-monospace, monospace';
-  const FOCT=LIS.T;
+  const FOCT=typeof LIS!=="undefined"?LIS.T:null;
   {const qd=Math.min(80,now-QL);QL=now;const qt=now-QT<QUIET?0:1;QA+=(qt-QA)*Math.min(1,qd/(qt?450:160));if(QA<.003)QA=0;if(QA>.997)QA=1}
   for(const b of (W<760?[]:bubbles)){if(!card.hidden||(FOCT&&b.T!==FOCT))continue;const k=(now-b.t0)/7500;
     const [x,y,z]=proj(b.l,b.p);if(z<=.2)continue;
