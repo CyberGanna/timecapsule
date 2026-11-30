@@ -1568,7 +1568,7 @@ Encouraging violence, self-harm or illegal acts.|Υποκίνηση βίας, α
 Respect privacy|Σεβάσου την ιδιωτικότητα
 Don't record, film or screenshot a table. The only record is the transcript, and only when the host keeps one.|Μην ηχογραφείς, μη βιντεοσκοπείς και μην τραβάς στιγμιότυπα οθόνης από ένα τραπέζι. Η μόνη καταγραφή είναι η απομαγνητοφώνηση, και μόνο όταν την κρατά ο οικοδεσπότης.
 Anyone at the table can leave their words out of a transcript, before or after it is saved. Their part is then removed, not just hidden.|Όποιος είναι στο τραπέζι μπορεί να αφαιρέσει τα λόγια του από μια απομαγνητοφώνηση, πριν ή μετά την αποθήκευσή της. Το κομμάτι του τότε διαγράφεται, δεν απλώς κρύβεται.
-Never share someone's surname, address, workplace or photos without their permission.|Μη μοιράζεσαι ποτέ το επώνυμο, τη διεύθυνση, τον χώρο εργασίας ή φωτογραφίες κάποιου χωρίς την άδειά του.
+Never share someone's last name, address, workplace or photos without their permission.|Μη μοιράζεσαι ποτέ το επώνυμο, τη διεύθυνση, τον χώρο εργασίας ή φωτογραφίες κάποιου χωρίς την άδειά του.
 Private messages|Ιδιωτικά μηνύματα
 Anyone at a table can send a private message to anyone else. The same rules apply there. The host can't see or control private messages, so if one is unkind, report it yourself.|Όποιος είναι σε ένα τραπέζι μπορεί να στείλει ιδιωτικό μήνυμα σε οποιονδήποτε άλλο. Οι ίδιοι κανόνες ισχύουν κι εκεί. Ο οικοδεσπότης δεν βλέπει ούτε ελέγχει τα ιδιωτικά μηνύματα, οπότε αν κάποιο είναι αγενές, ανάφερέ το εσύ.
 If you host a table|Αν φιλοξενείς ένα τραπέζι
@@ -2220,7 +2220,7 @@ Sharing someone's intimate images, real or made with AI, threatening to share th
 Anything that sexualises, grooms or endangers a child. We report it to the authorities.|Οτιδήποτε σεξουαλικοποιεί, αποπλανά ή θέτει σε κίνδυνο ένα παιδί. Το αναφέρουμε στις αρχές.
 Praising or supporting terrorist or violent extremist groups, or showing graphic violence.|Να επαινείς ή να υποστηρίζεις τρομοκρατικές ή βίαιες εξτρεμιστικές ομάδες, ή να δείχνεις ωμή βία.
 Talking about your own hard times is welcome. If someone at a table seems at risk of harming themselves, report it and we will reach out with support.|Είναι ευπρόσδεκτο να μιλάς για τις δικές σου δύσκολες στιγμές. Αν κάποιος σε ένα τραπέζι φαίνεται να κινδυνεύει να κάνει κακό στον εαυτό του, ανάφερέ το και θα επικοινωνήσουμε μαζί του για να του προσφέρουμε στήριξη.
-Never share someone's surname, address, phone number, email, workplace or photos without their permission, and never threaten to.|Μη μοιράζεσαι ποτέ το επώνυμο, τη διεύθυνση, το τηλέφωνο, το email, τον χώρο εργασίας ή φωτογραφίες κάποιου χωρίς την άδειά του, και μην απειλείς ποτέ ότι θα το κάνεις.
+Never share someone's last name, address, phone number, email, workplace or photos without their permission, and never threaten to.|Μη μοιράζεσαι ποτέ το επώνυμο, τη διεύθυνση, το τηλέφωνο, το email, τον χώρο εργασίας ή φωτογραφίες κάποιου χωρίς την άδειά του, και μην απειλείς ποτέ ότι θα το κάνεις.
 Be honest about your age. TimeCapsule is for people aged 16 and over.|Να λες την αλήθεια για την ηλικία σου. Το TimeCapsule είναι για άτομα 16 ετών και άνω.
 If someone threatens you or a table, report it here and tell the local police as well.|Αν κάποιος απειλήσει εσένα ή ένα τραπέζι, ανάφερέ το εδώ και ενημέρωσε και την τοπική αστυνομία.
 Drag to move|Σύρε για μετακίνηση
@@ -2415,3 +2415,6 @@ Follow the conversation, take notes, create summaries and keep track of the idea
 Recognize good conversations|Αναγνώρισε τις καλές συζητήσεις
 Show appreciation to the people who made the conversation worthwhile. TimeCoins recognize valuable participation and build your reputation over time.|Δείξε την εκτίμησή σου σε όσους έκαναν τη συζήτηση να αξίζει. Τα TimeCoins αναγνωρίζουν την πολύτιμη συμμετοχή και χτίζουν τη φήμη σου με τον καιρό.
 Every conversation leaves something to come back to. Revisit what was said, explore the ideas further or start another round on the same topic.|Κάθε συζήτηση αφήνει κάτι για να επιστρέψεις. Ξαναδές τι ειπώθηκε, εμβάθυνε στις ιδέες ή ξεκίνα νέο γύρο στο ίδιο θέμα.
+No last name required|Δεν χρειάζεται επώνυμο
+Join with just your first name. Share only as much about yourself as you choose.|Μπες μόνο με το μικρό σου όνομα. Μοιράσου για τον εαυτό σου μόνο όσα θέλεις.
+At every table, use your name, an alias, or take part anonymously. You can change it any time.|Σε κάθε τραπέζι, χρησιμοποίησε το όνομά σου, ένα ψευδώνυμο ή πάρε μέρος ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις.
