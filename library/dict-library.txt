@@ -8,7 +8,7 @@ Tap the photo to go back to the readings.|Tocca la foto per tornare alle letture
 Tap the photo to open the library.|Tocca la foto per aprire la biblioteca.|Toca la foto para abrir la biblioteca.
 Open the library|Apri la biblioteca|Abrir la biblioteca
 Back to the readings|Torna alle letture|Volver a las lecturas
-Transcripts and notes saved after your tables, by topic. Each one can be picked up again.|Trascrizioni e note salvate dopo i tuoi tavoli, per tema. Ognuna si può riprendere.|Transcripciones y notas guardadas después de tus mesas, por tema. Cada una se puede retomar.
+Content from your tables, saved and organized by topic. Every conversation can be revisited and picked up again.|I contenuti dei tuoi tavoli, salvati e organizzati per tema. Ogni conversazione si può rileggere e riprendere.|El contenido de tus mesas, guardado y organizado por tema. Cada conversación se puede volver a consultar y retomar.
 Transcripts and notes from Gregory's tables, by topic. Ask to join the next round of any of them.|Trascrizioni e note dei tavoli di Gregory, per tema. Chiedi di partecipare al prossimo giro di ognuna.|Transcripciones y notas de las mesas de Gregory, por tema. Pide unirte a la próxima ronda de cualquiera.
 rounds|giri|rondas
 people|persone|personas
