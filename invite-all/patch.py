@@ -16,7 +16,7 @@ s = s.replace("""'<label class="tca"><input type="checkbox"'+""", """'<label cla
 JS = ('<script id="tc-inv-round">/*tc-inv-round*/(function(){'
  'function T(t){var L=window.TCI18N&&TCI18N.lang,ix={it:0,es:1,el:2}[L],D=window.TCI18N_DICT||{};return ix!=null&&D[t]?D[t][ix]:t}'
  'function place(){var pg=document.getElementById("cpage");if(!pg)return;var box=pg.querySelector("#tcround"),inv=pg.querySelector("#tcasked");if(!box||!inv)return;'
- 'var rd=!!pg.querySelector("#tcround .tcr i"),h=pg.querySelector("h1");if(h){var ht=T(rd?"Host again":"Open a table");if(h.textContent!==ht)h.textContent=ht}'
+ 'var rd=!!pg.querySelector("#tcround .tcr i"),h=pg.querySelector("h1");if(h){var ht=T(rd?"Host again":"Host a table");if(h.textContent!==ht)h.textContent=ht}'
  'var l=inv.querySelector(".l"),pv=[].slice.call(inv.querySelectorAll("input[data-prev]")),a=inv.querySelector(".tcprev");'
  'if(!inv.hidden&&l){if(pv.length){if(!a){l.insertAdjacentHTML("afterend",\'<button type="button" class="tcprev"></button>\');a=inv.querySelector(".tcprev")}'
  'var all=pv.every(function(i){return i.checked}),tx=T(all?"Uncheck all":"Invite previous participants");if(a.textContent!==tx)a.textContent=tx;a.dataset.all=all?"1":"0";'

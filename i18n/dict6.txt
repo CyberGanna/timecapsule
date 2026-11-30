@@ -14,7 +14,7 @@ No table, person or topic yet. Check the spelling, or try a broader word.|Ancora
 Nothing here with these filters.|Niente con questi filtri.|Nada con estos filtros.
 Clear filters|Togli i filtri|Quitar filtros
 Nobody is talking about this yet.|Nessuno ne sta ancora parlando.|Nadie está hablando de esto todavía.
-Open a table about it and be the first.|Apri un tavolo su questo e sii il primo.|Abre una mesa sobre esto y sé el primero.
+Host a table about it and be the first.|Ospita un tavolo su questo e sii il primo.|Organiza una mesa sobre esto y sé el primero.
 From the transcript|Dalla trascrizione|De la transcripción
 Hide|Nascondi|Ocultar
 No transcript|Nessuna trascrizione|Sin transcripción
