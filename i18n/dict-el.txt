@@ -2344,3 +2344,7 @@ Ready to join?|Έτοιμος να μπεις;
 You keep listening while you get ready.|Συνεχίζεις να ακούς όσο ετοιμάζεσαι.
 people talking with Gregory|άτομα μιλούν με τον Gregory
 Only the host can see it's you.|Μόνο ο οικοδεσπότης βλέπει ότι είσαι εσύ.
+people listened,|άτομα άκουσαν,
+on average for|κατά μέσο όρο για
+minutes.|λεπτά.
+Only you see this. It doesn't count in ratings or TimeCoins.|Το βλέπεις μόνο εσύ. Δεν μετράει στις αξιολογήσεις ούτε στα TimeCoins.
