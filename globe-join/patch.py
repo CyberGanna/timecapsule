@@ -15,3 +15,14 @@ for rel in FILES:
     n = s.count(OLD)
     if n:
         open(p, 'w', encoding='utf-8').write(s.replace(OLD, NEW)); print(rel, n)
+
+# Gabriele 2026-11-30 (card): signed in, World shows NO button under the globe
+# (Tables is already in the header and bottom bar). Signed-out World (body.out) keeps "Join".
+CSS = '<style id="tc-world-nojoin">body:not(.out) .hud .cta{display:none!important}</style>'
+for rel in ['world/timecapsule-world.html', 'help/live-pages/world.html', 'invite/pages/world.html']:
+    p = os.path.join(ROOT, rel)
+    if not os.path.exists(p): continue
+    s = open(p, encoding='utf-8').read()
+    if 'id="tc-world-nojoin"' in s: continue
+    i = s.rfind('</body>')
+    open(p, 'w', encoding='utf-8').write(s[:i] + CSS + s[i:]); print('nojoin', rel)
