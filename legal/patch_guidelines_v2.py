@@ -32,7 +32,7 @@ NEW = {
   "Parlare dei propri momenti difficili è benvenuto. Se qualcuno a un tavolo sembra a rischio di farsi del male, segnalalo e lo contatteremo per offrire sostegno.",
   "Hablar de tus propios momentos difíciles es bienvenido. Si alguien en una mesa parece estar en riesgo de hacerse daño, denúncialo y nos pondremos en contacto para ofrecerle apoyo.",
   "Είναι ευπρόσδεκτο να μιλάς για τις δικές σου δύσκολες στιγμές. Αν κάποιος σε ένα τραπέζι φαίνεται να κινδυνεύει να κάνει κακό στον εαυτό του, ανάφερέ το και θα επικοινωνήσουμε μαζί του για να του προσφέρουμε στήριξη."],
- "Never share someone's surname, address, phone number, email, workplace or photos without their permission, and never threaten to.": [
+ "Never share someone's last name, address, phone number, email, workplace or photos without their permission, and never threaten to.": [
   "Non condividere mai cognome, indirizzo, numero di telefono, email, luogo di lavoro o foto di qualcuno senza il suo permesso, e non minacciare mai di farlo.",
   "Nunca compartas el apellido, la dirección, el teléfono, el correo, el lugar de trabajo ni las fotos de alguien sin su permiso, y nunca amenaces con hacerlo.",
   "Μη μοιράζεσαι ποτέ το επώνυμο, τη διεύθυνση, το τηλέφωνο, το email, τον χώρο εργασίας ή φωτογραφίες κάποιου χωρίς την άδειά του, και μην απειλείς ποτέ ότι θα το κάνεις."],
