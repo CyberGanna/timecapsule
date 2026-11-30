@@ -247,3 +247,18 @@ We never sell your personal data or use your conversations to train AI.|Non vend
 Choose whether to appear under your name or anonymously. You can change your choice at any time.|Scegli se apparire con il tuo nome o in forma anonima. Puoi cambiare scelta in qualsiasi momento.|Elige si apareces con tu nombre o de forma anónima. Puedes cambiar tu elección cuando quieras.
 Find your table. Talk, exchange ideas, brainstorm and discover different perspectives.|Trova il tuo tavolo. Parla, scambia idee, fai brainstorming e scopri punti di vista diversi.|Encuentra tu mesa. Habla, intercambia ideas, haz lluvia de ideas y descubre perspectivas diferentes.
 Small tables. Real people. A world of conversations.|Piccoli tavoli. Persone vere. Un mondo di conversazioni.|Mesas pequeñas. Gente real. Un mundo de conversaciones.
+Listen in|Ascolta|Escuchar
+Save chair|Tieni posto|Reservar sitio
+1 chair free|1 posto libero|1 sitio libre
+6 chairs free|6 posti liberi|6 sitios libres
+7 chairs free|7 posti liberi|7 sitios libres
+8 chairs free|8 posti liberi|8 sitios libres
+41 of 60 min|41 di 60 min|41 de 60 min
+24 of 60 min|24 di 60 min|24 de 60 min
+12 of 60 min|12 di 60 min|12 de 60 min
+9 of 60 min|9 di 60 min|9 de 60 min
+15 of 60 min|15 di 60 min|15 de 60 min
+33 of 60 min|33 di 60 min|33 de 60 min
+18 of 60 min|18 di 60 min|18 de 60 min
+27 of 60 min|27 di 60 min|27 de 60 min
+6 of 60 min|6 di 60 min|6 de 60 min
