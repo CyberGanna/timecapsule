@@ -345,12 +345,12 @@ function drawUni(){
  // animate only newly added layers
  const lays=[...u.querySelectorAll(".lay")];lays.slice(prev).forEach(g=>{g.classList.add("off");requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.remove("off")))});
  const cap={
-  welcome:["Every person here has a small universe","Books, films and ideas that shaped them. Yours starts in a minute."],
+  welcome:["Everyone here carries a small universe","The books and films that moved you become stars around your name. Yours starts in a minute."],
   name:["This is you","Your name sits at the centre of your universe."],
   topics:["Your orbits","Each topic becomes an orbit around you."],
-  book:[S.book?"Your first star":"Your first star goes here",S.book?"Your book now orbits you. Add more later in My readings.":"Pick a book and it becomes the first star."],
-  film:[S.film?"A second star":"Add a film",S.film?"Books and films together tell us what moves you.":"Your favourite film joins the orbit."],
-  done:[`${S.name.trim()||"Your"}${S.name.trim()?"'s":""} universe`,"It grows with every book you add and every table you join."]}[step];
+  book:[S.book?"Your first star":"Your first star goes here",S.book?"Your book now orbits you. Add more favourites anytime on your profile.":"Pick a book that moved you. It becomes a star around your name."],
+  film:[S.film?"A second star":"Add a film",S.film?"Where your orbits cross someone else's, there's an opportunity for an exchange.":"A film that moved you joins the orbit."],
+  done:[`${S.name.trim()||"Your"}${S.name.trim()?"'s":""} universe`,"Add a few favourites anytime and meet people on your wavelength."]}[step];
  $("#ucapB").textContent=cap[0];$("#ucapS").textContent=cap[1];
 }
 
@@ -385,8 +385,8 @@ function vName(){return `<section class="step">${prog(1)}
 
 function vPick(kind){
  const isB=kind==="book",sel=isB?S.book:S.film;
- const head=isB?`<h1>One book that stayed with you?</h1><p class="lead">It becomes the first star in your universe and helps us find tables and people on your wavelength.</p>`
-              :`<h1>And a film you could watch again and again?</h1><p class="lead">Together with your book, it tells us a little about what moves you.</p>`;
+ const head=isB?`<h1>One book that stayed with you?</h1><p class="lead">It becomes the first star around your name and helps you meet people on your wavelength.</p>`
+              :`<h1>And a film you could watch again and again?</h1><p class="lead">It joins your book as a star around your name.</p>`;
  let body;
  if(sel){body=`<div class="chosen">${cover(sel,kind,"lg")}<div class="cinfo"><h2>${esc(sel.t)}</h2><p class="by">${esc(sel.a)}${sel.y?` · ${sel.y}`:""}</p><span class="added">${ICON.star}Added to your universe</span>
    <button class="change" type="button" data-act="clear">Choose another</button></div></div>`}
@@ -421,8 +421,8 @@ function vDone(){
  const tops=S.topics.map(t=>`<span><i style="--c:${TOPICS[t]}"></i>${t}</span>`);
  return `<section class="step">
  <h1>Welcome, ${esc(nm)}. Your universe has begun.</h1>
- ${picks.length||tops.length?`<div class="sumwrap">${picks.length?`<div class="summary">${picks.join("")}</div>`:""}${tops.length?`<div class="summary">${tops.join("")}</div>`:""}</div>`:`<p class="lead">It's empty for now. Add a book or a film anytime from My readings on your profile.</p>`}
- <p class="fine">Your answers help us suggest tables and people with a similar taste. Only TimeCapsule uses them, and never for ads. You can change them anytime in Settings.</p>
+ ${picks.length||tops.length?`<div class="sumwrap">${picks.length?`<div class="summary">${picks.join("")}</div>`:""}${tops.length?`<div class="summary">${tops.join("")}</div>`:""}</div>`:`<p class="lead">It's empty for now. Add a few favourites anytime from your profile.</p>`}
+ <p class="fine">Your favourites help you meet people on your wavelength. Only TimeCapsule uses them, never for ads. Change them anytime on your profile.</p>
  <div class="cta"><a class="primary" href="../help/live-pages/agenda.html" target="_top">Join the conversation</a></div>
 </section>`}
 
