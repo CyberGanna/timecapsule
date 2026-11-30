@@ -1235,4 +1235,11 @@ function upd(){var b=pl.querySelector('[aria-pressed="true"]'),on=!!b&&b.dataset
   if(on&&gt.nextElementSibling!==q)gt.insertAdjacentElement("afterend",q)}
 new MutationObserver(upd).observe(pl,{subtree:true,childList:true,attributes:true,attributeFilter:["aria-pressed"]});upd();
 if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}
+})();</script><script id="tc-pscroll">(function(){
+var f=document.querySelector(".filters"),pl=document.getElementById("pills");if(!f||!pl)return;
+var mark=document.createElement("div");mark.setAttribute("aria-hidden","true");f.parentNode.insertBefore(mark,f);
+function go(){var top=parseFloat(getComputedStyle(f).top)||0,t=mark.getBoundingClientRect().top+scrollY-top;
+  if(scrollY>t+1)scrollTo({top:t,behavior:"auto"})}
+pl.addEventListener("click",function(e){if(e.target.closest("button"))requestAnimationFrame(go)});
+["topic","sort"].forEach(function(id){var s=document.getElementById(id);if(s)s.addEventListener("change",function(){requestAnimationFrame(go)})});
 })();</script></body></html>
