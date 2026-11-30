@@ -2427,3 +2427,4 @@ AI can help you follow, translate and understand conversations. The ideas and vo
 Join with your first name or an alias. No other personal details needed.|Μπες με το μικρό σου όνομα ή με ψευδώνυμο. Δεν χρειάζονται άλλα προσωπικά στοιχεία.
 We never sell your personal data or use your conversations to train AI.|Δεν πουλάμε ποτέ τα προσωπικά σου δεδομένα ούτε χρησιμοποιούμε τις συζητήσεις σου για την εκπαίδευση της AI.
 Choose whether to appear under your name or anonymously. You can change your choice at any time.|Διάλεξε αν θα εμφανίζεσαι με το όνομά σου ή ανώνυμα. Μπορείς να αλλάξεις την επιλογή σου όποτε θέλεις.
+Find your table. Talk, exchange ideas, brainstorm and discover different perspectives.|Βρες το τραπέζι σου. Μίλα, αντάλλαξε ιδέες, κάνε brainstorming και ανακάλυψε διαφορετικές οπτικές.
