@@ -10,7 +10,7 @@ FILES = sys.argv[1:] or ['help/live-pages/agenda.html']
 LP = 'help/live-pages/'
 I = {
  'tables': '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="5.5" ry="5.5"/><path d="M12 2.8v1.6M12 19.6v1.6M2.8 12h1.6M19.6 12h1.6"/></svg>',
- 'conv': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20l-3.2-2.2H5z"/><path d="M8.5 9h6.5M8.5 12.5h4.5"/></svg>',
+ 'conv': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="3.6" height="15" rx="1"/><rect x="9.3" y="4.5" width="3.6" height="15" rx="1"/><path d="M14.6 6.3l3.4-.9 3 13.6-3.4.9z"/><path d="M4 16.5h3.6M9.3 16.5h3.6"/></svg>',
  'chats': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></svg>',
  'people': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.4-3.3 2.6-5.2 5.5-5.2s5.1 1.9 5.5 5.2"/><circle cx="16.8" cy="9.5" r="2.6"/><path d="M15.6 14.6c2.6.1 4.4 1.8 4.9 4.9"/></svg>'}
 CSS = '''<style id="tc-bnav-css">
@@ -64,7 +64,12 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 })();</script>'''
 for rel in FILES:
     p = os.path.join(ROOT, rel); s = open(p, encoding='utf8').read()
-    if 'id="tc-bnav"' in s: print('unchanged', rel); continue
+    OLDC = '<path d="M5 4.5h10.5a3 3 0 0 1 3 3V20l-3.2-2.2H5z"/><path d="M8.5 9h6.5M8.5 12.5h4.5"/>'
+    if 'id="tc-bnav"' in s:  # v2 (Gabriele 2026-11-30): Conversations = books on a shelf, not a bubble
+        if OLDC in s:
+            s = s.replace('<svg viewBox="0 0 24 24" aria-hidden="true">' + OLDC + '</svg>', I['conv']); open(p, 'w', encoding='utf8').write(s); print('v2 icon', rel)
+        else: print('unchanged', rel)
+        continue
     add = CSS + nav(rel) + JS
     s = s.replace('</body>', add + '</body>', 1) if '</body>' in s else s + add
     open(p, 'w', encoding='utf8').write(s); print('patched', rel)
