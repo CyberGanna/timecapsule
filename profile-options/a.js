@@ -34,7 +34,7 @@
   kq.setAttribute('aria-label','What is in the universe?');
   h.after(kb);
   var kx=document.getElementById('kx');[...kb.children].forEach(function(n){if(n!==kx)n.remove()});
-  kb.insertAdjacentHTML('beforeend','<b class="opt-kh">Readings</b><p>The books and films that shaped how you think, sorted by topic. Add one and it joins the map on your profile.</p><b class="opt-kh">Conversations</b><p>What your tables left behind, saved and sorted by topic. Read one again, or pick it up for a new round.</p>');
+  kb.insertAdjacentHTML('beforeend','<b class="opt-kh">Readings</b><p>The books and films that shape how you think, organized by topic. Add a favourite and it becomes part of the map on your profile.</p><b class="opt-kh">Conversations</b><p>What your tables leave behind, saved and organized by topic. Revisit a conversation or pick it up in a new round.</p>');
   kb.setAttribute('aria-label','About the universe');
   new MutationObserver(function(){var a=(window.TCI18N&&TCI18N.t?TCI18N.t('What is in the universe?'):'What is in the universe?'),b=(window.TCI18N&&TCI18N.t?TCI18N.t('About the universe'):'About the universe');if(kq.getAttribute('aria-label')!=a&&kq.getAttribute('aria-label')!='What is in the universe?')kq.setAttribute('aria-label',a);if(kb.getAttribute('aria-label')!=b&&kb.getAttribute('aria-label')!='About the universe')kb.setAttribute('aria-label',b)}).observe(kq,{attributes:true});
  }

@@ -100,7 +100,7 @@ Thanks for your feedback|Grazie per il tuo feedback|Gracias por tu opinión
 None this time|Nessuno questa volta|Ninguno esta vez
 Send TimeCoins|Invia TimeCoins|Enviar TimeCoins
 Done|Fatto|Hecho
-The tables you host and the chairs you saved, with everything you need to run them.|I tavoli che ospiti e i posti che hai tenuto, con tutto quello che serve per gestirli.|Las mesas que organizas y los sitios que reservaste, con todo lo necesario para gestionarlas.
+The tables you host and the chairs you've saved, with everything you need to manage them.|I tavoli che ospiti e i posti che hai tenuto, con tutto quello che serve per gestirli.|Las mesas que organizas y los sitios que reservaste, con todo lo necesario para gestionarlas.
 Manage this table|Gestisci questo tavolo|Gestionar esta mesa
 Manage table|Gestisci tavolo|Gestionar mesa
 Who was there|Chi c'era|Quién estuvo

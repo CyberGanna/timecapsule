@@ -436,7 +436,7 @@ Thanks! Your rating was sent.|Ευχαριστούμε! Η βαθμολογία 
 Thanks for your feedback|Ευχαριστούμε για τα σχόλιά σου
 None this time|Κανένα αυτή τη φορά
 Send TimeCoins|Στείλε TimeCoins
-The tables you host and the chairs you saved, with everything you need to run them.|Τα τραπέζια που φιλοξενείς και οι καρέκλες που κράτησες, με όλα όσα χρειάζεσαι για να τα τρέξεις.
+The tables you host and the chairs you've saved, with everything you need to manage them.|Τα τραπέζια που φιλοξενείς και οι καρέκλες που κράτησες, με όλα όσα χρειάζεσαι για να τα διαχειριστείς.
 Manage this table|Διαχείριση αυτού του τραπεζιού
 Manage table|Διαχείριση τραπεζιού
 Who was there|Ποιοι ήταν εκεί
@@ -2175,8 +2175,8 @@ Link to this conversation|Σύνδεσμος σε αυτή τη συζήτηση
 Talk, listen and share ideas.|Μιλάμε, ακούμε και μοιραζόμαστε ιδέες.
 TimeCoins received|TimeCoins που έλαβε
 Tips|Φιλοδωρήματα
-The books and films that shaped how you think, sorted by topic. Add one and it joins the map on your profile.|Τα βιβλία και οι ταινίες που διαμόρφωσαν τη σκέψη σου, ταξινομημένα ανά θέμα. Πρόσθεσε ένα και θα εμφανιστεί στον χάρτη του προφίλ σου.
-What your tables left behind, saved and sorted by topic. Read one again, or pick it up for a new round.|Ό,τι άφησαν πίσω τα τραπέζια σου, αποθηκευμένο και ταξινομημένο ανά θέμα. Ξαναδιάβασε μια συζήτηση ή συνέχισέ τη σε έναν νέο γύρο.
+The books and films that shape how you think, organized by topic. Add a favourite and it becomes part of the map on your profile.|Τα βιβλία και οι ταινίες που διαμορφώνουν τη σκέψη σου, οργανωμένα ανά θέμα. Πρόσθεσε ένα αγαπημένο και θα γίνει μέρος του χάρτη στο προφίλ σου.
+What your tables leave behind, saved and organized by topic. Revisit a conversation or pick it up in a new round.|Ό,τι αφήνουν πίσω τα τραπέζια σου, αποθηκευμένο και οργανωμένο ανά θέμα. Ξαναδές μια συζήτηση ή συνέχισέ τη σε έναν νέο γύρο.
 No readings yet|Δεν υπάρχουν ακόμα αναγνώσματα
 Transcript and notes|Πρακτικά και σημειώσεις
 Add a book that shaped how you think.|Πρόσθεσε ένα βιβλίο που διαμόρφωσε τον τρόπο που σκέφτεσαι.
