@@ -2383,3 +2383,10 @@ Your universe is the books and films you've added to your profile. On the People
 People whose universe crosses yours: they've read the same books or watched the same films. Those you share the most with come first.|Άνθρωποι που το σύμπαν τους συναντά το δικό σου: έχουν διαβάσει τα ίδια βιβλία ή δει τις ίδιες ταινίες. Πρώτα όσοι μοιράζονται τα περισσότερα μαζί σου.
 More in the FAQ|Περισσότερα στις Συχνές ερωτήσεις
 Interests|Ενδιαφέροντα
+Your first name is shown at tables and on your profile. Your last name is optional.|Το μικρό σου όνομα φαίνεται στα τραπέζια και στο προφίλ σου. Το επώνυμο είναι προαιρετικό.
+First name|Μικρό όνομα
+Last name|Επώνυμο
+Optional|Προαιρετικό
+Show my last name|Εμφάνιση επωνύμου
+Your first name is always shown. Under an alias, your last name never is.|Το μικρό σου όνομα φαίνεται πάντα. Με ψευδώνυμο, το επώνυμο ποτέ.
+Only me|Μόνο εγώ
