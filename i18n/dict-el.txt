@@ -501,7 +501,7 @@ Only the host can see it's you. Your alias is kept for your next tables, and you
 Keep for myself|Κράτα το για μένα
 Pick one of your upcoming tables. They'll get a card with a button to save a chair.|Διάλεξε ένα από τα επερχόμενα τραπέζια σου. Θα λάβουν μια κάρτα με κουμπί για να κρατήσουν καρέκλα.
 Find your people|Βρες τους ανθρώπους σου
-The hosts and regulars behind the tables. Follow someone and we'll tell you when they host next.|Οι οικοδεσπότες και οι τακτικοί πίσω από τα τραπέζια. Ακολούθησε κάποιον και θα σου πούμε πότε φιλοξενεί ξανά.
+Meet the hosts and regulars behind the tables. Follow someone and we'll let you know when they're hosting again.|Γνώρισε τους οικοδεσπότες και τους τακτικούς πίσω από τα τραπέζια. Ακολούθησε κάποιον και θα σε ειδοποιήσουμε όταν ξαναφιλοξενεί.
 Only people who host tables, or who choose to be found, appear here.|Εδώ εμφανίζονται μόνο όσοι φιλοξενούν τραπέζια ή επιλέγουν να τους βρίσκουν.
 Filter people|Φίλτρο ανθρώπων
 You're not listed.|Δεν εμφανίζεσαι.
