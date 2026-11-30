@@ -18,7 +18,7 @@ CSS = '''<style id="tc-bnav-css">
 @media (max-width:640px){
  #tch .tch-pg,#tch .tch-create,#tch .tch-ic[data-tch="msg"]{display:none!important}
  #tch .tch-menu a.ph:not([href*="world"]){display:none!important}
- .tcbn{display:grid;grid-template-columns:1fr 1.25fr 64px 1fr 1fr;align-items:end;position:fixed;z-index:70;left:0;right:0;bottom:0;
+ .tcbn{display:grid;grid-template-columns:1fr 1.25fr 64px 1fr 1fr;align-items:end;position:fixed;z-index:30;left:0;right:0;bottom:0;
   padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px));
   background:rgba(27,33,68,.97);border-top:1px solid rgba(127,160,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   font-family:Sora,system-ui,sans-serif;transition:transform .2s ease}
@@ -37,6 +37,7 @@ CSS = '''<style id="tc-bnav-css">
  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
  #tclb{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
  body.tcbn-kb #tclb{bottom:8px!important}
+ #toast,#undo,#e-toast,#bktoast,.toast,.e-toast,.bktoast,.undo,.e-chip{margin-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
  body.tclb-on{padding-bottom:calc(220px + env(safe-area-inset-bottom,0px))!important}
  body.tclb-on.tclb-v{padding-bottom:calc(420px + env(safe-area-inset-bottom,0px))!important}
 }
@@ -62,7 +63,23 @@ var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContent
 document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
 document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});
 })();</script>'''
+V3 = [('align-items:end;position:fixed;z-index:70;', 'align-items:end;position:fixed;z-index:30;'),
+      (' body.tcbn-kb #tclb{bottom:8px!important}\n', ' body.tcbn-kb #tclb{bottom:8px!important}\n #toast,#undo,#e-toast,#bktoast,.toast,.e-toast,.bktoast,.undo,.e-chip{margin-bottom:calc(64px + env(safe-area-inset-bottom,0px))}\n')]
 for rel in FILES:
+    p = os.path.join(ROOT, rel); s = open(p, encoding='utf8').read(); o = s
+    # fix: a bar inserted before an inner </body> (inside a template) moves to the end of the page
+    a = s.find('<style id="tc-bnav-css">'); k = s.rfind('</body>')
+    if a >= 0 and k > a and '</template>' in s[a:]:
+        e = s.index('</script>', s.index('<script id="tc-bnav">')) + 9; blk = s[a:e]; s = s[:a] + s[e:] + blk
+    elif a >= 0 and k > a and s.count('</body>', a) > 1:
+        e = s.index('</script>', s.index('<script id="tc-bnav">')) + 9; blk = s[a:e]; s = s[:a] + s[e:]
+        k = s.rfind('</body>'); s = s[:k] + blk + s[k:]
+    # v3 (2026-11-30): bar sits under sheets, menus and dialogs (z 30); toasts float above it
+    if '#toast,#undo,#e-toast,#bktoast{' in s:  # v4: also class-named toasts and the prototype chip
+        s = s.replace('#toast,#undo,#e-toast,#bktoast{', '#toast,#undo,#e-toast,#bktoast,.toast,.e-toast,.bktoast,.undo,.e-chip{')
+    if '#toast,#undo,#e-toast' not in s:
+        for a, b in V3: s = s.replace(a, b)
+    if s != o: open(p, 'w', encoding='utf8').write(s); print('v3', rel)
     p = os.path.join(ROOT, rel); s = open(p, encoding='utf8').read()
     OLDC = '<path d="M5 4.5h10.5a3 3 0 0 1 3 3V20l-3.2-2.2H5z"/><path d="M8.5 9h6.5M8.5 12.5h4.5"/>'
     if 'id="tc-bnav"' in s:  # v2 (Gabriele 2026-11-30): Conversations = books on a shelf, not a bubble
@@ -71,7 +88,9 @@ for rel in FILES:
         else: print('unchanged', rel)
         continue
     add = CSS + nav(rel) + JS
-    s = s.replace('</body>', add + '</body>', 1) if '</body>' in s else s + add
+    k = s.rfind('</body>')  # the LAST </body>: My tables holds a whole page inside a template
+    if k >= 0 and '</template>' in s[k:]: k = -1   # that </body> belongs to the template: append at the end
+    s = s[:k] + add + s[k:] if k >= 0 else s + add
     open(p, 'w', encoding='utf8').write(s); print('patched', rel)
 
 # Greek: "Chats" read "Συζητήσεις", the same word as Conversations. Chats are now "Συνομιλίες" everywhere.
