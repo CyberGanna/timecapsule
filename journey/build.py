@@ -144,7 +144,7 @@ else:
     META = dict(name='Ted’s journey', file='journey.html',
         cover_q='Ted wants to talk about the big questions with real people. This is what happens when he goes to TimeCapsule.',
         meet='Meet Ted', meet_h1='One person, <b>fourteen steps</b>',
-        meet_lead='Ted is 34 and lives in Lisbon. He reads a lot, argues with podcasts in his head, and misses the long conversations he used to have at university.',
+        meet_lead='Ted is 34 and lives in Lisbon. He reads a lot, talks back to podcasts in his head, and misses the long conversations he used to have at university.',
         meet_p='This is his first months on TimeCapsule, told as a story, from the first time he listens in to the day he becomes a Trusted host. Every screen in it is a real page of the current prototype.')
     EXTRA = []
 NAME = META['name']
