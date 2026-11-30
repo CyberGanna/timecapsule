@@ -2348,3 +2348,5 @@ people listened,|άτομα άκουσαν,
 on average for|κατά μέσο όρο για
 minutes.|λεπτά.
 Only you see this. It doesn't count in ratings or TimeCoins.|Το βλέπεις μόνο εσύ. Δεν μετράει στις αξιολογήσεις ούτε στα TimeCoins.
+2 people would like a seat next round|2 άτομα θα ήθελαν μια θέση στον επόμενο γύρο
+See requests|Δες τα αιτήματα
