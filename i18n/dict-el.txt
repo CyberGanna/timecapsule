@@ -1851,7 +1851,7 @@ Tap the photo to go back to the readings.|Πάτησε τη φωτογραφία
 Tap the photo to open the library.|Πάτησε τη φωτογραφία για να ανοίξεις τη βιβλιοθήκη.
 Open the library|Άνοιξε τη βιβλιοθήκη
 Back to the readings|Πίσω στα αναγνώσματα
-Transcripts and notes saved after your tables, by topic. Each one can be picked up again.|Απομαγνητοφωνήσεις και σημειώσεις από τα τραπέζια σου, ανά θέμα. Κάθε συζήτηση μπορεί να συνεχιστεί.
+Content from your tables, saved and organized by topic. Every conversation can be revisited and picked up again.|Το περιεχόμενο από τα τραπέζια σου, αποθηκευμένο και οργανωμένο ανά θέμα. Κάθε συζήτηση μπορείς να την ξαναδείς και να τη συνεχίσεις.
 Transcripts and notes from Gregory's tables, by topic. Ask to join the next round of any of them.|Απομαγνητοφωνήσεις και σημειώσεις από τα τραπέζια του Gregory, ανά θέμα. Ζήτα να μπεις στον επόμενο γύρο όποιας θέλεις.
 rounds|γύροι
 people|άτομα

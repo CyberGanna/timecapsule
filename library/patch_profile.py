@@ -14,7 +14,7 @@ def lib_tab(recs):
         by.setdefault(r['topic'], {}).setdefault(r['sub'], []).append(r)
         if r['topic'] not in order: order.append(r['topic'])
     h = ['<section class="panel" id="p-lb" role="tabpanel" aria-labelledby="t-lb" hidden>',
-         '<p class="lbintro"><span class="lbo">Transcripts and notes saved after your tables, by topic. Each one can be picked up again.</span><span class="lbv">Transcripts and notes from Gregory\'s tables, by topic. Ask to join the next round of any of them.</span></p>']
+         '<p class="lbintro"><span class="lbo">Content from your tables, saved and organized by topic. Every conversation can be revisited and picked up again.</span><span class="lbv">Transcripts and notes from Gregory\'s tables, by topic. Ask to join the next round of any of them.</span></p>']
     for t in order:
         n = sum(len(v) for v in by[t].values()); col = next(iter(by[t].values()))[0]['col']
         npub = sum(1 for v in by[t].values() for r in v if not r['private'])
