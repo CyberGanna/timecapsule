@@ -262,3 +262,5 @@ Save chair|Tieni posto|Reservar sitio
 18 of 60 min|18 di 60 min|18 de 60 min
 27 of 60 min|27 di 60 min|27 de 60 min
 6 of 60 min|6 di 60 min|6 de 60 min
+Small tables. Real people.|Piccoli tavoli. Persone vere.|Mesas pequeñas. Gente real.
+A world of conversations.|Un mondo di conversazioni.|Un mundo de conversaciones.
