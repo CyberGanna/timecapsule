@@ -81,6 +81,7 @@ var NM="([A-Z][A-Za-zÀ-ÿ'’.-]*(?: [A-Z][A-Za-zÀ-ÿ'’.-]*)?)";
 function pl(n,a,b){return +n===1?a:b}
 function W2(w,l){var t=D[w];return t?t[I[l]]:w}
 var P=[
+[/^(\d+) chairs? left$/,function(m){return +m[1]===1?["Resta 1 posto","Queda 1 sitio"]:["Restano "+m[1]+" posti","Quedan "+m[1]+" sitios"]}],
 [/^(\d+) (?:chairs?|seats?) free$/,function(m){return [m[1]+pl(m[1]," posto libero"," posti liberi"),m[1]+pl(m[1]," sitio libre"," sitios libres")]}],
 [/^(\d+) of (\d+) (?:chairs|seats) free$/,function(m){return [m[1]+" di "+m[2]+" posti liberi",m[1]+" de "+m[2]+" sitios libres"]}],
 [/^(\d+) of (\d+) (?:chairs|seats)$/,function(m){return [m[1]+" di "+m[2]+" posti",m[1]+" de "+m[2]+" plazas"]}],
@@ -171,6 +172,7 @@ function accEl(s){return s.replace(/(Ιανουάρι|Φεβρουάρι|Μάρ�
 function artEl(x){return /^\d/.test(x)?"τις ":/^(January|February|March|April|May|June|July|August|September|October|November|December)\b/.test(x)?"τον ":""}
 function lc1(s){return s.replace(/^Σήμερα/,"σήμερα").replace(/^Αύριο/,"αύριο")}
 var PE=[
+[/^(\d+) chairs? left$/,function(m){return +m[1]===1?"Μένει 1 καρέκλα":"Μένουν "+m[1]+" καρέκλες"}],
 [/^(\d+) (?:chairs?|seats?) free$/,function(m){return m[1]+pl(m[1]," ελεύθερη καρέκλα"," ελεύθερες καρέκλες")}],
 [/^(\d+) of (\d+) (?:chairs|seats) free$/,function(m){return m[1]+" από "+m[2]+" καρέκλες ελεύθερες"}],
 [/^(\d+) of (\d+) (?:chairs|seats)$/,function(m){return m[1]+" από "+m[2]+" καρέκλες"}],
@@ -1314,10 +1316,10 @@ function chairs(t){
   const mine=S.joined.has(t.id), k=t.people.length+(mine?1:0), left=t.seats-k;
   const ch=Array.from({length:t.seats},(_,i)=>`<i class="${i<t.people.length?"":mine&&i===t.people.length?"y":"o"}"></i>`).join("");
   /*tc-facecap*/const _fa=t.people.concat(mine?["You"]:[]),_fx=_fa.length>10?_fa.length-9:0,_fs=_fx?_fa.slice(0,9):_fa;const fc=_fs.map((p,i)=>p==="You"&&mine&&i===_fa.length-1?`<span class="you" style="z-index:0">${av("You")}</span>`:`<span data-u="${p}" tabindex="0" style="z-index:${_fs.length+1-i}">${av(p)}</span>`).join("")+(_fx?`<span class="fmore" data-x="${_fx}" style="z-index:0">+${_fx}</span>`:"");
-  return `<div class="chairs"><div class="lf"><span class="fc">${fc}</span></div><span class="cfr">${left>0?`<span class="cdots" aria-hidden="true">${Array.from({length:t.seats},(_,i)=>i<t.seats-left?"<i></i>":"<i class=\"o\"></i>").join("")}</span><span class="cfn">${left} ${left===1?"chair":"chairs"} free</span>`:'<span class="full">Full · waitlist open</span>'}</span></div>`;
+  return `<div class="chairs"><div class="lf"><span class="fc">${fc}</span></div><span class="cfr">${left>0?`<span class="cfn">${left} ${left===1?"chair":"chairs"} left</span>`:'<span class="full">Full · waitlist open</span>'}</span></div>`;
 }
 function evMid(t,c){return `    <div class="ei"><div class="th" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:TICON[t.theme]?`<svg class="ticon" viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]}</svg>`:""}</div><div class="et"><h3><a class="tdl" href="${tdUrl(t)}" target="_top">${esc(t.title)}</a></h3>
-      <div class="meta"><span class="topic"><i></i>${t.theme}</span> · Hosted by <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div></div></div>
+      <div class="meta"><span class="topic"><i></i>${t.theme}</span> · Host <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div></div></div>
     ${chairs(t)}`}
 function evRow(t){
   const c=THEMES[t.theme], mine=S.joined.has(t.id), full=t.people.length>=t.seats&&!mine, u=dayKey(t.at)===0?until(t.at):"";
@@ -1326,7 +1328,7 @@ function evRow(t){
     +`${t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?(t.live?`<button class="jbtn on" data-id="${t.id}">Go back in</button>`:`<button class="jbtn on" data-id="${t.id}">You're in</button>`):l2>0?`<button class="jbtn go" data-id="${t.id}">Join<span class="lg"> table</span></button>`:`<button class="jbtn ghost" data-id="${t.id}">Listen in</button>`}</article>`;}
   return `<article class="ev" style="--c:${c}"><div class="tm"><b>${hhmm(t.at)}</b>${u?`<span class="cdn" data-at="${+t.at}">${u}</span>`:""}</div>
     <div class="ei"><div class="th" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:TICON[t.theme]?`<svg class="ticon" viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]}</svg>`:""}</div><div class="et"><h3><a class="tdl" href="${tdUrl(t)}" target="_top">${esc(t.title)}</a></h3>
-      <div class="meta"><span class="topic"><i></i>${t.theme}</span> · Hosted by <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div></div></div>
+      <div class="meta"><span class="topic"><i></i>${t.theme}</span> · Host <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div></div></div>
     ${chairs(t)}
     ${t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?`<button class="jbtn on" data-id="${t.id}">Chair saved</button>`:full?`<button class="jbtn ghost" data-id="${t.id}">Join waitlist</button>`:`<button class="jbtn ghost" data-id="${t.id}">Save<span class="lg"> a chair</span></button>`}</article>`;
 }
@@ -1519,7 +1521,7 @@ const IC={
   lang:'<svg viewBox="0 0 24 24"><path d="M3 12H21M12 3C15 6 15 18 12 21M12 3C9 6 9 18 12 21M21 12A9 9 0 1 1 3 12A9 9 0 0 1 21 12" fill="none" stroke="#A9B0D6" stroke-width="1.6"/></svg>'
 };
 let cur=null, lastFocus=null;
-function sumHTML(t){/*tc-joinsheet*/const c=THEMES[t.theme]||"#A9B0D6";return `<div class="sth" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]||""}</svg>`}</div><div class="si"><b>${t.title}</b><span class="sumtp"><i></i>${t.theme}<span class="sumw"> · Hosted by <em>${t.host}</em></span></span></div>`;}
+function sumHTML(t){/*tc-joinsheet*/const c=THEMES[t.theme]||"#A9B0D6";return `<div class="sth" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]||""}</svg>`}</div><div class="si"><b>${t.title}</b><span class="sumtp"><i></i>${t.theme}<span class="sumw"> · Host <em>${t.host}</em></span></span></div>`;}
 function openSheet(t){
   cur=t; lastFocus=document.activeElement;
   const left=t.seats-taken(t), c=THEMES[t.theme];
