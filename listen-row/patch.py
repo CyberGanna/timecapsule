@@ -12,7 +12,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 f = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root / "help/live-pages/agenda.html"
 s = f.read_text()
 
-HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
+HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>'
 LINK = '../../live-table/timecapsule-live-table.html#listen'
 def lsn(cls): return f'<a class="jbtn {cls}" href="{LINK}" target="_top" aria-label="Listen in" title="Listen in">{HP}<span>Listen in</span></a>'
 

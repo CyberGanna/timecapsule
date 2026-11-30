@@ -71,3 +71,10 @@ for f in root.rglob("*.html"):
     s = f.read_text(encoding="utf-8", errors="ignore")
     if AG_OLD in s and "tc-again-round*/if(t.past)" not in s:
         f.write_text(s.replace(AG_OLD, AG_NEW), encoding="utf-8"); print("patched", f.relative_to(root))
+# "Keep it separate" on a Host again round unticks the earlier guests; "Make it round N" ticks them again
+KS_OLD = 'round=+b.dataset.rnd?conv().next:0;upd();return'
+KS_NEW = ('round=+b.dataset.rnd?conv().next:0;/*tc-sep-untick*/var cv=conv();if(cv&&cv.ppl)[].forEach.call(document.querySelectorAll("#tcasked input"),function(i){i.checked=!!round});'
+          'upd();if(typeof ntPreview==="function")ntPreview();return')
+for rel in ["help/live-pages/create.html", "help/live-pages/agenda.html"]:
+    f = root / rel; s = f.read_text()
+    if KS_OLD in s and "tc-sep-untick" not in s: f.write_text(s.replace(KS_OLD, KS_NEW)); print("patched", rel, "(keep separate)")
