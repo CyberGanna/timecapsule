@@ -1,4 +1,4 @@
-Your account, what we tell you, and who can find you.|Il tuo account, cosa ti comunichiamo e chi può trovarti.|Tu cuenta, lo que te contamos y quién puede encontrarte.
+Your account, your notifications, and who can find you.|Il tuo account, le tue notifiche e chi può trovarti.|Tu cuenta, tus notificaciones y quién puede encontrarte.
 Settings sections|Sezioni delle impostazioni|Secciones de ajustes
 Account|Account|Cuenta
 Name|Nome|Nombre
