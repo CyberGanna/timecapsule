@@ -5,9 +5,9 @@ Search|Αναζήτηση
 Create a table|Δημιούργησε τραπέζι
 Create a Table|Δημιούργησε τραπέζι
 + Create a table|+ Δημιούργησε τραπέζι
-Chats|Συζητήσεις
+Chats|Συνομιλίες
 Chats, 2 unread|Συζητήσεις, 2 μη αναγνωσμένες
-See all chats|Όλες οι συζητήσεις
+See all chats|Όλες οι συνομιλίες
 Mark all read|Σήμανση όλων ως αναγνωσμένων
 Notifications|Ειδοποιήσεις
 Notifications, new|Ειδοποιήσεις, νέες
@@ -32,7 +32,7 @@ Back to tables|Πίσω στα τραπέζια
 Write a message|Γράψε ένα μήνυμα
 Write a message…|Γράψε ένα μήνυμα…
 Send|Αποστολή
-Chat|Συζήτηση
+Chat|Συνομιλία
 Conversation|Συζήτηση
 Conversations|Συζητήσεις
 Unread|Μη αναγνωσμένα
