@@ -77,4 +77,5 @@ KS_NEW = ('round=+b.dataset.rnd?conv().next:0;/*tc-sep-untick*/var cv=conv();if(
           'upd();if(typeof ntPreview==="function")ntPreview();return')
 for rel in ["help/live-pages/create.html", "help/live-pages/agenda.html"]:
     f = root / rel; s = f.read_text()
-    if KS_OLD in s and "tc-sep-untick" not in s: f.write_text(s.replace(KS_OLD, KS_NEW)); print("patched", rel, "(keep separate)")
+    if False and KS_OLD in s:  # superseded by invite-all/patch.py (Tick all / Untick all link)
+        f.write_text(s.replace(KS_OLD, KS_NEW)); print("patched", rel, "(keep separate)")
