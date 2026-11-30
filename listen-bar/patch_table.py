@@ -22,3 +22,14 @@ SRC = ('window.TCLB_HREF="../live-table/timecapsule-live-table.html#listen";'
 d = '(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,' + json.dumps(DICT, ensure_ascii=False) + ');\n'
 i = s.rindex("</body>"); s = s[:i] + '<style id="tc-lbar-css">' + CSS + '</style><script id="tc-lbar">' + d + SRC + JS + "</script>" + s[i:]
 f.write_text(s); print("patched", f.name, "listen btn" if 'data-lid="td"' in s else "NO BUTTON")
+# Layout (Gabriele 2026-11-30, "don't like this"): Join table full width on top; Listen in and Invite
+# side by side underneath, same quiet style; while playing, Listen in is teal text only (no double ring).
+f = root / "table-detail/timecapsule-table.html"; s = f.read_text()
+s = re.sub(r'<style id="tc-td-lsn">.*?</style>', '', s, flags=re.S)
+LCSS = ('<style id="tc-td-lsn">.acts2 .btn.go:has(+ .lsn){grid-column:1/-1}'
+        '.acts2 .btn.lsn{border-color:var(--line,rgba(255,255,255,.14))!important;color:inherit!important;box-shadow:none!important;outline:none}'
+        '.acts2 .btn.lsn:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}'
+        '.acts2 .btn.lsn svg{color:#5FE0DE}'
+        '.acts2 .btn.lsn.tclb-cur{color:#5FE0DE!important;border-color:rgba(95,224,222,.45)!important}</style>')
+i = s.rindex("</body>"); s = s[:i] + LCSS + s[i:]
+f.write_text(s); print("layout css")
