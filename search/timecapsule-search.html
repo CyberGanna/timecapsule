@@ -986,4 +986,43 @@ document.addEventListener("click",function(e){var li=e.target.closest&&e.target.
   location.href=li.getAttribute("data-tci-bell")},true);
 document.addEventListener("keydown",function(e){var li=e.target.matches&&e.target.matches("li[data-tci-bell]")?e.target:null;if(li&&e.key==="Enter"){e.preventDefault();e.stopPropagation();location.href=li.getAttribute("data-tci-bell")}},true);
 </script><!--/tc-ideas-drop-->
-</body></html>
+<style id="tc-bnav-css">
+.tcbn{display:none}
+@media (max-width:640px){
+ #tch .tch-pg,#tch .tch-create,#tch .tch-ic[data-tch="msg"]{display:none!important}
+ #tch .tch-menu a.ph:not([href*="world"]){display:none!important}
+ .tcbn{display:grid;grid-template-columns:1fr 1.25fr 64px 1fr 1fr;align-items:end;position:fixed;z-index:30;left:0;right:0;bottom:0;
+  padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px));
+  background:rgba(27,33,68,.97);border-top:1px solid rgba(127,160,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font-family:Sora,system-ui,sans-serif;transition:transform .2s ease}
+ .tcbn a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 2px;color:#8F96C2;text-decoration:none;font-size:10.5px;font-weight:500;letter-spacing:.01em;min-width:0;-webkit-tap-highlight-color:transparent}
+ .tcbn a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .tcbn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .tcbn a[aria-current="page"]{color:#F1F3FC}
+ .tcbn a[aria-current="page"] svg{color:#17C3C8}
+ .tcbn a:active{opacity:.7}
+ .tcbn .n{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#17C3C8;color:#0E1430;font-size:10.5px;font-weight:700;font-style:normal;display:grid;place-items:center;line-height:1}
+ .tcbn .n:empty{display:none}
+ .tcbn button{justify-self:center;align-self:center;width:52px;height:40px;border:0;border-radius:14px;background:#7C5CFF;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(124,92,255,.35);-webkit-tap-highlight-color:transparent}
+ .tcbn button svg{width:22px;height:22px;stroke-width:2.2}
+ .tcbn button:active{transform:scale(.96)}
+ body.tcbn-kb .tcbn{transform:translateY(110%)}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+ #tclb{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+ body.tcbn-kb #tclb{bottom:8px!important}
+ #toast,#undo,#e-toast,#bktoast,.toast,.e-toast,.bktoast,.undo,.e-chip{margin-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ body.tclb-on{padding-bottom:calc(220px + env(safe-area-inset-bottom,0px))!important}
+ body.tclb-on.tclb-v{padding-bottom:calc(420px + env(safe-area-inset-bottom,0px))!important}
+}
+</style><nav class="tcbn" aria-label="Main" id="tcbn"><a href="../help/live-pages/agenda.html" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="5.5" ry="5.5"/><path d="M12 2.8v1.6M12 19.6v1.6M2.8 12h1.6M19.6 12h1.6"/></svg><span>Tables</span></a><a href="../help/live-pages/discussions.html" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="3.6" height="15" rx="1"/><rect x="9.3" y="4.5" width="3.6" height="15" rx="1"/><path d="M14.6 6.3l3.4-.9 3 13.6-3.4.9z"/><path d="M4 16.5h3.6M9.3 16.5h3.6"/></svg><span>Conversations</span></a><button type="button" data-tcbn-new aria-label="Create a table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><a href="../help/live-pages/chats.html" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></svg><i class="n" data-noi18n></i><span>Chats</span></a><a href="../help/live-pages/people.html" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.4-3.3 2.6-5.2 5.5-5.2s5.1 1.9 5.5 5.2"/><circle cx="16.8" cy="9.5" r="2.6"/><path d="M15.6 14.6c2.6.1 4.4 1.8 4.9 4.9"/></svg><span>People</span></a></nav><script id="tc-bnav">(function(){
+var n=document.getElementById("tcbn");if(!n)return;
+var here=location.pathname.split("/").pop()||"";
+n.querySelectorAll("a").forEach(function(a){if(a.getAttribute("href").split("/").pop().split("#")[0]===here)a.setAttribute("aria-current","page")});
+var c=document.querySelector('#tch .tch-ic[data-tch="msg"] .tch-n'),b=n.querySelector(".n");
+var sync=function(){b.textContent=c&&c.offsetParent!==undefined?(c.textContent||"").trim():"";if(c&&getComputedStyle(c).display==="none")b.textContent=""};
+sync();if(c)new MutationObserver(sync).observe(c,{childList:true,characterData:true,subtree:true,attributes:true});
+var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function(){var t=document.getElementById("newt")||document.querySelector("#tch .tch-create");if(t)t.click();else location.href=go.dataset.href||"create.html"});
+var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file|color)$/.test(t.type)))};
+document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
+document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});
+})();</script></body></html>
