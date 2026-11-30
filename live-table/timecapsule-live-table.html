@@ -1174,6 +1174,7 @@ if(/#listen/.test(location.hash))window.addEventListener("load",function(){setTi
 
 
 
+
 <!--listen-join--><style>
 .lbar .ljoin{height:40px;padding:0 18px;border-radius:12px;border:0;background:var(--teal,#2CC5C9);color:#0E1430;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 /* one calm row: status on the left, actions on the right */
@@ -1204,6 +1205,10 @@ if(/#listen/.test(location.hash))window.addEventListener("load",function(){setTi
 #ljs .ctl{display:flex;justify-content:center;gap:10px;margin-top:12px}
 #ljs .ctl button{height:40px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#E9ECF8;font:inherit;font-size:13.5px;cursor:pointer}
 #ljs .ctl button[aria-pressed=false]{background:rgba(255,92,92,.14);border-color:rgba(255,92,92,.4);color:#FFB3B3}
+#ljs .ctl .jic{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}
+#ljs .ctl .jic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ljs .ctl .jic .sl{display:none}
+#ljs .ctl .jic[aria-pressed=false] .sl{display:inline;stroke-width:2.2}
 #ljs .lv{display:inline-flex;align-items:center;gap:6px;color:#3DDC97;font-size:12px;font-weight:600;letter-spacing:.06em}
 #ljs .lv:before{content:"";width:7px;height:7px;border-radius:50%;background:#3DDC97}
 #ljs h2{font-size:24px;margin:8px 0 6px}
@@ -1244,7 +1249,7 @@ function stopCam(){if(J.stream){J.stream.getTracks().forEach(function(t){t.stop(
 function openJ(){var n=0;try{n=S.people.filter(function(p){return !p.out&&p.n!=="Gabriele"&&p.n!=="Gregory"}).length}catch(e){}
   var w=document.getElementById("ljs");if(!w){document.body.insertAdjacentHTML("beforeend",'<div id="ljs" hidden role="dialog" aria-modal="true" aria-labelledby="ljsh"></div>');w=document.getElementById("ljs")}
   w.innerHTML='<div class="lc"><button type="button" class="x" data-jx aria-label="Close">×</button><div><div class="pv"><video id="ljv" autoplay playsinline muted></video><div class="me"></div><span class="offt"><span>Camera is off</span></span><span class="tag" data-noi18n></span></div>'+
-   '<div class="ctl"><button type="button" data-jc="mic"><span>Mic</span></button><button type="button" data-jc="cam"><span>Camera</span></button></div></div>'+
+   '<div class="ctl"><button type="button" class="jic" data-jc="mic" aria-label="'+E(tr("Mic"))+'" title="'+E(tr("Mic"))+'"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg></button><button type="button" class="jic" data-jc="cam" aria-label="'+E(tr("Camera"))+'" title="'+E(tr("Camera"))+'"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/><path class="sl" d="M4 4l16 16"/></svg></button></div></div>'+
    '<div><span class="lv">LIVE</span><h2 id="ljsh">Ready to join?</h2><p class="tt" data-noi18n>Is free will an illusion?</p><p class="sub"><span data-noi18n>'+n+'</span> <span>people talking with Gregory</span></p>'+
    '<p class="lab">Show me at the table as</p><div class="seg"><button type="button" data-jm="me"><span>As myself</span></button><button type="button" data-jm="alias"><span>An alias</span></button></div>'+
    '<div class="al" hidden><input id="lja" maxlength="24" value="'+E(J.alias)+'" aria-label="Alias"><small>Only the host can see it&#39;s you.</small></div>'+
