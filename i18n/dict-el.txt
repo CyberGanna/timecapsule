@@ -2339,3 +2339,8 @@ Full view|Πλήρης προβολή
 Play|Αναπαραγωγή
 You took a chair. You're at the table now.|Πήρες μια θέση. Είσαι τώρα στο τραπέζι.
 1 chair free|1 θέση ελεύθερη
+Gregory (host) only|Μόνο ο Gregory (οικοδεσπότης)
+Ready to join?|Έτοιμος να μπεις;
+You keep listening while you get ready.|Συνεχίζεις να ακούς όσο ετοιμάζεσαι.
+people talking with Gregory|άτομα μιλούν με τον Gregory
+Only the host can see it's you.|Μόνο ο οικοδεσπότης βλέπει ότι είσαι εσύ.
