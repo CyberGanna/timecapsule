@@ -1,4 +1,4 @@
-"""Create a table, Host again (Gabriele 2026-11-30):
+"""Host a table, Host again (Gabriele 2026-11-30):
 - page title "Host again" (not "Open a table") while it is a round;
 - no "Keep it separate";
 - earlier participants are listed unticked; under the Invite label a link

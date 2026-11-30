@@ -1,5 +1,5 @@
 """Host again = the next round (Gabriele 2026-11-30). On a past table you hosted,
-Host again opens Create a table as round N+1 of the same question: question locked,
+Host again opens Host a table as round N+1 of the same question: question locked,
 "Round N of ...", earlier guests listed and invited, added to the same Conversation.
 "Keep it separate" unlocks it and makes it a new table. Run after round-lock.
 Usage: python3 again-round/patch.py"""

@@ -13,7 +13,7 @@ STEPS = [
   "Anna wants a room that is always there. Before anyone can receive a link, she sets up the group’s table, once and for all.",
   ["She creates a Private table: it stays off the Tables page, and only people with the link can see it. She sets it to repeat every Tuesday at 19:00, with the same link and a password, so the group never has to ask for a new one. She turns off “Keep a transcript of the conversation” and leaves the camera optional. She can change any of these settings at any time.",
    "In the table format she also sets how shares work at this meeting: whether people share in turn or only when they want to. " + NOTE % "To build: a standing table with one fixed link and password, repeating daily or weekly, and the share-format field. Today a table is created one date at a time, with at most ten chairs."],
-  [("f-create", "Create a table: Private, transcript off. The repeat, password and share-format options are not in the prototype yet.")], "Set up"),
+  [("f-create", "Host a table: Private, transcript off. The repeat, password and share-format options are not in the prototype yet.")], "Set up"),
  ("Link", "Fedor <b>receives the link</b>",
   "Fedor wants to keep going to his Tuesday meeting. Anna sends the group the link to the new room.",
   ["The link opens a private invite: “Fedor, it’s Anna. Same Tuesday group, same time, new room.” The page says that this is a private table, that it isn’t on the Tables page, and that only people with the link can see it. Then one line matters more than the rest: <b>Don’t share this link with anyone outside the A.A. community.</b>",

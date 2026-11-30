@@ -1,5 +1,5 @@
 """Phone bottom bar (Gabriele 2026-11-30): on phones (<=640px) the main pages move to a bar at the
-bottom: Tables, Conversations, violet + (Create a table), Chats (unread count), People.
+bottom: Tables, Conversations, violet + (Host a table), Chats (unread count), People.
 The top bar keeps logo (opens World), search, bell, avatar; the dropdown arrow, the + and the chat
 icon leave it. The floating player (listen bar) sits just above the bottom bar. The bar hides while
 the keyboard is open. Desktop unchanged. Idempotent, marker "tc-bnav".
@@ -48,7 +48,7 @@ def nav(rel):
     return ('<nav class="tcbn" aria-label="Main" id="tcbn">'
       f'<a href="{u("agenda.html")}" target="_top">{I["tables"]}<span>Tables</span></a>'
       f'<a href="{u("discussions.html")}" target="_top">{I["conv"]}<span>Conversations</span></a>'
-      '<button type="button" data-tcbn-new aria-label="Create a table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>'
+      '<button type="button" data-tcbn-new aria-label="Host a table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>'
       f'<a href="{u("chats.html")}" target="_top">{I["chats"]}<i class="n" data-noi18n></i><span>Chats</span></a>'
       f'<a href="{u("people.html")}" target="_top">{I["people"]}<span>People</span></a></nav>')
 JS = r'''<script id="tc-bnav">(function(){

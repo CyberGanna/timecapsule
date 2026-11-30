@@ -2,9 +2,9 @@ Tables|Tavoli|Mesas
 People|Persone|Personas
 World|Mondo|Mundo
 Search|Cerca|Buscar
-Create a table|Crea un tavolo|Crear una mesa
-Create a Table|Crea un tavolo|Crear una mesa
-+ Create a table|+ Crea un tavolo|+ Crear una mesa
+Host a table|Ospita un tavolo|Organiza una mesa
+Host a Table|Ospita un tavolo|Organiza una mesa
++ Host a table|+ Ospita un tavolo|+ Organiza una mesa
 Chats|Chat|Chats
 Chats, 2 unread|Chat, 2 non lette|Chats, 2 sin leer
 See all chats|Vedi tutte le chat|Ver todos los chats

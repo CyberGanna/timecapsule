@@ -1,4 +1,4 @@
-"""Plan round N: people who asked for a seat are ticked on Create a table only if the
+"""Plan round N: people who asked for a seat are ticked on Host a table only if the
 host pressed Invite for them on the Conversation page; otherwise they are listed
 unticked. "Not this time" leaves them out. (Gabriele 2026-11-30)
 Usage: python3 asked-state/patch.py"""

@@ -1,4 +1,4 @@
-"""Create a table, round N of a Conversation (Gabriele 2026-11-30):
+"""Host a table, round N of a Conversation (Gabriele 2026-11-30):
 - the question is locked while it is "Round 4 of ..." (Keep it separate unlocks it),
   and the Suggestions menu hides;
 - the #again=... address is kept, so a reload keeps the round, the question
