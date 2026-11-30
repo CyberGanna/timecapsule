@@ -2377,3 +2377,4 @@ Your table is open.|Το τραπέζι σου άνοιξε.
 As my alias|Με το ψευδώνυμό μου
 is on your words. You're not in the video.|είναι στα λόγια σου. Δεν εμφανίζεσαι στο βίντεο.
 , in the transcript. You're not in the video.|, στην απομαγνητοφώνηση. Δεν εμφανίζεσαι στο βίντεο.
+Your words stay in the transcript, without your alias.|Τα λόγια σου μένουν στην απομαγνητοφώνηση, χωρίς το ψευδώνυμό σου.
