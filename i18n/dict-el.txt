@@ -1268,7 +1268,7 @@ You both receive 2 free TimeCoins when you sign in.|Παίρνετε και οι
 You both receive 5 free TimeCoins when you sit at this table together.|Παίρνετε και οι δύο 5 δωρεάν TimeCoins όταν κάθεστε μαζί σε αυτό το τραπέζι.
 You both receive 2 free TimeCoins when you sign in, the small thank-you people give each other here.|Παίρνετε και οι δύο 2 δωρεάν TimeCoins όταν συνδεθείς, το μικρό ευχαριστώ που δίνουν οι άνθρωποι ο ένας στον άλλον εδώ.
 You both receive 5 free TimeCoins when you sit at this table together, the small thank-you people give each other here.|Παίρνετε και οι δύο 5 δωρεάν TimeCoins όταν κάθεστε μαζί σε αυτό το τραπέζι, το μικρό ευχαριστώ που δίνουν οι άνθρωποι ο ένας στον άλλον εδώ.
-Conversations are better with people you know. Invite someone, and when they sign in you both receive free TimeCoins.|Οι κουβέντες είναι καλύτερες με ανθρώπους που ξέρεις. Κάλεσε κάποιον και όταν συνδεθεί παίρνετε και οι δύο δωρεάν TimeCoins.
+Conversations are better when shared with people you know. Invite a friend, and when they sign up, you both receive free TimeCoins.|Οι κουβέντες είναι καλύτερες όταν τις μοιράζεσαι με ανθρώπους που ξέρεις. Κάλεσε έναν φίλο και, όταν εγγραφεί, παίρνετε και οι δύο δωρεάν TimeCoins.
 Invite up to 10 friends a week to join TimeCapsule. They'll gain 2 TimeCoins, and you, too!|Κάλεσε έως 10 φίλους την εβδομάδα στο TimeCapsule. Θα κερδίσουν 2 TimeCoins, κι εσύ!
 Invite up to 10 friends a week to sit at your tables. They'll gain 5 TimeCoins, and you, too!|Κάλεσε έως 10 φίλους την εβδομάδα στα τραπέζια σου. Θα κερδίσουν 5 TimeCoins, κι εσύ!
 Five short reads to find your way around. Each one takes about two minutes.|Πέντε σύντομα κείμενα για να βρεις τον δρόμο σου. Το καθένα θέλει περίπου δύο λεπτά.
