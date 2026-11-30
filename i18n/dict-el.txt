@@ -2352,3 +2352,4 @@ Only you see this. It doesn't count in ratings or TimeCoins.|Το βλέπεις
 See requests|Δες τα αιτήματα
 Untick all|Αποεπιλογή όλων
 Tick all|Επιλογή όλων
+It goes in the same Conversation.|Μπαίνει στην ίδια Συζήτηση.
