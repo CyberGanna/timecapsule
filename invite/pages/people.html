@@ -677,7 +677,7 @@ h1{font-weight:400;font-size:clamp(32px,4.6vw,46px);line-height:1.05;letter-spac
 <div class="filters"><div class="wrap" style="display:flex;align-items:center;gap:10px;width:100%;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))">
   <div class="pills" id="pills" role="group" aria-label="Filter people"></div>
   <div class="sels"><select class="lang" id="topic" aria-label="Topic"><option value="">All topics</option></select>
-  <select class="lang" id="sort" aria-label="Sort"><option value="soon">Hosting soonest</option><option value="coins">Most tipped</option><option value="rating">Best rated</option></select></div>
+  <select class="lang" id="sort" aria-label="Sort"><option value="soon">Hosting soonest</option><option value="coins">Most tipped</option></select></div>
 </div></div>
 
 <main class="wrap">
@@ -719,7 +719,7 @@ const S={f:"all",t:"",q:"",sort:"soon",follow:new Set(["Gregory"]),saved:new Set
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SHIELD='<svg viewBox="0 0 11 12" aria-hidden="true"><path d="M5.5 .5l4.5 1.8v3.4c0 2.8-1.9 5.1-4.5 5.8C2.9 10.8 1 8.5 1 5.7V2.3z" fill="#12304A"/><path d="M3.4 5.9l1.5 1.5 2.8-2.9" fill="none" stroke="#7FF0F2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>';
-const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const FADD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M19 8v6M16 11h6"/></svg>';const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 function when(m){if(m===0)return"Live now";if(m<60)return`In ${m} min`;if(m<300)return`Today, in ${Math.round(m/60)} h`;if(m<1440)return m>1200?"Tomorrow, 18:30":"Tomorrow, 10:00";return"This week"}
 /*tc-wavelength*/const WL={Priya:[["b","The Myth of Sisyphus"],["b","Siddhartha"],["f","Before Sunrise"],["f","Perfect Days"]],Gregory:[["b","Meditations"],["b","Being and Time"],["f","The Seventh Seal"]],Yuki:[["f","Perfect Days"],["b","Siddhartha"]],Amara:[["b","The Human Condition"],["f","Arrival"]],Mia:[["b","Meditations"],["f","Perfect Days"]],Omar:[["b","Thinking, Fast and Slow"]],Elif:[["f","The Seventh Seal"]],Noah:[["b","The Human Condition"]]};
 const wl=u=>WL[u.n]||[];
@@ -735,7 +735,7 @@ function card(u){
   return `<article class="pc${live?" live":""}">
    <a class="cover" href="${PROFILE}" target="_top" aria-label="Open ${u.n}'s profile"></a>
    <div class="bd ${u.bd}"></div>
-   <button class="fol" data-fol="${u.n}" aria-pressed="${fol}">${fol?CHECK+"Following":BELL+"Follow"}</button>
+   <button class="fol" data-fol="${u.n}" aria-pressed="${fol}">${fol?CHECK+"Following":FADD+"Follow"}</button>
    <div class="pb">
     <div class="av" style="--ring:${u.t?"#7FF0F2":"var(--line)"}">${av(u.n)}</div>
     <div class="nm"><b>${u.n}</b>${u.t?`<span class="trust">${SHIELD}Trusted</span>`:""}</div>
@@ -743,7 +743,7 @@ function card(u){
     <p class="bio">${esc(u.bio)}</p>
     <div class="tags">${u.tags.map(t=>`<span class="tag"><i style="--c:${C[t]}"></i>${t}</span>`).join("")}</div>
     ${S.f==="wave"?wlHTML(u):""}
-    <div class="stats"><span>★ <b>${u.r.toFixed(1)}</b></span><span><b>${u.tb}</b> tables</span><span class="co"><b>● ${u.co}</b> TimeCoins</span></div>
+    <div class="stats"><span><b>${u.tb}</b> tables</span><span class="co"><b>● ${u.co}</b> TimeCoins</span></div>
     ${next}
    </div></article>`;
 }
