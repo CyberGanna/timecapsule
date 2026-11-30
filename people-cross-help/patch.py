@@ -14,7 +14,7 @@ D = {P: ["Persone il cui universo incrocia il tuo: hanno letto gli stessi libri 
      A: ["Cos'è Universi che si incrociano?", "¿Qué es Universos que se cruzan?", "Τι είναι τα Σύμπαντα που συναντιούνται;"]}
 CSS = ('<style id="tc-pxhelp-css">.sh:has(#gt){position:relative}'
  '#pxq{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--teal,#17C3C8);'
- 'color:var(--teal,#17C3C8);background:none;padding:0;font:500 10px/1 inherit;font-family:inherit;cursor:pointer;position:relative;margin-left:-4px;vertical-align:middle;flex:none;align-self:center}'
+ 'color:var(--teal,#17C3C8);background:none;padding:0;font-family:inherit;font-size:10px;font-weight:400;line-height:normal;letter-spacing:0;cursor:pointer;position:relative;margin-left:-4px;vertical-align:middle;flex:none;align-self:center}'
  '#pxq::after{content:"";position:absolute;inset:-12px}#pxq[hidden],#pxbox[hidden]{display:none!important}'
  '#pxbox{position:absolute;z-index:6;top:calc(100% + 8px);left:0;width:min(320px,calc(100vw - 32px));padding:14px 16px;border-radius:12px;'
  'background:#0B0E1E;border:1px solid rgba(238,241,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.5);display:grid;gap:6px}'
