@@ -79,3 +79,14 @@ for rel in ["help/live-pages/create.html", "help/live-pages/agenda.html"]:
     f = root / rel; s = f.read_text()
     if False and KS_OLD in s:  # superseded by invite-all/patch.py (Tick all / Untick all link)
         f.write_text(s.replace(KS_OLD, KS_NEW)); print("patched", rel, "(keep separate)")
+# A round keeps the question, not the people (Gabriele 2026-11-30): earlier guests are ticked
+# by default and the host may untick any of them to leave room for others.
+RL_OLD = "<span>It goes in the same Conversation, and everyone from round '+(c.next-1)+' is invited.</span>"
+RL_NEW = "<span>It goes in the same Conversation.</span>"
+RL_D = '"It goes in the same Conversation.":["Va nella stessa Conversazione.","Va en la misma Conversación.","Μπαίνει στην ίδια Συζήτηση."],'
+for rel in ["help/live-pages/create.html"]:
+    f = root / rel; s = f.read_text()
+    if RL_OLD in s:
+        s = s.replace(RL_OLD, RL_NEW)
+        if '"It goes in the same Conversation.":[' not in s: s = s.replace('window.TCI18N_DICT={', 'window.TCI18N_DICT={' + RL_D, 1)
+        f.write_text(s); print("patched", rel, "(round line)")
