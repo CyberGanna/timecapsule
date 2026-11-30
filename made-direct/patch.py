@@ -1,5 +1,5 @@
 """Gabriele 2026-11-30: no "Your table is open!" screen after Open the table.
-Create a table goes straight to the new table's page (host view), which shows a quiet teal line
+Host a table goes straight to the new table's page (host view), which shows a quiet teal line
 "Your table is open." at the top (no Back to tables link). Browser Back returns to where you were before Create.
 Idempotent, marker "tc-made". Run after table-detail/patch_newtable.py and create-success/*.
 Usage: python3 made-direct/patch.py"""

@@ -38,7 +38,7 @@ All 7 fixes are in `dead-ends/patch.py`, which can be run again safely. Re-run i
 - **Table page:** Save a chair, Add to calendar, Give up my chair, the waitlist on a full table, Invite and Join all work. Join goes to "Ready to join?" and then into the live table. The cancelled and removed states have a way out.
 - **Live table:** Leave, Go back in and Done (back to the Tables page) work, and the end of the table leads to rating.
 - **After the table:** rating, then tips (or "Skip anyway"), then "How do you appear", then the closing screens with their links all work.
-- **Create a table:** you can't open the table before picking a topic and writing a question. After that, the success screen's Show table, Invite people and Back to tables all work.
+- **Host a table:** you can't open the table before picking a topic and writing a question. After that, the success screen's Show table, Invite people and Back to tables all work.
 - **Sign in, sign up and the rest:** sign in goes to the Tables page, and the four sign-up steps end on "Join the conversation". The Notifications actions, Chats (reply, invite to a table), the Settings dialogs and the Invite page share options all work.
 
 Not covered: the Admin page and the emails preview were only link-checked, not walked step by step.

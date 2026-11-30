@@ -2,9 +2,9 @@ Tables|Τραπέζια
 People|Άνθρωποι
 World|Κόσμος
 Search|Αναζήτηση
-Create a table|Δημιούργησε τραπέζι
-Create a Table|Δημιούργησε τραπέζι
-+ Create a table|+ Δημιούργησε τραπέζι
+Host a table|Φιλοξένησε τραπέζι
+Host a Table|Φιλοξένησε τραπέζι
++ Host a table|+ Φιλοξένησε τραπέζι
 Chats|Συνομιλίες
 Chats, 2 unread|Συζητήσεις, 2 μη αναγνωσμένες
 See all chats|Όλες οι συνομιλίες
@@ -1302,7 +1302,7 @@ Next guide|Επόμενος οδηγός
 Previous|Προηγούμενος
 Hosting means bringing a question and keeping the conversation kind and moving. You don't need to be an expert, only curious.|Φιλοξενία σημαίνει να φέρεις μια ερώτηση και να κρατάς την κουβέντα ευγενική και ζωντανή. Δεν χρειάζεται να είσαι ειδικός, μόνο περίεργος.
 Pick a question|Διάλεξε μια ερώτηση
-Choose Create a table, pick a topic and write what you want to discuss. Open, short questions work best, because nobody can answer them alone.|Διάλεξε Δημιούργησε τραπέζι, επίλεξε ένα θέμα και γράψε τι θέλεις να συζητήσετε. Οι ανοιχτές, σύντομες ερωτήσεις δουλεύουν καλύτερα, γιατί κανείς δεν μπορεί να τις απαντήσει μόνος.
+Choose Host a table, pick a topic and write what you want to discuss. Open, short questions work best, because nobody can answer them alone.|Διάλεξε Φιλοξένησε τραπέζι, επίλεξε ένα θέμα και γράψε τι θέλεις να συζητήσετε. Οι ανοιχτές, σύντομες ερωτήσεις δουλεύουν καλύτερα, γιατί κανείς δεν μπορεί να τις απαντήσει μόνος.
 Choose when and who|Διάλεξε πότε και ποιοι
 Start now, later today or on a date you pick. Open tables appear on the Tables page for anyone to join. Private tables stay off the Tables page, and only people with your invite link can join.|Ξεκίνα τώρα, αργότερα σήμερα ή σε μια ημερομηνία που διαλέγεις. Τα ανοιχτά τραπέζια εμφανίζονται στη σελίδα Τραπέζια για όποιον θέλει να μπει. Τα ιδιωτικά τραπέζια δεν εμφανίζονται στη σελίδα Τραπέζια και μπαίνουν μόνο όσοι έχουν τον σύνδεσμο πρόσκλησής σου.
 Set the table|Στρώσε το τραπέζι
@@ -1364,7 +1364,7 @@ Only when the host turns it on, and the table page tells you before you sit down
 Who can see my notes?|Ποιος βλέπει τις σημειώσεις μου;
 Only you. A note leaves your Notes tab only when you choose Ask, which sends it to the host, or Transcript.|Μόνο εσύ. Μια σημείωση φεύγει από την καρτέλα Σημειώσεις μόνο όταν διαλέξεις Ρώτα, που τη στέλνει στον οικοδεσπότη, ή Απομαγνητοφώνηση.
 How do I host a table?|Πώς φιλοξενώ ένα τραπέζι;
-Choose Create a table at the top of the page, write your question, pick a time and open it. The guide Hosting a table walks you through it.|Διάλεξε Δημιούργησε τραπέζι στο πάνω μέρος της σελίδας, γράψε την ερώτησή σου, διάλεξε ώρα και άνοιξέ το. Ο οδηγός Φιλοξενία τραπεζιού σε καθοδηγεί βήμα βήμα.
+Choose Host a table at the top of the page, write your question, pick a time and open it. The guide Hosting a table walks you through it.|Διάλεξε Φιλοξένησε τραπέζι στο πάνω μέρος της σελίδας, γράψε την ερώτησή σου, διάλεξε ώρα και άνοιξέ το. Ο οδηγός Φιλοξενία τραπεζιού σε καθοδηγεί βήμα βήμα.
 Can I host a private table?|Μπορώ να φιλοξενήσω ιδιωτικό τραπέζι;
 Yes. Choose Private under Who can join. The table stays off the Tables page and only people with your link can join.|Ναι. Διάλεξε Ιδιωτικό στο Ποιος μπορεί να μπει. Το τραπέζι δεν εμφανίζεται στη σελίδα Τραπέζια και μπαίνουν μόνο όσοι έχουν τον σύνδεσμό σου.
 How do I change or cancel my table?|Πώς αλλάζω ή ακυρώνω το τραπέζι μου;

@@ -1,4 +1,4 @@
-"""Create a table page: never show the old built-in Tables listing (Gabriele 2026-11-29: "delete that page").
+"""Host a table page: never show the old built-in Tables listing (Gabriele 2026-11-29: "delete that page").
 Going Back past the form, or anything that would close the form, goes to the real Tables page (agenda.html).
 Idempotent (marker tc-nolist).
 """

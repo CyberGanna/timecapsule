@@ -1,4 +1,4 @@
-"""Create a table: 6 chairs by default, up to 8 (Gabriele 2026-11-29). 9 to 12 only by buying extra chairs
+"""Host a table: 6 chairs by default, up to 8 (Gabriele 2026-11-29). 9 to 12 only by buying extra chairs
 with TimeCoins on the table page. Applies to create.html and the create flow inside agenda.html. Idempotent.
 """
 import os, sys

@@ -32,7 +32,7 @@ js=re.sub(r'class="([a-zA-Z][\w-]*)\$\{',lambda m:'class="e-'+m.group(1)+'${',js
 for a,b in [("' ghost'","' e-ghost'"),("' host'","' e-host'"),("' off'","' e-off'"),("class=\"${c||'btn pri'}\"","class=\"${c||'e-btn e-pri'}\""),
  ("A(U.agenda,'See other tables','lnk')","A(U.agenda,'See other tables','e-lnk')"),("A(U.invite,'Invite a friend','lnk')","A(U.invite,'Invite a friend','e-lnk')"),
  ("A(U.settings+'#notifications','Choose what rings the bell','lnk')","A(U.settings+'#notifications','Choose what rings the bell','e-lnk')"),
- ("A(U.create,'Create a table','lnk')","A(U.create,'Create a table','e-lnk')"),
+ ("A(U.create,'Host a table','lnk')","A(U.create,'Host a table','e-lnk')"),
  ("classList.toggle('ok')","classList.toggle('e-ok')"),("classList.toggle('pri',","classList.toggle('e-pri',"),("classList.contains('ok')","classList.contains('e-ok')"),("classList.toggle('ok',on)","classList.toggle('e-ok',on)"),
  ("<h1>","<h1 class=\"e-h1\">"),('<h1 class="dim">','<h1 class="e-h1 e-dim">'),
  ("'#days .tb'","'#e-days .e-tb'"),("closest('#days .tb')","closest('#e-days .e-tb')"),

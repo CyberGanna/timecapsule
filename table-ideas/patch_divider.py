@@ -1,5 +1,5 @@
 # Tables page (Gabriele 2026-11-29): a thin divider line between "Tables people are asking for"
-# and the "Have a question worth an hour? / Create a table" box. Idempotent; re-run after rebuilding agenda.html.
+# and the "Have a question worth an hour? / Host a table" box. Idempotent; re-run after rebuilding agenda.html.
 import pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 A, B = "<!--tc-ideas-divider-->", "<!--/tc-ideas-divider-->"

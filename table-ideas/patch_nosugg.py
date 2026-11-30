@@ -1,4 +1,4 @@
-"""Suggestions on Create a table never make a backed (pledge) table.
+"""Suggestions on Host a table never make a backed (pledge) table.
 The "Asked for" group stays in the page but hidden, so only the
 create.html#asked=<title> entry (Host it / bell) picks and locks it."""
 import sys
