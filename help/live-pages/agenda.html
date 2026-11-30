@@ -1824,7 +1824,7 @@ function openCreate(){
 function showPage(on,push=true){
   const pg=document.getElementById("cpage");
   pg.hidden=!on; document.querySelectorAll("main,.nav,.hero").forEach(x=>x.hidden=on); scrollTo(0,0);
-  if(on&&push&&location.hash!=="#new") try{history.pushState({c:1},"","#new")}catch(e){}
+  if(on&&push&&location.hash!=="#new"&&!/again=/.test(location.hash)) try{history.pushState({c:1},"","#new")}catch(e){}
   if(!on&&/^#(new|created)$/.test(location.hash)) try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
 }
 addEventListener("popstate",()=>{if(!/^#(new|created)$/.test(location.hash)&&!document.getElementById("cpage").hidden)showPage(false,false)});

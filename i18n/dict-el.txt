@@ -2332,3 +2332,4 @@ Chapter|Κεφάλαιο
 Previous|Προηγούμενο
 No lines match|Καμία γραμμή δεν ταιριάζει
 Whole conversation|Όλη η συζήτηση
+A round keeps the question of its Conversation.|Ένας γύρος κρατά την ερώτηση της συζήτησής του.
