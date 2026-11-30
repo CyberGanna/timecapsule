@@ -2390,3 +2390,28 @@ Optional|Προαιρετικό
 Show my last name|Εμφάνιση επωνύμου
 Your first name is always shown. Under an alias, your last name never is.|Το μικρό σου όνομα φαίνεται πάντα. Με ψευδώνυμο, το επώνυμο ποτέ.
 Only me|Μόνο εγώ
+Small tables. Real people. Ideas worth sharing.|Μικρά τραπέζια. Αληθινοί άνθρωποι. Ιδέες που αξίζει να μοιραστείς.
+Each table is a small group talking about one topic. Pick a topic, see who is talking right now, or save a chair for later.|Κάθε τραπέζι είναι μια μικρή παρέα που μιλά για ένα θέμα. Διάλεξε ένα θέμα, δες ποιος μιλάει τώρα, ή κράτα μια καρέκλα για αργότερα.
+Everyone carries a small universe|Ο καθένας κουβαλά ένα μικρό σύμπαν
+The books and films you love say something about you. Add your favourites to your profile and discover people who share your interests, or who introduce you to something new.|Τα βιβλία και οι ταινίες που αγαπάς λένε κάτι για σένα. Πρόσθεσε τα αγαπημένα σου στο προφίλ σου και ανακάλυψε ανθρώπους που μοιράζονται τα ενδιαφέροντά σου, ή που σου δείχνουν κάτι καινούργιο.
+Share what moves you|Μοιράσου ό,τι σε συγκινεί
+Your favourite books and films become part of your profile.|Τα αγαπημένα σου βιβλία και οι ταινίες γίνονται μέρος του προφίλ σου.
+Find common ground|Βρες κοινό έδαφος
+Find people whose interests overlap with yours, and discover new perspectives along the way.|Βρες ανθρώπους με ενδιαφέροντα κοντά στα δικά σου και ανακάλυψε νέες οπτικές στην πορεία.
+People first, AI as support|Πρώτα οι άνθρωποι, η AI ως βοήθεια
+AI can help you follow, translate and understand conversations. What is said always comes from people.|Η AI μπορεί να σε βοηθήσει να παρακολουθείς, να μεταφράζεις και να κατανοείς τις συζητήσεις. Ό,τι λέγεται προέρχεται πάντα από ανθρώπους.
+No surname required|Δεν χρειάζεται επώνυμο
+Join with your first name or an alias. Share only as much about yourself as you choose.|Μπες με το μικρό σου όνομα ή με ψευδώνυμο. Μοιράσου για τον εαυτό σου μόνο όσα θέλεις.
+Your conversations are yours|Οι συζητήσεις σου είναι δικές σου
+We never sell your personal data or use your conversations for anything you haven't agreed to, and never to train AI.|Δεν πουλάμε ποτέ τα προσωπικά σου δεδομένα ούτε χρησιμοποιούμε τις συζητήσεις σου για κάτι που δεν έχεις αποδεχτεί, ούτε για την εκπαίδευση της AI.
+Choose how you appear|Διάλεξε πώς εμφανίζεσαι
+Use your name or take part anonymously. You can change your choice at any time.|Χρησιμοποίησε το όνομά σου ή πάρε μέρος ανώνυμα. Μπορείς να αλλάξεις την επιλογή σου όποτε θέλεις.
+TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.|Το TimeCapsule προέρχεται από την ομάδα πίσω από το TimeRepublik, που ιδρύθηκε το 2012 γύρω από μια απλή πεποίθηση: ο χρόνος του καθενός έχει την ίδια αξία. Φέρνουμε αυτή την πεποίθηση σε έναν νέο χώρο, όπου οι άνθρωποι ανταλλάσσουν ιδέες, μοιράζονται γνώση και δίνουν ο ένας στον άλλον από τον χρόνο τους.
+TimeCapsule is a place to meet, exchange ideas and think together. Instead of endless feeds and passing interactions, it makes room for meaningful conversations and people who keep coming back.|Το TimeCapsule είναι ένας τόπος για να συναντιέσαι, να ανταλλάσσεις ιδέες και να σκέφτεστε μαζί. Αντί για ατελείωτα feeds και περαστικές αλληλεπιδράσεις, κάνει χώρο για συζητήσεις που έχουν σημασία και για ανθρώπους που επιστρέφουν.
+Discover the idea behind TimeCapsule|Ανακάλυψε την ιδέα πίσω από το TimeCapsule
+Get the conversation started. Talk, listen and brainstorm live.|Ξεκίνα τη συζήτηση. Μίλα, άκου και ανταλλάξτε ιδέες ζωντανά.
+Tools that help ideas grow|Εργαλεία που βοηθούν τις ιδέες να μεγαλώσουν
+Follow the conversation, take notes, create summaries and keep track of the ideas that emerge.|Παρακολούθησε τη συζήτηση, κράτα σημειώσεις, φτιάξε περιλήψεις και μην χάνεις τις ιδέες που αναδύονται.
+Recognize good conversations|Αναγνώρισε τις καλές συζητήσεις
+Show appreciation to the people who made the conversation worthwhile. TimeCoins recognize valuable participation and build your reputation over time.|Δείξε την εκτίμησή σου σε όσους έκαναν τη συζήτηση να αξίζει. Τα TimeCoins αναγνωρίζουν την πολύτιμη συμμετοχή και χτίζουν τη φήμη σου με τον καιρό.
+Every conversation leaves something to come back to. Revisit what was said, explore the ideas further or start another round on the same topic.|Κάθε συζήτηση αφήνει κάτι για να επιστρέψεις. Ξαναδές τι ειπώθηκε, εμβάθυνε στις ιδέες ή ξεκίνα νέο γύρο στο ίδιο θέμα.
