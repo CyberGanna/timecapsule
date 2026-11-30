@@ -1355,7 +1355,7 @@ function liveCard(t){ /* card-v2 */
     btn=t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?`<button class="jbtn on" data-id="${t.id}">Chair saved</button>`:left>0?`<button class="jbtn" data-id="${t.id}">Save chair</button>`:`<button class="jbtn ghost" data-id="${t.id}">Join waitlist</button>`;
   }else{
     when=`<span class="cc-live">LIVE<span>${t.live} of 60 min</span></span>`;
-    btn=t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?`<button class="jbtn on back" data-id="${t.id}">Go back in</button>`:left>0?`<span class="lsw"><a class="jbtn ghost lsn" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a><button class="jbtn" data-id="${t.id}">Join table</button></span>`:`<span class="lsw"><a class="jbtn lsn solo" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a></span>`;
+    btn=t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?`<button class="jbtn on back" data-id="${t.id}">Go back in</button>`:left>0?`<span class="lsw"><a class="jbtn ghost lsn" data-lid="${t.id}" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a><button class="jbtn" data-id="${t.id}">Join table</button></span>`:`<span class="lsw"><a class="jbtn lsn solo" data-lid="${t.id}" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a></span>`;
   }
   return `<article class="tbl cc${soon?" soon":""}""" data-cp="1" style="--c:${c}">${hd}<div class="cc-in">${soon?"":`<div class="cc-hour"><i style="width:${Math.min(100,t.live/60*100)}%"></i></div>`}
     <div class="cc-top"><span class="cc-topic"><i></i>${t.theme}</span>${when}</div>
@@ -1386,7 +1386,7 @@ function evRow(t){
   const c=THEMES[t.theme], mine=S.joined.has(t.id), full=t.people.length>=t.seats&&!mine, u=dayKey(t.at)===0?until(t.at):"";
   if(t.live){const l2=t.seats-t.people.length-(mine?1:0);
     return `<article class="ev" style="--c:${c}"><div class="tm lv"><b><i></i>Live</b><span>${t.live} min in</span></div>`+evMid(t,c)
-    +`${t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?(t.live?`<button class="jbtn on" data-id="${t.id}">Go back in</button>`:`<button class="jbtn on" data-id="${t.id}">You're in</button>`):l2>0?`<span class="lsw"><a class="jbtn ghost lsn" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a><button class="jbtn go" data-id="${t.id}">Join<span class="lg"> table</span></button></span>`:`<span class="lsw"><a class="jbtn lsn solo" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a></span>`}</article>`;}
+    +`${t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?(t.live?`<button class="jbtn on" data-id="${t.id}">Go back in</button>`:`<button class="jbtn on" data-id="${t.id}">You're in</button>`):l2>0?`<span class="lsw"><a class="jbtn ghost lsn" data-lid="${t.id}" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a><button class="jbtn go" data-id="${t.id}">Join<span class="lg"> table</span></button></span>`:`<span class="lsw"><a class="jbtn lsn solo" data-lid="${t.id}" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen in</span></a></span>`}</article>`;}
   return `<article class="ev" style="--c:${c}"><div class="tm"><b>${hhmm(t.at)}</b>${u?`<span class="cdn" data-at="${+t.at}">${u}</span>`:""}</div>
     <div class="ei"><div class="th" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:TICON[t.theme]?`<svg class="ticon" viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]}</svg>`:""}</div><div class="et"><h3><a class="tdl" href="${tdUrl(t)}" target="_top">${esc(t.title)}</a></h3>
       <div class="meta"><span class="topic"><i></i>${t.theme}</span> · with <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Backed by</span> <b>${t.asked}</b> <span>people</span> · <span>Anyone can listen and ask</span></div>`:""}</div></div>
@@ -2505,4 +2505,98 @@ main .live .tbl.cc .cc-foot .lsw{width:100%;gap:8px}
 main .live .tbl.cc .cc-foot .lsw .jbtn{flex:1 1 0;min-width:0}
 main .live .tbl.cc .cc-foot .lsw a.jbtn.lsn.ghost{flex:1 1 0;padding:0 12px!important;background:transparent!important;box-shadow:inset 0 0 0 1px var(--line)!important;border:0!important}
 </style>
-</body></html>
+<style id="tc-lbar-css">/*tc-lbar*/
+#tclb{position:fixed;z-index:60;left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));box-sizing:border-box;background:rgba(17,24,56,.97);border:1px solid rgba(127,160,255,.22);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.55);color:#E9ECF8;font-family:Sora,system-ui,sans-serif;overflow:hidden;backdrop-filter:blur(10px)}
+#tclb[hidden]{display:none}
+#tclb .lbv{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:10px 10px 0;height:230px}
+#tclb .lbv[hidden]{display:none}
+#tclb .lbt{position:relative;border-radius:12px;overflow:hidden;background:#0F1A30;display:grid;place-items:center;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .3s}
+#tclb .lbt svg{width:52%;max-width:96px;height:auto;border-radius:50%}
+#tclb .lbt.big{grid-row:span 2}
+#tclb .lbt.big svg{width:38%;max-width:120px}
+#tclb .lbt.sp{outline-color:#5FE0DE}
+#tclb .lbt b{position:absolute;left:8px;bottom:7px;font-size:11.5px;font-weight:500;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px}
+#tclb .lbr{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 10px}
+#tclb .lbc{flex:none;width:46px;height:46px;border-radius:11px;background:var(--c,#5FE0DE) center/cover;display:grid;place-items:center}
+#tclb .lbm{flex:1;min-width:0}
+#tclb .lbh{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#9AA3C7;white-space:nowrap}
+#tclb .lbh .lv{color:#3DDC97;font-weight:600;letter-spacing:.04em;display:inline-flex;align-items:center;gap:5px}
+#tclb .lbh .lv:before{content:"";width:7px;height:7px;border-radius:50%;background:#3DDC97;animation:tclbp 1.6s infinite}
+@keyframes tclbp{50%{opacity:.35}}
+#tclb .lbtt{font-family:Literata,Georgia,serif;font-size:15.5px;font-weight:500;margin:2px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tclb .lbs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#C9CFF0;min-width:0}
+#tclb .lbs q{font-style:italic;color:#9AA3C7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;quotes:"“" "”"}
+#tclb .eq{flex:none;display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+#tclb .eq i{width:3px;height:100%;background:#5FE0DE;border-radius:2px;transform-origin:bottom;animation:tclbe 1s ease-in-out infinite}
+#tclb .eq i:nth-child(2){animation-delay:-.4s}#tclb .eq i:nth-child(3){animation-delay:-.7s}
+@keyframes tclbe{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+#tclb.paused .eq i{animation:none;transform:scaleY(.25);background:#6F78A8}
+#tclb .lbb{flex:none;display:flex;align-items:center;gap:6px}
+#tclb button,#tclb a.lbgo{all:unset;box-sizing:border-box;cursor:pointer;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
+#tclb .ic{width:38px;color:#C9CFF0}
+#tclb .ic:hover{background:rgba(255,255,255,.08);color:#fff}
+#tclb .lbvid{padding:0 12px;border:1px solid rgba(255,255,255,.16);color:#E9ECF8}
+#tclb .lbvid[aria-pressed=true]{border-color:#5FE0DE;color:#5FE0DE}
+#tclb a.lbgo{padding:0 14px;background:#5FE0DE;color:#0D1433}
+#tclb a.lbgo:hover{filter:brightness(1.08)}
+#tclb svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.tclb-on{padding-bottom:110px}
+body.tclb-on.tclb-v{padding-bottom:350px}
+.lsn.tclb-cur{border-color:#5FE0DE!important;color:#5FE0DE!important}
+@media(max-width:640px){
+ #tclb{bottom:8px;width:calc(100vw - 16px);border-radius:16px}
+ #tclb .lbr{flex-wrap:wrap;gap:10px}
+ #tclb .lbc{width:40px;height:40px}
+ #tclb .lbm{flex:1 1 calc(100% - 100px)}
+ #tclb .lbb{width:100%;justify-content:space-between}
+ #tclb a.lbgo{flex:1}
+ #tclb .lbv{height:180px;grid-template-columns:1.6fr 1fr}
+ #tclb .lbt:nth-child(n+4){display:none}
+ body.tclb-on{padding-bottom:150px}
+ body.tclb-on.tclb-v{padding-bottom:350px}
+}
+</style><script id="tc-lbar">(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Listening": ["In ascolto", "Escuchando", "Ακούς"], "Listening to a live table": ["In ascolto di un tavolo dal vivo", "Escuchando una mesa en vivo", "Ακούς ένα ζωντανό τραπέζι"], "Video": ["Video", "Vídeo", "Βίντεο"], "Hide video": ["Nascondi video", "Ocultar vídeo", "Απόκρυψη βίντεο"], "Full view": ["Vista completa", "Vista completa", "Πλήρης προβολή"], "Pause": ["Pausa", "Pausa", "Παύση"], "Play": ["Riproduci", "Reproducir", "Αναπαραγωγή"], "Stop listening": ["Smetti di ascoltare", "Dejar de escuchar", "Σταμάτα να ακούς"]});
+/*tc-lbar*/(function(){
+function tr(s){return window.TCI18N&&TCI18N.t?TCI18N.t(s):s}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var IC={pause:'<svg class="i" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>',play:'<svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>',
+ cam:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg>',x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ go:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'};
+var GEN=["Can I come back to what you said a minute ago?","I'm not sure I agree, and here's why.","That's a better question than the one we started with.","Let me give you an example from my own life.","So what would change if that were true?","I hadn't thought of it that way."];
+var cur=null,k=0,tm=null,paused=false,vid=false;
+function tbl(id){try{return T_().filter(function(t){return t.id==id})[0]}catch(e){return null}}
+function T_(){return (0,eval)("T")}
+function lines(t){var q=(typeof CCQ!=="undefined"&&CCQ[t.title])||null,out=[];if(q)out.push(q);return out.concat(GEN)}
+function speakers(t){var p=t.people.slice();var s=t.talk&&p.indexOf(t.talk)>=0?t.talk:p[0];return [s].concat(p.filter(function(x){return x!==s}))}
+function cover(t){var src=null;try{if(t.img!=null&&typeof IMGS!=="undefined")src=IMGS[t.img];else if(typeof CCIMG!=="undefined"&&CCIMG[t.id]!=null)src=CCPOOL[CCIMG[t.id]]}catch(e){}
+  var c=(typeof THEMES!=="undefined"&&THEMES[t.theme])||"#5FE0DE";return 'style="--c:'+c+(src?';background-image:url(\''+src+'\')':'')+'"'}
+function el(){var b=document.getElementById("tclb");if(!b){document.body.insertAdjacentHTML("beforeend",'<div id="tclb" role="region" hidden></div>');b=document.getElementById("tclb")}return b}
+function avs(n){try{return av(n)}catch(e){return '<span>'+E(n[0])+'</span>'}}
+function tick(){if(!cur||paused)return;var t=cur,sp=speakers(t),L=lines(t);k++;
+  var who=sp[k%Math.min(sp.length,4)],line=L[k%L.length];
+  var b=el(),w=b.querySelector(".lbs");if(w)w.innerHTML='<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b data-noi18n>'+E(who)+'</b> <q data-noi18n>'+E(line)+'</q>';
+  b.querySelectorAll(".lbt").forEach(function(x){x.classList.toggle("sp",x.dataset.n===who)})}
+function draw(){var t=cur,b=el();if(!t){b.hidden=true;document.body.classList.remove("tclb-on","tclb-v");mark();return}
+  var sp=speakers(t),href="../../live-table/timecapsule-live-table.html#listen";
+  b.setAttribute("aria-label",tr("Listening to a live table"));b.classList.toggle("paused",paused);
+  b.innerHTML='<div class="lbv"'+(vid?'':' hidden')+'>'+sp.slice(0,5).map(function(n,i){return '<div class="lbt'+(i==0?' big sp':'')+'" data-n="'+E(n)+'">'+avs(n)+'<b data-noi18n>'+E(n)+'</b></div>'}).join("")+'</div>'+
+   '<div class="lbr"><span class="lbc" '+cover(t)+' aria-hidden="true"></span><div class="lbm"><div class="lbh"><span class="lv">LIVE</span><span><span>Listening</span> · <span>'+E(t.theme)+'</span></span></div>'+
+   '<div class="lbtt" data-noi18n title="'+E(t.title)+'">'+E(t.title)+'</div><div class="lbs"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b data-noi18n>'+E(sp[0])+'</b> <q data-noi18n>'+E(lines(t)[0])+'</q></div></div>'+
+   '<div class="lbb"><button type="button" class="ic" data-lb="pp" aria-label="'+E(tr(paused?"Play":"Pause"))+'" title="'+E(tr(paused?"Play":"Pause"))+'">'+(paused?IC.play:IC.pause)+'</button>'+
+   '<button type="button" class="lbvid" data-lb="vid" aria-pressed="'+vid+'">'+IC.cam+'<span>'+(vid?"Hide video":"Video")+'</span></button>'+
+   '<a class="lbgo" href="'+href+'" target="_top">'+'<span>Full view</span>'+IC.go+'</a>'+
+   '<button type="button" class="ic" data-lb="x" aria-label="'+E(tr("Stop listening"))+'" title="'+E(tr("Stop listening"))+'">'+IC.x+'</button></div></div>';
+  b.hidden=false;document.body.classList.add("tclb-on");document.body.classList.toggle("tclb-v",vid);mark()}
+function mark(){document.querySelectorAll(".lsn[data-lid]").forEach(function(a){a.classList.toggle("tclb-cur",!!cur&&a.dataset.lid==cur.id)})}
+function start(id){var t=tbl(id);if(!t)return false;if(cur&&cur.id==t.id){stop();return true}cur=t;k=0;paused=false;draw();clearInterval(tm);tm=setInterval(tick,4200);return true}
+function stop(){cur=null;vid=false;clearInterval(tm);draw()}
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a.lsn[data-lid]");
+  if(a){if(start(a.dataset.lid)){e.preventDefault();e.stopPropagation()}return}
+  var b=e.target.closest&&e.target.closest("#tclb [data-lb]");if(!b)return;
+  var w=b.dataset.lb;if(w=="x")stop();else if(w=="pp"){paused=!paused;draw()}else if(w=="vid"){vid=!vid;draw()}
+},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur&&!document.querySelector("dialog[open],.sheet.on"))stop()});
+new MutationObserver(function(){if(cur)mark()}).observe(document.body,{childList:true,subtree:true});
+})();
+</script></body></html>
