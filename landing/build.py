@@ -28,7 +28,7 @@ s = s.replace(nav, '<nav class="tch-nav" aria-label="Main"><a href="#about">Abou
 hud = re.search(r'<div class="hud">.*?</div>', s, re.S).group(0)
 s = s.replace(hud, '''<div class="hud">
   <h1 class="lp-h">The world, talking</h1>
-  <p>Small tables. Real people. Ideas worth sharing.</p>
+  <p>Small tables. Real people. A world of conversations.</p>
   <div class="lp-acts"><a class="cta" href="''' + ONB + '''" target="_top">Join the conversation <span aria-hidden="true">→</span></a></div>
 </div>''', 1)
 # pause drawing while the globe is scrolled away or the long read is open
