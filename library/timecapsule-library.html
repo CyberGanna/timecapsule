@@ -1111,7 +1111,7 @@ seg("scrSeg","scr",function(v){S.scr=v;if(v=="save"&&S.role=="visitor"){S.role="
 function go(scr){document.querySelector('#scrSeg [data-scr="'+scr+'"]').click()}
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){if(b.dataset.go=="rec"){S.rec="free-will";S.round=2}go(b.dataset.go)}});
 // requests
-$("reqs").onclick=function(e){var b=e.target.closest(".ra button");if(!b)return;var li=b.closest("li"),ok=b.classList.contains("ok"),n=li.dataset.n;/*tc-asked*/try{var A=JSON.parse(sessionStorage.getItem("tc-asked")||'["Amara","Yuki"]').filter(function(x){return x!==n});if(ok)A.push(n);sessionStorage.setItem("tc-asked",JSON.stringify(A))}catch(x){}
+$("reqs").onclick=function(e){var b=e.target.closest(".ra button");if(!b)return;var li=b.closest("li"),ok=b.classList.contains("ok"),n=li.dataset.n;/*tc-asked*/try{var A=JSON.parse(sessionStorage.getItem("tc-asked")||"[]").filter(function(x){return x!==n});if(ok)A.push(n);sessionStorage.setItem("tc-asked",JSON.stringify(A));/*tc-asked-no*/var N=JSON.parse(sessionStorage.getItem("tc-asked-no")||"[]").filter(function(x){return x!==n});if(!ok)N.push(n);sessionStorage.setItem("tc-asked-no",JSON.stringify(N))}catch(x){}
  b.parentNode.outerHTML='<p class="st'+(ok?"":" no")+'">'+(ok?'<span>Invited.</span> <span data-noi18n>'+n+'</span> <span>gets the invite when you host this question again.</span>':'<span>Not this time. We\'ll let them know.</span>')+'</p>';
  var left=document.querySelectorAll("#reqs .ra").length;$("reqN").textContent=left||""};
 $("gAsk").onclick=function(){$("gAskBox").hidden=true;$("gAsked").hidden=false};
