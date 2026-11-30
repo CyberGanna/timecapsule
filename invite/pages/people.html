@@ -833,4 +833,10 @@ var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function()
 var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file|color)$/.test(t.type)))};
 document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
 document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});
+})();</script><script id="tc-ptitle">(function(){
+var gt=document.getElementById("gt"),pl=document.getElementById("pills");if(!gt||!pl)return;
+var N={all:"Hosts and regulars",wave:"Crossing universes",live:"Live now",soon:"Hosting today",trusted:"Trusted",follow:"Following"},last;
+function upd(){var b=pl.querySelector('[aria-pressed="true"]'),f=b?b.dataset.f:"all",t=N[f]||N.all;if(t===last)return;last=t;
+  gt.textContent=t;if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}}
+new MutationObserver(upd).observe(pl,{subtree:true,childList:true,attributes:true,attributeFilter:["aria-pressed"]});upd();
 })();</script></body></html>
