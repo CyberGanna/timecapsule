@@ -1909,7 +1909,7 @@ else if(location.hash==="#new")openCreate();
     pg.querySelector(".cform .acts").insertAdjacentHTML("beforebegin",'<div class="opt" id="tcasked" hidden></div>');
     if(document.getElementById("again-note")&&conv())round=conv().next;
     ta.addEventListener("input",upd);
-    pg.addEventListener("click",function(ev){var b=ev.target.closest("[data-rnd]");if(b){round=+b.dataset.rnd?conv().next:0;upd();return}setTimeout(upd,0)});
+    pg.addEventListener("click",function(ev){var b=ev.target.closest("[data-rnd]");if(b){round=+b.dataset.rnd?conv().next:0;/*tc-sep-untick*/var cv=conv();if(cv&&cv.ppl)[].forEach.call(document.querySelectorAll("#tcasked input"),function(i){i.checked=!!round});upd();if(typeof ntPreview==="function")ntPreview();return}setTimeout(upd,0)});
     upd();if(typeof ntPreview==="function")ntPreview();
   };
   var dc=doCreate;doCreate=function(L){
