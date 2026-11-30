@@ -1172,9 +1172,21 @@ if(/#listen/.test(location.hash))window.addEventListener("load",function(){setTi
 
 
 
+
+
 <!--listen-join--><style>
 .lbar .ljoin{height:40px;padding:0 18px;border-radius:12px;border:0;background:var(--teal,#2CC5C9);color:#0E1430;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.lbar .ljoin small{font-weight:500;opacity:.75;font-size:12.5px}
+/* one calm row: status on the left, actions on the right */
+.lbar{max-width:720px!important}
+.lbar .lrow{width:100%;box-sizing:border-box;justify-content:space-between!important;flex-wrap:nowrap!important;gap:16px!important;padding:12px 12px 12px 18px;border:1px solid var(--line,#2E3566);border-radius:16px;background:var(--surface,#20264A)}
+.lbar .lon{display:grid!important;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;align-items:center;min-width:0}
+.lbar .lon svg{grid-row:span 2;width:22px!important;height:22px!important}
+.lbar .lon>span{font-size:14.5px;font-weight:600;color:var(--fg,#EEF1FF)}
+.lbar .lon small{font-size:12.5px}
+.lbar .lon .lfree{color:var(--teal,#2CC5C9)}
+.lbar .lbtns{display:flex;gap:10px;flex:none}
+.lbar .lbtns .lask,.lbar .lbtns .ljoin{height:42px}
+@media(max-width:640px){.lbar .lrow{flex-wrap:wrap!important;padding:14px}.lbar .lbtns{width:100%}.lbar .lbtns>*{flex:1;justify-content:center}}
 .lbar .ljoin[hidden]{display:none}
 #ljs{position:fixed;inset:0;z-index:80;background:rgba(6,10,28,.62);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
 #ljs[hidden]{display:none}
@@ -1215,8 +1227,10 @@ var SEATS=8;
 function tr(x){return window.TCI18N&&TCI18N.t?TCI18N.t(x):x}
 function free(){try{return SEATS-S.people.filter(function(p){return !p.out&&p.n!=="Gabriele"}).length}catch(e){return 0}}
 function put(){var r=document.querySelector("#lbar .lrow");if(!r)return;var b=document.getElementById("ljoin");
-  if(!b){r.insertAdjacentHTML("beforeend",'<button type="button" class="ljoin" id="ljoin"><span>Join table</span> <small></small></button>');b=document.getElementById("ljoin")}
-  var n=free();b.hidden=n<1;var sm=b.querySelector("small");if(n===1)sm.innerHTML='<span>1 chair free</span>';else sm.innerHTML='<span data-noi18n>'+n+'</span> <span>chairs free</span>'}
+  if(!b){var ask=document.getElementById("lask");r.insertAdjacentHTML("beforeend",'<div class="lbtns"></div>');var w=r.querySelector(".lbtns");if(ask)w.appendChild(ask);
+    w.insertAdjacentHTML("beforeend",'<button type="button" class="ljoin" id="ljoin"><span>Join table</span></button>');b=document.getElementById("ljoin");
+    var sm=r.querySelector(".lon small");if(sm)sm.insertAdjacentHTML("beforeend",'<span class="lfree" hidden></span>')}
+  var n=free();b.hidden=n<1;var f=r.querySelector(".lfree");if(f){f.hidden=n<1;f.innerHTML=n===1?' · <span>1 chair free</span>':' · <span data-noi18n>'+n+'</span> <span>chairs free</span>'}}
 var J={mic:true,cam:true,mode:"me",alias:"Quiet Heron",stream:null},ALIAS="";
 function E(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function face(){return J.mode==="alias"?'<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#7C5CFF"/><text x="32" y="42" text-anchor="middle" font-size="28" font-family="Sora,sans-serif" fill="#fff">'+E((J.alias||"A")[0].toUpperCase())+'</text></svg>':(typeof av==="function"?av("Gabriele"):"")}
