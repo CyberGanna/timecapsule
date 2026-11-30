@@ -2374,3 +2374,6 @@ An alias is a separate name you can take a chair under. Nobody can link it to yo
 An alias is a separate name: nobody can link it to you, and its tables never show on your profile. You manage your aliases in Settings.|Το ψευδώνυμο είναι ένα ξεχωριστό όνομα: κανείς δεν μπορεί να το συνδέσει με σένα και τα τραπέζια του δεν εμφανίζονται ποτέ στο προφίλ σου. Διαχειρίζεσαι τα ψευδώνυμά σου στις Ρυθμίσεις.
 Your name carries your ideas. What you say as yourself builds your profile, your TimeCoins and the Conversations you'll come back to. Under an alias, it stays at the table, but it doesn't come back to you.|Το όνομά σου κουβαλά τις ιδέες σου. Ό,τι λες ως ο εαυτός σου χτίζει το προφίλ σου, τα TimeCoins σου και τις Συζητήσεις στις οποίες θα επιστρέφεις. Με ψευδώνυμο μένει στο τραπέζι, αλλά δεν επιστρέφει σε σένα.
 Your table is open.|Το τραπέζι σου άνοιξε.
+As my alias|Με το ψευδώνυμό μου
+is on your words. You're not in the video.|είναι στα λόγια σου. Δεν εμφανίζεσαι στο βίντεο.
+, in the transcript. You're not in the video.|, στην απομαγνητοφώνηση. Δεν εμφανίζεσαι στο βίντεο.
