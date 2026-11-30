@@ -736,7 +736,7 @@ body{overflow-x:clip}
 #tch .tch-sbar button{border:0;background:none;color:var(--tch-teal);font-size:14px;padding:8px 4px}
 #tch .tch-pop,#tch .tch-menu{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 6px);z-index:50;border-radius:14px;background:var(--tch-panel);border:1px solid var(--tch-line);box-shadow:0 18px 44px rgba(0,0,0,.5)}
 #tch [hidden]{display:none!important}
-#tch .tch-pop{width:340px;overflow:hidden}
+#tch .tch-pop{width:340px;overflow:hidden}/*tc-notif-fit*/.tch-pop:not([hidden]){display:flex;flex-direction:column;max-height:min(480px,calc(100vh - 90px));max-height:min(480px,calc(100dvh - 90px))}.tch-pop>*{flex:none}.tch-pop>ul{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 #tch .tch-ph{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--tch-line)}
 #tch .tch-ph b{font-weight:500;font-size:15px}
 #tch .tch-ph button{border:0;background:none;color:var(--tch-teal);font-size:12.5px;padding:4px}
