@@ -1861,7 +1861,7 @@ document.getElementById("page").addEventListener("click",e=>{
   else if(a==="leavewait"){st.wait=-1;render();toast(tt("You left the waitlist"))}
   else if(a==="joinwait"){st.wait=2;render();toast(tt("You're on the waitlist"))}
   else if(a==="start"){if(!b.disabled)openJoin()}
-  else if(a==="edit"){const t=T();top.location.href=TCI18N.u("../help/live-pages/create.html#again=1&th="+encodeURIComponent(t.topic)+"&q="+encodeURIComponent(t.title))}
+  else if(a==="edit"){const t=T();/*tc-again-round*/const pr=t.past!=null?"&rd="+((t.rounds||1)+1)+"&ppl="+encodeURIComponent((t.people||[]).filter(function(x){return x!=="You"}).join(","))+"&seats="+Math.min(8,Math.max(3,(t.people||[]).length)):"";top.location.href=TCI18N.u("../help/live-pages/create.html#again=1&th="+encodeURIComponent(t.topic)+"&q="+encodeURIComponent(t.title)+pr)}
   else if(a==="invite")openShare();
   else if(a==="copy"){try{navigator.clipboard.writeText(shareURL())}catch(x){}toast(tt("Link copied"))}
   else if(a==="msg")top.location.href=TCI18N.u(URL_CHATS);
