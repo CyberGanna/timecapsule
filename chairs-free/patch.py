@@ -20,3 +20,22 @@ for f in FILES:
     if 'id="tc-chairs-free"' not in s: s=s.replace('</body>',CSS+'</body>',1)
     if s!=o: open(f,'w').write(s); print('patched',f)
     else: print('unchanged',f)
+
+# Stage 2 (Karim 2026-11-30): no dots, no total; say "3 chairs left".
+PI='[/^(\\d+) chairs? left$/,function(m){return +m[1]===1?["Resta 1 posto","Queda 1 sitio"]:["Restano "+m[1]+" posti","Quedan "+m[1]+" sitios"]}],\n'
+PEI='[/^(\\d+) chairs? left$/,function(m){return +m[1]===1?"Μένει 1 καρέκλα":"Μένουν "+m[1]+" καρέκλες"}],\n'
+for f in FILES:
+    s=open(f).read();o=s
+    s=s.replace('${Array.from({length:t.seats},(_,i)=>i<t.seats-left?"<i></i>":"<i class=\\"o\\"></i>").join("")}','')
+    s=s.replace('<span class="cdots" aria-hidden="true"></span>','')
+    s=s.replace('<span class="cfn">${left} ${left===1?"chair":"chairs"} free</span>','<span class="cfn">${left} ${left===1?"chair":"chairs"} left</span>')
+    if 'chairs? left$/' not in s:
+        s=s.replace('var P=[\n','var P=[\n'+PI,1).replace('var PE=[\n','var PE=[\n'+PEI,1)
+    if s!=o: open(f,'w').write(s); print('stage2',f)
+
+# Stage 3 (Karim 2026-11-30): "Host Gregory", not "Hosted by Gregory".
+for f in FILES:
+    s=open(f).read();o=s
+    s=s.replace('</span> · Hosted by <b>${t.host}</b>','</span> · Host <b>${t.host}</b>')
+    s=s.replace('<span class="sumw"> · Hosted by <em>${t.host}</em></span>','<span class="sumw"> · Host <em>${t.host}</em></span>')
+    if s!=o: open(f,'w').write(s); print('stage3',f)
