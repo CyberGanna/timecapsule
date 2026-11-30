@@ -2355,3 +2355,17 @@ Tick all|Επιλογή όλων
 It goes in the same Conversation.|Μπαίνει στην ίδια Συζήτηση.
 Invite previous participants|Κάλεσε τους προηγούμενους συμμετέχοντες
 Uncheck all|Αποεπιλογή όλων
+Aliases|Ψευδώνυμα
+Take a chair under another name. Nobody can link an alias to you, and its tables never show on your profile. You can keep up to 3.|Κάτσε με άλλο όνομα. Κανείς δεν μπορεί να συνδέσει ένα ψευδώνυμο με σένα και τα τραπέζια του δεν εμφανίζονται ποτέ στο προφίλ σου. Μπορείς να κρατήσεις έως 3.
+You choose an alias when you take a chair. Using the same alias again links those tables to each other.|Διαλέγεις ψευδώνυμο όταν παίρνεις καρέκλα. Αν χρησιμοποιήσεις ξανά το ίδιο, αυτά τα τραπέζια συνδέονται μεταξύ τους.
+Used at 3 tables · last on 12 Nov 2026|Σε 3 τραπέζια · τελευταία 12 Νοε 2026
+Used at 1 table · 28 Oct 2026|Σε 1 τραπέζι · 28 Οκτ 2026
+Not used yet|Δεν έχει χρησιμοποιηθεί
+Rename|Μετονομασία
+Retire|Απόσυρση
+New name|Νέο όνομα
+The new name shows from your next table. Past tables keep the old one.|Το νέο όνομα εμφανίζεται από το επόμενο τραπέζι. Τα προηγούμενα κρατούν το παλιό.
+Use at least 2 characters|Χρησιμοποίησε τουλάχιστον 2 χαρακτήρες
+You already have an alias with that name|Έχεις ήδη ψευδώνυμο με αυτό το όνομα
+Nobody can use this name again. Its past tables and words stay under it.|Κανείς δεν μπορεί να ξαναχρησιμοποιήσει αυτό το όνομα. Τα τραπέζια και τα λόγια του μένουν με αυτό.
+You have no aliases. You can choose one when you take a chair.|Δεν έχεις ψευδώνυμα. Μπορείς να διαλέξεις ένα όταν παίρνεις καρέκλα.
