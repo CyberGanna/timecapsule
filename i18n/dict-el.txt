@@ -2337,3 +2337,5 @@ Listening to a live table|Ακούς ένα ζωντανό τραπέζι
 Hide video|Απόκρυψη βίντεο
 Full view|Πλήρης προβολή
 Play|Αναπαραγωγή
+You took a chair. You're at the table now.|Πήρες μια θέση. Είσαι τώρα στο τραπέζι.
+1 chair free|1 θέση ελεύθερη
