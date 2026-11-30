@@ -2353,3 +2353,5 @@ See requests|Δες τα αιτήματα
 Untick all|Αποεπιλογή όλων
 Tick all|Επιλογή όλων
 It goes in the same Conversation.|Μπαίνει στην ίδια Συζήτηση.
+Invite previous participants|Κάλεσε τους προηγούμενους συμμετέχοντες
+Uncheck all|Αποεπιλογή όλων
