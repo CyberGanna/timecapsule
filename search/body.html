@@ -368,7 +368,7 @@ function render(){
     const filt=S.when||S.lang;
     if(!filt){fl.hidden=true;sum.textContent=""}
     out.innerHTML=`<div class="none"><h2><span>Nothing matches</span> <q data-noi18n>${esc(q)}</q></h2><p>${filt?"Nothing here with these filters.":"No table, person or topic yet. Check the spelling, or try a broader word."}</p>${filt?`<button class="x" data-unfilter>Clear filters</button>`:""}</div>`
-      +`<div class="host"><div><h3>Nobody is talking about this yet.</h3><p>Open a table about it and be the first.</p></div><a href="${CREATE}" target="_top">Open a table</a></div>`
+      +`<div class="host"><div><h3>Nobody is talking about this yet.</h3><p>Host a table about it and be the first.</p></div><a href="${CREATE}" target="_top">Host a table</a></div>`
       +`<section class="sec"><div class="sh"><h2>Topics to explore</h2></div>${topicPills(Object.keys(C))}</section>`;
     return;
   }

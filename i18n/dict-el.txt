@@ -91,7 +91,6 @@ Most tipped|Περισσότερα φιλοδωρήματα
 Hosting soonest|Πιο σύντομα
 Have a question worth an hour?|Έχεις μια ερώτηση που αξίζει μια ώρα;
 Open your own table, pick a time and invite people who care.|Άνοιξε το δικό σου τραπέζι, διάλεξε ώρα και κάλεσε όσους νοιάζονται.
-Open a table|Άνοιξε ένα τραπέζι
 Open the table|Άνοιξε το τραπέζι
 Talk, discuss, brainstorm and engage in real conversations.|Μίλησε, συζήτησε, κάνε brainstorming και μπες σε αληθινές κουβέντες.
 No feeds, no algorithms. Just people, live.|Χωρίς feeds, χωρίς αλγορίθμους. Μόνο άνθρωποι, live.
@@ -201,7 +200,7 @@ What rings the bell. Tables starting soon always do.|Τι χτυπάει το κ
 Rate and tip reminder|Υπενθύμιση βαθμολογίας και φιλοδωρήματος
 The day before rating closes, if you haven't rated the table yet, with when your TimeCoins expire.|Την παραμονή του κλεισίματος της βαθμολόγησης, αν δεν έχεις βαθμολογήσει ακόμα το τραπέζι, με το πότε λήγουν τα TimeCoins σου.
 People you follow|Άνθρωποι που ακολουθείς
-When someone you follow opens a new table.|Όταν κάποιος που ακολουθείς ανοίγει νέο τραπέζι.
+When someone you follow hosts a new table.|Όταν κάποιος που ακολουθείς φιλοξενεί νέο τραπέζι.
 At a full table you saved.|Σε ένα γεμάτο τραπέζι που αποθήκευσες.
 Tips and feedback|Φιλοδωρήματα και σχόλια
 When someone tips you or leaves feedback.|Όταν κάποιος σου δίνει φιλοδώρημα ή αφήνει σχόλιο.
@@ -811,7 +810,7 @@ Or search tables, people, topics|Ή ψάξε τραπέζια, ανθρώπου�
 Error 404|Σφάλμα 404
 Small tables, real conversations. Pick a day.|Μικρά τραπέζια, αληθινές κουβέντες. Διάλεξε μέρα.
 No tables on Sunday yet|Κανένα τραπέζι την Κυριακή ακόμα
-Be the first. Open a table, and people looking for Sunday will find it here.|Γίνε ο πρώτος. Άνοιξε ένα τραπέζι και όσοι ψάχνουν για Κυριακή θα το βρουν εδώ.
+Be the first. Host a table, and people looking for Sunday will find it here.|Γίνε ο πρώτος. Φιλοξένησε ένα τραπέζι και όσοι ψάχνουν για Κυριακή θα το βρουν εδώ.
 See today's tables|Δες τα σημερινά τραπέζια
 On the real Tables page, today’s tables show here|Στην πραγματική σελίδα Τραπέζια, εδώ εμφανίζονται τα σημερινά τραπέζια
 No tables yet|Κανένα τραπέζι ακόμα
@@ -923,7 +922,7 @@ No table, person or topic yet. Check the spelling, or try a broader word.|Καν
 Nothing here with these filters.|Τίποτα εδώ με αυτά τα φίλτρα.
 Clear filters|Καθαρισμός φίλτρων
 Nobody is talking about this yet.|Κανείς δεν μιλά γι' αυτό ακόμα.
-Open a table about it and be the first.|Άνοιξε ένα τραπέζι γι' αυτό και γίνε ο πρώτος.
+Host a table about it and be the first.|Φιλοξένησε ένα τραπέζι γι' αυτό και γίνε ο πρώτος.
 From the transcript|Από την απομαγνητοφώνηση
 Hide|Απόκρυψη
 No transcript|Χωρίς απομαγνητοφώνηση
@@ -2430,3 +2429,5 @@ Choose whether to appear under your name or anonymously. You can change your cho
 Find your table. Talk, exchange ideas, brainstorm and discover different perspectives.|Βρες το τραπέζι σου. Μίλα, αντάλλαξε ιδέες, κάνε brainstorming και ανακάλυψε διαφορετικές οπτικές.
 Every book and film that moved you finds a place in your universe. Together, they map how you think and help you meet people on your wavelength.|Κάθε βιβλίο και ταινία που σε συγκίνησε βρίσκει μια θέση στο σύμπαν σου. Μαζί, δείχνουν πώς σκέφτεσαι και σε βοηθούν να γνωρίσεις ανθρώπους στο ίδιο μήκος κύματος.
 Books, Films|Βιβλία, Ταινίες
+Host this table|Φιλοξένησε αυτό το τραπέζι
+Host it now|Φιλοξένησέ το τώρα

@@ -91,7 +91,6 @@ Most tipped|Più premiati|Más propinas
 Hosting soonest|Chi ospita prima|Anfitriones más próximos
 Have a question worth an hour?|Hai una domanda che vale un'ora?|¿Tienes una pregunta que valga una hora?
 Open your own table, pick a time and invite people who care.|Apri il tuo tavolo, scegli un orario e invita chi ci tiene.|Abre tu propia mesa, elige una hora e invita a quien le importe.
-Open a table|Apri un tavolo|Abrir una mesa
 Open the table|Apri il tavolo|Abrir la mesa
 Talk, discuss, brainstorm and engage in real conversations.|Parla, discuti, fai brainstorming e vivi conversazioni vere.|Habla, debate, genera ideas y vive conversaciones reales.
 No feeds, no algorithms. Just people, live.|Niente feed, niente algoritmi. Solo persone, dal vivo.|Sin feeds, sin algoritmos. Solo personas, en directo.
