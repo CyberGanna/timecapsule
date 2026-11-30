@@ -1734,7 +1734,7 @@ Stop listening|Σταμάτα να ακούς
 Sign in to listen|Συνδέσου για να ακούσεις
 Sign in to join|Συνδέσου για να μπεις
 Open to listeners|Ανοιχτό σε ακροατές
-about 30 seconds behind live|περίπου 30 δευτερόλεπτα πίσω από το live
+about 15 seconds behind live|περίπου 15 δευτερόλεπτα πίσω από το live
 5 minutes free|5 λεπτά δωρεάν
 Only the people at the table can hear it|Το ακούνε μόνο όσοι είναι στο τραπέζι
 is speaking|μιλά
