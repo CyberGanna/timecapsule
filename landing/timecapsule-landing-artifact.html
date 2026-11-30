@@ -2237,17 +2237,29 @@ function cardBtns(T){
 function refreshCard(){if(!card.hidden&&GT){const b=card.querySelector(".btns"),n=card.querySelector(".lnote");if(b){b.remove();n&&n.remove();card.insertAdjacentHTML("beforeend",cardBtns(GT))}}}
 
 /* voices: the browser reads the lines, a different voice for each person (prototype only) */
-const SS=window.speechSynthesis;let VO=[];
-function loadV(){try{const v=SS.getVoices();VO=v.filter(x=>/^en/i.test(x.lang));if(!VO.length)VO=v}catch(e){}}
+const SS=window.speechSynthesis;let VO=[];const BADV=new Set();/*tc-listen-voice*/
+// skip novelty voices; a voice the device lists but cannot play is dropped after one try
+const ODD=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Pipe Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/i;
+function loadV(){try{const v=SS.getVoices();VO=v.filter(x=>/^en/i.test(x.lang)&&!ODD.test(x.name));if(!VO.length)VO=v.filter(x=>!ODD.test(x.name))}catch(e){}}
 if(SS){loadV();try{SS.addEventListener("voiceschanged",loadV)}catch(e){}}
 function voice(n,text,done){
   const sid=LIS.sid;let fin=false;const end=()=>{if(fin||sid!==LIS.sid)return;fin=true;done()};
   const ms=1600+text.length*60;
   setTimeout(end,ms+5000); // never wait forever on a voice
   if(!SS){setTimeout(end,ms);return}
-  try{const u=new SpeechSynthesisUtterance(text.replace(/[“”]/g,""));const h=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-    if(VO.length)u.voice=VO[h%VO.length];u.lang=u.voice?u.voice.lang:"en-GB";u.pitch=.82+(h%5)*.08;u.rate=.97;
-    u.onend=end;u.onerror=()=>setTimeout(end,ms);SS.speak(u)}catch(e){setTimeout(end,ms)}
+  const h=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),pool=VO.filter(v=>!BADV.has(v.name));
+  const go=(v,retry)=>{let ok=false;
+    try{if(SS.paused)SS.resume();
+      const u=new SpeechSynthesisUtterance(text.replace(/[“”]/g,""));
+      if(v)u.voice=v;u.lang=v?v.lang:"en-US";u.pitch=.82+(h%5)*.08;u.rate=.97;
+      u.onstart=()=>{ok=true};u.onend=()=>{if(ok||!retry)end()};
+      u.onerror=ev=>{const er=ev&&ev.error;if(sid!==LIS.sid||er==="interrupted"||er==="canceled")return;
+        if(!ok&&retry){if(v)BADV.add(v.name);go(null,false)}else setTimeout(end,ms)};
+      SS.speak(u);
+      // no sound after 2.5 s: drop that voice and read the line with the default voice
+      if(retry)setTimeout(()=>{if(ok||fin||sid!==LIS.sid)return;if(v)BADV.add(v.name);try{SS.cancel()}catch(e){}go(null,false)},2500);
+    }catch(e){setTimeout(end,ms)}};
+  go(pool.length?pool[h%pool.length]:null,true);
 }
 function hush(){try{SS&&SS.cancel()}catch(e){}}
 
@@ -2269,7 +2281,7 @@ function say(){
 }
 function lisStart(T){
   if(LIS.T)lisStop(true);
-  LIS.sid++;LIS.T=T;LIS.on=true;LIS.last=-1;
+  try{SS&&(SS.cancel(),SS.resume())}catch(e){}/*tc-listen-reset*/LIS.sid++;LIS.T=T;LIS.on=true;LIS.last=-1;
   if(SO&&!freeUsed){freeUsed=true;LIS.left=FREE}
   card.hidden=true;gpHide();flyTo(T);
   renderBar();setWho(null);bar.hidden=false;document.body.classList.add("lis");
