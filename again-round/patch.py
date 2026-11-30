@@ -62,3 +62,12 @@ A_NEW = ('else if(a==="edit"){const t=T();/*tc-again-round*/const pr=t.past!=nul
          'top.location.href=TCI18N.u("../help/live-pages/create.html#again=1&th="+encodeURIComponent(t.topic)+"&q="+encodeURIComponent(t.title)+pr)}')
 if A_OLD in s: s = s.replace(A_OLD, A_NEW)
 print("patched" if s != o else "unchanged", f.name); f.write_text(s)
+# My tables / Tables I hosted: the Host again button on past hosted rows (Gabriele 2026-11-30)
+AG_OLD = 'if(t.at){p.set("tm",hhmm(t.at));p.set("wd",String(t.at.getDay()))}return URLS.create+"#"+p.toString()}'
+AG_NEW = ('if(t.at){p.set("tm",hhmm(t.at));p.set("wd",String(t.at.getDay()))}/*tc-again-round*/if(t.past){p.set("rd",String((t.rounds||1)+1));'
+          'p.set("ppl",(t.people||[]).filter(function(x){return x!=="You"}).join(","))}return URLS.create+"#"+p.toString()}')
+for f in root.rglob("*.html"):
+    if "node_modules" in f.parts: continue
+    s = f.read_text(encoding="utf-8", errors="ignore")
+    if AG_OLD in s and "tc-again-round*/if(t.past)" not in s:
+        f.write_text(s.replace(AG_OLD, AG_NEW), encoding="utf-8"); print("patched", f.relative_to(root))
