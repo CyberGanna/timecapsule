@@ -1377,10 +1377,10 @@ function chairs(t){
   const mine=S.joined.has(t.id), k=t.people.length+(mine?1:0), left=t.seats-k;
   const ch=Array.from({length:t.seats},(_,i)=>`<i class="${i<t.people.length?"":mine&&i===t.people.length?"y":"o"}"></i>`).join("");
   /*tc-facecap*/const _fa=t.people.concat(mine?["You"]:[]),_fx=_fa.length>10?_fa.length-9:0,_fs=_fx?_fa.slice(0,9):_fa;const fc=_fs.map((p,i)=>p==="You"&&mine&&i===_fa.length-1?`<span class="you" style="z-index:0">${av("You")}</span>`:`<span data-u="${p}" tabindex="0" style="z-index:${_fs.length+1-i}">${av(p)}</span>`).join("")+(_fx?`<span class="fmore" data-x="${_fx}" style="z-index:0">+${_fx}</span>`:"");
-  return `<div class="chairs"><div class="lf"><span class="fc">${fc}</span></div><span>${left>0?`${left} of ${t.seats} chairs free`:'<span class="full">Full · waitlist open</span>'}</span></div>`;
+  return `<div class="chairs"><div class="lf"><span class="fc">${fc}</span></div><span class="cfr">${left>0?`<span class="cdots" aria-hidden="true">${Array.from({length:t.seats},(_,i)=>i<t.seats-left?"<i></i>":"<i class=\"o\"></i>").join("")}</span><span class="cfn">${left} ${left===1?"chair":"chairs"} free</span>`:'<span class="full">Full · waitlist open</span>'}</span></div>`;
 }
 function evMid(t,c){return `    <div class="ei"><div class="th" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:TICON[t.theme]?`<svg class="ticon" viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]}</svg>`:""}</div><div class="et"><h3><a class="tdl" href="${tdUrl(t)}" target="_top">${esc(t.title)}</a></h3>
-      <div class="meta"><span class="topic"><i></i>${t.theme}</span> · with <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Backed by</span> <b>${t.asked}</b> <span>people</span> · <span>Anyone can listen and ask</span></div>`:""}</div></div>
+      <div class="meta"><span class="topic"><i></i>${t.theme}</span> · Hosted by <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Backed by</span> <b>${t.asked}</b> <span>people</span> · <span>Anyone can listen and ask</span></div>`:""}</div></div>
     ${chairs(t)}`}
 function evRow(t){
   const c=THEMES[t.theme], mine=S.joined.has(t.id), full=t.people.length>=t.seats&&!mine, u=dayKey(t.at)===0?until(t.at):"";
@@ -1389,7 +1389,7 @@ function evRow(t){
     +`${t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?(t.live?`<button class="jbtn on" data-id="${t.id}">Go back in</button>`:`<button class="jbtn on" data-id="${t.id}">You're in</button>`):l2>0?`<span class="lsw"><a class="jbtn ghost lsn" data-lid="${t.id}" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span>Listen in</span></a><button class="jbtn go" data-id="${t.id}">Join<span class="lg"> table</span></button></span>`:`<span class="lsw"><a class="jbtn lsn solo" data-lid="${t.id}" href="../../live-table/timecapsule-live-table.html#listen" target="_top" aria-label="Listen in" title="Listen in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span>Listen in</span></a></span>`}</article>`;}
   return `<article class="ev" style="--c:${c}"><div class="tm"><b>${hhmm(t.at)}</b>${u?`<span class="cdn" data-at="${+t.at}">${u}</span>`:""}</div>
     <div class="ei"><div class="th" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:TICON[t.theme]?`<svg class="ticon" viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]}</svg>`:""}</div><div class="et"><h3><a class="tdl" href="${tdUrl(t)}" target="_top">${esc(t.title)}</a></h3>
-      <div class="meta"><span class="topic"><i></i>${t.theme}</span> · with <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Backed by</span> <b>${t.asked}</b> <span>people</span> · <span>Anyone can listen and ask</span></div>`:""}</div></div>
+      <div class="meta"><span class="topic"><i></i>${t.theme}</span> · Hosted by <b>${t.host}</b>${t.lang!=="English"?` · ${t.lang}`:""}</div>${t.asked?`<div class="tci-asked"><span>Backed by</span> <b>${t.asked}</b> <span>people</span> · <span>Anyone can listen and ask</span></div>`:""}</div></div>
     ${chairs(t)}
     ${t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?`<button class="jbtn on" data-id="${t.id}">Chair saved</button>`:full?`<button class="jbtn ghost" data-id="${t.id}">Join waitlist</button>`:`<button class="jbtn ghost" data-id="${t.id}">Save<span class="lg"> a chair</span></button>`}</article>`;
 }
@@ -1585,7 +1585,7 @@ const IC={
   lang:'<svg viewBox="0 0 24 24"><path d="M3 12H21M12 3C15 6 15 18 12 21M12 3C9 6 9 18 12 21M21 12A9 9 0 1 1 3 12A9 9 0 0 1 21 12" fill="none" stroke="#A9B0D6" stroke-width="1.6"/></svg>'
 };
 let cur=null, lastFocus=null;
-function sumHTML(t){/*tc-joinsheet*/const c=THEMES[t.theme]||"#A9B0D6";return `<div class="sth" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]||""}</svg>`}</div><div class="si"><b>${t.title}</b><span class="sumtp"><i></i>${t.theme}<span class="sumw"> · with <em>${t.host}</em></span></span></div>`;}
+function sumHTML(t){/*tc-joinsheet*/const c=THEMES[t.theme]||"#A9B0D6";return `<div class="sth" style="background:radial-gradient(circle at 35% 30%,${c},${c}66 75%,#252B52)">${t.img!=null?`<img src="${IMGS[t.img]}" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${TICON[t.theme]||""}</svg>`}</div><div class="si"><b>${t.title}</b><span class="sumtp"><i></i>${t.theme}<span class="sumw"> · Hosted by <em>${t.host}</em></span></span></div>`;}
 function openSheet(t){
   cur=t; lastFocus=document.activeElement;
   const left=t.seats-taken(t), c=THEMES[t.theme];
@@ -1927,7 +1927,7 @@ else if(location.hash==="#new")openCreate();
 <p>Small tables, real people. Your data is never sold.</p>
 </div></footer>
 
-</body></html>
+<style id="tc-chairs-free">article.ev .chairs .cfr{display:inline-flex;max-width:100%;align-items:center;gap:8px}article.ev .chairs .cfn{color:#17C3C8;font-weight:600}article.ev .chairs .cdots{display:none;gap:3px}article.ev .chairs .cdots i{width:7px;height:7px;border-radius:50%;background:#5A6194;display:block}article.ev .chairs .cdots i.o{background:transparent;box-shadow:inset 0 0 0 1.4px #17C3C8}@media (max-width:640px){article.ev .chairs{min-width:0;white-space:normal}article.ev .chairs .cdots{display:inline-flex}article.ev .chairs .cfn{white-space:nowrap}}</style></body></html>
 
 <style id="tc-std">/* same header and page edges on every page */html,body{margin:0}.wrap{max-width:1180px}.hero{padding-top:36px}.hero h1{font-size:48px;letter-spacing:-.04em;line-height:1.05}@media (max-width:640px){.hero{padding-top:22px}.hero h1{font-size:32px}}</style>
 <script id="tc-cok4-js">setInterval(function(){document.querySelectorAll(".ckcd[data-at]").forEach(function(e){var s=Math.max(0,Math.floor((+e.dataset.at-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=function(n){return String(n).padStart(2,"0")};
