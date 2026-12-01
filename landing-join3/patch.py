@@ -12,7 +12,7 @@ CSS = ('<style id="tc-join3">'
        '.lp-join:hover,.hud .cta:hover{filter:brightness(1.08)}'
        '.lp-steps li.lp-morejoin{display:flex!important;flex-wrap:wrap;align-items:center;gap:14px 28px}'
        '.lp-joinrow{display:flex;justify-content:center;margin-top:44px}'
-       '@media (min-width:760px){.lp-end .sub{max-width:none}}'
+       '@media (min-width:760px){.lp-end .sub{max-width:none}}.lp-end .sub .l1,.lp-end .sub .l2{display:block}'
        '.lp-end .acts a.lp-join,.lp-end .acts a.s{height:40px;padding:0 18px;font-size:14px;box-shadow:none}'
        '</style>')
 for rel in ['landing/timecapsule-landing.html', 'landing/timecapsule-landing-artifact.html']:
@@ -52,3 +52,26 @@ for rel in ['landing/timecapsule-landing.html', 'landing/timecapsule-landing-art
     i = t.rfind('</body>'); t = t[:i] + CSS + t[i:]
     if t != s:
         open(p, 'w', encoding='utf-8').write(t); print('patched', rel)
+
+# Gabriele 2026-12-01: closing line on two lines, break after the first sentence
+import json as _json
+SUB_OLD = '<p class="sub">The next table is about to start. Joining is free and takes a minute.</p>'
+SUB_NEW = '<p class="sub"><span class="l1">The next table is about to start.</span> <span class="l2">Joining is free and takes a minute.</span></p>'
+SUB_TR = {"The next table is about to start.": ["Il prossimo tavolo sta per iniziare.", "La próxima mesa está a punto de empezar.", "Το επόμενο τραπέζι πρόκειται να ξεκινήσει."],
+          "Joining is free and takes a minute.": ["Entrare è gratis e richiede un minuto.", "Unirse es gratis y lleva un minuto.", "Η συμμετοχή είναι δωρεάν και θέλει ένα λεπτό."]}
+for rel in ['landing/timecapsule-landing.html', 'landing/timecapsule-landing-artifact.html', 'landing/body.html']:
+    p = os.path.join(ROOT, rel)
+    if not os.path.exists(p): continue
+    s = open(p, encoding='utf-8').read(); t = s.replace(SUB_OLD, SUB_NEW)
+    for k, v in SUB_TR.items():
+        kk = _json.dumps(k, ensure_ascii=False) + ':'
+        if 'window.TCI18N_DICT={' in t and kk not in t:
+            t = t.replace('window.TCI18N_DICT={', 'window.TCI18N_DICT={' + kk + _json.dumps(v, ensure_ascii=False) + ',', 1)
+    if t != s:
+        open(p, 'w', encoding='utf-8').write(t); print('sub', rel)
+for rel, lines in [('landing/dict-landing.txt', [k + '|' + v[0] + '|' + v[1] for k, v in SUB_TR.items()]),
+                   ('i18n/dict-el.txt', [k + '|' + v[2] for k, v in SUB_TR.items()])]:
+    p = os.path.join(ROOT, rel); s = open(p, encoding='utf-8').read()
+    add = [l for l in lines if l not in s]
+    if add:
+        open(p, 'a', encoding='utf-8').write(('' if s.endswith('\n') else '\n') + '\n'.join(add) + '\n'); print('added', rel)
