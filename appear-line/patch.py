@@ -112,7 +112,7 @@ function load(){
  syncMine();
 }
 var _r4=render;render=function(){load();_r4.apply(this,arguments);try{lineUI();rmUI()}catch(e){}};
-document.querySelectorAll("[data-mine]").forEach(function(b){b.onclick=function(){var was=answered();S.mine=b.dataset.mine;put("",S.mine);syncMine();render();flash(was?$("meSaved"):$("mlSaved"))}});
+document.querySelectorAll("[data-mine]").forEach(function(b){b.onclick=function(){var was=answered();S.mine=b.dataset.mine;put("",S.mine);if(!was)OPEN=true;syncMine();render();flash($("meSaved"))}});
 var _gd=$("gDone").onclick;$("gDone").onclick=function(){_gd.apply(this,arguments);put("",S.mine);saveRm()};
 /* leave-out panel: summary, Saved, Done and X */
 function rmUI(){document.querySelectorAll(".rmbox .rmsum").forEach(function(s){s.innerHTML=S.mine=="out"?"":sumHTML()});if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}}
