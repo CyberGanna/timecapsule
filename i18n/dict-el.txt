@@ -2,12 +2,12 @@ Tables|Τραπέζια
 People|Άνθρωποι
 World|Κόσμος
 Search|Αναζήτηση
-Create a table|Δημιούργησε τραπέζι
-Create a Table|Δημιούργησε τραπέζι
-+ Create a table|+ Δημιούργησε τραπέζι
-Chats|Συζητήσεις
+Host a table|Φιλοξένησε τραπέζι
+Host a Table|Φιλοξένησε τραπέζι
++ Host a table|+ Φιλοξένησε τραπέζι
+Chats|Συνομιλίες
 Chats, 2 unread|Συζητήσεις, 2 μη αναγνωσμένες
-See all chats|Όλες οι συζητήσεις
+See all chats|Όλες οι συνομιλίες
 Mark all read|Σήμανση όλων ως αναγνωσμένων
 Notifications|Ειδοποιήσεις
 Notifications, new|Ειδοποιήσεις, νέες
@@ -32,7 +32,7 @@ Back to tables|Πίσω στα τραπέζια
 Write a message|Γράψε ένα μήνυμα
 Write a message…|Γράψε ένα μήνυμα…
 Send|Αποστολή
-Chat|Συζήτηση
+Chat|Συνομιλία
 Conversation|Συζήτηση
 Conversations|Συζητήσεις
 Unread|Μη αναγνωσμένα
@@ -91,7 +91,6 @@ Most tipped|Περισσότερα φιλοδωρήματα
 Hosting soonest|Πιο σύντομα
 Have a question worth an hour?|Έχεις μια ερώτηση που αξίζει μια ώρα;
 Open your own table, pick a time and invite people who care.|Άνοιξε το δικό σου τραπέζι, διάλεξε ώρα και κάλεσε όσους νοιάζονται.
-Open a table|Άνοιξε ένα τραπέζι
 Open the table|Άνοιξε το τραπέζι
 Talk, discuss, brainstorm and engage in real conversations.|Μίλησε, συζήτησε, κάνε brainstorming και μπες σε αληθινές κουβέντες.
 No feeds, no algorithms. Just people, live.|Χωρίς feeds, χωρίς αλγορίθμους. Μόνο άνθρωποι, live.
@@ -175,7 +174,7 @@ Gregory (owner)|Gregory (κάτοχος)
 You|Εσύ
 Yes|Ναι
 No|Όχι
-Your account, what we tell you, and who can find you.|Ο λογαριασμός σου, τι σου λέμε και ποιος μπορεί να σε βρει.
+Your account, your notifications, and who can find you.|Ο λογαριασμός σου, οι ειδοποιήσεις σου και ποιος μπορεί να σε βρει.
 Settings sections|Ενότητες ρυθμίσεων
 Account|Λογαριασμός
 Name|Όνομα
@@ -201,7 +200,7 @@ What rings the bell. Tables starting soon always do.|Τι χτυπάει το κ
 Rate and tip reminder|Υπενθύμιση βαθμολογίας και φιλοδωρήματος
 The day before rating closes, if you haven't rated the table yet, with when your TimeCoins expire.|Την παραμονή του κλεισίματος της βαθμολόγησης, αν δεν έχεις βαθμολογήσει ακόμα το τραπέζι, με το πότε λήγουν τα TimeCoins σου.
 People you follow|Άνθρωποι που ακολουθείς
-When someone you follow opens a new table.|Όταν κάποιος που ακολουθείς ανοίγει νέο τραπέζι.
+When someone you follow hosts a new table.|Όταν κάποιος που ακολουθείς φιλοξενεί νέο τραπέζι.
 At a full table you saved.|Σε ένα γεμάτο τραπέζι που αποθήκευσες.
 Tips and feedback|Φιλοδωρήματα και σχόλια
 When someone tips you or leaves feedback.|Όταν κάποιος σου δίνει φιλοδώρημα ή αφήνει σχόλιο.
@@ -436,7 +435,7 @@ Thanks! Your rating was sent.|Ευχαριστούμε! Η βαθμολογία 
 Thanks for your feedback|Ευχαριστούμε για τα σχόλιά σου
 None this time|Κανένα αυτή τη φορά
 Send TimeCoins|Στείλε TimeCoins
-The tables you host and the chairs you saved, with everything you need to run them.|Τα τραπέζια που φιλοξενείς και οι καρέκλες που κράτησες, με όλα όσα χρειάζεσαι για να τα τρέξεις.
+The tables you host and the chairs you've saved, with everything you need to manage them.|Τα τραπέζια που φιλοξενείς και οι καρέκλες που κράτησες, με όλα όσα χρειάζεσαι για να τα διαχειριστείς.
 Manage this table|Διαχείριση αυτού του τραπεζιού
 Manage table|Διαχείριση τραπεζιού
 Who was there|Ποιοι ήταν εκεί
@@ -501,7 +500,7 @@ Only the host can see it's you. Your alias is kept for your next tables, and you
 Keep for myself|Κράτα το για μένα
 Pick one of your upcoming tables. They'll get a card with a button to save a chair.|Διάλεξε ένα από τα επερχόμενα τραπέζια σου. Θα λάβουν μια κάρτα με κουμπί για να κρατήσουν καρέκλα.
 Find your people|Βρες τους ανθρώπους σου
-The hosts and regulars behind the tables. Follow someone and we'll tell you when they host next.|Οι οικοδεσπότες και οι τακτικοί πίσω από τα τραπέζια. Ακολούθησε κάποιον και θα σου πούμε πότε φιλοξενεί ξανά.
+Meet the hosts and regulars behind the tables. Follow someone and we'll let you know when they're hosting again.|Γνώρισε τους οικοδεσπότες και τους τακτικούς πίσω από τα τραπέζια. Ακολούθησε κάποιον και θα σε ειδοποιήσουμε όταν ξαναφιλοξενεί.
 Only people who host tables, or who choose to be found, appear here.|Εδώ εμφανίζονται μόνο όσοι φιλοξενούν τραπέζια ή επιλέγουν να τους βρίσκουν.
 Filter people|Φίλτρο ανθρώπων
 You're not listed.|Δεν εμφανίζεσαι.
@@ -811,7 +810,7 @@ Or search tables, people, topics|Ή ψάξε τραπέζια, ανθρώπου�
 Error 404|Σφάλμα 404
 Small tables, real conversations. Pick a day.|Μικρά τραπέζια, αληθινές κουβέντες. Διάλεξε μέρα.
 No tables on Sunday yet|Κανένα τραπέζι την Κυριακή ακόμα
-Be the first. Open a table, and people looking for Sunday will find it here.|Γίνε ο πρώτος. Άνοιξε ένα τραπέζι και όσοι ψάχνουν για Κυριακή θα το βρουν εδώ.
+Be the first. Host a table, and people looking for Sunday will find it here.|Γίνε ο πρώτος. Φιλοξένησε ένα τραπέζι και όσοι ψάχνουν για Κυριακή θα το βρουν εδώ.
 See today's tables|Δες τα σημερινά τραπέζια
 On the real Tables page, today’s tables show here|Στην πραγματική σελίδα Τραπέζια, εδώ εμφανίζονται τα σημερινά τραπέζια
 No tables yet|Κανένα τραπέζι ακόμα
@@ -923,7 +922,7 @@ No table, person or topic yet. Check the spelling, or try a broader word.|Καν
 Nothing here with these filters.|Τίποτα εδώ με αυτά τα φίλτρα.
 Clear filters|Καθαρισμός φίλτρων
 Nobody is talking about this yet.|Κανείς δεν μιλά γι' αυτό ακόμα.
-Open a table about it and be the first.|Άνοιξε ένα τραπέζι γι' αυτό και γίνε ο πρώτος.
+Host a table about it and be the first.|Φιλοξένησε ένα τραπέζι γι' αυτό και γίνε ο πρώτος.
 From the transcript|Από την απομαγνητοφώνηση
 Hide|Απόκρυψη
 No transcript|Χωρίς απομαγνητοφώνηση
@@ -1268,7 +1267,7 @@ You both receive 2 free TimeCoins when you sign in.|Παίρνετε και οι
 You both receive 5 free TimeCoins when you sit at this table together.|Παίρνετε και οι δύο 5 δωρεάν TimeCoins όταν κάθεστε μαζί σε αυτό το τραπέζι.
 You both receive 2 free TimeCoins when you sign in, the small thank-you people give each other here.|Παίρνετε και οι δύο 2 δωρεάν TimeCoins όταν συνδεθείς, το μικρό ευχαριστώ που δίνουν οι άνθρωποι ο ένας στον άλλον εδώ.
 You both receive 5 free TimeCoins when you sit at this table together, the small thank-you people give each other here.|Παίρνετε και οι δύο 5 δωρεάν TimeCoins όταν κάθεστε μαζί σε αυτό το τραπέζι, το μικρό ευχαριστώ που δίνουν οι άνθρωποι ο ένας στον άλλον εδώ.
-Conversations are better with people you know. Invite someone, and when they sign in you both receive free TimeCoins.|Οι κουβέντες είναι καλύτερες με ανθρώπους που ξέρεις. Κάλεσε κάποιον και όταν συνδεθεί παίρνετε και οι δύο δωρεάν TimeCoins.
+Conversations are better when shared with people you know. Invite a friend, and when they sign up, you both receive free TimeCoins.|Οι κουβέντες είναι καλύτερες όταν τις μοιράζεσαι με ανθρώπους που ξέρεις. Κάλεσε έναν φίλο και, όταν εγγραφεί, παίρνετε και οι δύο δωρεάν TimeCoins.
 Invite up to 10 friends a week to join TimeCapsule. They'll gain 2 TimeCoins, and you, too!|Κάλεσε έως 10 φίλους την εβδομάδα στο TimeCapsule. Θα κερδίσουν 2 TimeCoins, κι εσύ!
 Invite up to 10 friends a week to sit at your tables. They'll gain 5 TimeCoins, and you, too!|Κάλεσε έως 10 φίλους την εβδομάδα στα τραπέζια σου. Θα κερδίσουν 5 TimeCoins, κι εσύ!
 Five short reads to find your way around. Each one takes about two minutes.|Πέντε σύντομα κείμενα για να βρεις τον δρόμο σου. Το καθένα θέλει περίπου δύο λεπτά.
@@ -1302,7 +1301,7 @@ Next guide|Επόμενος οδηγός
 Previous|Προηγούμενος
 Hosting means bringing a question and keeping the conversation kind and moving. You don't need to be an expert, only curious.|Φιλοξενία σημαίνει να φέρεις μια ερώτηση και να κρατάς την κουβέντα ευγενική και ζωντανή. Δεν χρειάζεται να είσαι ειδικός, μόνο περίεργος.
 Pick a question|Διάλεξε μια ερώτηση
-Choose Create a table, pick a topic and write what you want to discuss. Open, short questions work best, because nobody can answer them alone.|Διάλεξε Δημιούργησε τραπέζι, επίλεξε ένα θέμα και γράψε τι θέλεις να συζητήσετε. Οι ανοιχτές, σύντομες ερωτήσεις δουλεύουν καλύτερα, γιατί κανείς δεν μπορεί να τις απαντήσει μόνος.
+Choose Host a table, pick a topic and write what you want to discuss. Open, short questions work best, because nobody can answer them alone.|Διάλεξε Φιλοξένησε τραπέζι, επίλεξε ένα θέμα και γράψε τι θέλεις να συζητήσετε. Οι ανοιχτές, σύντομες ερωτήσεις δουλεύουν καλύτερα, γιατί κανείς δεν μπορεί να τις απαντήσει μόνος.
 Choose when and who|Διάλεξε πότε και ποιοι
 Start now, later today or on a date you pick. Open tables appear on the Tables page for anyone to join. Private tables stay off the Tables page, and only people with your invite link can join.|Ξεκίνα τώρα, αργότερα σήμερα ή σε μια ημερομηνία που διαλέγεις. Τα ανοιχτά τραπέζια εμφανίζονται στη σελίδα Τραπέζια για όποιον θέλει να μπει. Τα ιδιωτικά τραπέζια δεν εμφανίζονται στη σελίδα Τραπέζια και μπαίνουν μόνο όσοι έχουν τον σύνδεσμο πρόσκλησής σου.
 Set the table|Στρώσε το τραπέζι
@@ -1364,7 +1363,7 @@ Only when the host turns it on, and the table page tells you before you sit down
 Who can see my notes?|Ποιος βλέπει τις σημειώσεις μου;
 Only you. A note leaves your Notes tab only when you choose Ask, which sends it to the host, or Transcript.|Μόνο εσύ. Μια σημείωση φεύγει από την καρτέλα Σημειώσεις μόνο όταν διαλέξεις Ρώτα, που τη στέλνει στον οικοδεσπότη, ή Απομαγνητοφώνηση.
 How do I host a table?|Πώς φιλοξενώ ένα τραπέζι;
-Choose Create a table at the top of the page, write your question, pick a time and open it. The guide Hosting a table walks you through it.|Διάλεξε Δημιούργησε τραπέζι στο πάνω μέρος της σελίδας, γράψε την ερώτησή σου, διάλεξε ώρα και άνοιξέ το. Ο οδηγός Φιλοξενία τραπεζιού σε καθοδηγεί βήμα βήμα.
+Choose Host a table at the top of the page, write your question, pick a time and open it. The guide Hosting a table walks you through it.|Διάλεξε Φιλοξένησε τραπέζι στο πάνω μέρος της σελίδας, γράψε την ερώτησή σου, διάλεξε ώρα και άνοιξέ το. Ο οδηγός Φιλοξενία τραπεζιού σε καθοδηγεί βήμα βήμα.
 Can I host a private table?|Μπορώ να φιλοξενήσω ιδιωτικό τραπέζι;
 Yes. Choose Private under Who can join. The table stays off the Tables page and only people with your link can join.|Ναι. Διάλεξε Ιδιωτικό στο Ποιος μπορεί να μπει. Το τραπέζι δεν εμφανίζεται στη σελίδα Τραπέζια και μπαίνουν μόνο όσοι έχουν τον σύνδεσμό σου.
 How do I change or cancel my table?|Πώς αλλάζω ή ακυρώνω το τραπέζι μου;
@@ -1430,8 +1429,8 @@ Talk, don't scroll|Μίλα, μη σκρολάρεις
 Live conversations with a handful of people, instead of speed and endless content.|Ζωντανές συζητήσεις με λίγους ανθρώπους, αντί για ταχύτητα και ατελείωτο περιεχόμενο.
 Trust that grows|Εμπιστοσύνη που μεγαλώνει
 Sit with the same people again and again. Trust, relationships and ideas take shape over time.|Κάτσε με τους ίδιους ανθρώπους ξανά και ξανά. Η εμπιστοσύνη, οι σχέσεις και οι ιδέες παίρνουν μορφή με τον καιρό.
-Ideas that last|Ιδέες που μένουν
-Every contribution keeps its author and its context, a record that future generations can question and build on.|Κάθε συμβολή κρατά τον δημιουργό και το πλαίσιό της, μια καταγραφή που οι επόμενες γενιές μπορούν να αμφισβητήσουν και να χτίσουν πάνω της.
+Conversations that continue|Συζητήσεις που συνεχίζονται
+A conversation doesn't end when the table does. Revisit it, pick it up again in a new round and keep it going.|Μια συζήτηση δεν τελειώνει όταν κλείνει το τραπέζι. Γύρνα σε αυτή, ξαναπιάσ' τη σε νέο γύρο και συνέχισέ τη.
 Read what TimeCapsule is|Διάβασε τι είναι το TimeCapsule
 A small table, a real conversation|Ένα μικρό τραπέζι, μια αληθινή κουβέντα
 Open tables are on the Tables page, and anyone can take a free chair. Private tables reach only the people the host invites, with a link.|Τα ανοιχτά τραπέζια είναι στη σελίδα Τραπέζια και οποιοσδήποτε μπορεί να πάρει μια ελεύθερη καρέκλα. Τα ιδιωτικά τραπέζια φτάνουν μόνο σε όσους καλεί ο οικοδεσπότης, με έναν σύνδεσμο.
@@ -1440,8 +1439,8 @@ Whoever opens a table hosts it: they choose the question, the time and how many 
 Talk, face to face|Μίλα πρόσωπο με πρόσωπο
 Meet live, on camera, with a handful of people. Guests can message each other privately, and the notes you take are yours alone.|Συναντηθείτε live, με κάμερα, λίγοι άνθρωποι μαζί. Οι καλεσμένοι μπορούν να γράφουν ιδιωτικά ο ένας στον άλλον και οι σημειώσεις που κρατάς είναι μόνο δικές σου.
 When the table ends, give TimeCoins to the people who made it worth it. The coins you receive become your reputation, and reputation can never be bought.|Όταν τελειώσει το τραπέζι, δώσε TimeCoins σε όσους το έκαναν να αξίζει. Τα νομίσματα που λαμβάνεις γίνονται η φήμη σου, και η φήμη δεν αγοράζεται ποτέ.
-Keep the record|Κράτα την καταγραφή
-The transcript is kept, every line with its author and its context, for whoever comes next. Anyone can take part anonymously.|Η απομαγνητοφώνηση κρατιέται, κάθε φράση με τον συγγραφέα και το πλαίσιό της, για όποιον έρθει μετά. Ο καθένας μπορεί να συμμετέχει ανώνυμα.
+Pick up the thread|Ξαναπιάσε το νήμα
+Revisit the conversation line by line, or pick it up again in a new round with the same table.|Ξαναδιάβασε τη συζήτηση γραμμή γραμμή ή ξαναπιάσ' τη σε νέο γύρο με το ίδιο τραπέζι.
 More on how to use TimeCapsule|Περισσότερα για το πώς χρησιμοποιείς το TimeCapsule
 Transcript · line 214|Απομαγνητοφώνηση · γραμμή 214
 What we promise|Τι υποσχόμαστε
@@ -1568,7 +1567,7 @@ Encouraging violence, self-harm or illegal acts.|Υποκίνηση βίας, α
 Respect privacy|Σεβάσου την ιδιωτικότητα
 Don't record, film or screenshot a table. The only record is the transcript, and only when the host keeps one.|Μην ηχογραφείς, μη βιντεοσκοπείς και μην τραβάς στιγμιότυπα οθόνης από ένα τραπέζι. Η μόνη καταγραφή είναι η απομαγνητοφώνηση, και μόνο όταν την κρατά ο οικοδεσπότης.
 Anyone at the table can leave their words out of a transcript, before or after it is saved. Their part is then removed, not just hidden.|Όποιος είναι στο τραπέζι μπορεί να αφαιρέσει τα λόγια του από μια απομαγνητοφώνηση, πριν ή μετά την αποθήκευσή της. Το κομμάτι του τότε διαγράφεται, δεν απλώς κρύβεται.
-Never share someone's surname, address, workplace or photos without their permission.|Μη μοιράζεσαι ποτέ το επώνυμο, τη διεύθυνση, τον χώρο εργασίας ή φωτογραφίες κάποιου χωρίς την άδειά του.
+Never share someone's last name, address, workplace or photos without their permission.|Μη μοιράζεσαι ποτέ το επώνυμο, τη διεύθυνση, τον χώρο εργασίας ή φωτογραφίες κάποιου χωρίς την άδειά του.
 Private messages|Ιδιωτικά μηνύματα
 Anyone at a table can send a private message to anyone else. The same rules apply there. The host can't see or control private messages, so if one is unkind, report it yourself.|Όποιος είναι σε ένα τραπέζι μπορεί να στείλει ιδιωτικό μήνυμα σε οποιονδήποτε άλλο. Οι ίδιοι κανόνες ισχύουν κι εκεί. Ο οικοδεσπότης δεν βλέπει ούτε ελέγχει τα ιδιωτικά μηνύματα, οπότε αν κάποιο είναι αγενές, ανάφερέ το εσύ.
 If you host a table|Αν φιλοξενείς ένα τραπέζι
@@ -1734,7 +1733,7 @@ Stop listening|Σταμάτα να ακούς
 Sign in to listen|Συνδέσου για να ακούσεις
 Sign in to join|Συνδέσου για να μπεις
 Open to listeners|Ανοιχτό σε ακροατές
-about 30 seconds behind live|περίπου 30 δευτερόλεπτα πίσω από το live
+about 15 seconds behind live|περίπου 15 δευτερόλεπτα πίσω από το live
 5 minutes free|5 λεπτά δωρεάν
 Only the people at the table can hear it|Το ακούνε μόνο όσοι είναι στο τραπέζι
 is speaking|μιλά
@@ -1782,7 +1781,7 @@ Nigeria|Νιγηρία
 Denmark|Δανία
 Chile|Χιλή
 3 seats free|3 ελεύθερες θέσεις
-Five short reads to find your way around, plus quick answers in the FAQ.|Πέντε σύντομα κείμενα για να βρεις τον δρόμο σου, και γρήγορες απαντήσεις στις συχνές ερωτήσεις.
+Five short reads to help you find your way around, plus quick answers in the FAQ.|Πέντε σύντομα κείμενα που σε βοηθούν να βρεις τον δρόμο σου, και γρήγορες απαντήσεις στις συχνές ερωτήσεις.
 Quick answers about privacy, TimeCoins, hosting and your account.|Γρήγορες απαντήσεις για απόρρητο, TimeCoins, φιλοξενία και τον λογαριασμό σου.
 6 topics|6 θέματα
 Coming up|Έρχονται
@@ -1851,7 +1850,7 @@ Tap the photo to go back to the readings.|Πάτησε τη φωτογραφία
 Tap the photo to open the library.|Πάτησε τη φωτογραφία για να ανοίξεις τη βιβλιοθήκη.
 Open the library|Άνοιξε τη βιβλιοθήκη
 Back to the readings|Πίσω στα αναγνώσματα
-Transcripts and notes saved after your tables, by topic. Each one can be picked up again.|Απομαγνητοφωνήσεις και σημειώσεις από τα τραπέζια σου, ανά θέμα. Κάθε συζήτηση μπορεί να συνεχιστεί.
+Content from your tables, saved and organized by topic. Every conversation can be revisited and picked up again.|Το περιεχόμενο από τα τραπέζια σου, αποθηκευμένο και οργανωμένο ανά θέμα. Κάθε συζήτηση μπορείς να την ξαναδείς και να τη συνεχίσεις.
 Transcripts and notes from Gregory's tables, by topic. Ask to join the next round of any of them.|Απομαγνητοφωνήσεις και σημειώσεις από τα τραπέζια του Gregory, ανά θέμα. Ζήτα να μπεις στον επόμενο γύρο όποιας θέλεις.
 rounds|γύροι
 people|άτομα
@@ -2011,7 +2010,7 @@ Your universe is empty|Το σύμπαν σου είναι άδειο
 Add a book or a film that shaped how you think.|Πρόσθεσε ένα βιβλίο ή μια ταινία που διαμόρφωσε τη σκέψη σου.
 Search my universe|Αναζήτηση στο σύμπαν μου
 (host)|(οικοδεσπότης)
-Conversations are what a table leaves behind, saved when it ends and sorted by topic. Read what was said, then ask the host for a chair at the next round, and help write what comes next.|Οι συζητήσεις είναι ό,τι αφήνει πίσω του ένα τραπέζι, αποθηκευμένες όταν τελειώνει και ταξινομημένες ανά θέμα. Διάβασε τι ειπώθηκε, ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο και βοήθησε να γραφτεί η συνέχεια.
+Conversations are what a table leaves behind. Saved when a table ends and organized by topic, they let you revisit what was said, then ask the host for a chair at the next round and help write what comes next.|Οι συζητήσεις είναι ό,τι αφήνει πίσω του ένα τραπέζι. Αποθηκεύονται όταν τελειώνει το τραπέζι και οργανώνονται ανά θέμα, ώστε να ξαναδιαβάζεις τι ειπώθηκε, να ζητάς από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο και να βοηθάς να γραφτεί η συνέχεια.
 Search conversations, topics or hosts|Αναζήτηση συζητήσεων, θεμάτων ή οικοδεσποτών
 Search conversations|Αναζήτηση συζητήσεων
 Topics as constellations. Each star is a saved conversation.|Τα θέματα ως αστερισμοί. Κάθε αστέρι είναι μια αποθηκευμένη συζήτηση.
@@ -2175,8 +2174,8 @@ Link to this conversation|Σύνδεσμος σε αυτή τη συζήτηση
 Talk, listen and share ideas.|Μιλάμε, ακούμε και μοιραζόμαστε ιδέες.
 TimeCoins received|TimeCoins που έλαβε
 Tips|Φιλοδωρήματα
-The books and films that shaped how you think, sorted by topic. Add one and it joins the map on your profile.|Τα βιβλία και οι ταινίες που διαμόρφωσαν τη σκέψη σου, ταξινομημένα ανά θέμα. Πρόσθεσε ένα και θα εμφανιστεί στον χάρτη του προφίλ σου.
-What your tables left behind, saved and sorted by topic. Read one again, or pick it up for a new round.|Ό,τι άφησαν πίσω τα τραπέζια σου, αποθηκευμένο και ταξινομημένο ανά θέμα. Ξαναδιάβασε μια συζήτηση ή συνέχισέ τη σε έναν νέο γύρο.
+The books and films that shape how you think, organized by topic. Add a favourite and it becomes part of the map on your profile.|Τα βιβλία και οι ταινίες που διαμορφώνουν τη σκέψη σου, οργανωμένα ανά θέμα. Πρόσθεσε ένα αγαπημένο και θα γίνει μέρος του χάρτη στο προφίλ σου.
+What your tables leave behind, saved and organized by topic. Revisit a conversation or pick it up in a new round.|Ό,τι αφήνουν πίσω τα τραπέζια σου, αποθηκευμένο και οργανωμένο ανά θέμα. Ξαναδές μια συζήτηση ή συνέχισέ τη σε έναν νέο γύρο.
 No readings yet|Δεν υπάρχουν ακόμα αναγνώσματα
 Transcript and notes|Πρακτικά και σημειώσεις
 Add a book that shaped how you think.|Πρόσθεσε ένα βιβλίο που διαμόρφωσε τον τρόπο που σκέφτεσαι.
@@ -2220,7 +2219,7 @@ Sharing someone's intimate images, real or made with AI, threatening to share th
 Anything that sexualises, grooms or endangers a child. We report it to the authorities.|Οτιδήποτε σεξουαλικοποιεί, αποπλανά ή θέτει σε κίνδυνο ένα παιδί. Το αναφέρουμε στις αρχές.
 Praising or supporting terrorist or violent extremist groups, or showing graphic violence.|Να επαινείς ή να υποστηρίζεις τρομοκρατικές ή βίαιες εξτρεμιστικές ομάδες, ή να δείχνεις ωμή βία.
 Talking about your own hard times is welcome. If someone at a table seems at risk of harming themselves, report it and we will reach out with support.|Είναι ευπρόσδεκτο να μιλάς για τις δικές σου δύσκολες στιγμές. Αν κάποιος σε ένα τραπέζι φαίνεται να κινδυνεύει να κάνει κακό στον εαυτό του, ανάφερέ το και θα επικοινωνήσουμε μαζί του για να του προσφέρουμε στήριξη.
-Never share someone's surname, address, phone number, email, workplace or photos without their permission, and never threaten to.|Μη μοιράζεσαι ποτέ το επώνυμο, τη διεύθυνση, το τηλέφωνο, το email, τον χώρο εργασίας ή φωτογραφίες κάποιου χωρίς την άδειά του, και μην απειλείς ποτέ ότι θα το κάνεις.
+Never share someone's last name, address, phone number, email, workplace or photos without their permission, and never threaten to.|Μη μοιράζεσαι ποτέ το επώνυμο, τη διεύθυνση, το τηλέφωνο, το email, τον χώρο εργασίας ή φωτογραφίες κάποιου χωρίς την άδειά του, και μην απειλείς ποτέ ότι θα το κάνεις.
 Be honest about your age. TimeCapsule is for people aged 16 and over.|Να λες την αλήθεια για την ηλικία σου. Το TimeCapsule είναι για άτομα 16 ετών και άνω.
 If someone threatens you or a table, report it here and tell the local police as well.|Αν κάποιος απειλήσει εσένα ή ένα τραπέζι, ανάφερέ το εδώ και ενημέρωσε και την τοπική αστυνομία.
 Drag to move|Σύρε για μετακίνηση
@@ -2261,7 +2260,7 @@ Your name is on your words, and you're in the video.|Το όνομά σου εί
 Anonymous|Ανώνυμα
 Your words stay in the transcript, without your name. Your face and voice are left out of the video.|Τα λόγια σου μένουν στην απομαγνητοφώνηση, χωρίς το όνομά σου. Το πρόσωπο και η φωνή σου αφαιρούνται από το βίντεο.
 If you don't confirm within 7 days, you're saved as Anonymous. You can change this any time from My conversations.|Αν δεν επιβεβαιώσεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου.
-Something you'd rather not keep?|Κάτι που προτιμάς να μην κρατηθεί;
+Something you'd rather leave out?|Κάτι που προτιμάς να μείνει έξω;
 A Conversation relies on every voice in it, so please keep this for what really matters. Others will see “A participant's words are left out”, and the host can add a short line so the exchange still reads.|Μια Συζήτηση στηρίζεται σε κάθε φωνή, γι' αυτό κράτησέ το για ό,τι πραγματικά μετράει. Οι άλλοι θα δουν «Τα λόγια ενός συμμετέχοντα έχουν αφαιρεθεί» και ο οικοδεσπότης μπορεί να προσθέσει μια σύντομη φράση ώστε η κουβέντα να διαβάζεται.
 Remove one passage|Αφαίρεσε ένα απόσπασμα
 Remove all my words|Αφαίρεσε όλα τα λόγια μου
@@ -2277,7 +2276,7 @@ How you appear in this Conversation|Πώς εμφανίζεσαι σε αυτή 
 Your name is on your words.|Το όνομά σου είναι στα λόγια σου.
 Your words stay, without your name.|Τα λόγια σου μένουν, χωρίς το όνομά σου.
 Your words in Conversations|Τα λόγια σου στις Συζητήσεις
-To remove a passage or all your words, open the Conversation and choose “Something you'd rather not keep?”.|Για να αφαιρέσεις ένα απόσπασμα ή όλα τα λόγια σου, άνοιξε τη Συζήτηση και επίλεξε «Κάτι που προτιμάς να μην κρατηθεί;».
+To remove a passage or all your words, open the Conversation and choose “Something you'd rather leave out?”.|Για να αφαιρέσεις ένα απόσπασμα ή όλα τα λόγια σου, άνοιξε τη Συζήτηση και επίλεξε «Κάτι που προτιμάς να μείνει έξω;».
 Afterwards, everyone chooses to appear as themselves or anonymously.|Μετά, ο καθένας επιλέγει αν θα εμφανίζεται με το όνομά του ή ανώνυμα.
 If you don't confirm within 7 days, you're saved as Anonymous. You can change this any time from My conversations.|Αν δεν επιβεβαιώσεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου.
 If you don't choose within 7 days, you're saved as Anonymous. You can change this any time from My conversations.|Αν δεν επιλέξεις μέσα σε 7 ημέρες, αποθηκεύεσαι ως Ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις από τις Συζητήσεις μου.
@@ -2332,3 +2331,118 @@ Chapter|Κεφάλαιο
 Previous|Προηγούμενο
 No lines match|Καμία γραμμή δεν ταιριάζει
 Whole conversation|Όλη η συζήτηση
+A round keeps the question of its Conversation.|Ένας γύρος κρατά την ερώτηση της συζήτησής του.
+Listening to a live table|Ακούς ένα ζωντανό τραπέζι
+Hide video|Απόκρυψη βίντεο
+Full view|Πλήρης προβολή
+Play|Αναπαραγωγή
+You took a chair. You're at the table now.|Πήρες μια θέση. Είσαι τώρα στο τραπέζι.
+1 chair free|1 θέση ελεύθερη
+Gregory (host) only|Μόνο ο Gregory (οικοδεσπότης)
+Ready to join?|Έτοιμος να μπεις;
+You keep listening while you get ready.|Συνεχίζεις να ακούς όσο ετοιμάζεσαι.
+people talking with Gregory|άτομα μιλούν με τον Gregory
+Only the host can see it's you.|Μόνο ο οικοδεσπότης βλέπει ότι είσαι εσύ.
+people listened,|άτομα άκουσαν,
+on average for|κατά μέσο όρο για
+minutes.|λεπτά.
+Only you see this. It doesn't count in ratings or TimeCoins.|Το βλέπεις μόνο εσύ. Δεν μετράει στις αξιολογήσεις ούτε στα TimeCoins.
+2 people would like a seat next round|2 άτομα θα ήθελαν μια θέση στον επόμενο γύρο
+See requests|Δες τα αιτήματα
+Untick all|Αποεπιλογή όλων
+Tick all|Επιλογή όλων
+It goes in the same Conversation.|Μπαίνει στην ίδια Συζήτηση.
+Invite previous participants|Κάλεσε τους προηγούμενους συμμετέχοντες
+Uncheck all|Αποεπιλογή όλων
+Aliases|Ψευδώνυμα
+Take a chair under another name. Nobody can link an alias to you, and its tables never show on your profile. You can keep up to 3.|Κάτσε με άλλο όνομα. Κανείς δεν μπορεί να συνδέσει ένα ψευδώνυμο με σένα και τα τραπέζια του δεν εμφανίζονται ποτέ στο προφίλ σου. Μπορείς να κρατήσεις έως 3.
+You choose an alias when you take a chair. Using the same alias again links those tables to each other.|Διαλέγεις ψευδώνυμο όταν παίρνεις καρέκλα. Αν χρησιμοποιήσεις ξανά το ίδιο, αυτά τα τραπέζια συνδέονται μεταξύ τους.
+Used at 3 tables · last on 12 Nov 2026|Σε 3 τραπέζια · τελευταία 12 Νοε 2026
+Used at 1 table · 28 Oct 2026|Σε 1 τραπέζι · 28 Οκτ 2026
+Not used yet|Δεν έχει χρησιμοποιηθεί
+Rename|Μετονομασία
+Retire|Απόσυρση
+New name|Νέο όνομα
+The new name shows from your next table. Past tables keep the old one.|Το νέο όνομα εμφανίζεται από το επόμενο τραπέζι. Τα προηγούμενα κρατούν το παλιό.
+Use at least 2 characters|Χρησιμοποίησε τουλάχιστον 2 χαρακτήρες
+You already have an alias with that name|Έχεις ήδη ψευδώνυμο με αυτό το όνομα
+Nobody can use this name again. Its past tables and words stay under it.|Κανείς δεν μπορεί να ξαναχρησιμοποιήσει αυτό το όνομα. Τα τραπέζια και τα λόγια του μένουν με αυτό.
+You have no aliases. You can choose one when you take a chair.|Δεν έχεις ψευδώνυμα. Μπορείς να διαλέξεις ένα όταν παίρνεις καρέκλα.
+How do aliases work?|Πώς λειτουργούν τα ψευδώνυμα;
+An alias is a separate name you can take a chair under. Nobody can link it to you, it has no photo or city, and its tables never show on your profile. You can keep up to 3, and rename or retire them in Settings, under Aliases. Using the same alias again links those tables to each other, so pick a new one when you want a clean start.|Το ψευδώνυμο είναι ένα ξεχωριστό όνομα με το οποίο μπορείς να πάρεις καρέκλα. Κανείς δεν μπορεί να το συνδέσει με σένα, δεν έχει φωτογραφία ούτε πόλη και τα τραπέζια του δεν εμφανίζονται ποτέ στο προφίλ σου. Μπορείς να κρατήσεις έως 3 και να τα μετονομάσεις ή να τα αποσύρεις στις Ρυθμίσεις, στην ενότητα Ψευδώνυμα. Αν χρησιμοποιήσεις ξανά το ίδιο ψευδώνυμο, αυτά τα τραπέζια συνδέονται μεταξύ τους, οπότε διάλεξε καινούργιο όταν θέλεις να ξεκινήσεις από την αρχή.
+An alias is a separate name: nobody can link it to you, and its tables never show on your profile. You manage your aliases in Settings.|Το ψευδώνυμο είναι ένα ξεχωριστό όνομα: κανείς δεν μπορεί να το συνδέσει με σένα και τα τραπέζια του δεν εμφανίζονται ποτέ στο προφίλ σου. Διαχειρίζεσαι τα ψευδώνυμά σου στις Ρυθμίσεις.
+Your name carries your ideas. What you say as yourself builds your profile, your TimeCoins and the Conversations you'll come back to. Under an alias, it stays at the table, but it doesn't come back to you.|Το όνομά σου κουβαλά τις ιδέες σου. Ό,τι λες ως ο εαυτός σου χτίζει το προφίλ σου, τα TimeCoins σου και τις Συζητήσεις στις οποίες θα επιστρέφεις. Με ψευδώνυμο μένει στο τραπέζι, αλλά δεν επιστρέφει σε σένα.
+Your table is open.|Το τραπέζι σου άνοιξε.
+As my alias|Με το ψευδώνυμό μου
+is on your words. You're not in the video.|είναι στα λόγια σου. Δεν εμφανίζεσαι στο βίντεο.
+, in the transcript. You're not in the video.|, στην απομαγνητοφώνηση. Δεν εμφανίζεσαι στο βίντεο.
+Your words stay in the transcript, with no name at all.|Τα λόγια σου μένουν στην απομαγνητοφώνηση, χωρίς κανένα όνομα.
+What is Crossing universes?|Τι είναι τα Σύμπαντα που συναντιούνται;
+Your universe is the books and films you've added to your profile. On the People page, Crossing universes shows the people whose universe crosses yours: they've read the same books or watched the same films. Those you share the most with come first, and each card shows what you have in common. It's an easy way to find someone to sit with who already shares a story with you.|Το σύμπαν σου είναι τα βιβλία και οι ταινίες που έχεις προσθέσει στο προφίλ σου. Στη σελίδα Άνθρωποι, τα Σύμπαντα που συναντιούνται δείχνουν τους ανθρώπους που το σύμπαν τους συναντά το δικό σου: έχουν διαβάσει τα ίδια βιβλία ή δει τις ίδιες ταινίες. Πρώτα εμφανίζονται όσοι έχετε τα περισσότερα κοινά, και κάθε κάρτα δείχνει τι μοιράζεστε. Είναι ένας εύκολος τρόπος να βρεις κάποιον να κάτσετε μαζί, που ήδη μοιράζεται μια ιστορία μαζί σου.
+People whose universe crosses yours: they've read the same books or watched the same films. Those you share the most with come first.|Άνθρωποι που το σύμπαν τους συναντά το δικό σου: έχουν διαβάσει τα ίδια βιβλία ή δει τις ίδιες ταινίες. Πρώτα όσοι μοιράζονται τα περισσότερα μαζί σου.
+More in the FAQ|Περισσότερα στις Συχνές ερωτήσεις
+Interests|Ενδιαφέροντα
+Your first name is shown at tables and on your profile. Your last name is optional.|Το μικρό σου όνομα φαίνεται στα τραπέζια και στο προφίλ σου. Το επώνυμο είναι προαιρετικό.
+First name|Μικρό όνομα
+Last name|Επώνυμο
+Optional|Προαιρετικό
+Show my last name|Εμφάνιση επωνύμου
+Your first name is always shown. Under an alias, your last name never is.|Το μικρό σου όνομα φαίνεται πάντα. Με ψευδώνυμο, το επώνυμο ποτέ.
+Only me|Μόνο εγώ
+Small tables. Real people. Ideas worth sharing.|Μικρά τραπέζια. Αληθινοί άνθρωποι. Ιδέες που αξίζει να μοιραστείς.
+Each table is a small group talking about one topic. Pick a topic, see who is talking right now, or save a chair for later.|Κάθε τραπέζι είναι μια μικρή παρέα που μιλά για ένα θέμα. Διάλεξε ένα θέμα, δες ποιος μιλάει τώρα, ή κράτα μια καρέκλα για αργότερα.
+Everyone carries a small universe|Ο καθένας κουβαλά ένα μικρό σύμπαν
+The books and films you love say something about you. Add your favourites to your profile and discover people who share your interests, or who introduce you to something new.|Τα βιβλία και οι ταινίες που αγαπάς λένε κάτι για σένα. Πρόσθεσε τα αγαπημένα σου στο προφίλ σου και ανακάλυψε ανθρώπους που μοιράζονται τα ενδιαφέροντά σου, ή που σου δείχνουν κάτι καινούργιο.
+Share what moves you|Μοιράσου ό,τι σε συγκινεί
+Your favourite books and films become part of your profile.|Τα αγαπημένα σου βιβλία και οι ταινίες γίνονται μέρος του προφίλ σου.
+Find common ground|Βρες κοινό έδαφος
+Find people whose interests overlap with yours, and discover new perspectives along the way.|Βρες ανθρώπους με ενδιαφέροντα κοντά στα δικά σου και ανακάλυψε νέες οπτικές στην πορεία.
+People first, AI as support|Πρώτα οι άνθρωποι, η AI ως βοήθεια
+AI can help you follow, translate and understand conversations. What is said always comes from people.|Η AI μπορεί να σε βοηθήσει να παρακολουθείς, να μεταφράζεις και να κατανοείς τις συζητήσεις. Ό,τι λέγεται προέρχεται πάντα από ανθρώπους.
+No surname required|Δεν χρειάζεται επώνυμο
+Join with your first name or an alias. Share only as much about yourself as you choose.|Μπες με το μικρό σου όνομα ή με ψευδώνυμο. Μοιράσου για τον εαυτό σου μόνο όσα θέλεις.
+Your conversations are yours|Οι συζητήσεις σου είναι δικές σου
+We never sell your personal data or use your conversations for anything you haven't agreed to, and never to train AI.|Δεν πουλάμε ποτέ τα προσωπικά σου δεδομένα ούτε χρησιμοποιούμε τις συζητήσεις σου για κάτι που δεν έχεις αποδεχτεί, ούτε για την εκπαίδευση της AI.
+Choose how you appear|Διάλεξε πώς εμφανίζεσαι
+Use your name or take part anonymously. You can change your choice at any time.|Χρησιμοποίησε το όνομά σου ή πάρε μέρος ανώνυμα. Μπορείς να αλλάξεις την επιλογή σου όποτε θέλεις.
+TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.|Το TimeCapsule προέρχεται από την ομάδα πίσω από το TimeRepublik, που ιδρύθηκε το 2012 γύρω από μια απλή πεποίθηση: ο χρόνος του καθενός έχει την ίδια αξία. Φέρνουμε αυτή την πεποίθηση σε έναν νέο χώρο, όπου οι άνθρωποι ανταλλάσσουν ιδέες, μοιράζονται γνώση και δίνουν ο ένας στον άλλον από τον χρόνο τους.
+TimeCapsule is a place to meet, exchange ideas and think together. Instead of endless feeds and passing interactions, it makes room for meaningful conversations and people who keep coming back.|Το TimeCapsule είναι ένας τόπος για να συναντιέσαι, να ανταλλάσσεις ιδέες και να σκέφτεστε μαζί. Αντί για ατελείωτα feeds και περαστικές αλληλεπιδράσεις, κάνει χώρο για συζητήσεις που έχουν σημασία και για ανθρώπους που επιστρέφουν.
+Discover the idea behind TimeCapsule|Ανακάλυψε την ιδέα πίσω από το TimeCapsule
+Get the conversation started. Talk, listen and brainstorm live.|Ξεκίνα τη συζήτηση. Μίλα, άκου και ανταλλάξτε ιδέες ζωντανά.
+Tools that help ideas grow|Εργαλεία που βοηθούν τις ιδέες να μεγαλώσουν
+Follow the conversation, take notes, create summaries and keep track of the ideas that emerge.|Παρακολούθησε τη συζήτηση, κράτα σημειώσεις, φτιάξε περιλήψεις και μην χάνεις τις ιδέες που αναδύονται.
+Recognize good conversations|Αναγνώρισε τις καλές συζητήσεις
+Show appreciation to the people who made the conversation worthwhile. TimeCoins recognize valuable participation and build your reputation over time.|Δείξε την εκτίμησή σου σε όσους έκαναν τη συζήτηση να αξίζει. Τα TimeCoins αναγνωρίζουν την πολύτιμη συμμετοχή και χτίζουν τη φήμη σου με τον καιρό.
+Every conversation leaves something to come back to. Revisit what was said, explore the ideas further or start another round on the same topic.|Κάθε συζήτηση αφήνει κάτι για να επιστρέψεις. Ξαναδές τι ειπώθηκε, εμβάθυνε στις ιδέες ή ξεκίνα νέο γύρο στο ίδιο θέμα.
+No last name required|Δεν χρειάζεται επώνυμο
+Join with just your first name. Share only as much about yourself as you choose.|Μπες μόνο με το μικρό σου όνομα. Μοιράσου για τον εαυτό σου μόνο όσα θέλεις.
+At every table, use your name, an alias, or take part anonymously. You can change it any time.|Σε κάθε τραπέζι, χρησιμοποίησε το όνομά σου, ένα ψευδώνυμο ή πάρε μέρος ανώνυμα. Μπορείς να το αλλάξεις όποτε θέλεις.
+Each table is a small group of people talking about one topic. Pick a topic, see who is talking right now, or save a chair for later.|Κάθε τραπέζι είναι μια μικρή παρέα ανθρώπων που μιλά για ένα θέμα. Διάλεξε ένα θέμα, δες ποιος μιλάει τώρα, ή κράτα μια καρέκλα για αργότερα.
+TimeCapsule is a place to meet, exchange ideas and think together. Instead of endless feeds and passing interactions, it makes room for thoughtful conversations and relationships that grow over time.|Το TimeCapsule είναι ένας τόπος για να συναντιέσαι, να ανταλλάσσεις ιδέες και να σκέφτεστε μαζί. Αντί για ατελείωτα feeds και περαστικές αλληλεπιδράσεις, κάνει χώρο για στοχαστικές συζητήσεις και σχέσεις που μεγαλώνουν με τον καιρό.
+A conversation doesn't end when the table does. Revisit it, explore the ideas further and build on what others have shared.|Μια συζήτηση δεν τελειώνει όταν τελειώνει το τραπέζι. Ξαναγύρνα σε αυτήν, εμβάθυνε στις ιδέες και χτίσε πάνω σε όσα μοιράστηκαν οι άλλοι.
+Show appreciation to the people who make a conversation worthwhile. TimeCoins are a way to recognize valuable contributions and build a reputation through participation.|Δείξε την εκτίμησή σου σε όσους κάνουν μια συζήτηση να αξίζει. Τα TimeCoins είναι ένας τρόπος να αναγνωρίζεις τις πολύτιμες συνεισφορές και να χτίζεις φήμη μέσα από τη συμμετοχή.
+Revisit what was said, line by line, or start another round on the same topic.|Ξαναδές τι ειπώθηκε, γραμμή γραμμή, ή ξεκίνα νέο γύρο στο ίδιο θέμα.
+AI can help you follow, translate and understand conversations. The ideas and voices always come from people.|Η AI μπορεί να σε βοηθήσει να παρακολουθείς, να μεταφράζεις και να κατανοείς τις συζητήσεις. Οι ιδέες και οι φωνές προέρχονται πάντα από ανθρώπους.
+Join with your first name or an alias. No other personal details needed.|Μπες με το μικρό σου όνομα ή με ψευδώνυμο. Δεν χρειάζονται άλλα προσωπικά στοιχεία.
+We never sell your personal data or use your conversations to train AI.|Δεν πουλάμε ποτέ τα προσωπικά σου δεδομένα ούτε χρησιμοποιούμε τις συζητήσεις σου για την εκπαίδευση της AI.
+Choose whether to appear under your name or anonymously. You can change your choice at any time.|Διάλεξε αν θα εμφανίζεσαι με το όνομά σου ή ανώνυμα. Μπορείς να αλλάξεις την επιλογή σου όποτε θέλεις.
+Find your table. Talk, exchange ideas, brainstorm and discover different perspectives.|Βρες το τραπέζι σου. Μίλα, αντάλλαξε ιδέες, κάνε brainstorming και ανακάλυψε διαφορετικές οπτικές.
+Every book and film that moved you finds a place in your universe. Together, they map how you think and help you meet people on your wavelength.|Κάθε βιβλίο και ταινία που σε συγκίνησε βρίσκει μια θέση στο σύμπαν σου. Μαζί, δείχνουν πώς σκέφτεσαι και σε βοηθούν να γνωρίσεις ανθρώπους στο ίδιο μήκος κύματος.
+Books, Films|Βιβλία, Ταινίες
+Host this table|Φιλοξένησε αυτό το τραπέζι
+Host it now|Φιλοξένησέ το τώρα
+Small tables. Real people. A world of conversations.|Μικρά τραπέζια. Αληθινοί άνθρωποι. Ένας κόσμος από συζητήσεις.
+6 chairs free|6 ελεύθερες καρέκλες
+7 chairs free|7 ελεύθερες καρέκλες
+8 chairs free|8 ελεύθερες καρέκλες
+41 of 60 min|41 από 60 λεπτά
+24 of 60 min|24 από 60 λεπτά
+12 of 60 min|12 από 60 λεπτά
+9 of 60 min|9 από 60 λεπτά
+15 of 60 min|15 από 60 λεπτά
+33 of 60 min|33 από 60 λεπτά
+18 of 60 min|18 από 60 λεπτά
+27 of 60 min|27 από 60 λεπτά
+6 of 60 min|6 από 60 λεπτά
+Small tables. Real people.|Μικρά τραπέζια. Αληθινοί άνθρωποι.
+A world of conversations.|Ένας κόσμος από συζητήσεις.

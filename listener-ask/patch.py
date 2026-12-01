@@ -16,7 +16,7 @@ if A in s:
 DICT = {
  "Listener": ["Ascoltatore", "Oyente", "Ακροατής"],
  "You're listening": ["Stai ascoltando", "Estás escuchando", "Ακούς"],
- "about 30 seconds behind live": ["circa 30 secondi dopo la diretta", "unos 30 segundos después del directo", "περίπου 30 δευτερόλεπτα μετά τη ζωντανή μετάδοση"],
+ "about 15 seconds behind live": ["circa 15 secondi dopo la diretta", "unos 15 segundos después del directo", "περίπου 15 δευτερόλεπτα μετά τη ζωντανή μετάδοση"],
  "Ask the host": ["Chiedi a chi ospita", "Pregunta a quien organiza", "Ρώτα τον οικοδεσπότη"],
  "Stop listening": ["Smetti di ascoltare", "Dejar de escuchar", "Σταμάτα να ακούς"],
  "Your question to the host": ["La tua domanda per chi ospita", "Tu pregunta para quien organiza", "Η ερώτησή σου στον οικοδεσπότη"],
@@ -74,7 +74,7 @@ function seed(){if(seeded||typeof S==="undefined")return;seeded=true;
 function mount(){
   var mic=document.getElementById("mymic");if(!mic||document.getElementById("lbar"))return;
   var ctl=mic.parentElement;ctl.classList.add("lctl");
-  ctl.insertAdjacentHTML("afterend",'<div class="lbar" id="lbar"><div class="lrow"><span class="lon">'+HP+'<span>You\'re listening</span> <small>about 30 seconds behind live</small></span><button type="button" class="lask" id="lask">Ask the host</button></div>'
+  ctl.insertAdjacentHTML("afterend",'<div class="lbar" id="lbar"><div class="lrow"><span class="lon">'+HP+'<span>You\'re listening</span> <small>about 15 seconds behind live</small></span><button type="button" class="lask" id="lask">Ask the host</button></div>'
    +'<form id="lform" hidden><label for="lq"><small>Your question to the host</small></label><textarea id="lq" maxlength="280"></textarea><small>The host decides if it reaches the table. One question every 10 minutes.</small><div class="lact"><button type="button" class="lno" id="lno">Cancel</button><button type="submit" class="lgo">Send</button></div></form>'
    +'<div class="lsent" id="lsent" hidden><span>Question sent to the host.</span> <span>You can ask again in 10 minutes.</span></div></div>');
 }

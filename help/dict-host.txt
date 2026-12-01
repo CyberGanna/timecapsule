@@ -12,7 +12,7 @@ Now viewing as Gregory, the host|Ora vedi come Gregory, l'host|Ahora ves como Gr
 Split your TimeCoins between the host and the participants who made it worth it.|Dividi i tuoi TimeCoins tra l'host e i partecipanti che l'hanno resa preziosa.|Reparte tus TimeCoins entre el anfitrión y los participantes que hicieron que valiera la pena.
 You're the host|Ospiti tu|Eres el anfitrión
 Only the host can see it's you. Your alias is kept for your next tables, and you can change it anytime.|Solo l'host sa che sei tu. Il tuo alias resta per i prossimi tavoli e puoi cambiarlo quando vuoi.|Solo el anfitrión sabe que eres tú. Tu alias se mantiene para tus próximas mesas y puedes cambiarlo cuando quieras.
-The hosts and regulars behind the tables. Follow someone and we'll tell you when they host next.|Gli host e gli habitué dietro i tavoli. Segui qualcuno e ti diremo quando ospita di nuovo.|Los anfitriones y habituales detrás de las mesas. Sigue a alguien y te avisaremos cuando organice otra mesa.
+Meet the hosts and regulars behind the tables. Follow someone and we'll let you know when they're hosting again.|Conosci gli host e gli habitué dietro i tavoli. Segui qualcuno e ti avviseremo quando ospiterà di nuovo.|Conoce a los anfitriones y habituales detrás de las mesas. Sigue a alguien y te avisaremos cuando vuelva a organizar una mesa.
 ★ You're hosting|★ Stai ospitando|★ Eres el anfitrión
 Hosted by Ruth|Ospitato da Ruth|Organizada por Ruth
 They sit next to you, and the host sees a small "First table" tag to welcome them.|Si siede accanto a te e l'host vede una piccola etichetta "Primo tavolo" per dargli il benvenuto.|Se sienta a tu lado y el anfitrión ve una pequeña etiqueta "Primera mesa" para darle la bienvenida.

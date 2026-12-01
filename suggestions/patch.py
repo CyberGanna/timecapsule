@@ -1,4 +1,4 @@
-"""Create a table form: the idea chips under "What do you want to discuss?"
+"""Host a table form: the idea chips under "What do you want to discuss?"
 and the alias picker chips are labelled "Suggestions" instead of
 "From your k▪universe" / "Ideas from your k▪universe" (Gabriele 2026-11-22).
 Usage: python3 suggestions/patch.py <page.html> ...  (idempotent)"""

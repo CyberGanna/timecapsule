@@ -1,5 +1,5 @@
 Conversations|Συζητήσεις
-Conversations are what a table leaves behind, saved when it ends and sorted by topic. Read what was said, then ask the host for a chair at the next round, and help write what comes next.|Οι συζητήσεις είναι ό,τι αφήνει πίσω του ένα τραπέζι, αποθηκευμένες όταν τελειώνει και ταξινομημένες ανά θέμα. Διάβασε τι ειπώθηκε, ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο και βοήθησε να γραφτεί η συνέχεια.
+Conversations are what a table leaves behind. Saved when a table ends and organized by topic, they let you revisit what was said, then ask the host for a chair at the next round and help write what comes next.|Οι συζητήσεις είναι ό,τι αφήνει πίσω του ένα τραπέζι. Αποθηκεύονται όταν τελειώνει το τραπέζι και οργανώνονται ανά θέμα, ώστε να ξαναδιαβάζεις τι ειπώθηκε, να ζητάς από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο και να βοηθάς να γραφτεί η συνέχεια.
 Search conversations, topics or hosts|Αναζήτηση συζητήσεων, θεμάτων ή οικοδεσποτών
 Search conversations|Αναζήτηση συζητήσεων
 Topics as constellations. Each star is a saved conversation.|Τα θέματα ως αστερισμοί. Κάθε αστέρι είναι μια αποθηκευμένη συζήτηση.

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Host again -> Create a table, prefilled from the last table.
+"""Host again -> Host a table, prefilled from the last table.
 
 Idempotent. Usage: python3 patch.py <file.html> [...]
-- My tables copies: the "again" action opens Create a table with the table's
+- My tables copies: the "again" action opens Host a table with the table's
   topic, question, seats, language, open/private, transcript, weekday and time
   in the hash (#again=1&th=...&q=...), next to #lang.
-- Create a table copies: reads that hash, fills the form, shows a short note.
+- Host a table copies: reads that hash, fills the form, shows a short note.
 Add new strings to /mnt/project-files/i18n/dict-el.txt as well.
 """
 import re, sys, json

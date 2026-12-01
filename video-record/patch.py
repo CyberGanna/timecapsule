@@ -2,7 +2,7 @@
 """Video for filmed tables (Gabriele 2026-11-28: "host chooses, keep if agreed").
 
 Idempotent, marker "tc-video". Usage: python3 video-record/patch.py   (patches the three pages below)
-- Create a table (create.html and the Tables page, which opens the same form): a "Video recording" switch under "Keep a transcript", with a one-line hint when on.
+- Host a table (create.html and the Tables page, which opens the same form): a "Video recording" switch under "Keep a transcript", with a one-line hint when on.
 - Table page: a "Video recording" line in Details for filmed tables (sample: the open table).
 - After the table (library): host and guest each choose their own part of the video
   (Face and voice / Voice only / Not in the video), nothing preselected; anyone who doesn't

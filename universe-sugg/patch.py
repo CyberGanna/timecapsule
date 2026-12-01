@@ -1,4 +1,4 @@
-"""Create a table: Suggestions come only from the person's My universe
+"""Host a table: Suggestions come only from the person's My universe
 (the books and films on their Profile), each showing its source.
 Gabriele 2026-11-29. Usage: python3 universe-sugg/patch.py <page.html> ..."""
 import re, sys

@@ -1,4 +1,4 @@
-"""Gabriele 2026-11-18: "Go to my table" on the Create a table success screen opens the Table page of the new table.
+"""Gabriele 2026-11-18: "Go to my table" on the Host a table success screen opens the Table page of the new table.
 
 Table page: #new=1&q=<title>&th=<topic>&seats=N&tl=<language>&tr=1|0&vis=open|private&now=1 shows that table in the host view.
 Run after patch_mytables_link.py and patch_mytables_past.py (idempotent, marker "tc-new").

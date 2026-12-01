@@ -1,4 +1,4 @@
-Your account, what we tell you, and who can find you.|Il tuo account, cosa ti comunichiamo e chi può trovarti.|Tu cuenta, lo que te contamos y quién puede encontrarte.
+Your account, your notifications, and who can find you.|Il tuo account, le tue notifiche e chi può trovarti.|Tu cuenta, tus notificaciones y quién puede encontrarte.
 Settings sections|Sezioni delle impostazioni|Secciones de ajustes
 Account|Account|Cuenta
 Name|Nome|Nombre
@@ -24,7 +24,7 @@ What rings the bell. Tables starting soon, changes to a table you're in, and inv
 Rate and tip reminder|Promemoria per votare e lasciare una mancia|Recordatorio para valorar y dar propina
 The day before rating closes, if you haven't rated the table yet, with when your TimeCoins expire.|Il giorno prima che le valutazioni si chiudano, se non hai ancora votato il tavolo, con la scadenza dei tuoi TimeCoins.|El día antes de que se cierren las valoraciones, si aún no has valorado la mesa, con cuándo caducan tus TimeCoins.
 People you follow|Persone che segui|Personas que sigues
-When someone you follow opens a new table.|Quando qualcuno che segui apre un nuovo tavolo.|Cuando alguien a quien sigues abre una nueva mesa.
+When someone you follow hosts a new table.|Quando qualcuno che segui ospita un nuovo tavolo.|Cuando alguien a quien sigues organiza una nueva mesa.
 At a full table you saved.|A un tavolo pieno che hai salvato.|En una mesa completa que guardaste.
 Tips and feedback|Mance e feedback|Propinas y opiniones
 When someone tips you or leaves feedback.|Quando qualcuno ti lascia una mancia o un feedback.|Cuando alguien te da propina o deja una opinión.

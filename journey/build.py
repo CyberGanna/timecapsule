@@ -68,10 +68,10 @@ STEPS = [
    "There is no daily-login gift. Coins come from people, after a good conversation."],
   [("coins", "Your TimeCoins: Received and To use.")], "TimeCoins"),
  ("Host", "Ted <b>hosts his own table</b>",
-  "Ted wants to ask his own question. He taps “Create a table”.",
+  "Ted wants to ask his own question. He taps “Host a table”.",
   ["He picks History, writes “What do we owe strangers?”, chooses Thursday at 19:00, six chairs, English, an Open table, and keeps the transcript setting on. A preview shows how the card will look on the Tables page.",
    "Every table is hosted by the person who creates it. As host he opens the conversation, gives the turns and ends the table. After it, “Host again” fills in a new table for the same time next week."],
-  [("create", "Create a table, with a live preview of the card.")], "Host a table"),
+  [("create", "Host a table, with a live preview of the card.")], "Host a table"),
  ("Invite", "Ted <b>invites a friend</b>",
   "Ted wants his friend Sara at his next table. He opens “Invite friends to join TimeCapsule”.",
   ["He sends her his link. When Sara joins, they both receive 2 TimeCoins, and 5 more each when they sit at a table together, up to 10 a week. He can also invite her straight to a single table.",
@@ -144,7 +144,7 @@ else:
     META = dict(name='Ted’s journey', file='journey.html',
         cover_q='Ted wants to talk about the big questions with real people. This is what happens when he goes to TimeCapsule.',
         meet='Meet Ted', meet_h1='One person, <b>fourteen steps</b>',
-        meet_lead='Ted is 34 and lives in Lisbon. He reads a lot, argues with podcasts in his head, and misses the long conversations he used to have at university.',
+        meet_lead='Ted is 34 and lives in Lisbon. He reads a lot, talks back to podcasts in his head, and misses the long conversations he used to have at university.',
         meet_p='This is his first months on TimeCapsule, told as a story, from the first time he listens in to the day he becomes a Trusted host. Every screen in it is a real page of the current prototype.')
     EXTRA = []
 NAME = META['name']

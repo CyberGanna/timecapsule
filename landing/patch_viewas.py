@@ -19,4 +19,4 @@ if 'tc-so-landing' not in s:
 f="landing/timecapsule-landing.html"; s=open(f).read()
 o='<a class="cta" href="../onboarding/timecapsule-onboarding.html" target="_top">Join TimeCapsule <span aria-hidden="true">→</span></a>'
 if o in s:
-    s=s.replace(o,'<a class="cta" href="../onboarding/timecapsule-onboarding.html" target="_top">Join the conversation <span aria-hidden="true">→</span></a>',1); open(f,'w').write(s); print('button',f)
+    s=s.replace(o,'<a class="cta" href="../onboarding/timecapsule-onboarding.html" target="_top">Join <span aria-hidden="true">→</span></a>',1); open(f,'w').write(s); print('button',f)

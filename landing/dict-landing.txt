@@ -13,8 +13,8 @@ Talk, don't scroll|Parla, non scorrere|Habla, no hagas scroll
 Live conversations with a handful of people, instead of speed and endless content.|Conversazioni dal vivo con poche persone, invece di velocità e contenuti senza fine.|Conversaciones en directo con unas pocas personas, en lugar de prisa y contenido infinito.
 Trust that grows|Una fiducia che cresce|Una confianza que crece
 Sit with the same people again and again. Trust, relationships and ideas take shape over time.|Siediti più volte con le stesse persone. Fiducia, relazioni e idee prendono forma nel tempo.|Siéntate una y otra vez con las mismas personas. La confianza, las relaciones y las ideas toman forma con el tiempo.
-Ideas that last|Idee che restano|Ideas que perduran
-Every contribution keeps its author and its context, a record that future generations can question and build on.|Ogni contributo conserva il suo autore e il suo contesto, una memoria che le generazioni future potranno interrogare e su cui potranno costruire.|Cada aportación conserva su autor y su contexto, un registro que las generaciones futuras podrán cuestionar y sobre el que podrán construir.
+Conversations that continue|Conversazioni che continuano|Conversaciones que continúan
+A conversation doesn't end when the table does. Revisit it, pick it up again in a new round and keep it going.|Una conversazione non finisce quando si chiude il tavolo. Puoi tornarci, riprenderla in un nuovo round e portarla avanti.|Una conversación no termina cuando se cierra la mesa. Vuelve a ella, retómala en una nueva ronda y sigue adelante.
 Read what TimeCapsule is|Leggi che cos'è TimeCapsule|Lee qué es TimeCapsule
 A small table, a real conversation|Un piccolo tavolo, una conversazione vera|Una mesa pequeña, una conversación real
 Find a table|Trova un tavolo|Encuentra una mesa
@@ -23,8 +23,8 @@ Whoever opens a table hosts it: they choose the question, the time and how many 
 Talk, face to face|Parla, faccia a faccia|Habla, cara a cara
 Meet live, on camera, with a handful of people. Guests can message each other privately, and the notes you take are yours alone.|Vi incontrate dal vivo, in video, con poche persone. Gli ospiti possono scriversi in privato e le note che prendi sono solo tue.|Os encontráis en directo, en vídeo, con unas pocas personas. Los invitados pueden escribirse en privado y las notas que tomas son solo tuyas.
 When the table ends, give TimeCoins to the people who made it worth it. The coins you receive become your reputation, and reputation can never be bought.|Quando il tavolo finisce, dai TimeCoins alle persone che l'hanno reso prezioso. I TimeCoins che ricevi diventano la tua reputazione, e la reputazione non si può mai comprare.|Cuando termina la mesa, da TimeCoins a quienes hicieron que valiera la pena. Los TimeCoins que recibes se convierten en tu reputación, y la reputación nunca se puede comprar.
-Keep the record|Conserva la memoria|Guarda la memoria
-The transcript is kept, every line with its author and its context, for whoever comes next. Anyone can take part anonymously.|La trascrizione viene conservata, ogni frase con il suo autore e il suo contesto, per chi verrà dopo. Chiunque può partecipare in forma anonima.|La transcripción se guarda, cada frase con su autor y su contexto, para quien venga después. Cualquiera puede participar de forma anónima.
+Pick up the thread|Riprendi il filo|Retoma el hilo
+Revisit the conversation line by line, or pick it up again in a new round with the same table.|Rileggi la conversazione riga per riga, o riprendila in un nuovo round con lo stesso tavolo.|Vuelve a la conversación línea a línea, o retómala en una nueva ronda con la misma mesa.
 More on how to use TimeCapsule|Di più su come usare TimeCapsule|Más sobre cómo usar TimeCapsule
 Transcript · line 214|Trascrizione · riga 214|Transcripción · línea 214
 What we promise|Cosa promettiamo|Lo que prometemos
@@ -206,3 +206,61 @@ Hosted by|Ospitato da|Organizada por
 Wants to speak|Vuole parlare|Quiere hablar
 Kept · you can stay anonymous|Conservata · puoi restare anonimo|Guardada · puedes quedarte en el anonimato
 Chat|Chat|Chat
+Small tables. Real people. Ideas worth sharing.|Piccoli tavoli. Persone vere. Idee che vale la pena condividere.|Mesas pequeñas. Gente real. Ideas que vale la pena compartir.
+Each table is a small group talking about one topic. Pick a topic, see who is talking right now, or save a chair for later.|Ogni tavolo è un piccolo gruppo che parla di un solo tema. Scegli un tema, guarda chi sta parlando ora, o tieni un posto per dopo.|Cada mesa es un grupo pequeño que habla de un solo tema. Elige un tema, mira quién está hablando ahora, o reserva un sitio para luego.
+Live now|Live ora|Live ahora
+Everyone carries a small universe|Ognuno porta con sé un piccolo universo|Cada persona lleva consigo un pequeño universo
+The books and films you love say something about you. Add your favourites to your profile and discover people who share your interests, or who introduce you to something new.|I libri e i film che ami dicono qualcosa di te. Aggiungi i tuoi preferiti al profilo e scopri persone che condividono i tuoi interessi, o che ti fanno conoscere qualcosa di nuovo.|Los libros y las películas que amas dicen algo de ti. Añade tus favoritos a tu perfil y descubre personas que comparten tus intereses, o que te descubren algo nuevo.
+Share what moves you|Condividi ciò che ti emoziona|Comparte lo que te emociona
+Your favourite books and films become part of your profile.|I tuoi libri e film preferiti diventano parte del tuo profilo.|Tus libros y películas favoritos pasan a formar parte de tu perfil.
+Find common ground|Trova punti in comune|Encuentra puntos en común
+Find people whose interests overlap with yours, and discover new perspectives along the way.|Trova persone con interessi vicini ai tuoi, e scopri nuovi punti di vista lungo la strada.|Encuentra personas cuyos intereses se cruzan con los tuyos, y descubre nuevas perspectivas por el camino.
+People first, AI as support|Prima le persone, l'IA come supporto|Primero las personas, la IA como apoyo
+AI can help you follow, translate and understand conversations. What is said always comes from people.|L'IA può aiutarti a seguire, tradurre e capire le conversazioni. Ciò che viene detto viene sempre dalle persone.|La IA puede ayudarte a seguir, traducir y entender las conversaciones. Lo que se dice siempre viene de las personas.
+No surname required|Il cognome non serve|No hace falta apellido
+Join with your first name or an alias. Share only as much about yourself as you choose.|Entra con il tuo nome o un alias. Condividi di te solo quanto vuoi.|Únete con tu nombre o un alias. Comparte de ti solo lo que quieras.
+Your conversations are yours|Le tue conversazioni sono tue|Tus conversaciones son tuyas
+We never sell your personal data or use your conversations for anything you haven't agreed to, and never to train AI.|Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per nulla che tu non abbia accettato, né per addestrare l'IA.|Nunca vendemos tus datos personales ni usamos tus conversaciones para nada que no hayas aceptado, ni para entrenar a la IA.
+Choose how you appear|Scegli come apparire|Elige cómo apareces
+Use your name or take part anonymously. You can change your choice at any time.|Usa il tuo nome o partecipa in forma anonima. Puoi cambiare scelta in qualsiasi momento.|Usa tu nombre o participa de forma anónima. Puedes cambiar tu elección cuando quieras.
+TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.|TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore. Portiamo questa convinzione in un nuovo spazio, dove le persone si scambiano idee, condividono conoscenze e si dedicano tempo a vicenda.|TimeCapsule nace del equipo de TimeRepublik, fundado en 2012 en torno a una idea sencilla: el tiempo de cada persona tiene el mismo valor. Llevamos esa idea a un nuevo espacio, donde las personas intercambian ideas, comparten conocimiento y se dedican tiempo unas a otras.
+TimeCapsule is a place to meet, exchange ideas and think together. Instead of endless feeds and passing interactions, it makes room for meaningful conversations and people who keep coming back.|TimeCapsule è un luogo per incontrarsi, scambiarsi idee e pensare insieme. Invece di feed infiniti e interazioni di passaggio, fa spazio a conversazioni che contano e a persone che tornano.|TimeCapsule es un lugar para encontrarse, intercambiar ideas y pensar juntos. En lugar de feeds infinitos e interacciones pasajeras, deja espacio a conversaciones que importan y a personas que vuelven.
+Discover the idea behind TimeCapsule|Scopri l'idea dietro TimeCapsule|Descubre la idea detrás de TimeCapsule
+Get the conversation started. Talk, listen and brainstorm live.|Fai partire la conversazione. Parla, ascolta e scambia idee dal vivo.|Pon en marcha la conversación. Habla, escucha y comparte ideas en directo.
+Tools that help ideas grow|Strumenti che fanno crescere le idee|Herramientas que hacen crecer las ideas
+Follow the conversation, take notes, create summaries and keep track of the ideas that emerge.|Segui la conversazione, prendi appunti, crea riassunti e tieni traccia delle idee che emergono.|Sigue la conversación, toma notas, crea resúmenes y no pierdas de vista las ideas que surgen.
+Recognize good conversations|Riconosci le buone conversazioni|Reconoce las buenas conversaciones
+Show appreciation to the people who made the conversation worthwhile. TimeCoins recognize valuable participation and build your reputation over time.|Mostra apprezzamento alle persone che hanno reso la conversazione preziosa. I TimeCoins riconoscono la partecipazione di valore e costruiscono la tua reputazione nel tempo.|Muestra tu aprecio a quienes hicieron que la conversación valiera la pena. Los TimeCoins reconocen la participación valiosa y construyen tu reputación con el tiempo.
+Keep the conversation going|Porta avanti la conversazione|Sigue con la conversación
+Every conversation leaves something to come back to. Revisit what was said, explore the ideas further or start another round on the same topic.|Ogni conversazione lascia qualcosa a cui tornare. Rileggi ciò che è stato detto, approfondisci le idee o inizia un nuovo round sullo stesso tema.|Cada conversación deja algo a lo que volver. Repasa lo que se dijo, profundiza en las ideas o empieza otra ronda sobre el mismo tema.
+No last name required|Il cognome non serve|No hace falta apellido
+Join with just your first name. Share only as much about yourself as you choose.|Entra solo con il tuo nome. Condividi di te solo quanto vuoi.|Únete solo con tu nombre. Comparte de ti solo lo que quieras.
+At every table, use your name, an alias, or take part anonymously. You can change it any time.|A ogni tavolo, usa il tuo nome, un alias, o partecipa in forma anonima. Puoi cambiarlo in qualsiasi momento.|En cada mesa, usa tu nombre, un alias, o participa de forma anónima. Puedes cambiarlo cuando quieras.
+Each table is a small group of people talking about one topic. Pick a topic, see who is talking right now, or save a chair for later.|Ogni tavolo è un piccolo gruppo di persone che parla di un solo tema. Scegli un tema, guarda chi sta parlando ora, o tieni un posto per dopo.|Cada mesa es un grupo pequeño de personas que habla de un solo tema. Elige un tema, mira quién está hablando ahora, o reserva un sitio para luego.
+TimeCapsule is a place to meet, exchange ideas and think together. Instead of endless feeds and passing interactions, it makes room for thoughtful conversations and relationships that grow over time.|TimeCapsule è un luogo per incontrarsi, scambiarsi idee e pensare insieme. Invece di feed infiniti e interazioni di passaggio, fa spazio a conversazioni ponderate e a relazioni che crescono nel tempo.|TimeCapsule es un lugar para encontrarse, intercambiar ideas y pensar juntos. En lugar de feeds infinitos e interacciones pasajeras, deja espacio a conversaciones reflexivas y a relaciones que crecen con el tiempo.
+A conversation doesn't end when the table does. Revisit it, explore the ideas further and build on what others have shared.|Una conversazione non finisce quando finisce il tavolo. Riprendila, approfondisci le idee e costruisci su ciò che altri hanno condiviso.|Una conversación no termina cuando termina la mesa. Vuelve a ella, profundiza en las ideas y construye sobre lo que otros han compartido.
+Show appreciation to the people who make a conversation worthwhile. TimeCoins are a way to recognize valuable contributions and build a reputation through participation.|Mostra apprezzamento alle persone che rendono preziosa una conversazione. I TimeCoins sono un modo per riconoscere i contributi di valore e costruire una reputazione partecipando.|Muestra tu aprecio a quienes hacen que una conversación valga la pena. Los TimeCoins son una forma de reconocer las aportaciones valiosas y construir una reputación participando.
+Revisit what was said, line by line, or start another round on the same topic.|Rileggi ciò che è stato detto, riga per riga, o inizia un nuovo round sullo stesso tema.|Repasa lo que se dijo, línea a línea, o empieza otra ronda sobre el mismo tema.
+AI can help you follow, translate and understand conversations. The ideas and voices always come from people.|L'IA può aiutarti a seguire, tradurre e capire le conversazioni. Le idee e le voci vengono sempre dalle persone.|La IA puede ayudarte a seguir, traducir y entender las conversaciones. Las ideas y las voces siempre vienen de las personas.
+Join with your first name or an alias. No other personal details needed.|Entra con il tuo nome o un alias. Nessun altro dato personale richiesto.|Únete con tu nombre o un alias. No hace falta ningún otro dato personal.
+We never sell your personal data or use your conversations to train AI.|Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per addestrare l'IA.|Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar a la IA.
+Choose whether to appear under your name or anonymously. You can change your choice at any time.|Scegli se apparire con il tuo nome o in forma anonima. Puoi cambiare scelta in qualsiasi momento.|Elige si apareces con tu nombre o de forma anónima. Puedes cambiar tu elección cuando quieras.
+Find your table. Talk, exchange ideas, brainstorm and discover different perspectives.|Trova il tuo tavolo. Parla, scambia idee, fai brainstorming e scopri punti di vista diversi.|Encuentra tu mesa. Habla, intercambia ideas, haz lluvia de ideas y descubre perspectivas diferentes.
+Small tables. Real people. A world of conversations.|Piccoli tavoli. Persone vere. Un mondo di conversazioni.|Mesas pequeñas. Gente real. Un mundo de conversaciones.
+Listen in|Ascolta|Escuchar
+Save chair|Tieni posto|Reservar sitio
+1 chair free|1 posto libero|1 sitio libre
+6 chairs free|6 posti liberi|6 sitios libres
+7 chairs free|7 posti liberi|7 sitios libres
+8 chairs free|8 posti liberi|8 sitios libres
+41 of 60 min|41 di 60 min|41 de 60 min
+24 of 60 min|24 di 60 min|24 de 60 min
+12 of 60 min|12 di 60 min|12 de 60 min
+9 of 60 min|9 di 60 min|9 de 60 min
+15 of 60 min|15 di 60 min|15 de 60 min
+33 of 60 min|33 di 60 min|33 de 60 min
+18 of 60 min|18 di 60 min|18 de 60 min
+27 of 60 min|27 di 60 min|27 de 60 min
+6 of 60 min|6 di 60 min|6 de 60 min
+Small tables. Real people.|Piccoli tavoli. Persone vere.|Mesas pequeñas. Gente real.
+A world of conversations.|Un mondo di conversazioni.|Un mundo de conversaciones.

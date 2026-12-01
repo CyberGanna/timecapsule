@@ -1,4 +1,4 @@
-"""Gabriele 2026-11-22: after uploading a picture in Create a table, drag it to choose which part shows.
+"""Gabriele 2026-11-22: after uploading a picture in Host a table, drag it to choose which part shows.
 - The thumbnail takes the header's wide shape (160x67) and shows "Drag to move".
 - Dragging the thumbnail or the preview header moves the picture (object-position, kept in --tcpos).
 - The position travels with the new table: success screen, Tables page cards, and the Table page header.

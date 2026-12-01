@@ -2,7 +2,7 @@
 
 Library (saved Conversation, host): buttons "Invite" / "Not this time". Invited names are remembered
 (sessionStorage tc-asked; prototype default Amara + Yuki).
-Create a table: when the question matches one of your Conversations, a quiet line
+Host a table: when the question matches one of your Conversations, a quiet line
 "This looks like round 4 of ..." with "Make it round 4" (auto-set from Host round 4 / #again).
 The people you invited show ticked under "Invite", whether it becomes round 4 or a new table.
 On the success screen: "Invited Amara, Yuki."

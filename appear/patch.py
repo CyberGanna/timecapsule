@@ -6,7 +6,7 @@ One question after every table: "How do you appear in this Conversation?" with t
 without your name; not in the video). Not answering within 7 days = Anonymous. "Voice only" and
 the separate video step are gone. Removing words is no longer an equal option: a quiet link
 "Something you'd rather not keep?" opens a short panel (remove one passage / all my words),
-also reachable from Settings > Your data. Texts on the table page, Create a table, landing,
+also reachable from Settings > Your data. Texts on the table page, Host a table, landing,
 FAQ, Guides and Conversations now say this; all four languages.
 
 Idempotent (marker "tc-appear"). Run AFTER video-record/patch.py and video-record/patch_conv.py.
