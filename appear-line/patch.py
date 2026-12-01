@@ -99,7 +99,7 @@ function lineUI(){
  var g=S.role=="guest";
  if(!g){line.hidden=true;panel.hidden=true;return}
  var a=answered();
- panel.hidden=a&&!OPEN;line.hidden=a?OPEN:true;foot.hidden=!a;
+ panel.hidden=a&&!OPEN;line.hidden=a?OPEN:true;foot.hidden=false;
  if(!a)return;
  var t=$("mlTx"),n=S.mine=="out"?0:nOut();
  t.innerHTML=(S.mine=="out"?'<span>Your words are left out</span>':S.mine=="anon"?'<span>You appear as Anonymous</span>':S.alias?'<span>You appear as</span><span data-noi18n> '+esc(ALN)+'</span>':'<span>You appear as yourself</span>')+(n?'<span data-noi18n>, '+n+' </span><span>'+(n==1?"passage left out":"passages left out")+'</span>':'');
@@ -107,7 +107,7 @@ function lineUI(){
 }
 $("mlChg").onclick=function(){OPEN=true;lineUI();try{box.querySelector('[aria-pressed=true]').focus()}catch(e){}};
 function back(el){try{var t=el.getBoundingClientRect().top;if(t<90||t>innerHeight-120)scrollTo({top:scrollY+t-110,behavior:"smooth"})}catch(e){}}
-$("meDone").onclick=function(){OPEN=false;var rb=rr.querySelector(".rmbox");if(rb)rb.hidden=true;lineUI();back(line);try{$("mlChg").focus({preventScroll:true})}catch(e){}};
+$("meDone").onclick=function(){if(!answered())put("",S.mine);OPEN=false;var rb=rr.querySelector(".rmbox");if(rb)rb.hidden=true;lineUI();back(line);try{$("mlChg").focus({preventScroll:true})}catch(e){}};
 function load(){
  if(location.hash!==LH){LH=location.hash;if(/[#&]appear=ask\b/.test(location.hash)){put("",null);put("-rm",null)}}
  if(S.rec===LK)return;LK=S.rec;OPEN=false;
