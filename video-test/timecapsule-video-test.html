@@ -263,20 +263,23 @@ body.show-side .side{display:flex}
       tile.className = "tile" + (p === room.localParticipant ? " me" : "") + (p.isSpeaking ? " speaking" : "");
       tile.dataset.id = p.identity;
       const cam = p.getTrackPublication(LK.Track.Source.Camera);
-      if (cam && cam.track && !cam.isMuted) { tile.appendChild(cam.track.attach()); }
+      const isMe = p === room.localParticipant;
+      const camOn = cam && cam.track && !cam.isMuted && !(isMe && want.cam === false);
+      if (camOn) { tile.appendChild(cam.track.attach()); }
       else { const i = document.createElement("div"); i.className = "ini"; i.innerHTML = "<span></span>"; i.firstChild.textContent = (p.name || "?").trim().charAt(0).toUpperCase(); tile.appendChild(i); }
       const mic = p.getTrackPublication(LK.Track.Source.Microphone);
       if (mic && mic.track && p !== room.localParticipant) { const a = mic.track.attach(); a.hidden = true; tile.appendChild(a); }
       const nm = document.createElement("div"); nm.className = "nm";
       nm.textContent = (p.name || "Guest") + (p === room.localParticipant ? " (you)" : "");
       if (roleOf(p) === "host") { const em = document.createElement("em"); em.textContent = "Host"; nm.appendChild(em); }
-      if (!mic || mic.isMuted) nm.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2M15 10V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11 5.7M19 11a7 7 0 0 1-.6 2.8M12 18v3"/></svg>');
+      const micOff = isMe && want.mic !== null ? !want.mic : (!mic || mic.isMuted);
+      if (micOff) nm.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2M15 10V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11 5.7M19 11a7 7 0 0 1-.6 2.8M12 18v3"/></svg>');
       tile.appendChild(nm);
       grid.appendChild(tile);
     });
     const lp = room.localParticipant;
-    $("mic").classList.toggle("off", !lp.isMicrophoneEnabled);
-    $("cam").classList.toggle("off", !lp.isCameraEnabled);
+    $("mic").classList.toggle("off", !(want.mic ?? lp.isMicrophoneEnabled));
+    $("cam").classList.toggle("off", !(want.cam ?? lp.isCameraEnabled));
   }
 
   function speaking(list) {
@@ -284,8 +287,28 @@ body.show-side .side{display:flex}
     document.querySelectorAll(".tile").forEach((t) => t.classList.toggle("speaking", ids.has(t.dataset.id)));
   }
 
-  $("mic").addEventListener("click", async () => { await room.localParticipant.setMicrophoneEnabled(!room.localParticipant.isMicrophoneEnabled); render(); });
-  $("cam").addEventListener("click", async () => { await room.localParticipant.setCameraEnabled(!room.localParticipant.isCameraEnabled); render(); });
+  // The button and your own tile change at once; the camera or microphone
+  // follows in the background (turning a camera on can take a second).
+  // Quick repeated taps end in the state of the last tap.
+  const want = { cam: null, mic: null }, busy = { cam: false, mic: false };
+  async function toggle(kind) {
+    const lp = room.localParticipant;
+    const now = kind === "cam" ? lp.isCameraEnabled : lp.isMicrophoneEnabled;
+    want[kind] = !(want[kind] ?? now);
+    render();
+    if (busy[kind]) return;
+    busy[kind] = true;
+    try {
+      for (let i = 0; i < 4 && want[kind] !== null && want[kind] !== (kind === "cam" ? lp.isCameraEnabled : lp.isMicrophoneEnabled); i++) {
+        const target = want[kind];
+        if (kind === "cam") await lp.setCameraEnabled(target); else await lp.setMicrophoneEnabled(target);
+      }
+    } catch (e) { console.error(e); }
+    want[kind] = null; busy[kind] = false;
+    render();
+  }
+  $("mic").addEventListener("click", () => toggle("mic"));
+  $("cam").addEventListener("click", () => toggle("cam"));
   $("leave").addEventListener("click", () => room && room.disconnect());
   $("askBtn").addEventListener("click", () => { document.body.classList.toggle("show-side"); $("askText").focus(); });
 
