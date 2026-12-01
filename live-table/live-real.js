@@ -476,7 +476,7 @@
     var t = e.target;
     if (!phone.matches || !t || !t.matches || !t.matches(".panel input, .panel textarea, .lbar textarea")) return;
     document.documentElement.classList.add("rtyping");
-    lift(t); setTimeout(function () { lift(t); }, 350); setTimeout(function () { lift(t); }, 800);
+    settle(t, 650);
   });
   // Safari on iPhone floats its own bars (address pill, the up/down/done row)
   // over the page just above the keyboard, so "visible" is not enough: the
@@ -487,11 +487,15 @@
     var f = t.closest("form, .lbar") || t, vv = window.visualViewport;
     var bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
     var d = f.getBoundingClientRect().bottom - (bottom - CLEAR);
-    if (Math.abs(d) > 4) window.scrollBy(0, d);
+    if (Math.abs(d) > 8) window.scrollBy({ top: d, behavior: "smooth" });
   }
+  // One gentle move, once the keyboard has finished opening, instead of
+  // several jumps while it animates.
+  var settleTimer = 0;
+  function settle(t, wait) { clearTimeout(settleTimer); settleTimer = setTimeout(function () { lift(t); }, wait); }
   if (window.visualViewport) window.visualViewport.addEventListener("resize", function () {
     var a = document.activeElement;
-    if (a && a.matches && a.matches(".panel input, .panel textarea, .lbar textarea")) lift(a);
+    if (a && a.matches && a.matches(".panel input, .panel textarea, .lbar textarea")) settle(a, 180);
   });
   document.addEventListener("focusout", function () {
     setTimeout(function () {
