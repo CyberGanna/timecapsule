@@ -28,7 +28,7 @@ DICT = {
 }
 
 CSS = '''<style id="tc-appear-line-css">
-.mineline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 0;font-size:13.5px;color:var(--soft)}
+.mineline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 20px;font-size:13.5px;color:var(--soft)}
 .mineline .mlst{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
 .mineline .mldot{color:var(--mute)}
 .mlchg{border:0;background:none;padding:0;color:var(--soft);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -46,6 +46,15 @@ CSS = '''<style id="tc-appear-line-css">
 .rmfoot .rmsum{color:var(--soft)}
 .rmfoot .btn{margin-left:auto}
 @media (max-width:600px){.mineline .rmq{margin-left:0;flex-basis:100%;text-align:left}}
+.mepanel{margin:14px 0 20px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.mepanel #mineBox{margin:0;padding:0;border:0;background:none;border-radius:0}
+.mepanel #rmRec{margin:12px 0 0}
+.mepanel #rmRec .rmq{margin:0}
+.mepanel .rmbox{margin:12px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.mepanel .rmbox .rmx,.mepanel .rmbox [data-rmdone]{display:none}
+.mepanel .rmbox>p:first-child{padding-right:0}
+.mefoot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.mefoot[hidden]{display:none}
 /* v2 leave-out list (Gabriele 2026-12-01): list shown at once, calm rows, Remove all as a quiet link */
 .rmbox .rmacts{display:none}
 .rmbox .rmlist{max-height:min(46vh,360px);overflow:auto;margin:4px -4px 0;padding:0 4px;gap:0;overscroll-behavior:contain}
@@ -76,24 +85,24 @@ function nOut(){return Object.keys(RMONE).length}
 function sumHTML(){if(S.mine=="out")return '<span>Your words are left out</span>';var n=nOut();
  return n?'<span data-noi18n>'+n+' </span><span>'+(n==1?"passage left out":"passages left out")+'</span>':'<span>Nothing is left out.</span>'}
 var box=$("mineBox"),rr=$("rmRec");
+/* v3 (Gabriele 2026-12-01 "too busy, unify"): ONE line, ONE Change, ONE panel holding both the appear choice and leave-out */
 var line=document.createElement("div");line.className="mineline";line.id="mineLine";line.hidden=true;
-line.innerHTML='<span class="mlst"><span id="mlTx"></span><span class="mldot" id="mlOutDot" hidden>·</span><span id="mlOut" hidden></span><span class="mldot">·</span><button type="button" class="mlchg" id="mlChg">Change</button><span class="mlsaved" id="mlSaved">Saved</span></span>';
-box.parentNode.insertBefore(line,box);
-var rq=rr.querySelector("[data-rmq]");
-function place(){var a=answered();if(a&&rq.parentNode!==line)line.appendChild(rq);if(!a&&rq.parentNode!==rr)rr.insertBefore(rq,rr.firstChild)}
+line.innerHTML='<span class="mlst"><span id="mlTx"></span><span class="mldot">·</span><button type="button" class="mlchg" id="mlChg" aria-controls="mePanel">Change</button><span class="mlsaved" id="mlSaved">Saved</span></span>';
+var panel=document.createElement("div");panel.className="mepanel";panel.id="mePanel";
+box.parentNode.insertBefore(line,box);box.parentNode.insertBefore(panel,box);panel.appendChild(box);panel.appendChild(rr);
+var foot=document.createElement("div");foot.className="mefoot";foot.innerHTML='<span class="mlsaved" id="meSaved">Saved</span><button type="button" class="btn ghost" id="meDone">Done</button>';panel.appendChild(foot);
 function lineUI(){
  var g=S.role=="guest";
- if(!g){line.hidden=true;return}
- var a=answered();place();
- box.hidden=a&&!OPEN;box.classList.toggle("mlopen",a&&OPEN);line.hidden=!a;
+ if(!g){line.hidden=true;panel.hidden=true;return}
+ var a=answered();
+ panel.hidden=a&&!OPEN;line.hidden=a?OPEN:true;foot.hidden=!a;
  if(!a)return;
- var t=$("mlTx");
- t.innerHTML=S.mine=="out"?'<span>Your words are left out</span>':S.mine=="anon"?'<span>You appear as Anonymous</span>':S.alias?'<span>You appear as</span><span data-noi18n> '+esc(ALN)+'</span>':'<span>You appear as yourself</span>';
- var n=S.mine=="out"?0:nOut();$("mlOut").hidden=$("mlOutDot").hidden=!n;if(n)$("mlOut").innerHTML=sumHTML();
- $("mlChg").textContent=OPEN?"Close":"Change";$("mlChg").setAttribute("aria-expanded",String(OPEN));
+ var t=$("mlTx"),n=S.mine=="out"?0:nOut();
+ t.innerHTML=(S.mine=="out"?'<span>Your words are left out</span>':S.mine=="anon"?'<span>You appear as Anonymous</span>':S.alias?'<span>You appear as</span><span data-noi18n> '+esc(ALN)+'</span>':'<span>You appear as yourself</span>')+(n?'<span data-noi18n>, '+n+' </span><span>'+(n==1?"passage left out":"passages left out")+'</span>':'');
  if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}
 }
-$("mlChg").onclick=function(){OPEN=!OPEN;lineUI()};
+$("mlChg").onclick=function(){OPEN=true;lineUI();try{box.querySelector('[aria-pressed=true]').focus()}catch(e){}};
+$("meDone").onclick=function(){OPEN=false;var rb=rr.querySelector(".rmbox");if(rb)rb.hidden=true;lineUI();try{$("mlChg").focus()}catch(e){}};
 function load(){
  if(location.hash!==LH){LH=location.hash;if(/[#&]appear=ask\b/.test(location.hash)){put("",null);put("-rm",null)}}
  if(S.rec===LK)return;LK=S.rec;OPEN=false;
@@ -103,7 +112,7 @@ function load(){
  syncMine();
 }
 var _r4=render;render=function(){load();_r4.apply(this,arguments);try{lineUI();rmUI()}catch(e){}};
-document.querySelectorAll("[data-mine]").forEach(function(b){b.onclick=function(){var was=answered();S.mine=b.dataset.mine;put("",S.mine);OPEN=false;syncMine();render();flash($("mlSaved"));if(!was&&line.scrollIntoView&&line.getBoundingClientRect().top<0)line.scrollIntoView({block:"center"})}});
+document.querySelectorAll("[data-mine]").forEach(function(b){b.onclick=function(){var was=answered();S.mine=b.dataset.mine;put("",S.mine);syncMine();render();flash(was?$("meSaved"):$("mlSaved"))}});
 var _gd=$("gDone").onclick;$("gDone").onclick=function(){_gd.apply(this,arguments);put("",S.mine);saveRm()};
 /* leave-out panel: summary, Saved, Done and X */
 function rmUI(){document.querySelectorAll(".rmbox .rmsum").forEach(function(s){s.innerHTML=S.mine=="out"?"":sumHTML()});if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}}
