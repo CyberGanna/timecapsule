@@ -1292,6 +1292,12 @@ html.real .stage[data-count="2"],html.real .stage[data-count="3"],html.real .sta
 html.real .stage[data-count="5"],html.real .stage[data-count="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 html.real .stage[data-count="1"] .tile,html.real .stage[data-count="2"] .tile,html.real .stage[data-count="3"] .tile,html.real .stage[data-count="4"] .tile{aspect-ratio:16/10}
 html.real .tile .ov{display:contents}
+html.real #ppn{background:none;color:inherit;min-width:0;padding:0;font-weight:500;font-size:inherit;display:inline}
+html.real #rcn{background:#17C3C8;color:#0E1430}
+html.real .tile .rhand{position:absolute;left:10px;top:10px;z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;background:#F2C14E;box-shadow:0 0 0 3px rgba(14,20,48,.55),0 4px 14px rgba(0,0,0,.4);animation:rhand 1.6s ease-in-out infinite}
+@keyframes rhand{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+@media (prefers-reduced-motion:reduce){html.real .tile .rhand{animation:none}}
+@media (max-width:640px){html.real .tile .rhand{width:32px;height:32px;font-size:18px;left:6px;top:6px}}
 html.real .tile .face video.rvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 html.real .tile .face video.rvid.mine{transform:scaleX(-1)}
 html.real .rempty{grid-column:1/-1;text-align:center;color:var(--mute);font-size:14px}

@@ -121,7 +121,7 @@
       else { if (!face.querySelector(".offav")) face.innerHTML = '<div class="offav">' + window.av(id) + "</div>"; face.classList.add("camoff"); }
       var canHost = myRole === "host" && !me;
       var ov = '' +
-        (row.hand ? '<span class="hand">✋<b> ' + esc(T("Wants to speak")) + "</b></span>" : "") +
+        (row.hand ? '<span class="rhand" title="' + esc(T("Wants to speak")) + '" aria-label="' + esc(T("Wants to speak")) + '">✋</span>' : "") +
         '<div class="nm">' + (muted ? I.micOff : I.mic) + "<span>" + esc(me ? T("You") : nm(id)) + "</span>" + (host ? "<small>" + esc(T("Host")) + "</small>" : "") + '<span class="bars"><i></i><i></i><i></i></span></div>' +
         (me || lis ? "" : '<button class="mbb" type="button" data-mb="' + esc(id) + '" title="Mind-blown" aria-label="Mind-blown: ' + esc(nm(id)) + '">' + MB_SVG + "</button>") +
         (canHost ? '<div class="acts"><button class="act" data-a="mute" data-n="' + esc(id) + '" title="' + esc(T("Mute")) + " " + esc(nm(id)) + '">' + I.micOff + '</button><button class="act" data-a="msg" data-n="' + esc(id) + '" title="' + esc(T("Chat with")) + " " + esc(nm(id)) + '">' + I.msg + '</button><button class="act danger" data-a="out" data-n="' + esc(id) + '" title="' + esc(T("Remove")) + " " + esc(nm(id)) + '">' + I.out + "</button></div>" : "");
@@ -132,6 +132,7 @@
     if (!S.people.length) { if (!empty) stage.insertAdjacentHTML("beforeend", '<p class="rempty">' + esc(T("Nobody is at the table yet.")) + "</p>"); }
     else if (empty) empty.remove();
     stage.dataset.count = S.people.length;
+    var ppn = $("ppn"); if (ppn) ppn.textContent = S.people.length;
     fit();
     controls();
     if (lis) document.body.classList.toggle("rt"); /* lets the listener bar recount free chairs */
@@ -231,7 +232,7 @@
     }
   };
   function hostCall(action, identity) {
-    return fetch("../api/video-host", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + pass.token }, body: JSON.stringify({ action: action, identity: identity || "" }) })
+    return fetch("../api/video-host", { method: "POST", headers: { "Content-Type": "application/json", "X-Video-Pass": pass.token }, body: JSON.stringify({ action: action, identity: identity || "" }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return true; })
       .catch(function () { toast(T("That didn't work. Try again in a moment.")); return false; });
   }
@@ -247,7 +248,7 @@
     var m; try { m = JSON.parse(dec.decode(payload)); } catch (e) { return; }
     var id = from ? from.identity : "";
     if (from) NAMES[id] = from.name || NAMES[id];
-    if (m.type === "chat") { S.msgs.push({ from: id, to: m.to, t: String(m.t).slice(0, 500), at: window.stamp() }); window.renderMsgs(); if (S.tab !== "msg") toast(nm(id) + ": " + String(m.t).slice(0, 80)); }
+    if (m.type === "chat") { S.msgs.push({ from: id, to: m.to, t: String(m.t).slice(0, 500), at: window.stamp() }); window.renderMsgs(); if (S.tab !== "msg") { unread++; badge(); toast(nm(id) + ": " + String(m.t).slice(0, 80)); } }
     if (m.type === "question" && myRole === "host") { S.questions.push({ from: NAMES[id] || T("A listener"), lis: true, at: window.stamp(), t: String(m.t).slice(0, 400) }); renderQin(); toast(T("A listener sent you a question")); }
     if (m.type === "ask" && from && ROLES[id] === "host") window.showBanner(m.from, m.t, id, true);
     if (m.type === "hand") { HANDS[id] = !!m.up; rerender(); }
@@ -264,6 +265,15 @@
     b.querySelector(".no").textContent = T("Not now");
     b.hidden = false; clearTimeout(floorPrompt.t); floorPrompt.t = setTimeout(function () { b.hidden = true; }, 15000);
   }
+  /* unread chat: a small teal count on the Chat tab until it's opened */
+  var unread = 0;
+  function badge() {
+    var tab = document.querySelector('.tab[data-tab="msg"]'); if (!tab) return;
+    var b = $("rcn"); if (!b) { tab.insertAdjacentHTML("beforeend", '<b id="rcn" hidden></b>'); b = $("rcn"); }
+    b.textContent = unread; b.hidden = !unread;
+  }
+  var origSetTab = window.setTab;
+  window.setTab = function (t) { origSetTab(t); if (t === "msg") { unread = 0; badge(); } };
   function rerender() { window.renderStage(); if (S.tab === "pp") window.renderPeople(); if (S.tab === "msg") window.renderTo(); }
 
   /* ---------- the "Ready to join?" sheet ---------- */

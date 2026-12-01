@@ -23,15 +23,24 @@ class PrependBase {
 export async function onRequest({ request, env, next }) {
   const password = env.SITE_PASSWORD || DEFAULT_PASSWORD;
   const auth = request.headers.get("Authorization") || "";
-  let ok = false;
-  if (auth.startsWith("Basic ")) {
+  // After the password is typed once, a cookie remembers it for 30 days, so the
+  // browser doesn't ask again (some browsers re-ask for background requests).
+  const pass = await cookieValue(password);
+  const cookie = request.headers.get("Cookie") || "";
+  let ok = cookie.split(/;\s*/).includes("tc_site=" + pass);
+  let fromHeader = false;
+  if (!ok && auth.startsWith("Basic ")) {
     try {
-      const [, pass] = atob(auth.slice(6)).split(/:(.*)/s);
-      ok = pass === password;
+      const [, typed] = atob(auth.slice(6)).split(/:(.*)/s);
+      ok = fromHeader = typed === password;
     } catch (e) {}
   }
   if (ok) {
-    const res = await next();
+    let res = await next();
+    if (fromHeader) {
+      res = new Response(res.body, res);
+      res.headers.append("Set-Cookie", "tc_site=" + pass + "; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax");
+    }
     const type = res.headers.get("Content-Type") || "";
     if (!type.includes("text/html")) return res;
     return new HTMLRewriter().on("head", new PrependBase()).transform(res);
@@ -40,4 +49,9 @@ export async function onRequest({ request, env, next }) {
     status: 401,
     headers: { "WWW-Authenticate": 'Basic realm="TimeCapsule", charset="UTF-8"' },
   });
+}
+
+async function cookieValue(password) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("tc-site:" + password));
+  return Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }

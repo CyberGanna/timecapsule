@@ -1,7 +1,7 @@
 // Host controls for a real table: end the table, mute someone, remove someone.
 //
 // POST /api/video-host  { action: "end" | "mute" | "remove", identity? }
-// Header: Authorization: Bearer <the host's own pass from /api/video-token>
+// Header: X-Video-Pass: <the host's own pass from /api/video-token>
 //
 // The pass is checked here (signature, not expired, role "host"), so only the
 // person who sat down as Host of that table can use these controls. The same
@@ -11,8 +11,9 @@ export async function onRequestPost({ request, env }) {
   const url = env.LIVEKIT_URL, key = env.LIVEKIT_API_KEY, secret = env.LIVEKIT_API_SECRET;
   if (!url || !key || !secret) return json({ error: "not_configured" }, 503);
 
-  const auth = request.headers.get("Authorization") || "";
-  const claims = await verify(auth.replace(/^Bearer\s+/i, ""), secret);
+  // The pass comes in its own header: the Authorization header belongs to the
+  // site password, and replacing it made browsers ask for the password again.
+  const claims = await verify(request.headers.get("X-Video-Pass") || "", secret);
   if (!claims || claims.iss !== key) return json({ error: "not_allowed" }, 403);
   let role = "";
   try { role = JSON.parse(claims.metadata || "{}").role; } catch (e) {}
