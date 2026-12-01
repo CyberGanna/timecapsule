@@ -469,57 +469,17 @@
     if (e.key === "Enter" && e.target && e.target.id === "rname") { e.preventDefault(); join(); }
   }, true);
 
-  // Phones: while typing in the side panel, the panel is pinned to exactly
-  // the part of the screen the keyboard leaves free (the visual viewport), so
-  // the message box always sits just above the keyboard and nothing has to
-  // scroll. Scripted scrolling fought Safari's own scrolling on real iPhones.
-  var phone = window.matchMedia("(max-width:900px)");
-  var root = document.documentElement, vv = window.visualViewport, savedY = 0, raf = 0;
+  // Phones: typing uses Safari's own behaviour (it moves the box above the
+  // keyboard by itself). We only hide the bottom control bar while a box in
+  // the panel has focus, so it can't float over the keyboard, and keep the
+  // keyboard open after Send. Earlier attempts to position things by script
+  // fought Safari on real iPhones.
+  var root = document.documentElement;
   function inPanel(el) { return !!(el && el.closest && el.closest(".panel") && el.matches("input, textarea, select")); }
-  function pin() {
-    raf = 0;
-    if (!root.classList.contains("rtyping")) return;
-    root.style.setProperty("--vvt", (vv ? vv.offsetTop : 0) + "px");
-    root.style.setProperty("--vvh", (vv ? vv.height : window.innerHeight) + "px");
-  }
-  function schedule() { if (!raf) raf = requestAnimationFrame(pin); }
-  // The chat leaves full screen when the keyboard closes, whatever closed it
-  // (the ✓ button, a swipe, a tap elsewhere). On iPhone the field can keep
-  // focus after the keyboard is gone, so focus alone is not a reliable signal.
-  var fullH = 0, kbSeen = false;
-  function exitTyping() {
-    if (!root.classList.contains("rtyping")) return;
-    root.classList.remove("rtyping");
-    kbSeen = false;
-    var a = document.activeElement; if (inPanel(a)) a.blur();
-    window.scrollTo(0, savedY);
-  }
-  function onResize() {
-    if (root.classList.contains("rtyping") && vv && fullH) {
-      if (vv.height < fullH - 120) kbSeen = true;
-      else if (kbSeen && vv.height > fullH - 80) { exitTyping(); return; }
-    }
-    schedule();
-  }
-  if (vv) { vv.addEventListener("resize", onResize); vv.addEventListener("scroll", schedule); }
-  window.addEventListener("scroll", schedule, { passive: true });
-  document.addEventListener("focusin", function (e) {
-    if (!phone.matches || !inPanel(e.target) || root.classList.contains("rtyping")) return;
-    savedY = window.scrollY;
-    fullH = vv ? vv.height : 0; kbSeen = false;
-    root.classList.add("rtyping");
-    pin();
-    var pane = e.target.closest(".pane"), sc = pane && pane.querySelector(".scroll");
-    if (sc) requestAnimationFrame(function () { sc.scrollTop = sc.scrollHeight; });
-  });
+  document.addEventListener("focusin", function (e) { if (inPanel(e.target)) root.classList.add("rtyping"); });
   document.addEventListener("focusout", function () {
-    setTimeout(function () {
-      if (inPanel(document.activeElement)) return;
-      exitTyping();
-    }, 120);
+    setTimeout(function () { if (!inPanel(document.activeElement)) root.classList.remove("rtyping"); }, 120);
   });
-  // Tapping Send keeps the keyboard open, like a chat app, instead of
-  // closing it and sending the panel back down.
   document.addEventListener("mousedown", function (e) {
     if (root.classList.contains("rtyping") && e.target.closest && e.target.closest(".panel .send, .panel .quick button")) e.preventDefault();
   }, true);
