@@ -17,7 +17,6 @@ for rel in ['landing/timecapsule-landing.html', 'landing/timecapsule-landing-art
     p = os.path.join(ROOT, rel)
     if not os.path.exists(p): continue
     s = open(p, encoding='utf-8').read(); t = s
-    if 'id="tc-join3"' in t: continue
     # bottom: same label and look
     i = t.find('<section class="lp-end"')
     if i > 0:
@@ -28,15 +27,21 @@ for rel in ['landing/timecapsule-landing.html', 'landing/timecapsule-landing-art
             e = seg.find('</a>', k) + 4
             href = seg[k:e].split('href="')[1].split('"')[0]
             seg = seg[:k] + BTN % href + seg[e:]
-            t = t[:i] + seg + t[j:]
+        # Gabriele 2026-12-01: "See today's tables" first, Join second
+        a = seg.find('<a class="lp-join" '); b = seg.find('<a class="s" ')
+        if b > a >= 0:
+            ae = seg.find('</a>', a) + 4; be = seg.find('</a>', b) + 4
+            seg = seg[:a] + seg[b:be] + seg[a:ae] + seg[be:]
+        t = t[:i] + seg + t[j:]
     # middle: after How it works
     i = t.find('<section class="lp-how" id="how"')
-    if i > 0:
+    if i > 0 and 'lp-joinrow' not in t:
         j = t.find('</section>', i)
         href = ONB
         k = t.find('class="cta" href="')
         if k > 0: href = t[k+18:t.find('"', k+18)]
         t = t[:j] + '<div class="lp-w lp-joinrow">' + BTN % href + '</div>\n' + t[j:]
-    i = t.rfind('</body>'); t = t[:i] + CSS + t[i:]
+    if 'id="tc-join3"' not in t:
+        i = t.rfind('</body>'); t = t[:i] + CSS + t[i:]
     if t != s:
         open(p, 'w', encoding='utf-8').write(t); print('patched', rel)
