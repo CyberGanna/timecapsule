@@ -483,11 +483,30 @@
     root.style.setProperty("--vvh", (vv ? vv.height : window.innerHeight) + "px");
   }
   function schedule() { if (!raf) raf = requestAnimationFrame(pin); }
-  if (vv) { vv.addEventListener("resize", schedule); vv.addEventListener("scroll", schedule); }
+  // The chat leaves full screen when the keyboard closes, whatever closed it
+  // (the ✓ button, a swipe, a tap elsewhere). On iPhone the field can keep
+  // focus after the keyboard is gone, so focus alone is not a reliable signal.
+  var fullH = 0, kbSeen = false;
+  function exitTyping() {
+    if (!root.classList.contains("rtyping")) return;
+    root.classList.remove("rtyping");
+    kbSeen = false;
+    var a = document.activeElement; if (inPanel(a)) a.blur();
+    window.scrollTo(0, savedY);
+  }
+  function onResize() {
+    if (root.classList.contains("rtyping") && vv && fullH) {
+      if (vv.height < fullH - 120) kbSeen = true;
+      else if (kbSeen && vv.height > fullH - 80) { exitTyping(); return; }
+    }
+    schedule();
+  }
+  if (vv) { vv.addEventListener("resize", onResize); vv.addEventListener("scroll", schedule); }
   window.addEventListener("scroll", schedule, { passive: true });
   document.addEventListener("focusin", function (e) {
     if (!phone.matches || !inPanel(e.target) || root.classList.contains("rtyping")) return;
     savedY = window.scrollY;
+    fullH = vv ? vv.height : 0; kbSeen = false;
     root.classList.add("rtyping");
     pin();
     var pane = e.target.closest(".pane"), sc = pane && pane.querySelector(".scroll");
@@ -495,9 +514,8 @@
   });
   document.addEventListener("focusout", function () {
     setTimeout(function () {
-      if (inPanel(document.activeElement) || !root.classList.contains("rtyping")) return;
-      root.classList.remove("rtyping");
-      window.scrollTo(0, savedY);
+      if (inPanel(document.activeElement)) return;
+      exitTyping();
     }, 120);
   });
   // Tapping Send keeps the keyboard open, like a chat app, instead of
