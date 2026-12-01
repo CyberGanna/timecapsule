@@ -1355,15 +1355,20 @@ var _r4=render;render=function(){load();_r4.apply(this,arguments);try{lineUI();r
 document.querySelectorAll("[data-mine]").forEach(function(b){b.onclick=function(){var was=answered();S.mine=b.dataset.mine;put("",S.mine);OPEN=false;syncMine();render();flash($("mlSaved"));if(!was&&line.scrollIntoView&&line.getBoundingClientRect().top<0)line.scrollIntoView({block:"center"})}});
 var _gd=$("gDone").onclick;$("gDone").onclick=function(){_gd.apply(this,arguments);put("",S.mine);saveRm()};
 /* leave-out panel: summary, Saved, Done and X */
-function rmUI(){document.querySelectorAll(".rmbox .rmsum").forEach(function(s){s.innerHTML=sumHTML()});if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}}
+function rmUI(){document.querySelectorAll(".rmbox .rmsum").forEach(function(s){s.innerHTML=S.mine=="out"?"":sumHTML()});if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}}
 document.querySelectorAll(".rmwrap").forEach(function(w){
  var p=w.querySelector(".rmbox"),q=w.querySelector("[data-rmq]");if(!p||p.querySelector(".rmfoot"))return;
  var x=document.createElement("button");x.type="button";x.className="rmx";x.setAttribute("aria-label","Close");x.innerHTML='<span aria-hidden="true">×</span>';p.insertBefore(x,p.firstChild);
- var f=document.createElement("div");f.className="rmfoot";f.innerHTML='<span class="rmsum"></span><span class="mlsaved">Saved</span><button type="button" class="btn ghost" data-rmdone>Done</button>';p.appendChild(f);
+ var f=document.createElement("div");f.className="rmfoot";f.innerHTML='<span class="rmsum"></span><button type="button" class="rmallq">Remove all my words</button><span class="mlsaved">Saved</span><button type="button" class="btn ghost" data-rmdone>Done</button>';p.appendChild(f);
+ var one=p.querySelector('[data-rm=one]'),all=p.querySelector('[data-rm=all]'),ls=p.querySelector(".rmlist");
+ function showList(){if(S.mine!="out"&&ls.hidden)one.click();f.querySelector(".rmallq").hidden=S.mine=="out"}
+ f.querySelector(".rmallq").onclick=function(){all.click()};
+ q.addEventListener("click",function(){if(!p.hidden)setTimeout(showList,0)});
+ ls.addEventListener("click",function(e){var t=e.target.closest("q");if(t)t.classList.toggle("full")});
  function close(){p.hidden=true;try{q.focus()}catch(e){}}
  x.onclick=close;f.querySelector("[data-rmdone]").onclick=close;
  p.addEventListener("click",function(e){if(!e.target.closest("[data-rml],[data-rm=all],[data-rmundo]"))return;
-  setTimeout(function(){var onPage=w.id=="rmRec";if(onPage){saveRm();if(S.mine=="out"||answered())put("",S.mine)}rmUI();try{lineUI()}catch(e){}flash(f.querySelector(".mlsaved"))},0)});
+  setTimeout(function(){showList();var onPage=w.id=="rmRec";if(onPage){saveRm();if(S.mine=="out"||answered())put("",S.mine)}rmUI();try{lineUI()}catch(e){}flash(f.querySelector(".mlsaved"))},0)});
 });
 render();
 })();
@@ -1605,4 +1610,19 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 .rmfoot .rmsum{color:var(--soft)}
 .rmfoot .btn{margin-left:auto}
 @media (max-width:600px){.mineline .rmq{margin-left:0;flex-basis:100%;text-align:left}}
+/* v2 leave-out list (Gabriele 2026-12-01): list shown at once, calm rows, Remove all as a quiet link */
+.rmbox .rmacts{display:none}
+.rmbox .rmlist{max-height:min(46vh,360px);overflow:auto;margin:4px -4px 0;padding:0 4px;gap:0;overscroll-behavior:contain}
+.rmbox .rmlist li{align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rmbox .rmlist li:first-child{border-top:0}
+.rmbox .rmlist q{font-family:inherit;font-size:14px;line-height:1.45;color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.rmbox .rmlist q.full{display:block}
+.rmbox .rmlist li:has(button[aria-pressed=true]) q{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--mute)}
+.rmbox .rmlist button{border:0;padding:4px 2px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.rmbox .rmlist button:hover{color:var(--fg)}
+.rmbox .rmlist button[aria-pressed=true]{color:var(--tch-teal,#17C3C8)}
+.rmfoot .rmallq{border:0;background:none;padding:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rmfoot .rmallq:hover{color:var(--soft)}
+.rmfoot .rmsum{flex-basis:100%}.rmfoot .rmsum:empty{display:none}
+.rmbox .rmall{margin:4px 0 0}
 </style></body></html>
