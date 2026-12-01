@@ -171,7 +171,7 @@ body.show-side .side{display:flex}
   async function startPreview() {
     if (!LK || previewTracks.length) return;
     try {
-      previewTracks = await LK.createLocalTracks({ audio: true, video: { resolution: LK.VideoPresets.h540.resolution } });
+      previewTracks = await LK.createLocalTracks({ audio: true, video: { resolution: LK.VideoPresets.h720.resolution, facingMode: "user" } });
       const v = previewTracks.find((t) => t.kind === "video");
       const box = $("preview"); box.textContent = "";
       if (v) box.appendChild(v.attach());
@@ -216,7 +216,18 @@ body.show-side .side{display:flex}
   });
 
   async function join(pass, name) {
-    room = new LK.Room({ adaptiveStream: true, dynacast: true });
+    // Send HD (1280x720 at up to 1.7 Mbps) plus two lighter copies, so each
+    // person receives the sharpest version their connection and screen can take.
+    room = new LK.Room({
+      adaptiveStream: true,
+      dynacast: true,
+      videoCaptureDefaults: { resolution: LK.VideoPresets.h720.resolution, facingMode: "user" },
+      publishDefaults: {
+        videoEncoding: LK.VideoPresets.h720.encoding,
+        videoSimulcastLayers: [LK.VideoPresets.h180, LK.VideoPresets.h360],
+        videoCodec: "vp8",
+      },
+    });
     const E = LK.RoomEvent;
     room
       .on(E.ParticipantConnected, render)
