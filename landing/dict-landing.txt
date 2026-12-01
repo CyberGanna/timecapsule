@@ -264,3 +264,4 @@ Save chair|Tieni posto|Reservar sitio
 6 of 60 min|6 di 60 min|6 de 60 min
 Small tables. Real people.|Piccoli tavoli. Persone vere.|Mesas pequeñas. Gente real.
 A world of conversations.|Un mondo di conversazioni.|Un mundo de conversaciones.
+Use TimeCoins to appreciate valuable contributions and recognize the people behind them.|Usa i TimeCoins per apprezzare i contributi di valore e riconoscere le persone che ci sono dietro.|Usa los TimeCoins para valorar las aportaciones valiosas y reconocer a las personas que hay detrás.
