@@ -469,6 +469,22 @@
     if (e.key === "Enter" && e.target && e.target.id === "rname") { e.preventDefault(); join(); }
   }, true);
 
+  // Phones: while typing, the bottom control bar steps aside so the keyboard
+  // never hides the message box or its Send button.
+  var phone = window.matchMedia("(max-width:900px)");
+  document.addEventListener("focusin", function (e) {
+    var t = e.target;
+    if (!phone.matches || !t || !t.matches || !t.matches(".panel input, .panel textarea, .lbar textarea")) return;
+    document.documentElement.classList.add("rtyping");
+    setTimeout(function () { var f = t.closest("form, .inrow") || t; f.scrollIntoView({ block: "end", behavior: "smooth" }); }, 300);
+  });
+  document.addEventListener("focusout", function () {
+    setTimeout(function () {
+      var a = document.activeElement;
+      if (!(a && a.matches && a.matches(".panel input, .panel textarea, .lbar textarea"))) document.documentElement.classList.remove("rtyping");
+    }, 100);
+  });
+
   function switchTo(role) {
     if (!room) return;
     leaving = "switch";
