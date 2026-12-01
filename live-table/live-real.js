@@ -23,6 +23,7 @@
   var HANDS = {};        // identity -> true when the hand is up
   var VIDEOS = {};       // identity -> <video> element, reused between renders
   var room = null, pass = null, myName = "", myRole = "chair", joinedAt = 0, ending = 0, leaving = false;
+  var allMuted = false;
   var want = { cam: null, mic: null }, busy = { cam: false, mic: false };
   var enc = new TextEncoder(), dec = new TextDecoder();
   var $ = function (id) { return document.getElementById(id); };
@@ -131,15 +132,36 @@
     if (!S.people.length) { if (!empty) stage.insertAdjacentHTML("beforeend", '<p class="rempty">' + esc(T("Nobody is at the table yet.")) + "</p>"); }
     else if (empty) empty.remove();
     stage.dataset.count = S.people.length;
+    fit();
     controls();
     if (lis) document.body.classList.toggle("rt"); /* lets the listener bar recount free chairs */
   };
+  /* Size the tiles so every chair fits in the space above the buttons,
+     without overlapping (desktop). On phones the page scrolls instead. */
+  function fit() {
+    var stage = $("stage"), wrap = stage && stage.parentElement; if (!wrap) return;
+    if (matchMedia("(max-width:640px)").matches) { stage.style.gridTemplateColumns = ""; return; }
+    var n = Math.max(1, S.people.length), gap = 12;
+    var used = 0;
+    Array.from(wrap.children).forEach(function (c) { if (c !== stage && c.offsetParent !== null) used += c.offsetHeight + 16; });
+    var W = wrap.clientWidth, H = wrap.clientHeight - used;
+    if (H < 160) H = 160;
+    var best = { w: 0, cols: 1 };
+    for (var cols = 1; cols <= n; cols++) {
+      var rows = Math.ceil(n / cols);
+      var w = Math.min((W - (cols - 1) * gap) / cols, ((H - (rows - 1) * gap) / rows) * 1.6);
+      if (w > best.w) best = { w: w, cols: cols };
+    }
+    stage.style.gridTemplateColumns = "repeat(" + best.cols + "," + Math.floor(best.w) + "px)";
+  }
+  window.addEventListener("resize", function () { fit(); });
+
   function controls() {
     var mm = $("mymic"), mc = $("mycam"), mh = $("myhand"), ma = $("muteall");
     if (mm) { mm.className = "cb" + (S.myMic ? "" : " off"); mm.innerHTML = (S.myMic ? I.mic : I.micOff).replace('class="mic"', "") + "<span>" + esc(T(S.myMic ? "Mute" : "Unmute")) + "</span>"; }
     if (mc) { mc.className = "cb" + (S.myCam ? "" : " off"); mc.innerHTML = (S.myCam ? I.cam : I.camOff) + "<span>" + esc(T(S.myCam ? "Stop video" : "Start video")) + "</span>"; }
     if (mh) { var up = !!HANDS[ME]; mh.className = "cb" + (up ? " up" : ""); mh.innerHTML = '<b class="hico" aria-hidden="true">✋</b><span>' + esc(T(up ? "Lower hand" : "Raise hand")) + "</span>"; }
-    if (ma) { ma.hidden = myRole !== "host"; ma.className = "cb"; ma.innerHTML = I.micOff.replace('class="mic"', "") + "<span>" + esc(T("Mute everyone")) + "</span>"; }
+    if (ma) { ma.hidden = myRole !== "host"; ma.className = "cb" + (allMuted ? " off" : ""); ma.innerHTML = (allMuted ? I.mic : I.micOff).replace('class="mic"', "") + "<span>" + esc(T(allMuted ? "Let everyone speak" : "Mute everyone")) + "</span>"; }
   }
 
   /* ---------- people panel ---------- */
@@ -230,7 +252,17 @@
     if (m.type === "ask" && from && ROLES[id] === "host") window.showBanner(m.from, m.t, id, true);
     if (m.type === "hand") { HANDS[id] = !!m.up; rerender(); }
     if (m.type === "mb" && m.to) window.mindBlown(m.to, id, true);
+    if (m.type === "floor" && ROLES[id] === "host" && myRole !== "listen") { floorPrompt(); }
     if (m.type === "muted" && ROLES[id] === "host") { want.mic = null; toast(T("The host muted you. Unmute when it's your turn.")); rerender(); }
+  }
+  function floorPrompt() {
+    if (room && room.localParticipant.isMicrophoneEnabled) return;
+    var b = $("rfloor");
+    if (!b) { document.body.insertAdjacentHTML("beforeend", '<div id="rfloor" role="status"><span></span><button type="button" class="go"></button><button type="button" class="no"></button></div>'); b = $("rfloor"); }
+    b.querySelector("span").textContent = T("The host says everyone can speak again.");
+    b.querySelector(".go").textContent = T("Unmute");
+    b.querySelector(".no").textContent = T("Not now");
+    b.hidden = false; clearTimeout(floorPrompt.t); floorPrompt.t = setTimeout(function () { b.hidden = true; }, 15000);
   }
   function rerender() { window.renderStage(); if (S.tab === "pp") window.renderPeople(); if (S.tab === "msg") window.renderTo(); }
 
@@ -377,6 +409,8 @@
     if (t.closest("#rgo")) { e.stopImmediatePropagation(); join(); return; }
     if (t.closest("#rcopy")) { e.stopImmediatePropagation(); copyLink(); return; }
     var s = t.closest("#rseat [data-rs]"); if (s) { e.stopImmediatePropagation(); seat(s.dataset.rs); return; }
+    if (t.closest("#rfloor .go")) { e.stopImmediatePropagation(); $("rfloor").hidden = true; if (room && !room.localParticipant.isMicrophoneEnabled) toggle("mic"); return; }
+    if (t.closest("#rfloor .no")) { e.stopImmediatePropagation(); $("rfloor").hidden = true; return; }
     if (t.closest("#raudioon")) { e.stopImmediatePropagation(); if (room) room.startAudio(); return; }
     if (!room && !t.closest("#goback")) return;
     if (t.closest("#endbtn")) {
@@ -392,7 +426,18 @@
     if (t.closest("#mymic")) { e.stopImmediatePropagation(); toggle("mic"); return; }
     if (t.closest("#mycam")) { e.stopImmediatePropagation(); toggle("cam"); return; }
     if (t.closest("#myhand")) { e.stopImmediatePropagation(); HANDS[ME] = !HANDS[ME]; data({ type: "hand", up: HANDS[ME] }); toast(T(HANDS[ME] ? "Your hand is up" : "Hand lowered")); rerender(); return; }
-    if (t.closest("#muteall")) { e.stopImmediatePropagation(); if (myRole !== "host") return; S.people.filter(function (p) { return p.n !== ME && !p.muted; }).forEach(function (p) { hostCall("mute", p.n); data({ type: "muted", to: p.n }, [p.n]); }); toast(T("Everyone is muted. They can unmute when it's their turn.")); return; }
+    if (t.closest("#muteall")) {
+      e.stopImmediatePropagation(); if (myRole !== "host") return;
+      if (!allMuted) {
+        S.people.filter(function (p) { return p.n !== ME && !p.muted; }).forEach(function (p) { hostCall("mute", p.n); data({ type: "muted", to: p.n }, [p.n]); });
+        allMuted = true; toast(T("Everyone is muted. Tap the same button to let everyone speak again."));
+      } else {
+        /* LiveKit doesn't let a host switch someone's microphone on (good for privacy),
+           so each person gets a calm prompt with an Unmute button instead. */
+        data({ type: "floor" }); allMuted = false; toast(T("Everyone can speak again. They unmute themselves when they want to talk."));
+      }
+      controls(); return;
+    }
     if (t.closest("#confirm")) { e.stopImmediatePropagation(); var n = pending; $("scrim").hidden = true; pending = null; if (n) hostCall("remove", n).then(function (ok) { if (ok) toast(nm(n) + " " + T("was removed from the table")); }); return; }
     if (t.closest("#ljoin")) { e.stopImmediatePropagation(); switchTo("chair"); return; }
   }, true);
