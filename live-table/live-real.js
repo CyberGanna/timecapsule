@@ -315,7 +315,7 @@
       '<div><span class="lv">LIVE</span><h2 id="ljsh">' + esc(T("Ready to join?")) + '</h2><p class="tt" data-noi18n>' + esc(TITLE) + '</p><p class="sub" id="rsub">' + esc(T("A real table with camera and sound.")) + "</p>" +
       '<p class="lab">' + esc(T("Your name")) + '</p><div class="al"><input id="rname" maxlength="40" autocomplete="name" value="' + esc(name) + '" placeholder="' + esc(T("How others will see you")) + '"></div>' +
       '<p class="lab" style="margin-top:14px">' + esc(T("Where you sit")) + '</p><div class="seg" id="rseat"><button type="button" data-rs="host"><span>' + esc(T("Host")) + '</span></button><button type="button" data-rs="chair"><span>' + esc(T("Take a chair")) + '</span></button><button type="button" data-rs="listen"><span>' + esc(T("Listen in")) + "</span></button></div>" +
-      '<p class="note" id="rnote"></p><p class="rmsg" id="rmsg" role="status">' + esc(msg || "") + "</p>" +
+      '<p class="rmsg" id="rmsg" role="status">' + esc(msg || "") + "</p>" +
       '<div class="ljacts"><button type="button" id="rcopy">' + esc(T("Copy invite link")) + '</button><button type="button" class="go" id="rgo">' + esc(T("Join the table")) + "</button></div></div></div>";
     w.hidden = false;
     seat(myRole);
@@ -324,7 +324,6 @@
   function seat(r) {
     myRole = r;
     document.querySelectorAll("#rseat [data-rs]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.rs === r); });
-    var note = $("rnote"); if (note) note.textContent = T(r === "host" ? "You open the table, read listeners' questions and can mute or remove someone." : r === "chair" ? "Listen first and speak in turns. The host can mute anyone to keep the table calm." : "Your camera and microphone stay off. You can send the host a question.");
     var pv = $("rpv");
     if (r === "listen") { stopPreview(); if (pv) { pv.classList.add("off"); pv.querySelector(".offt span").textContent = T("Listening: your camera and microphone stay off"); } }
     else startPreview();
