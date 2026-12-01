@@ -121,7 +121,7 @@
       else { if (!face.querySelector(".offav")) face.innerHTML = '<div class="offav">' + window.av(id) + "</div>"; face.classList.add("camoff"); }
       var canHost = myRole === "host" && !me;
       var ov = '' +
-        (row.hand ? '<span class="rhand" title="' + esc(T("Wants to speak")) + '" aria-label="' + esc(T("Wants to speak")) + '">✋</span>' : "") +
+        (row.hand ? '<span class="hand" title="' + esc(T("Wants to speak")) + '" aria-label="' + esc(T("Wants to speak")) + '">✋</span>' : "") +
         '<div class="nm">' + (muted ? I.micOff : I.mic) + "<span>" + esc(me ? T("You") : nm(id)) + "</span>" + (host ? "<small>" + esc(T("Host")) + "</small>" : "") + '<span class="bars"><i></i><i></i><i></i></span></div>' +
         (me || lis ? "" : '<button class="mbb" type="button" data-mb="' + esc(id) + '" title="Mind-blown" aria-label="Mind-blown: ' + esc(nm(id)) + '">' + MB_SVG + "</button>") +
         (canHost ? '<div class="acts"><button class="act" data-a="mute" data-n="' + esc(id) + '" title="' + esc(T("Mute")) + " " + esc(nm(id)) + '">' + I.micOff + '</button><button class="act" data-a="msg" data-n="' + esc(id) + '" title="' + esc(T("Chat with")) + " " + esc(nm(id)) + '">' + I.msg + '</button><button class="act danger" data-a="out" data-n="' + esc(id) + '" title="' + esc(T("Remove")) + " " + esc(nm(id)) + '">' + I.out + "</button></div>" : "");
