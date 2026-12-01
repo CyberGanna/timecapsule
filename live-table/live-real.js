@@ -469,40 +469,42 @@
     if (e.key === "Enter" && e.target && e.target.id === "rname") { e.preventDefault(); join(); }
   }, true);
 
-  // Phones: while typing, the bottom control bar steps aside so the keyboard
-  // never hides the message box or its Send button.
+  // Phones: while typing in the side panel, the panel is pinned to exactly
+  // the part of the screen the keyboard leaves free (the visual viewport), so
+  // the message box always sits just above the keyboard and nothing has to
+  // scroll. Scripted scrolling fought Safari's own scrolling on real iPhones.
   var phone = window.matchMedia("(max-width:900px)");
-  document.addEventListener("focusin", function (e) {
-    var t = e.target;
-    if (!phone.matches || !t || !t.matches || !t.matches(".panel input, .panel textarea, .lbar textarea")) return;
-    document.documentElement.classList.add("rtyping");
-    settle(t, 650);
-  });
-  // Safari on iPhone floats its own bars (address pill, the up/down/done row)
-  // over the page just above the keyboard, so "visible" is not enough: the
-  // box goes well clear of the bottom of what is on screen.
-  var CLEAR = 120;
-  function lift(t) {
-    if (!document.documentElement.classList.contains("rtyping")) return;
-    var f = t.closest("form, .lbar") || t, vv = window.visualViewport;
-    var bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
-    var d = f.getBoundingClientRect().bottom - (bottom - CLEAR);
-    if (Math.abs(d) > 8) window.scrollBy({ top: d, behavior: "smooth" });
+  var root = document.documentElement, vv = window.visualViewport, savedY = 0, raf = 0;
+  function inPanel(el) { return !!(el && el.closest && el.closest(".panel") && el.matches("input, textarea, select")); }
+  function pin() {
+    raf = 0;
+    if (!root.classList.contains("rtyping")) return;
+    root.style.setProperty("--vvt", (vv ? vv.offsetTop : 0) + "px");
+    root.style.setProperty("--vvh", (vv ? vv.height : window.innerHeight) + "px");
   }
-  // One gentle move, once the keyboard has finished opening, instead of
-  // several jumps while it animates.
-  var settleTimer = 0;
-  function settle(t, wait) { clearTimeout(settleTimer); settleTimer = setTimeout(function () { lift(t); }, wait); }
-  if (window.visualViewport) window.visualViewport.addEventListener("resize", function () {
-    var a = document.activeElement;
-    if (a && a.matches && a.matches(".panel input, .panel textarea, .lbar textarea")) settle(a, 180);
+  function schedule() { if (!raf) raf = requestAnimationFrame(pin); }
+  if (vv) { vv.addEventListener("resize", schedule); vv.addEventListener("scroll", schedule); }
+  window.addEventListener("scroll", schedule, { passive: true });
+  document.addEventListener("focusin", function (e) {
+    if (!phone.matches || !inPanel(e.target) || root.classList.contains("rtyping")) return;
+    savedY = window.scrollY;
+    root.classList.add("rtyping");
+    pin();
+    var pane = e.target.closest(".pane"), sc = pane && pane.querySelector(".scroll");
+    if (sc) requestAnimationFrame(function () { sc.scrollTop = sc.scrollHeight; });
   });
   document.addEventListener("focusout", function () {
     setTimeout(function () {
-      var a = document.activeElement;
-      if (!(a && a.matches && a.matches(".panel input, .panel textarea, .lbar textarea"))) document.documentElement.classList.remove("rtyping");
-    }, 100);
+      if (inPanel(document.activeElement) || !root.classList.contains("rtyping")) return;
+      root.classList.remove("rtyping");
+      window.scrollTo(0, savedY);
+    }, 120);
   });
+  // Tapping Send keeps the keyboard open, like a chat app, instead of
+  // closing it and sending the panel back down.
+  document.addEventListener("mousedown", function (e) {
+    if (root.classList.contains("rtyping") && e.target.closest && e.target.closest(".panel .send, .panel .quick button")) e.preventDefault();
+  }, true);
 
   function switchTo(role) {
     if (!room) return;
