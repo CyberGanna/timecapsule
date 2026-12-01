@@ -24,7 +24,9 @@ const PASS_MINUTES = 6 * 60; // a pass works for 6 hours
 
 export async function onRequestPost({ request, env }) {
   const url = env.LIVEKIT_URL, key = env.LIVEKIT_API_KEY, secret = env.LIVEKIT_API_SECRET;
-  if (!url || !key || !secret) return json({ error: "not_configured" }, 503);
+  const missing = ["LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET"].filter((n) => !env[n]);
+  if (missing.length) return json({ error: "not_configured", missing }, 503);
+  if (!/^wss?:\/\/[^\s/]+/.test(url)) return json({ error: "wrong_url" }, 503);
 
   let body;
   try { body = await request.json(); } catch (e) { return json({ error: "bad_request" }, 400); }
@@ -36,11 +38,14 @@ export async function onRequestPost({ request, env }) {
   if (!name) return json({ error: "bad_name" }, 400);
   if (!ROLES.includes(role)) return json({ error: "bad_role" }, 400);
 
+  // Asking LiveKit who is at the table also checks that the keys work.
+  let people;
+  try { people = await listParticipants(url, key, secret, room); }
+  catch (e) { return json({ error: e.message === "wrong_keys" ? "wrong_keys" : "wrong_url" }, 503); }
+
   const seated = role !== "listen";
   if (seated) {
     const max = parseInt(env.LIVEKIT_MAX_CHAIRS || "8", 10) || 8;
-    let people = [];
-    try { people = await listParticipants(url, key, secret, room); } catch (e) { people = []; }
     const roles = people.map((p) => { try { return JSON.parse(p.metadata || "{}").role; } catch (e) { return ""; } });
     if (role === "host" && roles.includes("host")) return json({ error: "host_taken" }, 409);
     if (roles.filter((r) => r === "host" || r === "chair").length >= max) return json({ error: "table_full", max }, 409);
@@ -69,8 +74,14 @@ export async function onRequestPost({ request, env }) {
   return json({ url, token, identity, role, room });
 }
 
-export function onRequestGet() {
-  return json({ error: "use_post" }, 405);
+// GET /api/video-token says whether the keys are in place and work,
+// without giving out a pass. Open it in the browser to check the setup.
+export async function onRequestGet({ env }) {
+  const missing = ["LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET"].filter((n) => !env[n]);
+  if (missing.length) return json({ ok: false, problem: "missing", missing }, 503);
+  try { await listParticipants(env.LIVEKIT_URL, env.LIVEKIT_API_KEY, env.LIVEKIT_API_SECRET, "setup-check"); }
+  catch (e) { return json({ ok: false, problem: e.message === "wrong_keys" ? "LIVEKIT_API_KEY or LIVEKIT_API_SECRET is wrong" : "LIVEKIT_URL can't be reached" }, 503); }
+  return json({ ok: true, url: env.LIVEKIT_URL });
 }
 
 // --- LiveKit room service: who is already at the table ---------------------
@@ -83,6 +94,7 @@ async function listParticipants(wsUrl, key, secret, room) {
     headers: { Authorization: "Bearer " + admin, "Content-Type": "application/json" },
     body: JSON.stringify({ room }),
   });
+  if (res.status === 401 || res.status === 403) throw new Error("wrong_keys");
   if (!res.ok) return []; // room not started yet
   const data = await res.json();
   return data.participants || [];
