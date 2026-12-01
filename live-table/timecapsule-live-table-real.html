@@ -1303,7 +1303,8 @@ html.real .tile .hand{font-size:20px;line-height:1;padding:6px 9px;border-radius
   html.real .inrow .send{flex:none}
   html.real .inrow input,html.real .inrow textarea,html.real .lbar textarea{font-size:16px}
   html.rtyping .ctrl{display:none}
-  html.rtyping body{padding-bottom:60vh}
+  html.rtyping .panel{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh)!important;z-index:60;border-radius:0;border:0;margin:0;padding-bottom:46px;box-sizing:border-box}
+  html.rtyping .scroll{overscroll-behavior:contain}
 }
 html.real .rempty{grid-column:1/-1;text-align:center;color:var(--mute);font-size:14px}
 #ljs.rjs .pv .me{display:none}
