@@ -223,7 +223,7 @@
 
   /* ---------- host actions ---------- */
   window.act = function (a, n) {
-    if (a === "msg") { S.to = n; setTab("msg"); var x = $("txt"); if (x) x.focus(); return; }
+    if (a === "msg") { S.to = n; openSheet("msg"); setTab("msg"); var x = $("txt"); if (x) x.focus(); return; }
     if (myRole !== "host") return;
     if (a === "mute") { hostCall("mute", n).then(function (ok) { if (ok) { toast(T("You muted") + " " + nm(n) + ". " + T("They can unmute when you ask them to.")); data({ type: "muted", to: n }, [n]); } }); return; }
     if (a === "out") {
@@ -248,7 +248,7 @@
     var m; try { m = JSON.parse(dec.decode(payload)); } catch (e) { return; }
     var id = from ? from.identity : "";
     if (from) NAMES[id] = from.name || NAMES[id];
-    if (m.type === "chat") { S.msgs.push({ from: id, to: m.to, t: String(m.t).slice(0, 500), at: window.stamp() }); window.renderMsgs(); if (S.tab !== "msg") { unread++; badge(); toast(nm(id) + ": " + String(m.t).slice(0, 80)); } }
+    if (m.type === "chat") { S.msgs.push({ from: id, to: m.to, t: String(m.t).slice(0, 500), at: window.stamp() }); window.renderMsgs(); if (S.tab !== "msg" || !chatVisible()) { unread++; badge(); toast(nm(id) + ": " + String(m.t).slice(0, 80)); } }
     if (m.type === "question" && myRole === "host") { S.questions.push({ from: NAMES[id] || T("A listener"), lis: true, at: window.stamp(), t: String(m.t).slice(0, 400) }); renderQin(); toast(T("A listener sent you a question")); }
     if (m.type === "ask" && from && ROLES[id] === "host") window.showBanner(m.from, m.t, id, true);
     if (m.type === "hand") { HANDS[id] = !!m.up; rerender(); }
@@ -273,7 +273,36 @@
     b.textContent = unread; b.hidden = !unread;
   }
   var origSetTab = window.setTab;
-  window.setTab = function (t) { origSetTab(t); if (t === "msg") { unread = 0; badge(); } };
+  window.setTab = function (t) { origSetTab(t); if (t === "msg" && chatVisible()) { unread = 0; badge(); } };
+
+  /* ---------- phones: the panel opens as a full-screen sheet ----------
+     Below 640px only the tab names show under the videos. Tapping one opens
+     that tab over the whole screen, like Google Meet, with an X to close it.
+     One scroll area at a time, and the videos stay clean. */
+  var small = window.matchMedia("(max-width:640px)");
+  function sheetOpen() { return document.documentElement.classList.contains("rsheet"); }
+  function chatVisible() { return !small.matches || sheetOpen(); }
+  function openSheet(t) {
+    if (!small.matches) return;
+    document.documentElement.classList.add("rsheet");
+    if (t) window.setTab(t);
+    var x = document.querySelector(".tabs .rx"); if (x) x.hidden = false;
+  }
+  function closeSheet() {
+    var a = document.activeElement; if (a && a.blur && a.closest && a.closest(".panel")) a.blur();
+    document.documentElement.classList.remove("rsheet");
+  }
+  (function () {
+    var tabs = document.querySelector(".tabs"); if (!tabs) return;
+    tabs.insertAdjacentHTML("beforeend", '<button class="rx" type="button" aria-label="' + esc(T("Close")) + '" title="' + esc(T("Close")) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>');
+    tabs.addEventListener("click", function (e) {
+      if (e.target.closest(".rx")) { e.stopPropagation(); closeSheet(); return; }
+      var b = e.target.closest(".tab"); if (b && small.matches && !sheetOpen()) openSheet(null);
+    }, true);
+    tabs.addEventListener("click", function (e) { if (e.target.closest(".tab") && S.tab === "msg" && chatVisible()) { unread = 0; badge(); } });
+    window.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheetOpen()) closeSheet(); });
+    small.addEventListener && small.addEventListener("change", function () { if (!small.matches) closeSheet(); });
+  })();
   function rerender() { window.renderStage(); if (S.tab === "pp") window.renderPeople(); if (S.tab === "msg") window.renderTo(); }
 
   /* ---------- the "Ready to join?" sheet ---------- */
