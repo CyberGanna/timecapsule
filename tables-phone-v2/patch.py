@@ -1,11 +1,11 @@
 # Tables page on phones (<=640px): calmer and more compact (Gabriele 2026-12-05, approved from mock-ups).
 # - Hero: big Literata title, brighter 17px copy, and the calls to action as links inside the copy:
-#   "Host your table today, or suggest a table." (Host = the page's Host a table action; suggest = the
+#   "Host your table today, or suggest a table." (same paragraph, right after the copy) (Host = the page's Host a table action; suggest = the
 #   "Suggest a topic" step in "Tables people are asking for").
 # - One filter row: when pills, then topic and language selects, sideways scrolling with edge fade.
 # - Compact list rows: time/LIVE | question + Topic · Host | one button with "N chairs left" under it.
 #   Phones open in the list view once (localStorage tc-tp2-list); the view toggle still works.
-# - With "All": 3 tables per section for Happening now / Starting soon + "See all N"; days after today
+# - All tables show (no "See all" limit, Gabriele 2026-12-05). With "All", days after today
 #   fold into one "Tomorrow and this week · N tables" line. Bottom "Host a table" box hidden on phones.
 # - Swipe a live row left: it plays (floating listen bar, listen-bar/), panel shows "Listening /
 #   Swipe right to stop"; swipe right stops. One table at a time. The floating bar shows only while the
