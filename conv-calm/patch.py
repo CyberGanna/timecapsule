@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Calmer saved conversation page (Karim 2026-12-05, mock-up conv-calm/mockup.html approved):
+- the whole transcript sits on the page (no "Read the whole transcript", no separate reader);
+  each chapter starts with a small heading inside the transcript;
+- the tab bar (Transcript, Table notes, My notes) stays at the top while reading and carries one
+  "Chapters <current chapter>" button that opens the list; tapping a chapter scrolls there.
+  Note timestamps (▸ 28:43) scroll to that line too;
+- one column: Share is a small icon next to the title; "Pick it up again" and "More from <host>"
+  come after "End of the conversation"; the AI summary shows two lines + More;
+- "How you appear" starts as its closed one line (unanswered only with &appear=ask);
+- a small round "Back to top" button appears after scrolling down.
+The "After the table" screen (save) keeps its own preview and reader.
+Usage: python3 conv-calm/patch.py library/timecapsule-library.html
+Idempotent. Re-run after rebuilding the library page: after reader-all/, appear-line/,
+after-transcript/, before fouc/."""
+import re, sys
+P = sys.argv[1] if len(sys.argv) > 1 else "library/timecapsule-library.html"
+s = open(P, encoding="utf-8").read()
+
+def rep(old, new):
+    global s
+    if new in s:
+        return
+    assert s.count(old) == 1, old[:80]
+    s = s.replace(old, new, 1)
+
+# 1. inline(): full transcript with chapter headings instead of preview + chapter grid
+rep('document.querySelectorAll(".tcch,.tcread[data-tcin]").forEach(function(n){n.remove()});',
+    'document.querySelectorAll(".tcch,.tcread[data-tcin],.cchd,.cchb,.cchl").forEach(function(n){n.remove()});document.querySelectorAll(".has-cchd").forEach(function(n){n.classList.remove("has-cchd")});')
+rep('if(S.scr!="save")list.classList.toggle("txclip",!!c);',
+    'if(S.scr!="save")list.classList.toggle("txclip",!!c&&!window.tcCalm);')
+rep('''box.insertAdjacentHTML("beforebegin",'<div class="tcch">''',
+    '''if(S.scr!="save"&&window.tcCalm)tcCalm(c,tx,chList,T);else box.insertAdjacentHTML("beforebegin",'<div class="tcch">''')
+rep('''if(S.scr!="save")list.insertAdjacentHTML("afterend",'<button type="button" class="tcread"''',
+    '''if(S.scr!="save"&&!window.tcCalm)list.insertAdjacentHTML("afterend",'<button type="button" class="tcread"''')
+# 2. clicks on chapters / note timestamps scroll inside the page
+rep('if(t.matches("[data-tcline]")){open(0,+t.dataset.tcline);return}',
+    'if(t.matches("[data-tcline]")){if(S.scr!="save"&&window.tcCalmLine&&tcCalmLine(+t.dataset.tcline))return;open(0,+t.dataset.tcline);return}')
+rep('if(t.matches("[data-tcch]")){if(!inR){open(+t.dataset.tcch);return}',
+    'if(t.matches("[data-tcch]")){if(!inR){if(S.scr!="save"&&window.tcCalmGo&&tcCalmGo(+t.dataset.tcch))return;open(+t.dataset.tcch);return}')
+# 3. old #...&read=N links land on the page at that chapter
+rep('var m=location.hash.match(/&read=(\\d+)/);if(m&&!document.body.classList.contains("tc-read"))',
+    'var m=location.hash.match(/&read=(\\d+)/);if(m&&S.scr!="save"&&window.tcCalmGo){close();history.replaceState(null,"",location.hash.replace(/&read=\\d+/,""));var mk=+m[1];setTimeout(function(){tcCalmGo(mk)},60)}else if(m&&!document.body.classList.contains("tc-read"))')
+rep('try{inline();var m0=location.hash.match(/&read=(\\d+)/);if(m0){',
+    'try{inline();var m0=location.hash.match(/&read=(\\d+)/);if(m0&&S.scr!="save"&&window.tcCalmGo){history.replaceState(null,"",location.hash.replace(/&read=\\d+/,""));var mk0=+m0[1];setTimeout(function(){tcCalmGo(mk0)},60)}else if(m0){')
+# 4. "How you appear": answered (As myself) unless the prototype asks (&appear=ask)
+rep('var v=get("");S.mine=v||"in";',
+    'var v=get("");if(v==null&&!/[#&]appear=ask\\b/.test(location.hash)){v="in";put("","in")}S.mine=v||"in";')
+
+# 5. the functions (defined before the reader script runs)
+JS = r'''/*tc-conv-calm*/(function(){
+var $=function(i){return document.getElementById(i)},C=null,TT=function(k){return k};
+function tr(k){var d=window.TCI18N_DICT,l=(window.TCI18N&&TCI18N.lang)||document.documentElement.lang||"en";return k}
+function hdr(){var h=$("tch");if(!h)return 0;var p=getComputedStyle(h).position;return p=="sticky"||p=="fixed"?h.offsetHeight:0}
+function barH(){var b=document.querySelector(".cbar");return hdr()+(b?b.offsetHeight:0)}
+function txOn(){var t=$("vt-tx");return !t||t.getAttribute("aria-selected")=="true"}
+function showTx(){var t=$("vt-tx");if(t&&t.getAttribute("aria-selected")!="true")t.click()}
+function to(el,center){if(!el)return false;var y=Math.max(0,el.getBoundingClientRect().top+scrollY-barH()-(center?Math.max(0,(innerHeight-barH())/2-80):14));scrollTo({top:y,behavior:Math.abs(y-scrollY)>innerHeight*2.5?"instant":"smooth"});return true}
+function closeList(){var l=document.querySelector(".cchl"),b=document.querySelector(".cchb");if(l)l.hidden=true;if(b)b.setAttribute("aria-expanded","false");document.querySelector(".cbar")&&document.querySelector(".cbar").classList.remove("open")}
+window.tcCalmGo=function(k){var h=$("cch-"+k);if(!h)return false;closeList();showTx();setTimeout(function(){to(h)},0);return true};
+window.tcCalmLine=function(i){var l=$("rTx"),li=l&&l.children[i];if(!li||!document.querySelector(".cchd"))return false;showTx();setTimeout(function(){to(li,true);li.classList.add("hit");setTimeout(function(){li.classList.remove("hit")},2600)},0);return true};
+window.tcCalm=function(c,tx,chList,T){TT=T||TT;var list=$("rTx");if(!list)return;setup();
+ var bar=document.querySelector(".cbar"),tabs=bar.querySelector(".vtabs");
+ if(c.length<2){spy();return}
+ c.forEach(function(h,k){var li=list.children[h[0]];if(!li)return;li.classList.add("has-cchd");
+  li.insertAdjacentHTML("afterbegin",'<div class="cchd" id="cch-'+k+'"><time data-noi18n>'+esc(tx[h[0]][0])+'</time><b data-noi18n>'+esc(h[1])+'</b></div>')});
+ tabs.insertAdjacentHTML("beforeend",'<button type="button" class="cchb" aria-expanded="false" aria-controls="cchList"><span class="cchl1">Chapters</span><b class="cchcur" data-noi18n></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+ bar.insertAdjacentHTML("beforeend",'<ol class="cchl" id="cchList" hidden>'+chList(c,tx)+'</ol>');
+ C=c;spy();if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var done=false;
+function setup(){if(done)return;done=true;document.body.classList.add("conv-calm");
+ /* sticky bar around the tabs */
+ var tabs=document.querySelector("#vrec .vtabs");if(tabs&&!tabs.parentNode.classList.contains("cbar")){var w=document.createElement("div");w.className="cbar";tabs.parentNode.insertBefore(w,tabs);w.appendChild(tabs)}
+ /* share icon next to the title */
+ var h=$("rTitle");if(h&&!$("cShare")){var row=document.createElement("div");row.className="ctrow";h.parentNode.insertBefore(row,h);row.appendChild(h);
+  row.insertAdjacentHTML("beforeend",'<button type="button" class="cshare" id="cShare" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="uh-sr">Share this conversation</span></button>');
+  $("cShare").onclick=function(){var b=$("rShare");if(b)b.click()};
+  var lab=TT("Share this conversation");$("cShare").setAttribute("aria-label",lab);$("cShare").title=lab}
+ /* summary: two lines + More */
+ var st=$("sumTx");if(st&&!$("cMore")){st.classList.add("cclip");st.insertAdjacentHTML("afterend",'<button type="button" class="cmore" id="cMore" aria-expanded="false"><span>More</span></button>');
+  $("cMore").onclick=function(){var o=st.classList.toggle("cclip");this.setAttribute("aria-expanded",!o);this.innerHTML="<span>"+(o?"More":"Less")+"</span>";if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}}}
+ /* end of the conversation, before the cards */
+ var g=document.querySelector("#vrec .grid>aside");if(g&&!$("cEnd"))g.insertAdjacentHTML("beforebegin",'<p class="cend" id="cEnd"><span>End of the conversation</span></p>');
+ /* back to top */
+ if(!$("cTop")){document.body.insertAdjacentHTML("beforeend",'<button type="button" class="ctop" id="cTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+  $("cTop").onclick=function(){scrollTo({top:0,behavior:"smooth"})}}
+ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".cchb");
+  if(b){var l=$("cchList");if(!l)return;var o=l.hidden;l.hidden=!o;b.setAttribute("aria-expanded",o);document.querySelector(".cbar").classList.toggle("open",o);return}
+  if(e.target.closest&&!e.target.closest(".cbar"))closeList();
+  if(e.target.closest&&e.target.closest("#vrec .vtabs [role=tab]"))setTimeout(spy,0)});
+ addEventListener("keydown",function(e){if(e.key=="Escape")closeList()});
+ addEventListener("scroll",spy,{passive:true});addEventListener("resize",spy);
+}
+function spy(){var bar=document.querySelector(".cbar");if(!bar)return;var hh=hdr();if(bar._t!==hh){bar._t=hh;bar.style.top=hh+"px"}
+ var vr=$("vrec"),on=vr&&!vr.hidden&&vr.offsetParent!==null;
+ bar.classList.toggle("stuck",on&&bar.getBoundingClientRect().top<=hh+0.5);
+ var t=$("cTop");if(t){t.classList.toggle("show",on&&scrollY>innerHeight*1.5);t.setAttribute("aria-label",TT("Back to top"));t.title=TT("Back to top")}
+ var e=$("cEnd");if(e)e.hidden=!txOn();
+ var b=document.querySelector(".cchb");if(!b)return;b.hidden=!txOn();if(!txOn())closeList();
+ var hs=document.querySelectorAll(".cchd"),k=0,lim=barH()+60;hs.forEach(function(h,i){if(h.getBoundingClientRect().top<lim)k=i});
+ var cur=hs[k]?hs[k].querySelector("b").textContent:"";var cb=b.querySelector(".cchcur");if(cb.textContent!==cur)cb.textContent=cur;
+ document.querySelectorAll(".cchl [data-tcch]").forEach(function(x,i){if(i===k)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current")})}
+})();
+'''
+DICT = ('(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,'
+        '{"End of the conversation":["Fine della conversazione","Fin de la conversación","Τέλος της συζήτησης"],'
+        '"More":["Altro","Más","Περισσότερα"],"Less":["Meno","Menos","Λιγότερα"],'
+        '"Back to top":["Torna su","Volver arriba","Επιστροφή στην αρχή"]});')
+s = re.sub(r'/\*tc-conv-calm\*/.*?/\*tc-conv-calm-end\*/\n', '', s, flags=re.S)
+anchor = '/*tc-reader*/(function(){'
+assert s.count(anchor) == 1
+s = s.replace(anchor, JS + DICT + '\n/*tc-conv-calm-end*/\n' + anchor, 1)
+
+CSS = r'''<style id="tc-conv-calm">
+body.conv-calm #vrec{max-width:760px;margin-left:auto;margin-right:auto}
+body.conv-calm #vrec .grid{display:block!important}
+body.conv-calm #vrec .ctrow{display:flex;align-items:flex-start;gap:14px}
+body.conv-calm #vrec .ctrow h1{flex:1;min-width:0}
+.cshare{flex:none;width:40px;height:40px;margin-top:4px;border:1px solid var(--line,#3A4175);border-radius:10px;background:none;color:var(--soft,#C9CFF0);display:grid;place-items:center;cursor:pointer}
+.cshare:hover{border-color:var(--lamp,#17C3C8);color:var(--lamp,#17C3C8)}
+.cshare svg{width:18px;height:18px}
+body.conv-calm #vrec .grid>aside .rshwrap{display:none!important}
+#sumTx.cclip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmore{border:0;background:none;padding:0;margin:4px 0 0;color:var(--lamp,#17C3C8);font:inherit;font-family:Sora,system-ui,sans-serif;font-size:13.5px;cursor:pointer}
+.cbar{position:sticky;top:0;z-index:25;background:var(--bg,#1B2144);margin:0 -14px;padding:0 14px}
+.cbar.stuck{box-shadow:0 10px 18px -12px rgba(0,0,0,.65)}
+.cbar .vtabs{display:flex;align-items:center;margin-bottom:0}
+.cbar .vtabs{padding-top:12px}
+.vtabs button.cchb{margin:-6px 0 6px auto;align-self:center;display:inline-flex;align-items:center;gap:8px;max-width:300px;min-width:0;border:1px solid var(--line,#3A4175);border-radius:999px;background:none;padding:6px 12px 6px 14px;color:var(--soft,#C9CFF0);font:inherit;font-family:Sora,system-ui,sans-serif;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;cursor:pointer}
+.cchb .cchl1{color:var(--mute,#A9B0D6);flex:none}
+.cchb .cchcur{color:var(--fg,#EEF1FF);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cchb svg{flex:none;width:14px;height:14px;transition:transform .2s}
+.cchb[aria-expanded=true] svg{transform:rotate(180deg)}
+.vtabs button.cchb:hover{border-color:var(--lamp,#17C3C8)}
+.cchl{list-style:none;margin:0;padding:4px 0 12px;columns:2;column-gap:28px;border-top:1px solid var(--line,#3A4175);max-height:min(60vh,460px);overflow-y:auto;overscroll-behavior:contain}
+.cchl li{break-inside:avoid}
+.cchl button{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(58,65,117,.55);padding:10px 0;color:var(--fg,#EEF1FF);font:inherit;font-family:Sora,system-ui,sans-serif;font-size:14.5px;cursor:pointer}
+.cchl button time{flex:none;width:46px;color:var(--mute,#A9B0D6);font-size:13px;font-variant-numeric:tabular-nums}
+.cchl button b{font-weight:500}
+.cchl button[aria-current=true] b{color:var(--lamp,#17C3C8)}
+.cchl button:hover b{color:var(--lamp,#17C3C8)}
+.cchd{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:22px 0 12px;font-family:Sora,system-ui,sans-serif}
+#rTx>li.has-cchd:first-child .cchd{margin-top:6px}
+.cchd time{font-size:12px;color:var(--mute,#A9B0D6);font-variant-numeric:tabular-nums}
+.cchd b{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--soft,#C9CFF0)}
+.cchd::after{content:"";flex:1;height:1px;background:var(--line,#3A4175);align-self:center}
+#rTx>li.hit{background:rgba(23,195,200,.08);border-radius:10px;transition:background .6s}
+.cend{display:flex;align-items:center;gap:14px;margin:44px 0 22px;color:var(--mute,#A9B0D6);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase}
+.cend::before,.cend::after{content:"";flex:1;height:1px;background:var(--line,#3A4175)}
+body.conv-calm #vrec .grid>aside{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:0;position:static}
+body.conv-calm #vrec .grid>aside>.card{margin:0}
+.ctop{position:fixed;right:24px;bottom:24px;z-index:28;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#3A4175);background:var(--raise,#252B52);color:var(--soft,#C9CFF0);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.ctop svg{width:18px;height:18px}
+.ctop.show{opacity:1;pointer-events:auto}
+body.tc-read .ctop{display:none}
+@media (max-width:760px){
+ .cbar{margin:0 -16px;padding:0 16px}
+ .cbar .vtabs{flex-wrap:wrap}
+ .vtabs button.cchb{order:5;flex:0 0 100%;max-width:none;margin:12px 0 10px;border-radius:12px;padding:10px 14px}
+ .cchb svg{margin-left:auto}
+ .cchl{columns:1;max-height:52vh}
+ body.conv-calm #vrec .grid>aside{grid-template-columns:1fr}
+ .ctop{right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+</style>'''
+s = re.sub(r'<style id="tc-conv-calm">.*?</style>', '', s, flags=re.S)
+i = s.rfind('</body>')
+s = s[:i] + CSS + s[i:]
+open(P, 'w', encoding='utf-8').write(s)
+print('conv-calm: patched', P)
