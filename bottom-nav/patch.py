@@ -6,7 +6,8 @@ the keyboard is open. Desktop unchanged.
 v5 (Gabriele 2026-12-05, option A of bottom-nav/mockups/): one icon family (24 grid, stroke 1.6,
 26px, same live area), five EQUAL columns, the icon of the current page fills in and its label turns
 white; the + is an icon-sized violet square with its own label "Host" (IT Ospita, ES Organiza,
-EL Φιλοξένησε, set by script on tc-lang). The whole block is regenerated, so re-running is safe.
+EL Φιλοξένησε, set by script on tc-lang). v5.1: the current page is found with or without ".html"
+(Cloudflare serves pages without it). The whole block is regenerated, so re-running is safe.
 Usage: python3 bottom-nav/patch.py [files]  (default: every page that already has the bar)"""
 import os, sys, posixpath, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,8 +65,8 @@ def nav(rel):
       f'<a href="{u("people.html")}" target="_top">{I["people"]}<span>People</span></a></nav>')
 JS = r'''<script id="tc-bnav">(function(){
 var n=document.getElementById("tcbn");if(!n)return;
-var here=location.pathname.split("/").pop()||"";
-n.querySelectorAll("a").forEach(function(a){if(a.getAttribute("href").split("/").pop().split("#")[0]===here)a.setAttribute("aria-current","page")});
+var nm=function(u){return (u.split("#")[0].split("?")[0].split("/").pop()||"").replace(/\.html$/,"")};var here=nm(location.pathname);
+n.querySelectorAll("a").forEach(function(a){if(nm(a.getAttribute("href"))===here)a.setAttribute("aria-current","page")});
 var c=document.querySelector('#tch .tch-ic[data-tch="msg"] .tch-n'),b=n.querySelector(".n");
 var sync=function(){b.textContent=c&&c.offsetParent!==undefined?(c.textContent||"").trim():"";if(c&&getComputedStyle(c).display==="none")b.textContent=""};
 sync();if(c)new MutationObserver(sync).observe(c,{childList:true,characterData:true,subtree:true,attributes:true});
