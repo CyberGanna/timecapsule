@@ -97,6 +97,8 @@ body.tp2.tp2-cp #cpage .cwrap > .back{display:none}
 body.tp2.tp2-cp #cpage{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 body.tp2 #cpage .tp2-cph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
 body.tp2 #cpage .tp2-cph h1{margin:0}
+body.tp2.tp2-cp #cpage .cform .acts{background:#1B2144!important;box-shadow:none!important}
+body.tp2.tp2-cp #cpage .cform{border:0!important;background:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
 body.tp2 #cpage .tp2-cpx{flex:none;width:44px;height:44px;margin-right:-8px;border-radius:50%;border:0;background:none;color:#E6E9F7;font-size:30px;line-height:1;cursor:pointer}
 body.tp2.tp2-cp #cpage input:not([type=checkbox]):not([type=radio]),body.tp2.tp2-cp #cpage textarea,body.tp2.tp2-cp #cpage select,body.tp2.tp2-cp #cpage select.fsel{font-size:16px!important}
 /* pledge confirmation pop-up: larger copy */
