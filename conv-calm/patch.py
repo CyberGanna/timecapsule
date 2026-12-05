@@ -144,8 +144,8 @@ body.conv-calm #vrec .grid>aside .rshwrap{display:none!important}
 #vrec .vtabs [role=tab]:focus,#vrec .vtabs [role=tab]:focus-visible{outline:none!important;box-shadow:none!important}
 .ctl{display:flex;gap:10px;flex-wrap:wrap}
 body.conv-calm #vrec #vp-tx,body.conv-calm #vrec #vp-nt,body.conv-calm #vrec #vp-my{padding-top:22px}
-body.conv-calm #vrec #vp-tx{padding-top:16px}
-body.conv-calm #vrec #vp-tx>.mineline{margin:0 0 4px}
+body.conv-calm #vrec #vp-tx{padding-top:4px}
+body.conv-calm #vrec #vp-tx>.mineline{margin:0 0 12px}
 body.conv-calm #vrec .mlchg{color:var(--lamp,#17C3C8)!important;text-decoration-color:rgba(23,195,200,.5)!important}
 body.conv-calm #vrec .mlchg:focus{outline:none!important;box-shadow:none!important}
 body.conv-calm #vrec .mlchg:focus-visible{text-decoration-color:var(--lamp,#17C3C8)!important}
@@ -230,7 +230,7 @@ body.tc-read .ctop{display:none}
  .cdd{flex:1 1 0;max-width:none;border-radius:12px;padding:9px 12px}
  .cdd svg{margin-left:auto}
  .cdd .cl1{display:none}
- body.conv-calm #vrec #vp-tx{padding-top:12px}
+ body.conv-calm #vrec #vp-tx{padding-top:4px}
  .cchl{columns:1}
  body.conv-calm #vrec .grid>aside{grid-template-columns:1fr}
  .ctop{right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
