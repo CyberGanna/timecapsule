@@ -1,8 +1,8 @@
 # "Tables people are asking for": the suggest card (Gabriele 2026-12-05). Title "Have a suggestion for a
-# table?", a label "Offer some TimeCoins to the future host" above the coin choices in the form, a short inspiring line with no coin numbers, teal "Suggest a topic" button (all widths).
+# table?", a label "Offer some coins for the host" above the coin choices in the form, a short inspiring line with no coin numbers, teal "Suggest a topic" button (all widths).
 # On phones the card is narrower (tp2.css) so the asked-for tables show to its right.
 # Re-run after rebuilding help/live-pages/agenda.html or re-running table-ideas/patch.py. Idempotent.
-import pathlib, sys, json
+import pathlib, sys, json, re
 root = pathlib.Path(__file__).resolve().parent.parent
 f = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root / "help/live-pages/agenda.html"
 s = f.read_text()
@@ -14,13 +14,16 @@ new = '<span class="tci-t">' + NEW_T + '</span><span class="tci-sm">' + NEW_B + 
 if new not in s:
     assert s.count(old) == 1, "suggest card not found"
     s = s.replace(old, new)
-LBL = "Offer some TimeCoins to the future host"
+LBL = "Offer some coins for the host"
+OLD_L = "Offer some TimeCoins to the future host"
+s = s.replace('<span class="tci-sm">' + OLD_L + '</span>', '<span class="tci-sm">' + LBL + '</span>')
+s = re.sub(re.escape(json.dumps(OLD_L, ensure_ascii=False)) + r':\[[^\]]*\],', '', s)
 o2 = '</option>`).join("")}</select>${step()}${hostSel()}'
 n2 = '</option>`).join("")}</select><span class="tci-sm">' + LBL + '</span>${step()}${hostSel()}'
 if n2 not in s:
     assert s.count(o2) == 1, "suggest form not found"
     s = s.replace(o2, n2)
-D = {LBL: ["Offri qualche TimeCoin a chi ospiterà", "Ofrece algunos TimeCoins a quien la organice", "Πρόσφερε μερικά TimeCoins σε όποιον θα το φιλοξενήσει"],
+D = {LBL: ["Offri qualche moneta per chi ospita", "Ofrece algunas monedas para quien organiza", "Πρόσφερε μερικά νομίσματα για τον οικοδεσπότη"],
      NEW_T: ["Hai un suggerimento per un tavolo?", "¿Tienes una sugerencia para una mesa?", "Έχεις μια πρόταση για τραπέζι;"],
      NEW_B: ["Proponi una conversazione che ti piacerebbe fare. Se interessa anche ad altri, qualcuno la ospiterà.",
              "Propón una conversación que te encantaría tener. Si otros también la quieren, alguien la organizará.",
