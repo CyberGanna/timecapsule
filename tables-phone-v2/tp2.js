@@ -32,8 +32,7 @@ if(hp&&!document.querySelector(".tp2-cta")){var c=document.createElement("p");c.
  hp.parentNode.insertBefore(c,hp.nextSibling)}
 function act(w){
  if(w==="host"){var b=document.getElementById("create2");if(b)b.click();else{var f=G("openCreate");if(f)f()}return}
- var q=document.querySelector("[data-tci-ask]");if(q)q.click();
- setTimeout(function(){var s=document.getElementById("tc-ideas");if(s)s.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+ var s=document.getElementById("tc-ideas");if(s)s.scrollIntoView({behavior:"smooth",block:"start"})}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-tp2]");if(a){e.preventDefault();act(a.dataset.tp2)}});
 document.addEventListener("keydown",function(e){var a=e.target.closest&&e.target.closest("[data-tp2]");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(a.dataset.tp2)}});
 
