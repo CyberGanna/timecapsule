@@ -120,5 +120,11 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 window.addEventListener("pagehide",function(){var o=document.querySelector("#main .ev.tp2-open");if(o)play(o,false)});
 var main=document.getElementById("main");
 if(main){new MutationObserver(function(m){if(busy)return;var re=m.some(function(x){return x.type==="childList"&&x.target===main});if(re){watched=null;decorate()}else requestAnimationFrame(sync)}).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]})}
+/* Host a table: full screen on phone, title + × top right (like the suggest form) */
+var cp=document.getElementById("cpage");
+function cpSync(){if(!cp)return;var on=!cp.hidden;document.body.classList.toggle("tp2-cp",on);if(!on)return;
+ var h=cp.querySelector(".cwrap > h1");if(h&&!h.parentElement.classList.contains("tp2-cph")){var w=document.createElement("div");w.className="tp2-cph";h.parentNode.insertBefore(w,h);w.appendChild(h);w.insertAdjacentHTML("beforeend",'<button type="button" class="tp2-cpx" data-close aria-label="'+E(t("Close"))+'">×</button>')}}
+var cpWas=false;
+if(cp){new MutationObserver(function(){var on=!cp.hidden;cpSync();if(cpWas&&!on){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();unzoom()}cpWas=on}).observe(cp,{attributes:true,attributeFilter:["hidden"],childList:true,subtree:true});cpSync();cpWas=!cp.hidden}
 decorate();
 })();
