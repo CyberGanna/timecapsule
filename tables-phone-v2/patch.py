@@ -1,6 +1,6 @@
 # Tables page on phones (<=640px): calmer and more compact (Gabriele 2026-12-05, approved from mock-ups).
 # - Hero: big Literata title, brighter 17px copy, and the calls to action as links inside the copy:
-#   "Host your table today, or suggest a table." (Host = the page's Host a table action; suggest = the
+#   "Host your table today, or suggest a table." (same paragraph, right after the copy) (Host = the page's Host a table action; suggest = the
 #   "Suggest a topic" step in "Tables people are asking for").
 # - One filter row: when pills, then topic and language selects, sideways scrolling with edge fade.
 # - Compact list rows: time/LIVE | question + Topic · Host | one button with "N chairs left" under it.
