@@ -11,6 +11,7 @@
 #   Swipe right to stop"; swipe right stops. One table at a time. The floating bar shows only while the
 #   playing row is off screen. Full tables keep the visible Listen in button. Tip "Swipe a live table
 #   left to hear it" on the first 3 visits or until the first swipe; first visit the row peeks once.
+# "suggest a table" scrolls to "Tables people are asking for" (Gabriele 2026-12-05).
 # Strings carry their own IT/ES/EL (data-noi18n), so no dict-el.txt lines are needed.
 # Re-run after rebuilding help/live-pages/agenda.html, after listen-row/, listen-bar/, pills-scroll/,
 # chairs-free/, list-noav/, topic-legibility/ (it overrides their phone rules). Idempotent.

@@ -37,6 +37,9 @@ body.tp2 main#main .agenda .ev>.tm b{font-size:15px!important;font-weight:600!im
 body.tp2 main#main .agenda .ev>.tm.lv b{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
 body.tp2 main#main .agenda .ev>.tm{min-width:0!important;width:auto!important}
 body.tp2 main#main .agenda .ev>.tm span{font-size:12px!important;margin-top:2px;white-space:normal!important;display:block;line-height:1.3}
+body.tp2 #tc-ideas .tci-c.ask{flex-basis:60vw!important;min-width:0}
+body.tp2 #tc-ideas .tci-c.ask .tci-b{white-space:nowrap;padding:0 14px}
+body.tp2 #tc-ideas{scroll-margin-top:130px}
 body.tp2 main#main>.host-cta{display:none!important}
 /* swipe a live row left to hear it */
 body.tp2 main#main .ev.tp2-sw{position:relative;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;isolation:isolate;-webkit-touch-callout:none;background:transparent!important;margin:0 -20px!important;padding-left:20px!important;padding-right:20px!important;--dx:0px}
