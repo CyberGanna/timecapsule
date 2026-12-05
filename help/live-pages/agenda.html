@@ -2684,7 +2684,7 @@ body.tp2 main#main .agenda .ev>.tm b{font-size:15px!important;font-weight:600!im
 body.tp2 main#main .agenda .ev>.tm.lv b{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
 body.tp2 main#main .agenda .ev>.tm{min-width:0!important;width:auto!important}
 body.tp2 main#main .agenda .ev>.tm span{font-size:12px!important;margin-top:2px;white-space:normal!important;display:block;line-height:1.3}
-body.tp2 #tc-ideas .tci-c.ask{flex-basis:60vw!important;min-width:0}
+body.tp2 #tc-ideas .tci-c,body.tp2 #tc-ideas .tci-c.ask{flex-basis:66vw!important;min-width:0}
 body.tp2 #tc-ideas .tci-c.ask .tci-b{white-space:nowrap;padding:0 14px}
 body.tp2 #tc-ideas{scroll-margin-top:130px}
 body.tp2 main#main>.host-cta{display:none!important}
@@ -2726,13 +2726,23 @@ body.tp2 .tp2-face b{position:absolute;left:8px;right:6px;bottom:6px;font-size:1
 /* suggest form as a bottom sheet */
 html.tp2-lock,html.tp2-lock body{overflow:hidden}
 #tp2-scrim{position:fixed;inset:0;background:rgba(8,10,25,.6);z-index:55}
-body.tp2 #tc-ideas .tci-c.ask.on{position:fixed!important;left:0;right:0;bottom:0;top:auto;z-index:60;flex-basis:auto!important;width:100%!important;max-width:none!important;min-height:0!important;border-radius:22px 22px 0 0!important;border:0!important;background:#232A55!important;padding:10px 20px calc(22px + env(safe-area-inset-bottom))!important;max-height:86vh;overflow:auto;box-shadow:0 -12px 40px rgba(0,0,0,.45);gap:10px!important;transition:transform .2s ease;animation:tp2up .22s ease-out}
-@keyframes tp2up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-grab{width:40px;height:4px;border-radius:2px;background:#4A5290;margin:0 auto 10px;flex:none}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-shd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px;touch-action:none}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-shd b{font-size:18px;font-weight:600;color:#fff}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-shx{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #3A4175;background:none;color:#C9CEEA;font-size:18px;line-height:1;cursor:pointer}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-grab{touch-action:none}
+body.tp2 #tc-ideas .tci-c.ask.on{position:fixed!important;inset:0;top:0;bottom:0;left:0;right:0;z-index:60;flex-basis:auto!important;width:100%!important;max-width:none!important;height:100%;height:100dvh;min-height:0!important;max-height:none;border-radius:0!important;border:0!important;background:#1B2144!important;padding:calc(10px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom))!important;overflow:auto;overscroll-behavior:contain;box-shadow:none;gap:12px!important;animation:tp2up .22s ease-out}
+/* 16px fields: iOS never zooms in on focus */
+body.tp2 #tc-ideas .tci-c.ask.on .tci-f{font-size:16px}
+body.tp2 #tc-ideas .tci-c.ask.on textarea.tci-f{height:96px}
+/* full-screen form: larger copy */
+body.tp2 #tc-ideas .tci-c.ask.on .tci-sm{font-size:15px;line-height:1.45}
+body.tp2 #tc-ideas .tci-c.ask.on label.tci-sm{color:#C9CEEA;margin-top:4px}
+body.tp2 #tc-ideas .tci-c.ask.on .tci-f{font-size:17px;padding:11px 12px}
+body.tp2 #tc-ideas .tci-c.ask.on select.tci-f{height:48px}
+body.tp2 #tc-ideas .tci-c.ask.on .tci-amts button{height:46px;font-size:17px}
+body.tp2 #tc-ideas .tci-c.ask.on .tci-b{font-size:17px;height:46px;padding:0 24px}
+body.tp2 #tc-ideas .tci-c.ask.on .tci-l{font-size:17px}
+@keyframes tp2up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+body.tp2 #tc-ideas .tci-c.ask.on .tp2-grab{display:none}
+body.tp2 #tc-ideas .tci-c.ask.on .tp2-shd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;min-height:44px}
+body.tp2 #tc-ideas .tci-c.ask.on .tp2-shd b{font-size:22px;line-height:1.25;font-weight:600;color:#fff}
+body.tp2 #tc-ideas .tci-c.ask.on .tp2-shx{flex:none;width:44px;height:44px;margin-right:-8px;border-radius:50%;border:0;background:none;color:#E6E9F7;font-size:28px;line-height:1;cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){body.tp2 .tp2-bars i{animation:none!important}}
 </style><script id="tc-tp2-js">/*tc-tp2: calmer Tables page on phones (<=640px)*/(function(){
@@ -2813,15 +2823,14 @@ function decorate(){
  sheet();
  sync();
  }finally{busy=false}}
+var wasOpen=false;
+function unzoom(){var m=document.querySelector('meta[name="viewport"]');if(!m)return;var o=m.getAttribute("content");m.setAttribute("content",o+", maximum-scale=1");setTimeout(function(){m.setAttribute("content",o)},350)}
 function sheet(){var c=document.querySelector("#tc-ideas .tci-c.ask.on"),s=document.getElementById("tp2-scrim");document.documentElement.classList.toggle("tp2-lock",!!c);
- if(!c){if(s)s.remove();return}if(!s){document.body.insertAdjacentHTML("beforeend",'<div id="tp2-scrim"></div>')}
+ if(!c){if(s)s.remove();if(wasOpen){wasOpen=false;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();unzoom()}return}wasOpen=true;if(!s){document.body.insertAdjacentHTML("beforeend",'<div id="tp2-scrim"></div>')}
  if(!c.querySelector(".tp2-shd"))c.insertAdjacentHTML("afterbegin",'<div class="tp2-grab" aria-hidden="true"></div><div class="tp2-shd" data-noi18n><b>'+E(t("Have a suggestion for a table?"))+'</b><button type="button" class="tp2-shx" data-tci-x aria-label="'+E(t("Close"))+'">×</button></div>')}
 function closeSheet(){var x=document.querySelector("#tc-ideas .tci-c.ask.on [data-tci-x]");if(x)x.click()}
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="tp2-scrim")closeSheet()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.querySelector("#tc-ideas .tci-c.ask.on"))closeSheet()});
-var SD=null;document.addEventListener("pointerdown",function(e){var h=e.target.closest&&e.target.closest("#tc-ideas .tci-c.ask.on .tp2-grab,#tc-ideas .tci-c.ask.on .tp2-shd");if(h&&!e.target.closest("button"))SD={y:e.clientY,c:h.closest(".tci-c")}},true);
-document.addEventListener("pointermove",function(e){if(!SD)return;var d=Math.max(0,e.clientY-SD.y);SD.d=d;SD.c.style.transform="translateY("+d+"px)"},true);
-document.addEventListener("pointerup",function(){if(!SD)return;var s=SD;SD=null;s.c.style.transform="";if(s.d>80)closeSheet()},true);
 function lid(r){var a=r.querySelector("a.lsn[data-lid]");return a?a.dataset.lid:null}
 function faces(r,on){var nx=r.nextElementSibling,has=nx&&nx.classList.contains("tp2-faces"),bt=r.querySelector(".tp2-vid");if(bt){bt.classList.toggle("on",on);bt.querySelector("span").textContent=on?t("Hide"):t("Video")}
  if(!on){if(has)nx.remove();return}if(has)return;var tb=null;try{var id=lid(r);tb=G("T").filter(function(x){return x.id==id})[0]}catch(e){}if(!tb)return;var av=G("av"),ppl=tb.people.slice(),sp=tb.talk&&ppl.indexOf(tb.talk)>=0?tb.talk:ppl[0];ppl=[sp].concat(ppl.filter(function(x){return x!==sp}));

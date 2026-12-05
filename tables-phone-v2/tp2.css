@@ -37,7 +37,7 @@ body.tp2 main#main .agenda .ev>.tm b{font-size:15px!important;font-weight:600!im
 body.tp2 main#main .agenda .ev>.tm.lv b{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
 body.tp2 main#main .agenda .ev>.tm{min-width:0!important;width:auto!important}
 body.tp2 main#main .agenda .ev>.tm span{font-size:12px!important;margin-top:2px;white-space:normal!important;display:block;line-height:1.3}
-body.tp2 #tc-ideas .tci-c.ask{flex-basis:60vw!important;min-width:0}
+body.tp2 #tc-ideas .tci-c,body.tp2 #tc-ideas .tci-c.ask{flex-basis:66vw!important;min-width:0}
 body.tp2 #tc-ideas .tci-c.ask .tci-b{white-space:nowrap;padding:0 14px}
 body.tp2 #tc-ideas{scroll-margin-top:130px}
 body.tp2 main#main>.host-cta{display:none!important}
@@ -79,12 +79,22 @@ body.tp2 .tp2-face b{position:absolute;left:8px;right:6px;bottom:6px;font-size:1
 /* suggest form as a bottom sheet */
 html.tp2-lock,html.tp2-lock body{overflow:hidden}
 #tp2-scrim{position:fixed;inset:0;background:rgba(8,10,25,.6);z-index:55}
-body.tp2 #tc-ideas .tci-c.ask.on{position:fixed!important;left:0;right:0;bottom:0;top:auto;z-index:60;flex-basis:auto!important;width:100%!important;max-width:none!important;min-height:0!important;border-radius:22px 22px 0 0!important;border:0!important;background:#232A55!important;padding:10px 20px calc(22px + env(safe-area-inset-bottom))!important;max-height:86vh;overflow:auto;box-shadow:0 -12px 40px rgba(0,0,0,.45);gap:10px!important;transition:transform .2s ease;animation:tp2up .22s ease-out}
-@keyframes tp2up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-grab{width:40px;height:4px;border-radius:2px;background:#4A5290;margin:0 auto 10px;flex:none}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-shd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px;touch-action:none}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-shd b{font-size:18px;font-weight:600;color:#fff}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-shx{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #3A4175;background:none;color:#C9CEEA;font-size:18px;line-height:1;cursor:pointer}
-body.tp2 #tc-ideas .tci-c.ask.on .tp2-grab{touch-action:none}
+body.tp2 #tc-ideas .tci-c.ask.on{position:fixed!important;inset:0;top:0;bottom:0;left:0;right:0;z-index:60;flex-basis:auto!important;width:100%!important;max-width:none!important;height:100%;height:100dvh;min-height:0!important;max-height:none;border-radius:0!important;border:0!important;background:#1B2144!important;padding:calc(10px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom))!important;overflow:auto;overscroll-behavior:contain;box-shadow:none;gap:12px!important;animation:tp2up .22s ease-out}
+/* 16px fields: iOS never zooms in on focus */
+body.tp2 #tc-ideas .tci-c.ask.on .tci-f{font-size:16px}
+body.tp2 #tc-ideas .tci-c.ask.on textarea.tci-f{height:96px}
+/* full-screen form: larger copy */
+body.tp2 #tc-ideas .tci-c.ask.on .tci-sm{font-size:15px;line-height:1.45}
+body.tp2 #tc-ideas .tci-c.ask.on label.tci-sm{color:#C9CEEA;margin-top:4px}
+body.tp2 #tc-ideas .tci-c.ask.on .tci-f{font-size:17px;padding:11px 12px}
+body.tp2 #tc-ideas .tci-c.ask.on select.tci-f{height:48px}
+body.tp2 #tc-ideas .tci-c.ask.on .tci-amts button{height:46px;font-size:17px}
+body.tp2 #tc-ideas .tci-c.ask.on .tci-b{font-size:17px;height:46px;padding:0 24px}
+body.tp2 #tc-ideas .tci-c.ask.on .tci-l{font-size:17px}
+@keyframes tp2up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+body.tp2 #tc-ideas .tci-c.ask.on .tp2-grab{display:none}
+body.tp2 #tc-ideas .tci-c.ask.on .tp2-shd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;min-height:44px}
+body.tp2 #tc-ideas .tci-c.ask.on .tp2-shd b{font-size:22px;line-height:1.25;font-weight:600;color:#fff}
+body.tp2 #tc-ideas .tci-c.ask.on .tp2-shx{flex:none;width:44px;height:44px;margin-right:-8px;border-radius:50%;border:0;background:none;color:#E6E9F7;font-size:28px;line-height:1;cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){body.tp2 .tp2-bars i{animation:none!important}}
