@@ -91,6 +91,14 @@ body.tp2 #tc-ideas .tci-c.ask.on select.tci-f{height:48px}
 body.tp2 #tc-ideas .tci-c.ask.on .tci-amts button{height:46px;font-size:17px}
 body.tp2 #tc-ideas .tci-c.ask.on .tci-b{font-size:17px;height:46px;padding:0 24px}
 body.tp2 #tc-ideas .tci-c.ask.on .tci-l{font-size:17px}
+/* Host a table: full screen, × top right */
+body.tp2.tp2-cp #tch,body.tp2.tp2-cp #tcf,body.tp2.tp2-cp #tcbn,body.tp2.tp2-cp #tclb{display:none!important}
+body.tp2.tp2-cp #cpage .cwrap > .back{display:none}
+body.tp2.tp2-cp #cpage{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body.tp2 #cpage .tp2-cph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
+body.tp2 #cpage .tp2-cph h1{margin:0}
+body.tp2 #cpage .tp2-cpx{flex:none;width:44px;height:44px;margin-right:-8px;border-radius:50%;border:0;background:none;color:#E6E9F7;font-size:30px;line-height:1;cursor:pointer}
+body.tp2.tp2-cp #cpage input:not([type=checkbox]):not([type=radio]),body.tp2.tp2-cp #cpage textarea,body.tp2.tp2-cp #cpage select,body.tp2.tp2-cp #cpage select.fsel{font-size:16px!important}
 /* pledge confirmation pop-up: larger copy */
 body.tp2 #tci-cf .tci-dlg{padding:26px 24px 22px;gap:14px}
 body.tp2 #tci-cf .tci-cft{font-size:20px;line-height:1.3;row-gap:0}

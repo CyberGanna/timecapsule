@@ -13,7 +13,7 @@
 #   left to hear it" on the first 3 visits or until the first swipe; first visit the row peeks once.
 # "suggest a table" scrolls to "Tables people are asking for" (Gabriele 2026-12-05).
 # - Swiped (playing) row: small "Video" button in the panel opens a sideways strip of the speakers' faces under
-#   the row ("Hide" closes it). Suggest form opens full screen on phones (× or Esc closes; page zoom reset on close).
+#   the row ("Hide" closes it). Suggest form opens full screen on phones (× or Esc closes; page zoom reset on close). Host a table (#cpage) also full screen on phone: no header/footer/bottom bar, title + × top right, 16px fields.
 # Strings carry their own IT/ES/EL (data-noi18n), so no dict-el.txt lines are needed.
 # Re-run after rebuilding help/live-pages/agenda.html, after listen-row/, listen-bar/, pills-scroll/,
 # chairs-free/, list-noav/, topic-legibility/ (it overrides their phone rules). Idempotent.
