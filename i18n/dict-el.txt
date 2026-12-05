@@ -2023,8 +2023,8 @@ Read the conversation|Διάβασε τη συζήτηση
 said|είπε
 Nothing matches.|Δεν βρέθηκε τίποτα.
 Try another word or topic.|Δοκίμασε άλλη λέξη ή θέμα.
-Every table can keep its record|Κάθε τραπέζι μπορεί να κρατήσει το αρχείο του
-At the end of a table, the host can save the transcript and notes here. Anyone can appear anonymously.|Στο τέλος ενός τραπεζιού, ο οικοδεσπότης μπορεί να αποθηκεύσει εδώ την απομαγνητοφώνηση και τις σημειώσεις. Ο καθένας μπορεί να εμφανίζεται ανώνυμα.
+Missed a table? Pick it up here|Έχασες ένα τραπέζι; Πιάσ' το ξανά εδώ
+When a table ends, its video, transcript and notes land here, ready to revisit and pick up again. Everyone chooses to appear as themselves or anonymously.|Όταν τελειώνει ένα τραπέζι, το βίντεο, η απομαγνητοφώνηση και οι σημειώσεις έρχονται εδώ, έτοιμα να τα ξαναδείς και να τα πιάσεις ξανά. Ο καθένας επιλέγει αν θα εμφανίζεται ως ο εαυτός του ή ανώνυμα.
 Notes by the host|Σημειώσεις του οικοδεσπότη
 Ask the host for another round|Ζήτα από τον οικοδεσπότη άλλον έναν γύρο
 This conversation is still going. Ask the host for a chair at the next round.|Αυτή η συζήτηση συνεχίζεται. Ζήτα από τον οικοδεσπότη μια θέση στον επόμενο γύρο.

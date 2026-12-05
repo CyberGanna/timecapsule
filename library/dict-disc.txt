@@ -23,8 +23,8 @@ rounds|giri|rondas
 Nothing matches.|Nessun risultato.|No hay resultados.
 Try another word or topic.|Prova un'altra parola o un altro argomento.|Prueba otra palabra u otro tema.
 Show all|Mostra tutto|Mostrar todo
-Every table can keep its record|Ogni tavolo può conservare la sua traccia|Cada mesa puede guardar su registro
-At the end of a table, the host can save the transcript and notes here. Anyone can appear anonymously.|Alla fine di un tavolo, l'host può salvare qui la trascrizione e le note. Chiunque può apparire in forma anonima.|Al final de una mesa, el anfitrión puede guardar aquí la transcripción y las notas. Cualquiera puede aparecer de forma anónima.
+Missed a table? Pick it up here|Ti sei perso un tavolo? Riprendilo qui|¿Te perdiste una mesa? Retómala aquí
+When a table ends, its video, transcript and notes land here, ready to revisit and pick up again. Everyone chooses to appear as themselves or anonymously.|Quando un tavolo finisce, il video, la trascrizione e le note arrivano qui, pronti da rivedere e da riprendere. Ognuno sceglie se apparire come sé stesso o in forma anonima.|Cuando una mesa termina, su vídeo, la transcripción y las notas llegan aquí, listos para volver a ellos y retomarlos. Cada persona elige si aparece como sí misma o de forma anónima.
 Find a table|Trova un tavolo|Encuentra una mesa
 Philosophy|Filosofia|Filosofía
 Religion|Religione|Religión
