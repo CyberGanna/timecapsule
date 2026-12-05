@@ -61,7 +61,7 @@ body.tp2 .tp2-tip:after{content:"";position:absolute;left:28px;bottom:-6px;width
 body.tp2 .tp2-tip em{margin-left:auto;font-style:normal;color:#3DDC84;font-size:16px}
 body.tp2 .tp2-tip .tp2-bars{height:16px;gap:2px}
 body.tp2 .tp2-tip .tp2-bars i{width:2.5px}
-body.tp2.tp2-rowvis #tclb{display:none!important}
+body.tp2.tp2-swplay:not(.tp2-away) #tclb{display:none!important}
 }
 @media(max-width:640px){
 body.tp2 .ev:not(.tp2-open) .tp2-vid{display:none}
