@@ -5,7 +5,7 @@
 # - One filter row: when pills, then topic and language selects, sideways scrolling with edge fade.
 # - Compact list rows: time/LIVE | question + Topic · Host | one button with "N chairs left" under it.
 #   Phones open in the list view once (localStorage tc-tp2-list); the view toggle still works.
-# - With "All": 3 tables per section for Happening now / Starting soon + "See all N"; days after today
+# - All tables show (no "See all" limit, Gabriele 2026-12-05). With "All", days after today
 #   fold into one "Tomorrow and this week · N tables" line. Bottom "Host a table" box hidden on phones.
 # - Swipe a live row left: it plays (floating listen bar, listen-bar/), panel shows "Listening /
 #   Swipe right to stop"; swipe right stops. One table at a time. The floating bar shows only while the

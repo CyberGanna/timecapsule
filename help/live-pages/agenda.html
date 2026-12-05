@@ -2769,7 +2769,6 @@ function decorate(){
   rows.forEach(function(r,i){r.classList.toggle("tp2-hide",i>=3&&!open[key])});
   var b=document.createElement("button");b.type="button";b.className="tp2-more";b.setAttribute("data-noi18n","");b.dataset.k=key;b.textContent=open[key]?t("Show fewer"):t(label,rows.length);
   (s.querySelector(".agenda,.live")||s).insertAdjacentElement("afterend",b)}
- limit(liveSec,"live","See all {n} live tables");limit(soonSec,"soon","See all {n} starting soon");
  if(all&&!main.querySelector(".tp2-fold")){var keep=todayHasMore()?1:0,fold=daySecs.slice(keep);
   if(fold.length>1||(fold.length===1&&daySecs.length>1)){var n=0;fold.forEach(function(s){n+=s.querySelectorAll(".ev").length;s.classList.toggle("tp2-hide",!open.fold)});
    if(!open.fold){var b=document.createElement("button");b.type="button";b.className="tp2-fold";b.setAttribute("data-noi18n","");
