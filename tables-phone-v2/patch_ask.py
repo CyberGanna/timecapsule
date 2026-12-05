@@ -20,7 +20,7 @@ s = s.replace('<span class="tci-sm">' + OLD_L + '</span>', '<span class="tci-sm"
 s = re.sub(re.escape(json.dumps(OLD_L, ensure_ascii=False)) + r':\[[^\]]*\],', '', s)
 o2 = '</option>`).join("")}</select>${step()}${hostSel()}'
 n2 = '</option>`).join("")}</select><span class="tci-sm">' + LBL + '</span>${step()}${hostSel()}'
-if n2 not in s:
+if n2 not in s and 'tci-sm tci-lq' not in s:
     assert s.count(o2) == 1, "suggest form not found"
     s = s.replace(o2, n2)
 D = {LBL: ["Offri qualche moneta per chi ospita", "Ofrece algunas monedas para quien organiza", "Πρόσφερε μερικά νομίσματα για τον οικοδεσπότη"],
@@ -34,5 +34,15 @@ for k, v in D.items():
     key = json.dumps(k, ensure_ascii=False) + ':'
     if key not in s:
         s = s.replace(head, head + key + json.dumps(v, ensure_ascii=False) + ',', 1)
+# "?" after the coin label opens the same "How this works" pop-up as the row heading (Gabriele 2026-12-05)
+HELP = '<a class="tci-help" href="../timecapsule-faq.html#ideas" target="_top" aria-label="How this works" aria-haspopup="dialog" title="How this works">?</a>'
+lbl_old = '<span class="tci-sm">' + LBL + '</span>${step()}'
+lbl_new = '<span class="tci-sm tci-lq"><span>' + LBL + '</span>' + HELP + '</span>${step()}'
+if lbl_new not in s:
+    assert s.count(lbl_old) == 1, "coin label not found"
+    s = s.replace(lbl_old, lbl_new)
+css = '<style id="tci-lq">.tci-lq{display:flex;align-items:center;gap:8px}.tci-lq .tci-help{margin-left:6px}</style>'
+if 'id="tci-lq"' not in s:
+    s = s.replace('</head>', css + '</head>', 1)
 f.write_text(s)
 print("suggest card patched", f)
