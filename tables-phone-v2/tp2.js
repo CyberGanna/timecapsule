@@ -72,7 +72,7 @@ function decorate(){
 function setOpen(r,on){var b=r.querySelector(".tp2-pan b");r.classList.toggle("tp2-open",on);r.style.removeProperty("--dx");if(on)r.style.setProperty("--dx","-112px");if(b)b.textContent=on?t("Listening"):t("Listen in")}
 function sync(){var any=null;[].forEach.call(document.querySelectorAll("#main .ev.tp2-sw"),function(r){var a=r.querySelector("a.lsn[data-lid]"),on=!!(a&&a.classList.contains("tclb-cur"));if(r.classList.contains("tp2-drag"))return;if(on!==r.classList.contains("tp2-open"))setOpen(r,on);if(on)any=r});watch(any)}
 var io=null,watched=null;
-function watch(r){if(r===watched)return;if(io){io.disconnect();io=null}watched=r;document.body.classList.remove("tp2-rowvis");if(!r||!window.IntersectionObserver)return;
+function watch(r){if(r===watched)return;if(io){io.disconnect();io=null}watched=r;document.body.classList.toggle("tp2-rowvis",!!r);if(!r||!window.IntersectionObserver)return;
  io=new IntersectionObserver(function(es){document.body.classList.toggle("tp2-rowvis",es[0].isIntersecting)},{rootMargin:"-56px 0px -80px 0px"});io.observe(r)}
 function play(r,on){var a=r.querySelector("a.lsn[data-lid]");if(!a)return;var cur=a.classList.contains("tclb-cur");if(on!==cur)a.click();
  if(on){LS.set("tc-tp2-swiped","1");showTip=false;var tp=document.querySelector(".tp2-tip");if(tp)tp.remove()}
@@ -87,7 +87,7 @@ document.addEventListener("pointermove",function(e){if(!P||e.pointerId!==P.id)re
 function end(e){if(!P||(e&&e.pointerId!==P.id))return;var p=P;P=null;if(!p.h)return;p.r.classList.remove("tp2-drag");
  var v=p.base+p.dx,on=v<-56;
  if(on){[].forEach.call(document.querySelectorAll("#main .ev.tp2-open"),function(o){if(o!==p.r)setOpen(o,false)})}
- setOpen(p.r,on);play(p.r,on);
+ if(on)document.body.classList.add("tp2-rowvis");setOpen(p.r,on);play(p.r,on);
  var stopClick=function(ev){ev.preventDefault();ev.stopPropagation();document.removeEventListener("click",stopClick,true)};document.addEventListener("click",stopClick,true);setTimeout(function(){document.removeEventListener("click",stopClick,true)},350)}
 document.addEventListener("pointerup",end,true);document.addEventListener("pointercancel",function(e){if(P&&P.h)end(e);else P=null},true);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tp2-more,.tp2-fold");if(!b)return;
