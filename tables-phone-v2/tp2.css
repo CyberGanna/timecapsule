@@ -91,6 +91,13 @@ body.tp2 #tc-ideas .tci-c.ask.on select.tci-f{height:48px}
 body.tp2 #tc-ideas .tci-c.ask.on .tci-amts button{height:46px;font-size:17px}
 body.tp2 #tc-ideas .tci-c.ask.on .tci-b{font-size:17px;height:46px;padding:0 24px}
 body.tp2 #tc-ideas .tci-c.ask.on .tci-l{font-size:17px}
+/* pledge confirmation pop-up: larger copy */
+body.tp2 #tci-cf .tci-dlg{padding:26px 24px 22px;gap:14px}
+body.tp2 #tci-cf .tci-cft{font-size:20px;line-height:1.3;row-gap:0}
+body.tp2 #tci-cf .tci-coin{width:20px;height:20px}
+body.tp2 #tci-cf .tci-sm{font-size:16.5px;line-height:1.5}
+body.tp2 #tci-cf .tci-b{font-size:17px;height:46px;padding:0 26px}
+body.tp2 #tci-cf .tci-l{font-size:17px}
 @keyframes tp2up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 body.tp2 #tc-ideas .tci-c.ask.on .tp2-grab{display:none}
 body.tp2 #tc-ideas .tci-c.ask.on .tp2-shd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;min-height:44px}
