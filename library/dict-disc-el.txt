@@ -23,8 +23,8 @@ rounds|γύροι
 Nothing matches.|Δεν βρέθηκε τίποτα.
 Try another word or topic.|Δοκίμασε άλλη λέξη ή θέμα.
 Show all|Δείξε όλα
-Every table can keep its record|Κάθε τραπέζι μπορεί να κρατήσει το αρχείο του
-At the end of a table, the host can save the transcript and notes here. Anyone can appear anonymously.|Στο τέλος ενός τραπεζιού, ο οικοδεσπότης μπορεί να αποθηκεύσει εδώ την απομαγνητοφώνηση και τις σημειώσεις. Ο καθένας μπορεί να εμφανίζεται ανώνυμα.
+Every table can continue here|Κάθε τραπέζι μπορεί να συνεχιστεί εδώ
+When a table ends, its video, transcript and notes land here, ready to revisit and pick up again. Everyone chooses to appear as themselves or anonymously.|Όταν τελειώνει ένα τραπέζι, το βίντεο, η απομαγνητοφώνηση και οι σημειώσεις έρχονται εδώ, έτοιμα να τα ξαναδείς και να τα πιάσεις ξανά. Ο καθένας επιλέγει αν θα εμφανίζεται ως ο εαυτός του ή ανώνυμα.
 Find a table|Βρες ένα τραπέζι
 Philosophy|Φιλοσοφία
 Religion|Θρησκεία
