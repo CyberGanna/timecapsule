@@ -1168,15 +1168,15 @@ function tiles(){var r=cur();if(!r||!VID[r.id])return;var rd=r.rounds[r.rounds.l
   var k=(n==sp&&m!="out"&&m!="hid")?" spk":"";
   if(m=="face")h+='<div class="vtile face'+k+'" style="--a:'+a+'">'+BODY+'<span class="vn" data-noi18n>'+esc(nm)+'</span></div>';
   else if(m=="voice")h+='<div class="vtile voice'+k+'" style="--a:'+a+'"><span class="vi">'+esc(nm[0])+'</span><span class="vn"><span data-noi18n>'+esc(nm)+'</span> · '+MIC+'<span>Voice only</span></span></div>';
-  else h+='<div class="vtile '+(m=="hid"?"hid":"out")+'"><span class="vx">'+(m=="hid"?'<span>Shown only to the table</span>':'<span>Not in the video</span>')+'</span></div>'});
- for(var i=0;i<extra;i++)h+='<div class="vtile out"><span class="vx"><span>Not in the video</span></span></div>';
+  else h+='<div class="vtile '+(m=="hid"?"hid":"out")+'"><span class="vx">'+(m=="hid"?'<span>Shown only to the table</span>':'<span>Anonymous</span>')+'</span></div>'});
+ for(var i=0;i<extra;i++)h+='<div class="vtile out"><span class="vx"><span>Anonymous</span></span></div>';
  $("vGrid").innerHTML=h;
  var c="";if(L){c=L[1]&&RMONE[L[2]]&&L[1]=="Gabriele"&&S.role=="guest"?'<span>A participant\'s words are left out</span>':L[1]?'<b'+(isAnon(L[1])?'':' data-noi18n')+'>'+esc(isAnon(L[1])?"Anonymous":who(L[1]))+'</b><span data-noi18n>'+esc(L[2])+'</span>':'<span>A participant\'s words are left out</span>';
   if(L[1]=="Gabriele"&&S.role=="guest"&&S.mine=="out")c='<span>A participant\'s words are left out</span>'}
  $("vCap").innerHTML=play||t>0?c:"";
  $("vFill").style.width=(t/DUR*100)+"%";$("vTime").textContent=fmt(t)+" / "+fmt(DUR);
  var nv=0,no=extra;ns.forEach(function(n){if(P[n][0]=="voice")nv++;if(P[n][0]=="out")no++});
- $("vNote").innerHTML='<span>People who chose Anonymous aren\'t in the video.</span>';
+ $("vNote").innerHTML='';$("vNote").hidden=true;
  if(window.TCI18N&&TCI18N.refresh)try{TCI18N.refresh()}catch(e){}}
 function lineAt(){var r=cur();if(!r)return null;var tx=r.rounds[r.rounds.length-1].tx,L=null;if(!(play||t>0))return null;tx.forEach(function(l){if(mins(l[0])<=t)L=l});return L}
 function setPlay(on){play=on;$("vidBox").classList.toggle("on",on||t>0);var b=$("vPlay");b.innerHTML=on?PAUSE:PLAY;b.setAttribute("aria-label",on?"Pause":"Play");
