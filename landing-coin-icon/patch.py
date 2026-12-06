@@ -10,7 +10,9 @@ NEW = ('<svg class="lp-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="
        '<path d="M12 8.2V12l2.8 1.7"/></svg></span><h3>Recognize good conversations')
 import re
 FULL = re.compile(r'<svg class="lp-coin" viewBox="0 0 40 40".*?</svg></span><h3>Recognize good conversations', re.S)
-CSS = '<style id="lp-coin-css">.lp-steps .ic svg.lp-coin{color:#F0C858}</style>'
+# Gold tile for the coin step (same tint family as its icon, like the others); the last step moves to teal so two gold tiles don't sit side by side.
+CSS = ('<style id="lp-coin-css">ol.lp-steps li:nth-child(3) .ic{background:var(--tint-g);color:#E2AC3C}'
+       'ol.lp-steps li:nth-child(4) .ic{background:var(--tint-t);color:var(--tea)}</style>')
 for f in ['body.html', 'timecapsule-landing.html', 'timecapsule-landing-artifact.html']:
     p = L / f; s = p.read_text(encoding='utf-8'); o = s
     s = s.replace(OLD, NEW); s = FULL.sub(NEW, s)
