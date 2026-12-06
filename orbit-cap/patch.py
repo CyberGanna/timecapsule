@@ -2,7 +2,7 @@
 Up to 8 topics: one orbit each. More than 8: the 7 biggest keep their orbits and the rest share one
 faint outer orbit "Other"; tapping a planet on it opens the full list of topics (same as the photo).
 Only the drawing is capped: the topic list under the map and the photo list still show every topic.
-Idempotent. Usage: python3 orbit-cap/patch.py (Profile v2; after film-genres/, before fouc/)."""
+Idempotent. Usage: python3 orbit-cap/patch.py (Profile v2; after film-genres/, before fouc/). Gregory shows 14 book topics; ?few shows his original 6."""
 import re,pathlib,json
 root=pathlib.Path(__file__).resolve().parent.parent
 p=root/'profile/timecapsule-profile-v2.html'; s=p.read_text()
@@ -34,9 +34,9 @@ O='RK=T.map(function(x,i){return i}).sort(function(p,q){return T[p].b.length-T[q
 N='RK=T.map(function(x,i){return i}).sort(function(p,q){return (T[p].other?1e9:T[p].b.length)-(T[q].other?1e9:T[q].b.length)||p-q})'
 if O in s: s=s.replace(O,N,1); p.write_text(s)
 assert N in s; print('other outermost')
-# prototype only: ?many adds 8 more book topics so the cap can be seen
+# Gregory's books have 14 topics so the Other orbit shows (Karim 2026-12-06); ?few hides the extra 8
 s=p.read_text()
-DEMO=('/*orbit-cap-demo*/if(/[?&]many\\b/.test(location.search))T.push.apply(T,'+json.dumps([
+DEMO=('/*orbit-cap-demo*/if(!/[?&]few\\b/.test(location.search))T.push.apply(T,'+json.dumps([
  {"n":"Science","c":"#8BE38B","b":[["A Brief History of Time","Hawking"],["The Selfish Gene","Dawkins"]]},
  {"n":"History","c":"#E8C07A","b":[["The Guns of August","Tuchman"]]},
  {"n":"Society","c":"#FFD166","b":[["Bowling Alone","Putnam"],["Democracy in America","Tocqueville"]]},
@@ -48,4 +48,4 @@ DEMO=('/*orbit-cap-demo*/if(/[?&]many\\b/.test(location.search))T.push.apply(T,'
 s=re.sub(r'/\*orbit-cap-demo\*/.*?/\*/orbit-cap-demo\*/','',s,flags=re.S)
 A='var RT=window.__RT=T,'
 assert s.count(A)==1
-s=s.replace(A,DEMO+A,1);p.write_text(s);print('demo ?many')
+s=s.replace(A,DEMO+A,1);p.write_text(s);print('gregory 14 topics')
