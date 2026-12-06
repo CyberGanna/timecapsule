@@ -2452,3 +2452,4 @@ Your words are left out|Τα λόγια σου μένουν έξω
 passage left out|απόσπασμα έμεινε έξω
 passages left out|αποσπάσματα έμειναν έξω
 Nothing is left out.|Δεν έμεινε τίποτα έξω.
+Meet people, discover shared interests and build relationships over time.|Γνώρισε ανθρώπους, ανακάλυψε κοινά ενδιαφέροντα και χτίσε σχέσεις με τον καιρό.

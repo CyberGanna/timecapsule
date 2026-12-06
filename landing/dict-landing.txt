@@ -264,3 +264,4 @@ Save chair|Tieni posto|Reservar sitio
 6 of 60 min|6 di 60 min|6 de 60 min
 Small tables. Real people.|Piccoli tavoli. Persone vere.|Mesas pequeñas. Gente real.
 A world of conversations.|Un mondo di conversazioni.|Un mundo de conversaciones.
+Meet people, discover shared interests and build relationships over time.|Incontra persone, scopri interessi comuni e costruisci relazioni nel tempo.|Conoce a personas, descubre intereses comunes y construye relaciones con el tiempo.
