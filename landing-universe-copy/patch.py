@@ -16,10 +16,10 @@ C = [
  "Añade a tu perfil tus libros y películas favoritos. Deja que los demás descubran lo que te inspira.",
  "Πρόσθεσε στο προφίλ σου τα αγαπημένα σου βιβλία και ταινίες. Άφησε τους άλλους να ανακαλύψουν τι σε εμπνέει."),
 ("Find people whose interests overlap with yours, and discover new perspectives along the way.",
- "Connect through shared interests, or discover something new through someone else's universe.",
- "Entra in contatto grazie a interessi comuni, o scopri qualcosa di nuovo attraverso l'universo di qualcun altro.",
- "Conecta a través de intereses comunes, o descubre algo nuevo a través del universo de otra persona.",
- "Συνδέσου μέσα από κοινά ενδιαφέροντα ή ανακάλυψε κάτι καινούργιο μέσα από το σύμπαν κάποιου άλλου."),
+ "Connect through shared interests, and discover something new through someone else's universe.",
+ "Entra in contatto grazie a interessi comuni e scopri qualcosa di nuovo attraverso l'universo di qualcun altro.",
+ "Conecta a través de intereses comunes y descubre algo nuevo a través del universo de otra persona.",
+ "Συνδέσου μέσα από κοινά ενδιαφέροντα και ανακάλυψε κάτι καινούργιο μέσα από το σύμπαν κάποιου άλλου."),
 ]
 for f in ['body.html', 'timecapsule-landing.html', 'timecapsule-landing-artifact.html']:
     p = L / f; s = p.read_text(encoding='utf-8'); o = s
