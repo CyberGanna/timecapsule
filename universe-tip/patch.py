@@ -1,7 +1,7 @@
 """Universe map hint becomes a one-time tip (Karim 2026-12-06).
 The permanent caption "Tap to open topic. Tap photo to see all." under the My universe map is hidden.
-A small bubble (same look as the Tables swipe tip) says "Tap a planet to open its topic, or the photo
-to see them all." on the first 3 visits, and is gone for good once a planet or the photo is tapped
+A small bubble (same look as the Tables swipe tip) says "Tap a planet to open it, or the photo to see
+them all." (neutral: Books planets are topics, Films planets are genres) on the first 3 visits, and is gone for good once a planet or the photo is tapped
 (or the bubble itself). Remembered per browser (localStorage tc-unitip-n / tc-unitip-done).
 Prototype: add ?tip to the address to see it again. The visitor-only "· N you both read" link stays.
 Idempotent. Usage: python3 universe-tip/patch.py [files...]  (default: Profile v2). Run before fouc/."""

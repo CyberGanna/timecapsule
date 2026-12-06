@@ -5,8 +5,8 @@ var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}
 // prototype only: ?tip in the address shows it again
 if(/[?&]tip\b/.test(location.search)){LS.set('tc-unitip-n','0');LS.set('tc-unitip-done','')}
 var n=+(LS.get('tc-unitip-n')||0);if(LS.get('tc-unitip-done')||n>=3)return;LS.set('tc-unitip-n',String(n+1));
-var S='Tap a planet to open its topic, or the photo to see them all.';
-var D=window.TCI18N_DICT;if(D&&!(S in D))D[S]=['Tocca un pianeta per aprire il suo argomento, o la foto per vederli tutti.','Toca un planeta para abrir su tema, o la foto para verlos todos.','Πάτησε έναν πλανήτη για να ανοίξεις το θέμα του ή τη φωτογραφία για να τα δεις όλα.'];
+var S='Tap a planet to open it, or the photo to see them all.';
+var D=window.TCI18N_DICT;if(D&&!(S in D))D[S]=['Tocca un pianeta per aprirlo, o la foto per vederli tutti.','Toca un planeta para abrirlo, o la foto para verlos todos.','Πάτησε έναν πλανήτη για να τον ανοίξεις ή τη φωτογραφία για να τα δεις όλα.'];
 var tip=document.createElement('p');tip.className='uni-tip';tip.setAttribute('role','note');tip.textContent=S;
 var hint=document.querySelector('.opt-hint');(hint||rows).before(tip);
 try{if(window.TCI18N&&TCI18N.refresh)TCI18N.refresh()}catch(e){}
