@@ -2463,3 +2463,4 @@ Connect through shared interests, and discover something new through someone els
 Add the books and films you love to your profile. Let them offer a glimpse into who you are.|Πρόσθεσε στο προφίλ σου τα βιβλία και τις ταινίες που αγαπάς. Άφησέ τα να δείξουν λίγο από το ποιος είσαι.
 Show others the stories, ideas and worlds that have shaped you.|Δείξε στους άλλους τις ιστορίες, τις ιδέες και τους κόσμους που σε διαμόρφωσαν.
 Connect through shared interests, and discover new ones through others.|Συνδέσου μέσα από κοινά ενδιαφέροντα και ανακάλυψε καινούργια μέσα από τους άλλους.
+Tap a planet to open its topic, or the photo to see them all.|Πάτησε έναν πλανήτη για να ανοίξεις το θέμα του ή τη φωτογραφία για να τα δεις όλα.
