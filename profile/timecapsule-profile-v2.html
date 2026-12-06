@@ -1478,7 +1478,7 @@ function universe(){
  for(var r=0;r<36;r++){var a=r/36*Math.PI*2,len=18+(r%3)*10;el("line",{x1:cx,y1:cy,x2:(cx+Math.cos(a)*len*1.6).toFixed(1),y2:(cy+Math.sin(a)*len*.75).toFixed(1),stroke:"#F7C66B","stroke-opacity":".22","stroke-width":".6"},sunG)}
  el("ellipse",{cx:cx,cy:cy,rx:34,ry:20,fill:"url(#sun)"},sunG);
  var avg=sunAv(sys,orbs,cx,cy);
- var R=[],O=[],RK=T.map(function(x,i){return i}).sort(function(p,q){return T[p].b.length-T[q].b.length||p-q});T.forEach(function(th,i){var rx=40+RK.indexOf(i)*25;R.push(rx);var col=PAL[i];
+ var R=[],O=[],RK=T.map(function(x,i){return i}).sort(function(p,q){return T[p].b.length-T[q].b.length||p-q});T.forEach(function(th,i){var rx=40+RK.indexOf(i)*Math.min(25,125/Math.max(1,T.length-1));R.push(rx);var col=PAL[i];
   O.push([el("ellipse",{cx:cx,cy:cy,rx:rx,ry:rx*K,fill:"none",stroke:col,"stroke-opacity":".28","stroke-width":".6"},orbs),
           el("ellipse",{cx:cx,cy:cy,rx:rx,ry:rx*K,fill:"none",stroke:col,"stroke-opacity":".7","stroke-width":"1.6","stroke-linecap":"round","stroke-dasharray":"0 "+(5.5+i*.4).toFixed(1)},orbs)])});
  var M=[],seed2=3;function r2(){seed2=(seed2*9301+49297)%233280;return seed2/233280}

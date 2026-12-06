@@ -64,3 +64,9 @@ s=s.replace('$("n-topics-l").textContent=nt===1?"topic":"topics";','$("n-topics-
 s=s.replace('The books and films that shape how you think, organized by topic. Add a favourite and it becomes part of the map on your profile.','The books and films that shape how you think. Books are organized by topic, films by genre. Add a favourite and it becomes part of the map on your profile.')
 for k in [NEW_FILL,'fillTopics()}','"genres"','films by genre']: assert k in s,k
 p.write_text(dict_block(s));print('myuniverse ok')
+
+# ---- orbits fit the map whatever the number of planets (8 genres overflowed; 6 topics unchanged) ----
+p=root/'profile/timecapsule-profile-v2.html'; s=p.read_text()
+OLD='var rx=40+RK.indexOf(i)*25;';NEW='var rx=40+RK.indexOf(i)*Math.min(25,125/Math.max(1,T.length-1));'
+if OLD in s: s=s.replace(OLD,NEW,1); p.write_text(s)
+assert NEW in s; print('orbits fit')
