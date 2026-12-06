@@ -1,0 +1,9 @@
+/* universe-tip: the map's how-to is a one-time tip, not a permanent caption */
+.opt-hint>span{display:none}
+body:not(.visitor) .opt-hint,.opt-hint:not(:has(button:not([hidden]))){display:none!important}
+.uni-tip{position:relative;display:table;margin:-14px auto 30px;max-width:min(92%,420px);padding:10px 16px;border-radius:12px;background:#2A3270;color:#EEF1FF;font-size:13.5px;line-height:1.4;text-align:center;text-wrap:balance;cursor:pointer;transition:opacity .3s,transform .3s}
+.uni-tip:before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;background:#2A3270;transform:rotate(45deg)}
+.uni-tip.out{opacity:0;transform:translateY(-4px)}
+body.opt-allrows .uni-tip,body.opt-lineopen .uni-tip{display:none}
+@media (max-width:640px){.uni-tip{margin-top:-8px;margin-bottom:22px}}
+@media (prefers-reduced-motion:reduce){.uni-tip{transition:none}}

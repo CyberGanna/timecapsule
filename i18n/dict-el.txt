@@ -2464,3 +2464,4 @@ Add the books and films you love to your profile. Let them offer a glimpse into 
 Show others the stories, ideas and worlds that have shaped you.|Δείξε στους άλλους τις ιστορίες, τις ιδέες και τους κόσμους που σε διαμόρφωσαν.
 Connect through shared interests, and discover new ones through others.|Συνδέσου μέσα από κοινά ενδιαφέροντα και ανακάλυψε καινούργια μέσα από τους άλλους.
 One click can open a world of ideas, encounters and possibilities.|Ένα κλικ μπορεί να ανοίξει έναν κόσμο από ιδέες, συναντήσεις και δυνατότητες.
+Tap a planet to open its topic, or the photo to see them all.|Πάτησε έναν πλανήτη για να ανοίξεις το θέμα του ή τη φωτογραφία για να τα δεις όλα.
