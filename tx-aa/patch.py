@@ -25,9 +25,9 @@ def step(k, t, n, sm, nm_ph, sm_ph):
 
 CSS = ('<style id="tc-tx-aa">'
   '.txaa{flex:none;display:inline-flex;align-items:flex-end;justify-content:center;gap:1px;min-width:44px;height:40px;box-sizing:border-box;'
-  'margin-left:auto;padding:0 4px 9px;border:0;background:none;color:#EEF1FF;'
+  'margin-left:auto;padding:0 4px 12px;border:0;background:none;color:#EEF1FF;'
   'font-family:Sora,system-ui,sans-serif;font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}'
-  '.txaa span{display:block;line-height:.75}.txaa .a1{font-size:16px}.txaa .a2{font-size:24px}'
+  '.txaa span{display:block;line-height:.75}.txaa .a1{font-size:12px}.txaa .a2{font-size:17px}'
   '.txaa:hover{color:#fff;opacity:.85}'
   '.txaa:focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:8px}'
   '.txaa:focus:not(:focus-visible){outline:none;box-shadow:none}'
