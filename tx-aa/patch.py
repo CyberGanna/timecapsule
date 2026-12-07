@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Transcript text size "AA" button (Karim 2026-12-07: "Can we put a toggle to increase text in the transcript? AA").
 
-A quiet teal-outlined "AA" button (small A + big A). Each tap steps the transcript one size up:
+A plain off-white "AA" glyph, no border or fill (Karim: "No teal button", like the Tables view icon) (small A + big A). Each tap steps the transcript one size up:
 normal -> larger -> largest -> back to normal. Passages, speaker names and the AI summary grow
 together. The choice is remembered on the device (localStorage "tcTxSize").
 Where: at the right end of the sticky Chapters / People line above the transcript (saved
@@ -24,16 +24,14 @@ def step(k, t, n, sm, nm_ph, sm_ph):
             f'@media (max-width:640px){{{a} .tx li .who b{{font-size:{nm_ph}px!important}}{a} body #sumTx{{font-size:{sm_ph}px!important}}}}')
 
 CSS = ('<style id="tc-tx-aa">'
-  '.txaa{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:44px;height:34px;box-sizing:border-box;'
-  'margin-left:auto;padding:0 10px;border:1px solid rgba(23,195,200,.45);border-radius:999px;background:none;color:#5FE3E7;'
-  'font-family:Newsreader,Georgia,serif;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}'
-  '.txaa span{display:block;line-height:1}.txaa .a1{font-size:13px;margin-top:4px}.txaa .a2{font-size:19px}'
-  '.txaa:hover{border-color:#5FE3E7;background:rgba(23,195,200,.08)}'
-  '.txaa:focus-visible{outline:2px solid #17C3C8;outline-offset:2px}'
+  '.txaa{flex:none;display:inline-flex;align-items:flex-end;justify-content:center;gap:1px;min-width:44px;height:40px;box-sizing:border-box;'
+  'margin-left:auto;padding:0 4px 9px;border:0;background:none;color:#EEF1FF;'
+  'font-family:Sora,system-ui,sans-serif;font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+  '.txaa span{display:block;line-height:.75}.txaa .a1{font-size:16px}.txaa .a2{font-size:24px}'
+  '.txaa:hover{color:#fff;opacity:.85}'
+  '.txaa:focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:8px}'
   '.txaa:focus:not(:focus-visible){outline:none;box-shadow:none}'
-  'html[data-txs] .txaa{background:rgba(23,195,200,.12);border-color:#17C3C8}'
   '.cbar .ctl{align-items:center}'
-  '@media (max-width:640px){.cbar .ctl .txaa{flex:none;height:auto;align-self:stretch;border-radius:12px;padding:0 10px}}'
   '#tcReader .rmeta .txaa{float:right;margin:-8px 0 0 12px}'
   + step(1, 20, 14.5, 19.5, 16.5, 20.5)
   + step(2, 23, 16, 22, 18.5, 23)
