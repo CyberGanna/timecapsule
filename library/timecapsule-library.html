@@ -1734,7 +1734,7 @@ body.conv-calm #vrec .ctrow h1{flex:1;min-width:0}
 .cshare:hover{border-color:var(--lamp,#17C3C8);color:var(--lamp,#17C3C8)}
 .cshare svg{width:18px;height:18px}
 body.conv-calm #vrec .grid>aside .rshwrap{display:none!important}
-#sumTx.cclip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#sumTx.cclip{display:-webkit-box;-webkit-line-clamp:5;line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .cmore{border:0;background:none;padding:0;margin:4px 0 0;color:var(--lamp,#17C3C8);font:inherit;font-family:Sora,system-ui,sans-serif;font-size:13.5px;cursor:pointer}
 .cbar{position:sticky;top:0;z-index:25;background:var(--bg,#1B2144);margin:6px -14px 10px;padding:10px 14px}
 .cbar.stuck{box-shadow:0 10px 18px -12px rgba(0,0,0,.65);border-bottom:1px solid var(--line,#3A4175)}
@@ -1850,6 +1850,18 @@ function place(){
 apply(get());
 function go(){place();new MutationObserver(function(){place()}).observe(document.body,{childList:true,subtree:true});
  addEventListener("hashchange",function(){setTimeout(function(){[].forEach.call(document.querySelectorAll(".txaa"),label)},50)})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();</script>
+<script id="tc-sum5-js">(function(){
+function fit(){var st=document.getElementById("sumTx"),b=document.getElementById("cMore");if(!st||!b)return;
+ if(!st.classList.contains("cclip"))return;
+ b.hidden=st.scrollHeight<=st.clientHeight+2}
+function go(){fit();var st=document.getElementById("sumTx");
+ if(st){if(window.ResizeObserver)new ResizeObserver(fit).observe(st);
+  new MutationObserver(fit).observe(st,{childList:true,characterData:true,subtree:true})}
+ new MutationObserver(function(){fit()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-txs","lang"]});
+ addEventListener("resize",fit);addEventListener("hashchange",function(){setTimeout(fit,60)});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,300)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();</script>
 </body></html>
