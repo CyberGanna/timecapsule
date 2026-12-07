@@ -316,6 +316,7 @@ body.tc-read #lib>*:not(#tcReader){display:none!important}
 .tx{gap:22px!important}
 </style>
 <style id="tc-tx-size">@media (max-width:640px){.tx li p{font-size:17.5px}.tx li .who b{font-size:14.5px}body #sumTx{font-size:18px}}</style>
+<style id="tc-tx-aa">.txaa{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:44px;height:34px;box-sizing:border-box;margin-left:auto;padding:0 10px;border:1px solid rgba(23,195,200,.45);border-radius:999px;background:none;color:#5FE3E7;font-family:Newsreader,Georgia,serif;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}.txaa span{display:block;line-height:1}.txaa .a1{font-size:13px;margin-top:4px}.txaa .a2{font-size:19px}.txaa:hover{border-color:#5FE3E7;background:rgba(23,195,200,.08)}.txaa:focus-visible{outline:2px solid #17C3C8;outline-offset:2px}.txaa:focus:not(:focus-visible){outline:none;box-shadow:none}html[data-txs] .txaa{background:rgba(23,195,200,.12);border-color:#17C3C8}.cbar .ctl{align-items:center}@media (max-width:640px){.cbar .ctl .txaa{flex:none;height:auto;align-self:stretch;border-radius:12px;padding:0 10px}}#tcReader .rmeta .txaa{float:right;margin:-8px 0 0 12px}html[data-txs="1"] .tx li p,html[data-txs="1"] .tx p{font-size:20px!important}html[data-txs="1"] .tx li .who b,html[data-txs="1"] .tx .who{font-size:14.5px!important}html[data-txs="1"] body #sumTx{font-size:19.5px!important}@media (max-width:640px){html[data-txs="1"] .tx li .who b{font-size:16.5px!important}html[data-txs="1"] body #sumTx{font-size:20.5px!important}}html[data-txs="2"] .tx li p,html[data-txs="2"] .tx p{font-size:23px!important}html[data-txs="2"] .tx li .who b,html[data-txs="2"] .tx .who{font-size:16px!important}html[data-txs="2"] body #sumTx{font-size:22px!important}@media (max-width:640px){html[data-txs="2"] .tx li .who b{font-size:18.5px!important}html[data-txs="2"] body #sumTx{font-size:23px!important}}</style>
 </head><body>
 <style>
 /* Shared TimeCapsule header */
@@ -1831,4 +1832,24 @@ body.tc-read .ctop{display:none}
  body.conv-calm #vrec .grid>aside{grid-template-columns:1fr}
  .ctop{right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
-</style></body></html>
+</style><script id="tc-tx-aa-js">(function(){
+var KEY="tcTxSize",N=3,H=document.documentElement;
+var L={en:["Text size","normal","larger","largest"],it:["Dimensione del testo","normale","più grande","massima"],
+ es:["Tamaño del texto","normal","más grande","máximo"],el:["Μέγεθος κειμένου","κανονικό","μεγαλύτερο","μέγιστο"]};
+function lang(){var l=(window.TCI18N&&TCI18N.lang)||H.lang||"en";l=String(l).slice(0,2);return L[l]?l:"en"}
+function get(){var v=0;try{v=parseInt(localStorage.getItem(KEY),10)||0}catch(e){}return v>0&&v<N?v:0}
+function apply(v){if(v)H.setAttribute("data-txs",v);else H.removeAttribute("data-txs");
+ [].forEach.call(document.querySelectorAll(".txaa"),label)}
+function label(b){var v=get(),t=L[lang()];b.setAttribute("aria-label",t[0]+": "+t[v+1]);b.title=t[0]}
+function btn(){var b=document.createElement("button");b.type="button";b.className="txaa";b.setAttribute("data-noi18n","");
+ b.innerHTML='<span class="a1" aria-hidden="true">A</span><span class="a2" aria-hidden="true">A</span>';
+ b.addEventListener("click",function(){var v=(get()+1)%N;try{localStorage.setItem(KEY,v)}catch(e){}apply(v)});label(b);return b}
+function place(){
+ var c=document.querySelector("#cBar .ctl");if(c&&!c.querySelector(".txaa"))c.appendChild(btn());
+ var m=document.querySelector("#tcReader .rmeta");if(m&&!m.querySelector(".txaa")){m.classList.add("has-aa");m.appendChild(btn())}}
+apply(get());
+function go(){place();new MutationObserver(function(){place()}).observe(document.body,{childList:true,subtree:true});
+ addEventListener("hashchange",function(){setTimeout(function(){[].forEach.call(document.querySelectorAll(".txaa"),label)},50)})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();</script>
+</body></html>
