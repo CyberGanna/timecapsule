@@ -1815,7 +1815,7 @@ html.rt-done .step.thanks #thanksline{margin:0 0 14px!important}
 .step.thanks .rtc{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px;margin:0 auto;text-align:left}
 .step.thanks .rtc .t{background:var(--field,#252B52);border-radius:14px;padding:14px;min-width:0}
 .step.thanks .rtc small{display:block;color:var(--mute,#A9B0D6);font-size:12px;margin-bottom:6px}
-.step.thanks .rtc b{display:block;font-size:16px;font-weight:600;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
+.step.thanks .rtc b{display:block;font-size:16px;font-weight:400;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
 .step.thanks .rtc .g b{color:#F2C14E}
 .step.thanks .rtc .w{grid-column:1/-1}.step.thanks .rtc .w p{margin:0;font-size:15px;line-height:1.5;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
 .step.thanks .rtf{font-size:13px;color:var(--mute,#A9B0D6);text-align:center;margin:14px 0 0}
@@ -1842,7 +1842,7 @@ function tiles(sm){var rows=[].slice.call(sm.querySelectorAll(":scope>div"));if(
  var cv=rows[0],aw=rows[rows.length-2],lf=rows[rows.length-1],cm=sm.querySelector(".rtcm");
  var lab=function(d){return d.querySelector("span").textContent.trim()},val=function(d){return d.querySelector("b").textContent.trim()};
  var parts=val(aw).split(" · ").map(function(x){var m=x.match(/^(.*): *([0-9]+)$/);return m?[m[1],+m[2]]:null}).filter(Boolean),tot=0;parts.forEach(function(x){tot+=x[1]});
- var tc=function(n){return n+" TimeCoin"+(n==1?"":"s")},to=L=="en"?" to ":" a ";var av=!parts.length?(L=="it"?"Nessuno":L=="es"?"Nadie":"No one"):parts.length==1?tc(parts[0][1])+to+parts[0][0]:tc(tot)+to+parts.length+" "+(L=="it"?"persone":L=="es"?"personas":"people");
+ var tc=function(n){return n+" TimeCoin"+(n==1?"":"s")},to=L=="en"?" to ":" a ";var av=!parts.length?(L=="it"?"Nessuno":L=="es"?"Nadie":"No one"):parts.length==1?tc(parts[0][1])+to+parts[0][0]:tc(tot)+to+parts.length+" "+(L=="it"?"persone":L=="es"?"personas":"people");
  var n=+(val(lf).match(/[0-9]+/)||[0])[0],one=n==1,ft;
  if(L=="it")ft=n?"Ti "+(one?"resta 1 TimeCoin · scade":"restano "+n+" TimeCoins · scadono")+" tra 7 giorni":"Hai dato tutti i tuoi TimeCoins";
  else if(L=="es")ft=n?"Te "+(one?"queda 1 TimeCoin · caduca":"quedan "+n+" TimeCoins · caducan")+" en 7 días":"Diste todos tus TimeCoins";
