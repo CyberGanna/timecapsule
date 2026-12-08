@@ -5,7 +5,7 @@ mock-ups in end-boxes/).
 One quiet card right under "Round 1 · 2 · 3":
 - host:    "ROUND 4  Not planned yet  [Plan round 4]" (violet, it starts hosting) and
            "• 2 people want a seat · See who"; the requests open inside the card (no pop-up).
-- guest:   "ROUND 4  If there's a next round, you'll be invited." and the "Ask <host> for another round" link.
+- guest:   "ROUND 4  This conversation is still going." and the "Ask <host> for another round" link.
 - visitor: "ROUND 4  This conversation is still going." and "Would you like a chair next round? · Ask",
            which opens the short ask form inside the card.
 The old cards after the transcript (Pick it up again, Want a seat next round, Join the next round)
@@ -52,7 +52,6 @@ CSS = r'''<style id="tc-next-card">
 
 JS = r'''<script id="tc-next-card-js">(function(){
 var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],
-"If there's a next round, you'll be invited.":["Se ci sarà un altro giro, sarai invitato.","Si hay otra ronda, te invitarán.","Αν γίνει επόμενος γύρος, θα προσκληθείς."],
 "This conversation is still going.":["Questa conversazione continua.","Esta conversación sigue.","Αυτή η συζήτηση συνεχίζεται."],
 "people want a seat":["persone vogliono un posto","personas quieren un lugar","άτομα θέλουν θέση"],
 "person wants a seat":["persona vuole un posto","persona quiere un lugar","άτομο θέλει θέση"],
@@ -82,7 +81,7 @@ function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var last="";
  function sync(){var r=role();c.hidden=!r;
   var n=$("nextN")?$("nextN").textContent:"";if($("nxN").textContent!==n)$("nxN").textContent=n;
-  var t=r=="host"?"Not planned yet":r=="guest"?"If there's a next round, you'll be invited.":r=="visitor"?"This conversation is still going.":"";
+  var t=r=="host"?"Not planned yet":(r=="guest"||r=="visitor")?"This conversation is still going.":"";
   if($("nxT").getAttribute("data-k")!==t){$("nxT").setAttribute("data-k",t);$("nxT").innerHTML=t?"<span>"+t+"</span>":""}
   if(nr)nr.hidden=r!="host";
   $("nxH").hidden=r!="host";$("nxG").hidden=r!="guest";$("nxV").hidden=r!="visitor";
