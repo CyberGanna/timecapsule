@@ -36,7 +36,7 @@ CSS = r'''<style id="tc-pv">
 #vsave.pv-vote #hHead,#vsave.pv-vote #hForm,#vsave.pv-vote #gHead,#vsave.pv-vote #gForm{display:none!important}
 #pvVote h1{margin:6px 0 10px}
 #pvVote #pvCrumb{display:block}
-#pvCrumb b{font-weight:600;color:var(--text,#E9ECF8)}
+#pvCrumb b{font-weight:500;color:var(--text,#E9ECF8)}
 #pvVote .pvq{font-size:16px;line-height:1.55;color:var(--soft,#C9CFF0);margin:0 0 22px}
 #pvVote .pvb{display:flex;gap:10px;flex-wrap:wrap}
 #pvVote .pvb button{min-height:46px;padding:0 22px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
