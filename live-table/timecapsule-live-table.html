@@ -1288,6 +1288,8 @@ new MutationObserver(function(){if(document.getElementById("lbar"))put()}).obser
 body.pnl-off .room{grid-template-columns:minmax(0,1fr)}
 body.pnl-off .panel{display:none!important}
 @media (max-width:980px){body.pnl-off .room{min-height:0}body.pnl-off .stagewrap{justify-content:flex-start}}
+/* phones: 2 videos per row, 4:3, as on the real LiveKit copy (PR 396; Karim 2026-12-08: 4 a row is too many) */
+@media (max-width:640px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stage .tile{aspect-ratio:4/3!important}}
 #pnlbtn{position:relative}
 #pnlbtn[aria-pressed=true]{background:var(--raise);border-color:var(--mute)}
 #pnlbtn .dot{position:absolute;top:7px;right:9px;width:8px;height:8px;border-radius:50%;background:#17C3C8;box-shadow:0 0 0 2px var(--bg)}
