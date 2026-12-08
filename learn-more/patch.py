@@ -8,23 +8,29 @@ Re-run after rebuilding the library page."""
 import re, json
 LIB = "library/timecapsule-library.html"
 T = "Preserve it, or let it go"
-P1 = "Not every conversation needs to last. Some belong to the hour they filled, and letting them go is a fine answer. But now and then something rare happens at a table, and it deserves to live on."
+P1 = "Now and then something rare happens at a table, and it deserves to live on. If it didn't happen this time, letting it go is a fine answer too."
 P2 = ("When the table ends, everyone who sat answers one question: is this conversation worth preserving? "
       "If the table says yes, it goes to Conversations with its transcript and video, joining a growing collection "
-      "of ideas and perspectives, ready to inspire others and spark new conversations.")
-P3 = "Only then do you choose how you appear: as yourself or anonymously."
+      "of ideas and perspectives, ready to inspire others and spark new conversations. "
+      "It's there for you too, to revisit and pick up again in a new round.")
+P3 = ("And you stay in control of your words. You choose how you appear, as yourself or anonymously, "
+      "and you can change that, or leave out anything you said, whenever you need.")
 D = {"Learn more": ["Scopri di più", "Más información"],
      T: ["Preservarla o lasciarla andare", "Preservarla o dejarla ir"],
-     P1: ["Non tutte le conversazioni devono durare. Alcune appartengono all'ora che hanno riempito, e lasciarle andare è una buona risposta. Ma ogni tanto a un tavolo succede qualcosa di raro, e merita di continuare a vivere.",
-          "No todas las conversaciones tienen que durar. Algunas pertenecen a la hora que llenaron, y dejarlas ir es una buena respuesta. Pero de vez en cuando en una mesa ocurre algo excepcional, y eso merece seguir vivo."],
+     P1: ["Ogni tanto a un tavolo succede qualcosa di raro, e merita di continuare a vivere. Se questa volta non è successo, anche lasciarla andare è una buona risposta.",
+          "De vez en cuando en una mesa ocurre algo excepcional, y eso merece seguir vivo. Si esta vez no ocurrió, dejarla ir también es una buena respuesta."],
      P2: ["Quando il tavolo finisce, chi era seduto risponde a una sola domanda: vale la pena preservare questa conversazione? "
           "Se il tavolo dice sì, entra in Conversazioni con la trascrizione e il video, e si unisce a una raccolta di idee e "
-          "prospettive che cresce, pronta a ispirare altre persone e ad accendere nuove conversazioni.",
+          "prospettive che cresce, pronta a ispirare altre persone e ad accendere nuove conversazioni. "
+          "È lì anche per te, da rivedere e riprendere in un nuovo giro.",
           "Cuando la mesa termina, quienes se sentaron responden a una sola pregunta: ¿merece la pena preservar esta conversación? "
           "Si la mesa dice sí, pasa a Conversaciones con su transcripción y su vídeo, y se une a una colección de ideas y "
-          "perspectivas que crece, lista para inspirar a otras personas y encender nuevas conversaciones."],
-     P3: ["Solo allora scegli come apparire: come te o in forma anonima.",
-          "Solo entonces eliges cómo apareces: como tú o de forma anónima."],
+          "perspectivas que crece, lista para inspirar a otras personas y encender nuevas conversaciones. "
+          "También está ahí para ti, para volver a ella y retomarla en una nueva ronda."],
+     P3: ["E le tue parole restano nelle tue mani. Scegli come apparire, come te o in forma anonima, "
+          "e puoi cambiare idea, o lasciare fuori qualcosa che hai detto, ogni volta che ne hai bisogno.",
+          "Y tus palabras siguen en tus manos. Eliges cómo apareces, como tú o de forma anónima, "
+          "y puedes cambiarlo, o dejar fuera algo de lo que dijiste, siempre que lo necesites."],
      "Got it": ["Ho capito", "Entendido"],
      "Close": ["Chiudi", "Cerrar"]}
 
