@@ -1289,6 +1289,14 @@ body.pnl-off .room{grid-template-columns:minmax(0,1fr)}
 body.pnl-off .panel{display:none!important}
 @media (max-width:980px){body.pnl-off .room{min-height:0}body.pnl-off .stagewrap{justify-content:flex-start}}
 /* phones: 2 videos per row, 4:3, as on the real LiveKit copy (PR 396; Karim 2026-12-08: 4 a row is too many) */
+/* prototype phones: the open panel is a full-screen sheet (one scroll area), inputs 16px so iOS doesn't zoom,
+   the same rules the real LiveKit copy got in PRs 387-393 (Karim 2026-12-08: zoom that doesn't go back, double scrolling) */
+@media (max-width:640px){
+ html:not(.real) body:not(.pnl-off){overflow:hidden}
+ html:not(.real) body:not(.pnl-off) .panel{position:fixed;left:0;right:0;top:0;bottom:0;height:auto!important;z-index:90;border-radius:0;border:0;margin:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ html:not(.real) body:not(.pnl-off) .ctrl{display:none}
+ html:not(.real) .panel input,html:not(.real) .panel textarea,html:not(.real) .panel select{font-size:16px!important}
+}
 @media (max-width:640px){html:not(.real) .stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}html:not(.real) .stage .tile{aspect-ratio:4/3!important}html.real .tabs .pnlx{display:none}}
 #pnlbtn{position:relative}
 #pnlbtn[aria-pressed=true]{background:var(--raise);border-color:var(--mute)}
@@ -1309,14 +1317,14 @@ function init(){
   x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   tabs.appendChild(x);
   function set(on){document.body.classList.toggle('pnl-off',!on);b.setAttribute('aria-pressed',on?'true':'false');
-    if(on&&!(document.documentElement.classList.contains('real')&&matchMedia('(max-width:640px)').matches)){var p=document.querySelector('.panel');if(matchMedia('(max-width:980px)').matches&&p)p.scrollIntoView({behavior:'smooth',block:'start'})}}
+    if(on&&!matchMedia('(max-width:640px)').matches){var p=document.querySelector('.panel');if(matchMedia('(max-width:980px)').matches&&p)p.scrollIntoView({behavior:'smooth',block:'start'})}}
   var real=function(){return document.documentElement.classList.contains('real')&&matchMedia('(max-width:640px)').matches};
   b.addEventListener('click',function(){
     if(real()){set(true);var c=document.querySelector('.tabs [data-tab=msg]');if(c)c.click();return}
     set(document.body.classList.contains('pnl-off'))});
   new MutationObserver(function(){if(real()&&!document.documentElement.classList.contains('rsheet'))set(false)})
     .observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  x.addEventListener('click',function(){set(false)});
+  x.addEventListener('click',function(){var a=document.activeElement;if(a&&a.blur)a.blur();set(false)});
   var qn=document.getElementById('qn'),dot=b.querySelector('.dot');
   function sync(){dot.hidden=!(qn&&!qn.hidden)}
   if(qn)new MutationObserver(sync).observe(qn,{attributes:true,childList:true});sync();
