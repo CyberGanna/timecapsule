@@ -34,9 +34,8 @@ CSS = r'''<style id="tc-pv">
 @media (max-width:760px){#vsave.pv-vote #pvVote{min-height:calc(100vh - 420px);padding:0 20px}}
 #pvVote .lead,#pvVote .pvq{margin-left:auto;margin-right:auto}
 #vsave.pv-vote #hHead,#vsave.pv-vote #hForm,#vsave.pv-vote #gHead,#vsave.pv-vote #gForm{display:none!important}
-#pvVote h1{margin:6px 0 12px}
+#pvVote h1{margin:6px 0 10px}
 #pvLead [data-noi18n]{font-weight:600;color:var(--text,#E9ECF8)}
-#pvVote #pvLead{margin:0 auto 26px}
 #pvVote .pvq{font-size:16px;line-height:1.55;color:var(--soft,#C9CFF0);margin:0 0 22px}
 #pvVote .pvb{display:flex;gap:10px;flex-wrap:wrap}
 #pvVote .pvb button{min-height:46px;padding:0 22px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
@@ -77,7 +76,7 @@ function sp(t){return '<span>'+t+'</span>'}
 function guest(){var g=document.querySelector(".s-guest");return g&&!g.hidden}
 function run(){var v=$("vsave");if(!v)return;
  if(!$("pvVote")){var lead=document.querySelector("#hHead .lead");v.insertAdjacentHTML("afterbegin",'<div id="pvVote"><nav class="crumb">'+sp("The table just ended")+'</nav><h1>'+sp("Was this conversation worth preserving?")+'</h1><p class="lead" id="pvLead"></p><p class="pvq">'+sp("If the table says yes, it will be preserved for others to discover, be inspired, and keep it going.")+'</p><div class="pvb"><button type="button" id="pvYes">'+sp("Yes, preserve it")+'</button><button type="button" id="pvNo">'+sp("No, let it go")+'</button></div><p class="pvsm">'+sp("Everyone who sat answers. The table has 24 hours.")+'</p></div>');
-  if(lead)$("pvLead").innerHTML=lead.innerHTML;
+  if(lead){var pp=lead.innerHTML.split(" · ");$("pvLead").innerHTML=pp[0]+" · "+pp[pp.length-1]}
   function vote(y){v.classList.remove("pv-vote");var tx=y?"You said yes. The table has 24 hours to decide, and we'll let you know.":"You said no. If the table preserves it, your words and face stay out unless you choose to join.";
    ["hHead","hForm","gHead","gForm"].forEach(function(i){if($(i))$(i).hidden=true});
    if($("hSaved")){$("hSaved").hidden=false;$("hSavedTx").innerHTML=sp(tx)}
