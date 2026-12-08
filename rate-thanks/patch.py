@@ -15,9 +15,9 @@ CSS = """<style id="tc-rate-thanks">
 .step.thanks .summary span{color:var(--mute,#A9B0D6)}
 .step.thanks .summary b{font-weight:600;text-align:right}
 .step.thanks .summary div:last-child b{color:#F2C14E}
-.card.tbl .tbanner,.rtpop .card.tbl .tbanner,.compact .card.tbl .tbanner{height:136px!important;border-radius:14px!important;opacity:1!important;margin-bottom:6px}
-@media (min-width:700px){.card.tbl .tbanner,.rtpop .card.tbl .tbanner,.compact .card.tbl .tbanner{height:160px!important}}
-.card.tbl h1,.rtpop .card.tbl h1,.compact .card.tbl h1{font-size:21px!important;font-weight:600!important;letter-spacing:-.01em!important}
+html:not(.embed) .card.tbl .tbanner,html:not(.embed) .rtpop .card.tbl .tbanner,html:not(.embed) .compact .card.tbl .tbanner{height:136px!important;border-radius:14px!important;opacity:1!important;margin-bottom:6px}
+@media (min-width:700px){html:not(.embed) .card.tbl .tbanner,html:not(.embed) .rtpop .card.tbl .tbanner,html:not(.embed) .compact .card.tbl .tbanner{height:160px!important}}
+html:not(.embed) .card.tbl h1{font-size:21px!important;font-weight:600!important;letter-spacing:-.01em!important}
 .rtt{margin:0 0 6px;font-size:13px;color:var(--mute,#A9B0D6);display:flex;align-items:center;gap:8px;justify-content:inherit}
 .rtt i{width:8px;height:8px;border-radius:50%;background:#E79BC8;flex:none}
 .step.thanks .rtt{justify-content:center;margin:0 0 22px}
@@ -30,7 +30,7 @@ CSS = """<style id="tc-rate-thanks">
 function go(){var b=document.getElementById("back"),ph=document.querySelector(".ph");if(b&&ph&&b.parentNode!==ph)ph.insertBefore(b,ph.firstChild);var h=document.querySelector(".tbl h1");if(!h)return;var t=h.textContent.trim();
  ["s2","s3"].forEach(function(id){var s=document.getElementById(id);if(!s)return;var r=s.querySelector(".rtt");
   if(!r){r=document.createElement("p");r.className="rtt";r.setAttribute("data-noi18n","");s.insertBefore(r,s.firstChild)}
-  if(r.dataset.t!==t){r.dataset.t=t;r.innerHTML='<i aria-hidden="true"></i>';r.appendChild(document.createTextNode(t));var d=document.querySelector(".ttl .stp i");if(d)r.firstChild.style.background=getComputedStyle(d).backgroundColor}})}
+  if(r.dataset.t!==t){r.dataset.t=t;r.innerHTML='<i aria-hidden="true"></i>';r.appendChild(document.createTextNode(t));var d=document.querySelector(".ttl .stp i");if(d)r.firstChild.style.background=getComputedStyle(d).backgroundColor;else r.firstChild.style.display='none'}})}
 if(document.readyState!=="loading")go();document.addEventListener("DOMContentLoaded",go);window.addEventListener("load",go);
 document.addEventListener("click",function(){setTimeout(go,0)},true);
 })();</script>"""
@@ -39,5 +39,6 @@ for F in FILES:
     s = open(F, encoding="utf-8").read()
     s = re.sub(r'<style id="tc-rate-thanks">.*?</style>', "", s, flags=re.S)
     s = re.sub(r'<script id="tc-rate-thanks-js">.*?</script>', "", s, flags=re.S)
-    i = s.rfind("</body>"); s = s[:i] + CSS + s[i:]
+    # My tables holds the pop-up as a <template id="rtpl"> with its own </body>: patch every </body>
+    s = s.replace("</body>", CSS + "</body>")
     open(F, "w", encoding="utf-8").write(s); print("rate-thanks:", F)
