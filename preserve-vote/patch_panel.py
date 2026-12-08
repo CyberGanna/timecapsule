@@ -13,7 +13,7 @@ body.pnl-off .room{grid-template-columns:minmax(0,1fr)}
 body.pnl-off .panel{display:none!important}
 @media (max-width:980px){body.pnl-off .room{min-height:0}body.pnl-off .stagewrap{justify-content:flex-start}}
 /* phones: 2 videos per row, 4:3, as on the real LiveKit copy (PR 396; Karim 2026-12-08: 4 a row is too many) */
-@media (max-width:640px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stage .tile{aspect-ratio:4/3!important}}
+@media (max-width:640px){html:not(.real) .stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}html:not(.real) .stage .tile{aspect-ratio:4/3!important}html.real .tabs .pnlx{display:none}}
 #pnlbtn{position:relative}
 #pnlbtn[aria-pressed=true]{background:var(--raise);border-color:var(--mute)}
 #pnlbtn .dot{position:absolute;top:7px;right:9px;width:8px;height:8px;border-radius:50%;background:#17C3C8;box-shadow:0 0 0 2px var(--bg)}
@@ -34,8 +34,13 @@ function init(){
   x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   tabs.appendChild(x);
   function set(on){document.body.classList.toggle('pnl-off',!on);b.setAttribute('aria-pressed',on?'true':'false');
-    if(on){var p=document.querySelector('.panel');if(matchMedia('(max-width:980px)').matches&&p)p.scrollIntoView({behavior:'smooth',block:'start'})}}
-  b.addEventListener('click',function(){set(document.body.classList.contains('pnl-off'))});
+    if(on&&!(document.documentElement.classList.contains('real')&&matchMedia('(max-width:640px)').matches)){var p=document.querySelector('.panel');if(matchMedia('(max-width:980px)').matches&&p)p.scrollIntoView({behavior:'smooth',block:'start'})}}
+  var real=function(){return document.documentElement.classList.contains('real')&&matchMedia('(max-width:640px)').matches};
+  b.addEventListener('click',function(){
+    if(real()){set(true);var c=document.querySelector('.tabs [data-tab=msg]');if(c)c.click();return}
+    set(document.body.classList.contains('pnl-off'))});
+  new MutationObserver(function(){if(real()&&!document.documentElement.classList.contains('rsheet'))set(false)})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   x.addEventListener('click',function(){set(false)});
   var qn=document.getElementById('qn'),dot=b.querySelector('.dot');
   function sync(){dot.hidden=!(qn&&!qn.hidden)}
