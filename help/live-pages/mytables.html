@@ -1747,7 +1747,7 @@ render();
 .step.thanks .summary{max-width:440px;padding:6px 20px!important;border-radius:16px;background:rgba(255,255,255,.03)!important}
 .step.thanks .summary div{padding-block:12px!important;font-size:15px;align-items:baseline}
 .step.thanks .summary div:last-child{border-bottom:0!important}
-.step.thanks .summary span{color:var(--mute,#A9B0D6)}
+.step.thanks .summary span{color:var(--mute,#A9B0D6);white-space:nowrap}
 .step.thanks .summary b{font-weight:600;text-align:right}
 .step.thanks .summary div:last-child b{color:#F2C14E}
 html:not(.embed) .card.tbl .tbanner,html:not(.embed) .rtpop .card.tbl .tbanner,html:not(.embed) .compact .card.tbl .tbanner{height:136px!important;border-radius:14px!important;opacity:1!important;margin-bottom:6px}
@@ -1778,7 +1778,7 @@ html.rt-done .step.thanks h2{font-size:21px!important;margin:0 0 6px!important}
 html.rt-done .step.thanks #thanksline{font-size:14px;margin:0 0 18px!important}
 html.rt-done .step.thanks .summary{padding:2px 16px!important;border-radius:14px;background:rgba(255,255,255,.025)!important}
 html.rt-done .step.thanks .summary div{padding-block:10px!important;font-size:14px}
-.step.thanks .summary{display:none!important}
+.step.thanks .rts{display:none!important}
 .step.thanks .rts{margin:0 auto;max-width:340px;font-size:15px;line-height:1.6;color:var(--soft,#C9CFF0);text-align:center}
 .step.thanks .rts b{color:var(--text,#EEF1FF);font-weight:600}.step.thanks .rts b.g{color:#F2C14E}
 html.rt-done .step.thanks #thanksline{margin:0 0 14px!important}
@@ -1796,7 +1796,9 @@ function go(){var b=document.getElementById("back"),ph=document.querySelector(".
   if(r.dataset.t!==t){r.dataset.t=t;r.innerHTML='<i aria-hidden="true"></i>';r.appendChild(document.createTextNode(t));var d=document.querySelector(".ttl .stp i");if(d)r.firstChild.style.background=getComputedStyle(d).backgroundColor;else r.firstChild.style.display='none'}})}
 if(document.readyState!=="loading")go();document.addEventListener("DOMContentLoaded",go);window.addEventListener("load",go);
 document.addEventListener("click",function(){setTimeout(go,0);setTimeout(done,0)},true);
-function sentence(){var sm=document.getElementById("summary");if(!sm)return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
+function sentence(){var sm=document.getElementById("summary");if(!sm)return;
+ /* Karim 2026-12-08: back to the grid; the note row is called "Your comment" */
+ sm.querySelectorAll(":scope>div>span").forEach(function(x){var L=(document.documentElement.lang||"en").slice(0,2);if(/^(Your note|La tua nota|Tu nota)$/.test(x.textContent.trim()))x.textContent=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment"});return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
  var r=rows[0].querySelector("b").textContent.trim(),aw=0,left=0;rows.forEach(function(d){var k=d.querySelector("span").textContent.trim(),v=d.querySelector("b").textContent;
   if(d===rows[rows.length-2]&&rows.length>2){(v.match(/[0-9]+/g)||[]).forEach(function(n){aw+=+n})}
   if(d===rows[rows.length-1])left=+(v.match(/[0-9]+/)||[0])[0]});
@@ -2313,7 +2315,7 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 .step.thanks .summary{max-width:440px;padding:6px 20px!important;border-radius:16px;background:rgba(255,255,255,.03)!important}
 .step.thanks .summary div{padding-block:12px!important;font-size:15px;align-items:baseline}
 .step.thanks .summary div:last-child{border-bottom:0!important}
-.step.thanks .summary span{color:var(--mute,#A9B0D6)}
+.step.thanks .summary span{color:var(--mute,#A9B0D6);white-space:nowrap}
 .step.thanks .summary b{font-weight:600;text-align:right}
 .step.thanks .summary div:last-child b{color:#F2C14E}
 html:not(.embed) .card.tbl .tbanner,html:not(.embed) .rtpop .card.tbl .tbanner,html:not(.embed) .compact .card.tbl .tbanner{height:136px!important;border-radius:14px!important;opacity:1!important;margin-bottom:6px}
@@ -2344,7 +2346,7 @@ html.rt-done .step.thanks h2{font-size:21px!important;margin:0 0 6px!important}
 html.rt-done .step.thanks #thanksline{font-size:14px;margin:0 0 18px!important}
 html.rt-done .step.thanks .summary{padding:2px 16px!important;border-radius:14px;background:rgba(255,255,255,.025)!important}
 html.rt-done .step.thanks .summary div{padding-block:10px!important;font-size:14px}
-.step.thanks .summary{display:none!important}
+.step.thanks .rts{display:none!important}
 .step.thanks .rts{margin:0 auto;max-width:340px;font-size:15px;line-height:1.6;color:var(--soft,#C9CFF0);text-align:center}
 .step.thanks .rts b{color:var(--text,#EEF1FF);font-weight:600}.step.thanks .rts b.g{color:#F2C14E}
 html.rt-done .step.thanks #thanksline{margin:0 0 14px!important}
@@ -2362,7 +2364,9 @@ function go(){var b=document.getElementById("back"),ph=document.querySelector(".
   if(r.dataset.t!==t){r.dataset.t=t;r.innerHTML='<i aria-hidden="true"></i>';r.appendChild(document.createTextNode(t));var d=document.querySelector(".ttl .stp i");if(d)r.firstChild.style.background=getComputedStyle(d).backgroundColor;else r.firstChild.style.display='none'}})}
 if(document.readyState!=="loading")go();document.addEventListener("DOMContentLoaded",go);window.addEventListener("load",go);
 document.addEventListener("click",function(){setTimeout(go,0);setTimeout(done,0)},true);
-function sentence(){var sm=document.getElementById("summary");if(!sm)return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
+function sentence(){var sm=document.getElementById("summary");if(!sm)return;
+ /* Karim 2026-12-08: back to the grid; the note row is called "Your comment" */
+ sm.querySelectorAll(":scope>div>span").forEach(function(x){var L=(document.documentElement.lang||"en").slice(0,2);if(/^(Your note|La tua nota|Tu nota)$/.test(x.textContent.trim()))x.textContent=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment"});return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
  var r=rows[0].querySelector("b").textContent.trim(),aw=0,left=0;rows.forEach(function(d){var k=d.querySelector("span").textContent.trim(),v=d.querySelector("b").textContent;
   if(d===rows[rows.length-2]&&rows.length>2){(v.match(/[0-9]+/g)||[]).forEach(function(n){aw+=+n})}
   if(d===rows[rows.length-1])left=+(v.match(/[0-9]+/)||[0])[0]});
