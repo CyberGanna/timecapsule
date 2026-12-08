@@ -669,11 +669,6 @@ h1{font-weight:400;font-size:clamp(32px,4.6vw,46px);line-height:1.05;letter-spac
   <section class="hero">
     <h1>Find your people</h1>
     <p>Meet the hosts and regulars behind the tables. Follow someone and we'll let you know when they're hosting again.</p>
-    <div class="optin" id="optin">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      <div class="tx" id="optx"><b>You're not listed.</b> Only people who host tables, or who choose to be found, appear here.</div>
-      <label class="sw"><input type="checkbox" id="opt"> Let people find me</label>
-    </div>
   </section>
 </div>
 
@@ -784,7 +779,7 @@ document.addEventListener("click",e=>{
 });
 document.getElementById("sort").addEventListener("change",e=>{S.sort=e.target.value;render()});
 const qi=document.getElementById("q");if(qi)qi.addEventListener("input",()=>{S.q=qi.value;render()});
-document.getElementById("opt").addEventListener("change",e=>{document.getElementById("optx").innerHTML=e.target.checked?"<b>You're listed.</b> People can find you by your name, city and topics. You can turn this off any time.":"<b>You're not listed.</b> Only people who host tables, or who choose to be found, appear here.";toast(e.target.checked?"You now appear on People":"You're hidden from People")});
+(document.getElementById("opt")||{addEventListener(){}}).addEventListener("change",e=>{document.getElementById("optx").innerHTML=e.target.checked?"<b>You're listed.</b> People can find you by your name, city and topics. You can turn this off any time.":"<b>You're not listed.</b> Only people who host tables, or who choose to be found, appear here.";toast(e.target.checked?"You now appear on People":"You're hidden from People")});
 render();
 </script>
 <style id="tcf-css">

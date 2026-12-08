@@ -47,10 +47,10 @@ if 'class="hp-vote"' not in s:
 
 # Guide 2: Set the table
 s = rep(s, "<p>Choose up to eight chairs and the language you will speak. Decide whether to keep a transcript of the conversation. Afterwards, everyone chooses to appear as themselves or anonymously.</p>",
-        "<p>" + t("Choose up to eight chairs and the language you will speak. There is no transcript during the table: when it ends, the people who sat decide together whether the conversation is preserved.",
-                  "Scegli fino a otto sedie e la lingua che parlerai. Durante il tavolo non c'è trascrizione: alla fine, chi si è seduto decide insieme se preservare la conversazione.",
-                  "Elige hasta ocho sillas y el idioma que hablarás. Durante la mesa no hay transcripción: al terminar, quienes se sentaron deciden juntos si se preserva la conversación.") + "</p>")
-s = rep(s, '<span class="sw"><i></i>Keep a transcript of the conversation</span>', '<span class="sw"><i></i>' + t("Video recording", "Registrazione video", "Grabación de vídeo") + '</span>')
+        "<p>" + t("Choose up to eight chairs and the language you will speak. Every table is filmed, but when the conversation ends, the people who sat decide together whether to preserve it. There is no transcript during the table.",
+                  "Scegli fino a otto sedie e la lingua che parlerai. Ogni tavolo viene filmato, ma quando la conversazione finisce chi si è seduto decide insieme se preservarla. Durante il tavolo non c'è trascrizione.",
+                  "Elige hasta ocho sillas y el idioma que hablarás. Todas las mesas se graban en vídeo, pero cuando termina la conversación, quienes se sentaron deciden juntos si preservarla. Durante la mesa no hay transcripción.") + "</p>")
+s = rep(s, '<span class="ctr">Seats <b>8</b></span><span class="sw"><i></i>Keep a transcript of the conversation</span>', '<span class="ctr">Seats <b>8</b></span>')
 # Guide 2: Invite people
 s = rep(s, "Before the table, My tables shows who is coming and lets you message your guests.</p></div></li>\n  <li><div class=\"body\"><h2>Lead",
         "Before the table, My tables shows who is coming and lets you message your guests. " +
