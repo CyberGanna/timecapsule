@@ -89,7 +89,7 @@ function tiles(sm){var rows=[].slice.call(sm.querySelectorAll(":scope>div"));if(
  else ft=n?n+" TimeCoin"+(one?"":"s")+" left · "+(one?"it expires":"they expire")+" in 7 days":"You gave all your TimeCoins";
  var nt=document.getElementById("note"),nv=cm&&nt?nt.value.trim():"";
  var e=function(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML};
- var h='<div class="t"><small>'+e(lab(cv))+'</small><b>'+e(val(cv))+'</b></div><div class="t'+(parts.length?' g':'')+'"><small>'+e(lab(aw))+'</small><b>'+e(av)+'</b></div>'+(nv?'<div class="t w"><small>'+e(lab(cm))+'</small><p>'+e(nv)+'</p></div>':'');
+ var hs=document.documentElement.classList.contains("rt-host");var h=(hs?'':'<div class="t"><small>'+e(lab(cv))+'</small><b>'+e(val(cv))+'</b></div>')+'<div class="t'+(parts.length?' g':'')+(hs?' w':'')+'"><small>'+e(lab(aw))+'</small><b>'+e(av)+'</b></div>'+(nv?'<div class="t w"><small>'+e(lab(cm))+'</small><p>'+e(nv)+'</p></div>':'');
  var w=sm.parentNode.querySelector(".rtc");if(!w){w=document.createElement("div");w.className="rtc";w.setAttribute("data-noi18n","");sm.parentNode.insertBefore(w,sm.nextSibling)}
  var f=sm.parentNode.querySelector(".rtf");if(!f){f=document.createElement("p");f.className="rtf";f.setAttribute("data-noi18n","");w.parentNode.insertBefore(f,w.nextSibling)}
  if(w.innerHTML!==h)w.innerHTML=h;if(f.textContent!==ft)f.textContent=ft;sm.classList.add("rtgone")}

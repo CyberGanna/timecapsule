@@ -602,7 +602,7 @@ html.embed,html.embed body{background:transparent}.embed .endbg,.embed .reopen{d
   <button type="button" class="cta ghost" id="skgo">Skip anyway</button>
 </div></div>
 <script>
-var people=[["Gregory","Host","GP"],["Mia","Participant","M"],["Omar","Participant","O"],["Priya","Participant","P"],["Tom","Participant","T"],["Kofi","Participant","K"],["Ana","Participant","A"]],val=[0,0,0,0,0,0,0],BUD=8,rating=null,step=1;
+var people=[["Gregory","Host","GP"],["Mia","Participant","M"],["Omar","Participant","O"],["Priya","Participant","P"],["Tom","Participant","T"],["Kofi","Participant","K"],["Ana","Participant","A"]],val=[0,0,0,0,0,0,0],BUD=8,rating=null,step=1;/*host-tip*/if(/[#&]as=host/.test(location.hash)&&!window.RTCFG){document.documentElement.classList.add("rt-host");people=[["Mia","Participant","M"],["Omar","Participant","O"],["Priya","Participant","P"],["Gabriele","Participant","G"],["Tom","Participant","T"],["Kofi","Participant","K"],["Ana","Participant","A"]];val=[0,0,0,0,0,0,0];}/*/host-tip*/
 var lbl={yes:"Mind-blowing",maybe:"Pleasant",no:"Not so inspiring"};
 // Opened from another page (My tables): that page passes the table in window.RTCFG
 var EMBED=!!window.RTCFG;
@@ -674,7 +674,7 @@ $("rtx").onclick=tryClose;$("reopen").onclick=openPop;
 render();
 </script>
 <script id="tc-flow">/* journey: Done after rating opens "Your words in the transcript" */
-(function(){var c=document.getElementById('cta');if(!c)return;c.addEventListener('click',function(ev){if(['Done','Fatto','Hecho','Έτοιμο'].indexOf(c.textContent.trim())>-1){ev.preventDefault();ev.stopImmediatePropagation();location.href='../library/timecapsule-library.html#save&as=guest'}},true)})();</script>
+(function(){var c=document.getElementById('cta');if(!c)return;c.addEventListener('click',function(ev){if(['Done','Fatto','Hecho','Έτοιμο'].indexOf(c.textContent.trim())>-1){ev.preventDefault();ev.stopImmediatePropagation();location.href='../library/timecapsule-library.html#save&as='+(/[#&]as=host/.test(location.hash)?'host':'guest')}},true)})();</script>
 <style id="tc-rateheader">
 .ph .ended{background:none!important;padding:0!important;border-radius:0!important;color:var(--mute)!important;font-size:12px!important;font-weight:600!important;letter-spacing:.12em!important}
 .card.tbl .ttl,.compact .card.tbl .ttl,.rtpop .card.tbl .ttl{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:16px!important}
@@ -842,9 +842,18 @@ function tiles(sm){var rows=[].slice.call(sm.querySelectorAll(":scope>div"));if(
  else ft=n?n+" TimeCoin"+(one?"":"s")+" left · "+(one?"it expires":"they expire")+" in 7 days":"You gave all your TimeCoins";
  var nt=document.getElementById("note"),nv=cm&&nt?nt.value.trim():"";
  var e=function(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML};
- var h='<div class="t"><small>'+e(lab(cv))+'</small><b>'+e(val(cv))+'</b></div><div class="t'+(parts.length?' g':'')+'"><small>'+e(lab(aw))+'</small><b>'+e(av)+'</b></div>'+(nv?'<div class="t w"><small>'+e(lab(cm))+'</small><p>'+e(nv)+'</p></div>':'');
+ var hs=document.documentElement.classList.contains("rt-host");var h=(hs?'':'<div class="t"><small>'+e(lab(cv))+'</small><b>'+e(val(cv))+'</b></div>')+'<div class="t'+(parts.length?' g':'')+(hs?' w':'')+'"><small>'+e(lab(aw))+'</small><b>'+e(av)+'</b></div>'+(nv?'<div class="t w"><small>'+e(lab(cm))+'</small><p>'+e(nv)+'</p></div>':'');
  var w=sm.parentNode.querySelector(".rtc");if(!w){w=document.createElement("div");w.className="rtc";w.setAttribute("data-noi18n","");sm.parentNode.insertBefore(w,sm.nextSibling)}
  var f=sm.parentNode.querySelector(".rtf");if(!f){f=document.createElement("p");f.className="rtf";f.setAttribute("data-noi18n","");w.parentNode.insertBefore(f,w.nextSibling)}
  if(w.innerHTML!==h)w.innerHTML=h;if(f.textContent!==ft)f.textContent=ft;sm.classList.add("rtgone")}
 function done(){sentence();var t=document.getElementById("s3");document.documentElement.classList.toggle("rt-done",!!(t&&!t.hidden))}
+})();</script><style id="tc-host-tip">
+html.rt-host #back,html.rt-host #s1{display:none!important}
+html.rt-host .person .av.g{background:var(--field,#252B52)!important;color:var(--text,#EEF1FF)!important;box-shadow:none!important}
+</style><script id="tc-host-tip-js">(function(){if(!(/[#&]as=host/.test(location.hash)&&!window.RTCFG))return;
+var L=(document.documentElement.lang||"en").slice(0,2),T={en:"Award your guests",it:"Premia i tuoi ospiti",es:"Premia a tus invitados"};
+function h2(){var q=document.getElementById("q2");if(!q)return;var t=q.firstChild;if(t&&t.nodeType==3){var v=T[(document.documentElement.lang||"en").slice(0,2)]||T.en;if(t.nodeValue!==v)t.nodeValue=v}var k=document.querySelector("#s3 h2"),U={en:"Thank you",it:"Grazie",es:"Gracias"},u=U[(document.documentElement.lang||"en").slice(0,2)]||U.en;if(k&&k.textContent!==u)k.textContent=u}
+function start(){if(typeof go=="function"&&typeof step!="undefined"&&step==1){go(2)}h2()}
+if(typeof openPop=="function"){var o=openPop;openPop=function(){o.apply(this,arguments);start()}}
+start();new MutationObserver(function(){h2()}).observe(document.body,{subtree:true,childList:true,characterData:true});
 })();</script></body></html>

@@ -1084,7 +1084,7 @@ applyRole(); renderTo(); nextLine(); setInterval(nextLine,4200);
 <script id="tc-flow">/* journey: End table (host) opens Save to Conversations; Leave table (guest) opens Rate and tip */
 (function(){function role(){var b=document.querySelector('#roleSeg [aria-pressed="true"]');return b?b.dataset.role:'guest'}
 if(/[#&]as=host\b/.test(location.hash)){var b=document.querySelector('#roleSeg [data-role="mod"]');if(b)b.click()}
-var e=document.getElementById('endbtn');if(e)e.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation();if(role()==='mod'){location.href='../library/timecapsule-library.html#save&as=host'}else{document.getElementById('leftov').hidden=false;document.getElementById('goback').focus()}},true);
+var e=document.getElementById('endbtn');if(e)e.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation();if(role()==='mod'){location.href='../rate-tip/timecapsule-rate-tip.html#as=host'}else{document.getElementById('leftov').hidden=false;document.getElementById('goback').focus()}},true);
 document.getElementById('goback').addEventListener('click',function(){document.getElementById('leftov').hidden=true});
 document.getElementById('skipEnd').addEventListener('click',function(){location.href=role()==='mod'?'../library/timecapsule-library.html#save&as=host':role()==='lis'?'../help/live-pages/agenda.html':'../rate-tip/timecapsule-rate-tip.html#as=guest'})})();</script>
 <style id="tc-live-topbar">/* Gabriele 2026-11-23: LIVE as on the cards, language in the prototype bar */
