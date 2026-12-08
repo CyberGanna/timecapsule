@@ -8,15 +8,15 @@ Re-run after rebuilding the library page."""
 import re, json
 LIB = "library/timecapsule-library.html"
 T = "Preserve it, or let it go"
-P1 = "Some conversations deserve to outlive the hour they took."
+P1 = "Not every conversation needs to last, and that's fine. But now and then something rare happens at a table, and it deserves to live on."
 P2 = ("When the table ends, everyone who sat answers one question: is this conversation worth preserving? "
       "If the table says yes, it goes to Conversations with its transcript and video, joining a growing collection "
       "of ideas and perspectives, ready to inspire others and spark new conversations.")
 P3 = "Only then do you choose how you appear: as yourself or anonymously."
 D = {"Learn more": ["Scopri di più", "Más información"],
      T: ["Preservarla o lasciarla andare", "Preservarla o dejarla ir"],
-     P1: ["Alcune conversazioni meritano di durare più dell'ora che hanno richiesto.",
-          "Algunas conversaciones merecen durar más que la hora que ocuparon."],
+     P1: ["Non tutte le conversazioni devono durare, e va bene così. Ma ogni tanto a un tavolo succede qualcosa di raro, e merita di continuare a vivere.",
+          "No todas las conversaciones tienen que durar, y está bien. Pero de vez en cuando en una mesa ocurre algo excepcional, y eso merece seguir vivo."],
      P2: ["Quando il tavolo finisce, chi era seduto risponde a una sola domanda: vale la pena preservare questa conversazione? "
           "Se il tavolo dice sì, entra in Conversazioni con la trascrizione e il video, e si unisce a una raccolta di idee e "
           "prospettive che cresce, pronta a ispirare altre persone e ad accendere nuove conversazioni.",
