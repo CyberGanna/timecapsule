@@ -59,6 +59,13 @@ CSS = r'''<style id="tc-next-card">
 .nxc #vMsg::placeholder{color:var(--mute,#A9B0D6)}
 .nxc #vForm.nxshut>label,.nxc #vForm.nxshut>textarea{display:none!important}
 .nxc #vSend{width:auto!important;padding:0 18px!important}
+
+/* separate round pills again (Karim 2026-12-08: each round reads as its own event) */
+.nxw{border:0!important;padding:0!important;border-radius:0!important}
+body.conv-calm #vrec .nxw>#rRounds.rounds{display:flex!important;flex-wrap:wrap;gap:8px!important;overflow:visible}
+body.conv-calm #vrec .rounds button{border:1px solid var(--line,#3A4175)!important;border-radius:99px!important;padding:7px 14px!important;min-height:34px;flex:none!important}
+body.conv-calm #vrec .rounds button[aria-pressed=true]{border-color:var(--lamp,#17C3C8)!important;background:rgba(23,195,200,.1)!important}
+@media (max-width:760px){body.conv-calm #vrec .rounds button{padding:7px 13px!important}}
 </style>'''
 
 JS = r'''<script id="tc-next-card-js">(function(){
