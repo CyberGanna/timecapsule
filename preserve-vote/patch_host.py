@@ -10,7 +10,7 @@ def svg(off):
     ko = ('<mask id="k"><rect x="-2" width="28" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3.4">'
           '<rect x="10" y="4.5" width="7" height="11" rx="3.5"/><path fill="none" d="M6.5 11.5a7 7 0 0 0 14 0M13.5 18.5V22"/></g></mask>')
     back = '<g mask="url(#k)" opacity=".7"><rect x="2.5" y="1" width="7" height="11" rx="3.5"/><path d="M-1 8a7 7 0 0 0 14 0M6 15V18.5"/></g>'
-    p = ko + back + front
+    p = '<g transform="translate(22 0) scale(-1 1)">' + ko + back + front + '</g>'
     if off: p += '<path d="M1.5 1.5l23 21"/>'
     return "url(\"data:image/svg+xml," + quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 0 25 24" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round">' + p + '</svg>') + "\")"
 CSS = ('<style id="tc-host2">#muteall svg{display:none}'
