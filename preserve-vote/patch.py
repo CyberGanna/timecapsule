@@ -25,6 +25,7 @@ CSS = r'''<style id="tc-pv">
 .fin .nxt .nsub{margin-bottom:22px}
 .fin .again{margin-bottom:48px}
 #hSaved .nxt{display:none!important}
+#gSaved .fhead .lead{max-width:640px}
 #vsave:not(.pv-vote){margin-left:auto!important;margin-right:auto!important}
 #vsave.pv-vote #pvVote{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 260px)}
 #pvVote .pvb{justify-content:center}
@@ -116,5 +117,13 @@ NEW_SIX = "Six people and an hour of real listening. Something you said will sta
 s = s.replace(">" + OLD_SIX + "<", ">" + NEW_SIX + "<")
 s = s.replace('"' + NEW_SIX + '":["Sei persone e un\'ora di ascolto vero. Qualcosa che hai detto resterà a qualcuno, forse più a lungo di quanto pensi.","Seis personas y una hora de escucha de verdad. Algo que dijiste se quedará con alguien, quizá más de lo que crees."],', '')
 s = s.replace('window.TCI18N_DICT={', 'window.TCI18N_DICT={"' + NEW_SIX + '":["Sei persone e un\'ora di ascolto vero. Qualcosa che hai detto resterà a qualcuno, forse più a lungo di quanto pensi.","Seis personas y una hora de escucha de verdad. Algo que dijiste se quedará con alguien, quizá más de lo que crees."],', 1)
+
+# two lines: break before "Something" (Gabriele 2026-12-08)
+SIX_A = "Six people and an hour of real listening."
+SIX_B = "Something you said will stay with someone, maybe longer than you think."
+s = s.replace(">" + NEW_SIX + "<", "><span>" + SIX_A + "</span><br><span>" + SIX_B + "</span><")
+for k, v in [(SIX_A, '["Sei persone e un\'ora di ascolto vero.","Seis personas y una hora de escucha de verdad."]'), (SIX_B, '["Qualcosa che hai detto resterà a qualcuno, forse più a lungo di quanto pensi.","Algo que dijiste se quedará con alguien, quizá más de lo que crees."]')]:
+    s = s.replace('"' + k + '":' + v + ',', '')
+    s = s.replace('window.TCI18N_DICT={', 'window.TCI18N_DICT={"' + k + '":' + v + ',', 1)
 open(P, "w", encoding="utf-8").write(s)
 print("preserve-vote: patched", P)
