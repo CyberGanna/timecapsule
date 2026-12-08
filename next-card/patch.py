@@ -131,7 +131,7 @@ body.conv-calm #vrec .rounds button[aria-pressed=true]{border-color:var(--lamp,#
 </style>'''
 
 JS = r'''<script id="tc-next-card-js">(function(){
-var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],"There\x27s more to explore here.":["C\x27è ancora molto da esplorare.","Aún queda mucho por explorar."],"Rounds":["Giri","Rondas"],"Withdraw":["Ritira","Retirar"],"would like a chair":["vorrebbero una sedia","quieren una silla"],"See who":["Vedi chi","Ver quién"],"Would you like a chair at the next round?":["Vuoi una sedia al prossimo giro?","¿Quieres una silla en la próxima ronda?"],"Ask the host for a chair at the next round. The host chooses who\x27s invited.":["Chiedi all\x27host una sedia al prossimo giro. È l\x27host a scegliere chi invitare.","Pide al anfitrión una silla en la próxima ronda. El anfitrión elige a quién invita.","Ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο. Εκείνος διαλέγει ποιους θα καλέσει."]};for(var k in N)D[k]=N[k]}
+var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],"There\x27s more to explore here.":["C\x27è ancora molto da esplorare.","Aún queda mucho por explorar."],"Rounds":["Giri","Rondas"],"Withdraw":["Ritira","Retirar"],"Asked. You\x27ll get notified.":["Chiesto. Riceverai una notifica.","Pedido. Recibirás una notificación."],"would like a chair":["vorrebbero una sedia","quieren una silla"],"See who":["Vedi chi","Ver quién"],"Would you like a chair at the next round?":["Vuoi una sedia al prossimo giro?","¿Quieres una silla en la próxima ronda?"],"Ask the host for a chair at the next round. The host chooses who\x27s invited.":["Chiedi all\x27host una sedia al prossimo giro. È l\x27host a scegliere chi invitare.","Pide al anfitrión una silla en la próxima ronda. El anfitrión elige a quién invita.","Ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο. Εκείνος διαλέγει ποιους θα καλέσει."]};for(var k in N)D[k]=N[k]}
 function $(i){return document.getElementById(i)}
 function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var w=document.createElement("div");w.className="nxw";rr.parentNode.insertBefore(w,rr);w.appendChild(rr);
@@ -189,5 +189,8 @@ var d=window.TCI18N_DICT,L=(document.documentElement.lang||"en").slice(0,2),ix={
 })();</script>'''
 i = s.rfind("</body>")
 s = s[:i] + CSS + JS + s[i:]
+
+# shorter confirmation (Gabriele 2026-12-08)
+s = s.replace("<span>Asked. We'll tell you when Gregory plans it.</span>", "<span>Asked. You'll get notified.</span>")
 open(P, "w", encoding="utf-8").write(s)
 print("next-card: patched", P)
