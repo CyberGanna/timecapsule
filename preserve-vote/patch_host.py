@@ -6,12 +6,15 @@ Usage: python3 preserve-vote/patch_host.py <live table html>... (prototype and r
 import re, sys, json
 from urllib.parse import quote
 def svg(off):
-    p = ('<rect x="3" y="1.5" width="6" height="10" rx="3"/><path d="M1 9.5a5 5 0 0 0 10 0M6 14.5V18"/>'
-         '<rect x="16" y="1.5" width="6" height="10" rx="3"/><path d="M14 9.5a5 5 0 0 0 10 0M19 14.5V18"/>')
-    if off: p += '<path d="M1 1l23 18"/>'
-    return "url(\"data:image/svg+xml," + quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 20" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round">' + p + '</svg>') + "\")"
+    front = '<rect x="10" y="4.5" width="7" height="11" rx="3.5"/><path d="M6.5 11.5a7 7 0 0 0 14 0M13.5 18.5V22"/>'
+    ko = ('<mask id="k"><rect x="-6" y="-2" width="36" height="28" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="3.4">'
+          '<rect x="10" y="4.5" width="7" height="11" rx="3.5"/><path fill="none" d="M6.5 11.5a7 7 0 0 0 14 0M13.5 18.5V22"/></g></mask>')
+    back = '<g mask="url(#k)" opacity=".7"><rect x="2.5" y="1" width="7" height="11" rx="3.5"/><path d="M-1 8a7 7 0 0 0 14 0M6 15V18.5"/></g>'
+    p = '<g transform="translate(22 0) scale(-1 1)">' + ko + back + front + '</g>'
+    if off: p += '<path d="M1.5 1.5l23 21"/>'
+    return "url(\"data:image/svg+xml," + quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -0.5 27 25" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round">' + p + '</svg>') + "\")"
 CSS = ('<style id="tc-host2">#muteall svg{display:none}'
-       '#muteall::before{content:"";flex:none;width:24px;height:19px;background:currentColor;-webkit-mask:' + svg(False) + ' center/contain no-repeat;mask:' + svg(False) + ' center/contain no-repeat}'
+       '#muteall::before{content:"";flex:none;width:25px;height:23px;background:currentColor;-webkit-mask:' + svg(False) + ' center/contain no-repeat;mask:' + svg(False) + ' center/contain no-repeat}'
        '#muteall.off::before{-webkit-mask-image:' + svg(True) + ';mask-image:' + svg(True) + '}'
        '.ql .row.rmc{align-items:center;flex-wrap:wrap}.ql .row.rmc .rmq{flex:1 0 100%;font-size:12.5px;color:var(--soft);margin-bottom:2px}'
        '.ql .row.rmc .rmgo{background:rgba(255,107,107,.16);border:1px solid rgba(255,107,107,.45);color:#FF8A8A}</style>')
