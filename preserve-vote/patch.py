@@ -19,6 +19,12 @@ s = re.sub(r'<script id="tc-pv-js">.*?</script>', "", s, flags=re.S)
 
 CSS = r'''<style id="tc-pv">
 #pvVote{display:none;max-width:640px;margin:0 auto;text-align:center}
+.fin .fhead{padding-bottom:48px!important;margin-bottom:48px!important}
+.fin .fhead .fnote{margin-top:26px}
+.fin .nxt h2{margin-bottom:18px}
+.fin .nxt .nsub{margin-bottom:22px}
+.fin .again{margin-bottom:48px}
+#hSaved .nxt{display:none!important}
 #vsave.pv-vote #pvVote{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 260px)}
 #pvVote .pvb{justify-content:center}
 #vsave.pv-vote{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
