@@ -8,7 +8,7 @@ Re-run after rebuilding the library page."""
 import re, json
 LIB = "library/timecapsule-library.html"
 T = "Preserve it, or let it go"
-P1 = "Now and then something rare happens at a table, and it deserves to live on. If it didn't happen this time, letting it go is a fine answer too."
+P1 = "When people sit down together around a question, something almost always happens that deserves to live on. On the rare day it doesn't, letting it go is a fine answer too."
 P2 = ("When the table ends, everyone who sat answers one question: is this conversation worth preserving? "
       "If the table says yes, it goes to Conversations with its transcript and video, joining a growing collection "
       "of ideas and perspectives, ready to inspire others and spark new conversations. "
@@ -17,8 +17,8 @@ P3 = ("And you stay in control of your words. You choose how you appear, as your
       "and you can change that, or leave out anything you said, whenever you need.")
 D = {"Learn more": ["Scopri di più", "Más información"],
      T: ["Preservarla o lasciarla andare", "Preservarla o dejarla ir"],
-     P1: ["Ogni tanto a un tavolo succede qualcosa di raro, e merita di continuare a vivere. Se questa volta non è successo, anche lasciarla andare è una buona risposta.",
-          "De vez en cuando en una mesa ocurre algo excepcional, y eso merece seguir vivo. Si esta vez no ocurrió, dejarla ir también es una buena respuesta."],
+     P1: ["Quando le persone si siedono insieme attorno a una domanda, quasi sempre succede qualcosa che merita di continuare a vivere. Le rare volte in cui non succede, anche lasciarla andare è una buona risposta.",
+          "Cuando la gente se sienta junta en torno a una pregunta, casi siempre ocurre algo que merece seguir vivo. Las raras veces en que no ocurre, dejarla ir también es una buena respuesta."],
      P2: ["Quando il tavolo finisce, chi era seduto risponde a una sola domanda: vale la pena preservare questa conversazione? "
           "Se il tavolo dice sì, entra in Conversazioni con la trascrizione e il video, e si unisce a una raccolta di idee e "
           "prospettive che cresce, pronta a ispirare altre persone e ad accendere nuove conversazioni. "
