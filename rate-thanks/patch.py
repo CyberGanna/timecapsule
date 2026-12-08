@@ -20,7 +20,7 @@ html:not(.embed) .card.tbl .tbanner,html:not(.embed) .rtpop .card.tbl .tbanner,h
 html:not(.embed) .card.tbl h1{font-size:21px!important;font-weight:600!important;letter-spacing:-.01em!important}
 .rtt{margin:0 0 6px;font-size:13px;color:var(--mute,#A9B0D6);display:flex;align-items:center;gap:8px;justify-content:inherit}
 .rtt i{width:8px;height:8px;border-radius:50%;background:#E79BC8;flex:none}
-.step.thanks .rtt{display:none!important}
+.rtt{display:none!important}
 html.embed main,html.embed .card.tbl{grid-template-columns:minmax(0,1fr)!important;min-width:0;max-width:100%}
 html.embed .card.tbl .ttl,html.embed .card.tbl .ttl>div{min-width:0;max-width:100%}
 html.embed .card.tbl .tbanner{flex:none!important;display:block!important;width:100%!important;height:136px!important;border-radius:14px!important;overflow:hidden;position:relative}
