@@ -8,29 +8,33 @@ Re-run after rebuilding the library page."""
 import re, json
 LIB = "library/timecapsule-library.html"
 T = "Preserve it, or let it go"
-P1 = "When people sit down together, something almost always happens that deserves to live on. On the rare day it doesn't, letting it go is a fine answer too."
-P2 = ("When the table ends, everyone who sat answers one question: is this conversation worth preserving? "
-      "If the table says yes, it goes to Conversations with its transcript and video, joining a growing collection "
-      "of ideas and perspectives, ready to inspire others and spark new conversations. "
-      "It's there for you too, to revisit and pick up again in a new round.")
-P3 = ("And you stay in control of your words. You choose how you appear, as yourself or anonymously, "
-      "and you can change that, or leave out anything you said, whenever you need.")
+P1 = "Often, when people sit together, something worth preserving emerges. On the rare day it doesn't, letting it go is a fine answer too."
+P2A = "At the end of each table, everyone who took part answers one question:"
+Q = "Is this conversation worth preserving?"   # already in the page dictionary
+P2B = ("If the table says yes, it goes to Conversations with its transcript and video, joining a growing collection "
+       "of ideas and perspectives, ready to inspire others and spark new conversations. "
+       "It's also there for you to revisit and pick up again in a new round.")
+P3 = ("And you stay in control of your words. You choose how you appear, as yourself or anonymously. "
+      "If you prefer not to have your contribution included, you can leave it out. You can also change your choice "
+      "whenever you need. Take part freely, knowing that you're always in control of your privacy.")
 D = {"Learn more": ["Scopri di più", "Más información"],
      T: ["Preservarla o lasciarla andare", "Preservarla o dejarla ir"],
-     P1: ["Quando le persone si siedono insieme, quasi sempre succede qualcosa che merita di continuare a vivere. Le rare volte in cui non succede, anche lasciarla andare è una buona risposta.",
-          "Cuando la gente se sienta junta, casi siempre ocurre algo que merece seguir vivo. Las raras veces en que no ocurre, dejarla ir también es una buena respuesta."],
-     P2: ["Quando il tavolo finisce, chi era seduto risponde a una sola domanda: vale la pena preservare questa conversazione? "
-          "Se il tavolo dice sì, entra in Conversazioni con la trascrizione e il video, e si unisce a una raccolta di idee e "
-          "prospettive che cresce, pronta a ispirare altre persone e ad accendere nuove conversazioni. "
-          "È lì anche per te, da rivedere e riprendere in un nuovo giro.",
-          "Cuando la mesa termina, quienes se sentaron responden a una sola pregunta: ¿merece la pena preservar esta conversación? "
-          "Si la mesa dice sí, pasa a Conversaciones con su transcripción y su vídeo, y se une a una colección de ideas y "
-          "perspectivas que crece, lista para inspirar a otras personas y encender nuevas conversaciones. "
-          "También está ahí para ti, para volver a ella y retomarla en una nueva ronda."],
-     P3: ["E le tue parole restano nelle tue mani. Scegli come apparire, come te o in forma anonima, "
-          "e puoi cambiare idea, o lasciare fuori qualcosa che hai detto, ogni volta che ne hai bisogno.",
-          "Y tus palabras siguen en tus manos. Eliges cómo apareces, como tú o de forma anónima, "
-          "y puedes cambiarlo, o dejar fuera algo de lo que dijiste, siempre que lo necesites."],
+     P1: ["Spesso, quando le persone si siedono insieme, emerge qualcosa che vale la pena preservare. Le rare volte in cui non succede, anche lasciarla andare è una buona risposta.",
+          "A menudo, cuando la gente se sienta junta, surge algo que merece preservarse. Las raras veces en que no ocurre, dejarla ir también es una buena respuesta."],
+     P2A: ["Alla fine di ogni tavolo, chi ha partecipato risponde a una sola domanda:",
+           "Al final de cada mesa, quienes participaron responden a una sola pregunta:"],
+     P2B: ["Se il tavolo dice sì, entra in Conversazioni con la trascrizione e il video, e si unisce a una raccolta di idee e "
+           "prospettive che cresce, pronta a ispirare altre persone e ad accendere nuove conversazioni. "
+           "È lì anche per te, da rivedere e riprendere in un nuovo giro.",
+           "Si la mesa dice sí, pasa a Conversaciones con su transcripción y su vídeo, y se une a una colección de ideas y "
+           "perspectivas que crece, lista para inspirar a otras personas y encender nuevas conversaciones. "
+           "También está ahí para ti, para volver a ella y retomarla en una nueva ronda."],
+     P3: ["E le tue parole restano nelle tue mani. Scegli come apparire, come te o in forma anonima. "
+          "Se preferisci che il tuo contributo non sia incluso, puoi lasciarlo fuori. Puoi anche cambiare la tua scelta "
+          "ogni volta che ne hai bisogno. Partecipa liberamente, sapendo che la tua privacy è sempre nelle tue mani.",
+          "Y tus palabras siguen en tus manos. Eliges cómo apareces, como tú o de forma anónima. "
+          "Si prefieres que tu aportación no se incluya, puedes dejarla fuera. También puedes cambiar tu elección "
+          "siempre que lo necesites. Participa con libertad, sabiendo que tu privacidad está siempre en tus manos."],
      "Got it": ["Ho capito", "Entendido"],
      "Close": ["Chiudi", "Cerrar"]}
 
@@ -47,6 +51,7 @@ CSS = """<style id="tc-learn-more">
 #tcLm .lm1{margin:0 0 14px;font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.42;color:var(--fg,#EEF1FF)}
 #tcLm .lm2{margin:0 0 12px;font-size:15px;font-weight:300;line-height:1.6;color:var(--soft,#C9CFF0)}
 #tcLm .lm2:last-of-type{margin-bottom:22px}
+#tcLm .lm2 b{font-weight:500;color:var(--fg,#EEF1FF)}
 #tcLm .lmx{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--mute,#A9B0D6);font-size:22px;line-height:1;cursor:pointer}
 #tcLm .lmok{display:block;margin-left:auto;padding:10px 20px;border-radius:999px;border:0;background:var(--teal,#17C3C8);color:#0B1026;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#tcLm,#tcLm .lmc{transition:none}}
@@ -57,7 +62,7 @@ function sp(t){return '<span>'+t+'</span>'}
 function box(){var b=document.getElementById("tcLm");if(b)return b;
  b=document.createElement("div");b.id="tcLm";b.hidden=true;
  b.innerHTML='<div class="lmc" role="dialog" aria-modal="true" aria-labelledby="tcLmT"><button type="button" class="lmx" aria-label="Close">×</button>'
-  +'<h2 id="tcLmT">'+sp(__T__)+'</h2><p class="lm1">'+sp(__P1__)+'</p><p class="lm2">'+sp(__P2__)+'</p><p class="lm2">'+sp(__P3__)+'</p>'
+  +'<h2 id="tcLmT">'+sp(__T__)+'</h2><p class="lm1">'+sp(__P1__)+'</p><p class="lm2">'+sp(__P2A__)+' <b>'+sp(__Q__)+'</b> '+sp(__P2B__)+'</p><p class="lm2">'+sp(__P3__)+'</p>'
   +'<button type="button" class="lmok">'+sp("Got it")+'</button></div>';
  document.body.appendChild(b);
  b.addEventListener("click",function(e){if(e.target===b||e.target.closest(".lmx,.lmok"))shut()});
@@ -76,7 +81,7 @@ function add(){document.querySelectorAll("#pvVote .pvq,#pvThanks .tl").forEach(f
  p.insertAdjacentHTML("beforeend",'<br><button type="button" class="tc-lm" aria-haspopup="dialog"><span>Learn more</span></button>')})}
 add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
 })();</script>"""
-for k, v in (("__T__", T), ("__P1__", P1), ("__P2__", P2), ("__P3__", P3)):
+for k, v in (("__T__", T), ("__P1__", P1), ("__P2A__", P2A), ("__Q__", Q), ("__P2B__", P2B), ("__P3__", P3)):
     JS = JS.replace(k, json.dumps(v, ensure_ascii=False))
 
 s = open(LIB, encoding="utf-8").read()
