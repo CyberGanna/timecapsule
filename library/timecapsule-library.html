@@ -1866,18 +1866,18 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();</script>
 <style id="tc-next-card">
 #vrec .grid>aside .card.r-host,#vrec .grid>aside .card.r-guest,#vrec .grid>aside .card.r-visitor{display:none!important}
-.nxw{display:flex;align-items:stretch;gap:8px;margin:18px 0 0}
-.nxw>#rRounds{margin:0!important;flex:0 1 auto;min-width:0}
-@media (max-width:860px){.nxw>#rRounds{flex:1 1 auto}}
+.nxw{display:inline-flex;align-items:stretch;gap:3px;margin:18px 0 0;padding:3px;border:1px solid var(--line,#3A4175);border-radius:12px;max-width:100%;box-sizing:border-box}
+.nxw>#rRounds{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;flex:0 1 auto;min-width:0}
+@media (max-width:860px){.nxw{display:flex}.nxw>#rRounds{flex:1 1 auto}}
 .nxc{margin:12px 0 4px;padding:0;border-radius:10px;transition:box-shadow .6s}
 .nxc[hidden]{display:none}
 .nxc .nxr{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;min-height:34px}
 .nxc .nxk{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute,#A9B0D6);font-weight:600;white-space:nowrap}
 .nxc .nxt{flex:1 1 0;min-width:6em;color:var(--soft,#C9CFF0);font-size:13.5px;line-height:1.4}
-.nxw #nextRound{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;margin:0!important;min-height:0!important;padding:0 14px!important;border-radius:12px!important;background:var(--violet,#7C5CFF)!important;color:#fff!important;border:0!important;font-size:13.5px!important;font-weight:600;white-space:nowrap;flex:none}
+.nxw #nextRound{display:inline-flex!important;align-items:center;justify-content:center;gap:5px!important;width:auto!important;margin:0!important;min-height:0!important;padding:7px 14px!important;border-radius:9px!important;background:var(--violet,#7C5CFF)!important;color:#fff!important;border:0!important;box-shadow:none!important;font-size:13.5px!important;font-weight:600;line-height:1.3;white-space:nowrap;flex:none}
 .nxw #nextRound:hover{filter:brightness(1.08)}
 .nxw #nextRound[hidden]{display:none!important}
-@media (max-width:480px){.nxw #nextRound{font-size:0!important;padding:0 10px!important;gap:4px!important}.nxw .rounds button{padding:7px 6px!important;gap:4px!important}.nxw #nextRound::before{content:"+ " attr(data-r);font-size:13.5px}.nxw #nextRound #nextN{font-size:13.5px}}
+@media (max-width:480px){.nxw #nextRound{font-size:0!important;padding:7px 10px!important;gap:4px!important}.nxw .rounds button{padding:7px 6px!important;gap:4px!important}.nxw #nextRound::before{content:"+ " attr(data-r);font-size:13.5px}.nxw #nextRound #nextN{font-size:13.5px}}
 .nxc .nx2{display:flex;align-items:center;gap:8px;margin:0;padding:0;font-size:13.5px;color:var(--soft,#C9CFF0);min-height:22px}
 .nxc .nx2[hidden]{display:none}
 .nxc .nxd{width:8px;height:8px;border-radius:50%;background:var(--lamp,#17C3C8);flex:none}
