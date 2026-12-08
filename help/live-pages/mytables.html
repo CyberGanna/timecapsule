@@ -1786,6 +1786,14 @@ html.rt-done .step.thanks .summary div{padding-block:10px!important;font-size:14
 .step.thanks .rts b{color:var(--text,#EEF1FF);font-weight:600}.step.thanks .rts b.g{color:#F2C14E}
 html.rt-done .step.thanks #thanksline{margin:0 0 14px!important}
 .step.thanks #thanksline{display:none!important}
+.step.thanks .summary.rtgone{display:none!important}
+.step.thanks .rtc{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px;margin:0 auto;text-align:left}
+.step.thanks .rtc .t{background:var(--field,#252B52);border-radius:14px;padding:14px;min-width:0}
+.step.thanks .rtc small{display:block;color:var(--mute,#A9B0D6);font-size:12px;margin-bottom:6px}
+.step.thanks .rtc b{display:block;font-size:16px;font-weight:600;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
+.step.thanks .rtc .g b{color:#F2C14E}
+.step.thanks .rtc .w{grid-column:1/-1}.step.thanks .rtc .w p{margin:0;font-size:15px;line-height:1.5;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
+.step.thanks .rtf{font-size:13px;color:var(--mute,#A9B0D6);text-align:center;margin:14px 0 0}
 html.rt-done .step.thanks h2,.step.thanks h2{margin-bottom:20px!important}
 .step.thanks .rts .rtn{display:block;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line,#3A4175);border-radius:14px;background:rgba(255,255,255,.025);font-size:14px;line-height:1.5;color:var(--text,#EEF1FF);text-align:left}
 .step.thanks .rts .rtn small{display:block;font-size:14px;color:var(--mute,#A9B0D6);margin-bottom:4px}
@@ -1803,17 +1811,23 @@ if(document.readyState!=="loading")go();document.addEventListener("DOMContentLoa
 document.addEventListener("click",function(){setTimeout(go,0);setTimeout(done,0)},true);
 function sentence(){var sm=document.getElementById("summary");if(!sm)return;
  /* Karim 2026-12-08: back to the grid; the note row is called "Your comment" */
- sm.querySelectorAll(":scope>div>span").forEach(function(x){var L=(document.documentElement.lang||"en").slice(0,2);if(/^(Your note|La tua nota|Tu nota|Your comment|Il tuo commento|Tu comentario)$/.test(x.textContent.trim())){x.textContent=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";x.parentNode.classList.add("rtcm")}});return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
- var r=rows[0].querySelector("b").textContent.trim(),aw=0,left=0;rows.forEach(function(d){var k=d.querySelector("span").textContent.trim(),v=d.querySelector("b").textContent;
-  if(d===rows[rows.length-2]&&rows.length>2){(v.match(/[0-9]+/g)||[]).forEach(function(n){aw+=+n})}
-  if(d===rows[rows.length-1])left=+(v.match(/[0-9]+/)||[0])[0]});
- var L=(document.documentElement.lang||"en").slice(0,2),c=function(n){return '<b class="g">'+n+' TimeCoin'+(n==1?'':'s')+'</b>'},R='<b>'+r+'</b>',t;
- if(L=="it")t="La conversazione è stata "+R+(aw?" e hai assegnato "+c(aw)+".":" e non hai assegnato TimeCoins.")+(left?" "+c(left)+" rimasti scadono tra 7 giorni.":"");
- else if(L=="es")t="La conversación fue "+R+(aw?" y otorgaste "+c(aw)+".":" y no otorgaste TimeCoins.")+(left?" "+c(left)+" restantes caducan en 7 días.":"");
- else t="The conversation was "+R+(aw?" and you awarded "+c(aw)+".":" and you didn't award any TimeCoins.")+(left?" "+c(left)+" left will expire in 7 days.":"");
- var p=sm.parentNode.querySelector(".rts");if(!p){p=document.createElement("p");p.className="rts";p.setAttribute("data-noi18n","");sm.parentNode.insertBefore(p,sm.nextSibling)}var nt=document.getElementById("note"),nv=nt&&nt.value.trim();
- if(nv){var lb=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";t+='<span class="rtn"><small>'+lb+'</small></span>';}
- p.innerHTML=t;if(nv)p.querySelector(".rtn").appendChild(document.createTextNode(nv))}
+ sm.querySelectorAll(":scope>div>span").forEach(function(x){var L=(document.documentElement.lang||"en").slice(0,2);if(/^(Your note|La tua nota|Tu nota|Your comment|Il tuo commento|Tu comentario)$/.test(x.textContent.trim())){x.textContent=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";x.parentNode.classList.add("rtcm")}});tiles(sm)}
+/* Karim 2026-12-08, option C: tiles instead of the grid */
+function tiles(sm){var rows=[].slice.call(sm.querySelectorAll(":scope>div"));if(rows.length<3)return;var L=(document.documentElement.lang||"en").slice(0,2);
+ var cv=rows[0],aw=rows[rows.length-2],lf=rows[rows.length-1],cm=sm.querySelector(".rtcm");
+ var lab=function(d){return d.querySelector("span").textContent.trim()},val=function(d){return d.querySelector("b").textContent.trim()};
+ var parts=val(aw).split(" · ").map(function(x){var m=x.match(/^(.*): *([0-9]+)$/);return m?[m[1],+m[2]]:null}).filter(Boolean),tot=0;parts.forEach(function(x){tot+=x[1]});
+ var av=!parts.length?(L=="it"?"Nessuno":L=="es"?"Nadie":"No one"):parts.length==1?parts[0][0]+" · "+parts[0][1]:parts.length+" "+(L=="it"?"persone":L=="es"?"personas":"people")+" · "+tot;
+ var n=+(val(lf).match(/[0-9]+/)||[0])[0],one=n==1,ft;
+ if(L=="it")ft=n?"Ti "+(one?"resta 1 TimeCoin · scade":"restano "+n+" TimeCoins · scadono")+" tra 7 giorni":"Hai dato tutti i tuoi TimeCoins";
+ else if(L=="es")ft=n?"Te "+(one?"queda 1 TimeCoin · caduca":"quedan "+n+" TimeCoins · caducan")+" en 7 días":"Diste todos tus TimeCoins";
+ else ft=n?n+" TimeCoin"+(one?"":"s")+" left · "+(one?"it expires":"they expire")+" in 7 days":"You gave all your TimeCoins";
+ var nt=document.getElementById("note"),nv=cm&&nt?nt.value.trim():"";
+ var e=function(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML};
+ var h='<div class="t"><small>'+e(lab(cv))+'</small><b>'+e(val(cv))+'</b></div><div class="t'+(parts.length?' g':'')+'"><small>'+e(lab(aw))+'</small><b>'+e(av)+'</b></div>'+(nv?'<div class="t w"><small>'+e(lab(cm))+'</small><p>'+e(nv)+'</p></div>':'');
+ var w=sm.parentNode.querySelector(".rtc");if(!w){w=document.createElement("div");w.className="rtc";w.setAttribute("data-noi18n","");sm.parentNode.insertBefore(w,sm.nextSibling)}
+ var f=sm.parentNode.querySelector(".rtf");if(!f){f=document.createElement("p");f.className="rtf";f.setAttribute("data-noi18n","");w.parentNode.insertBefore(f,w.nextSibling)}
+ if(w.innerHTML!==h)w.innerHTML=h;if(f.textContent!==ft)f.textContent=ft;sm.classList.add("rtgone")}
 function done(){sentence();var t=document.getElementById("s3");document.documentElement.classList.toggle("rt-done",!!(t&&!t.hidden))}
 })();</script></body></html>
 </template>
@@ -2359,6 +2373,14 @@ html.rt-done .step.thanks .summary div{padding-block:10px!important;font-size:14
 .step.thanks .rts b{color:var(--text,#EEF1FF);font-weight:600}.step.thanks .rts b.g{color:#F2C14E}
 html.rt-done .step.thanks #thanksline{margin:0 0 14px!important}
 .step.thanks #thanksline{display:none!important}
+.step.thanks .summary.rtgone{display:none!important}
+.step.thanks .rtc{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px;margin:0 auto;text-align:left}
+.step.thanks .rtc .t{background:var(--field,#252B52);border-radius:14px;padding:14px;min-width:0}
+.step.thanks .rtc small{display:block;color:var(--mute,#A9B0D6);font-size:12px;margin-bottom:6px}
+.step.thanks .rtc b{display:block;font-size:16px;font-weight:600;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
+.step.thanks .rtc .g b{color:#F2C14E}
+.step.thanks .rtc .w{grid-column:1/-1}.step.thanks .rtc .w p{margin:0;font-size:15px;line-height:1.5;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
+.step.thanks .rtf{font-size:13px;color:var(--mute,#A9B0D6);text-align:center;margin:14px 0 0}
 html.rt-done .step.thanks h2,.step.thanks h2{margin-bottom:20px!important}
 .step.thanks .rts .rtn{display:block;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line,#3A4175);border-radius:14px;background:rgba(255,255,255,.025);font-size:14px;line-height:1.5;color:var(--text,#EEF1FF);text-align:left}
 .step.thanks .rts .rtn small{display:block;font-size:14px;color:var(--mute,#A9B0D6);margin-bottom:4px}
@@ -2376,16 +2398,22 @@ if(document.readyState!=="loading")go();document.addEventListener("DOMContentLoa
 document.addEventListener("click",function(){setTimeout(go,0);setTimeout(done,0)},true);
 function sentence(){var sm=document.getElementById("summary");if(!sm)return;
  /* Karim 2026-12-08: back to the grid; the note row is called "Your comment" */
- sm.querySelectorAll(":scope>div>span").forEach(function(x){var L=(document.documentElement.lang||"en").slice(0,2);if(/^(Your note|La tua nota|Tu nota|Your comment|Il tuo commento|Tu comentario)$/.test(x.textContent.trim())){x.textContent=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";x.parentNode.classList.add("rtcm")}});return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
- var r=rows[0].querySelector("b").textContent.trim(),aw=0,left=0;rows.forEach(function(d){var k=d.querySelector("span").textContent.trim(),v=d.querySelector("b").textContent;
-  if(d===rows[rows.length-2]&&rows.length>2){(v.match(/[0-9]+/g)||[]).forEach(function(n){aw+=+n})}
-  if(d===rows[rows.length-1])left=+(v.match(/[0-9]+/)||[0])[0]});
- var L=(document.documentElement.lang||"en").slice(0,2),c=function(n){return '<b class="g">'+n+' TimeCoin'+(n==1?'':'s')+'</b>'},R='<b>'+r+'</b>',t;
- if(L=="it")t="La conversazione è stata "+R+(aw?" e hai assegnato "+c(aw)+".":" e non hai assegnato TimeCoins.")+(left?" "+c(left)+" rimasti scadono tra 7 giorni.":"");
- else if(L=="es")t="La conversación fue "+R+(aw?" y otorgaste "+c(aw)+".":" y no otorgaste TimeCoins.")+(left?" "+c(left)+" restantes caducan en 7 días.":"");
- else t="The conversation was "+R+(aw?" and you awarded "+c(aw)+".":" and you didn't award any TimeCoins.")+(left?" "+c(left)+" left will expire in 7 days.":"");
- var p=sm.parentNode.querySelector(".rts");if(!p){p=document.createElement("p");p.className="rts";p.setAttribute("data-noi18n","");sm.parentNode.insertBefore(p,sm.nextSibling)}var nt=document.getElementById("note"),nv=nt&&nt.value.trim();
- if(nv){var lb=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";t+='<span class="rtn"><small>'+lb+'</small></span>';}
- p.innerHTML=t;if(nv)p.querySelector(".rtn").appendChild(document.createTextNode(nv))}
+ sm.querySelectorAll(":scope>div>span").forEach(function(x){var L=(document.documentElement.lang||"en").slice(0,2);if(/^(Your note|La tua nota|Tu nota|Your comment|Il tuo commento|Tu comentario)$/.test(x.textContent.trim())){x.textContent=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";x.parentNode.classList.add("rtcm")}});tiles(sm)}
+/* Karim 2026-12-08, option C: tiles instead of the grid */
+function tiles(sm){var rows=[].slice.call(sm.querySelectorAll(":scope>div"));if(rows.length<3)return;var L=(document.documentElement.lang||"en").slice(0,2);
+ var cv=rows[0],aw=rows[rows.length-2],lf=rows[rows.length-1],cm=sm.querySelector(".rtcm");
+ var lab=function(d){return d.querySelector("span").textContent.trim()},val=function(d){return d.querySelector("b").textContent.trim()};
+ var parts=val(aw).split(" · ").map(function(x){var m=x.match(/^(.*): *([0-9]+)$/);return m?[m[1],+m[2]]:null}).filter(Boolean),tot=0;parts.forEach(function(x){tot+=x[1]});
+ var av=!parts.length?(L=="it"?"Nessuno":L=="es"?"Nadie":"No one"):parts.length==1?parts[0][0]+" · "+parts[0][1]:parts.length+" "+(L=="it"?"persone":L=="es"?"personas":"people")+" · "+tot;
+ var n=+(val(lf).match(/[0-9]+/)||[0])[0],one=n==1,ft;
+ if(L=="it")ft=n?"Ti "+(one?"resta 1 TimeCoin · scade":"restano "+n+" TimeCoins · scadono")+" tra 7 giorni":"Hai dato tutti i tuoi TimeCoins";
+ else if(L=="es")ft=n?"Te "+(one?"queda 1 TimeCoin · caduca":"quedan "+n+" TimeCoins · caducan")+" en 7 días":"Diste todos tus TimeCoins";
+ else ft=n?n+" TimeCoin"+(one?"":"s")+" left · "+(one?"it expires":"they expire")+" in 7 days":"You gave all your TimeCoins";
+ var nt=document.getElementById("note"),nv=cm&&nt?nt.value.trim():"";
+ var e=function(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML};
+ var h='<div class="t"><small>'+e(lab(cv))+'</small><b>'+e(val(cv))+'</b></div><div class="t'+(parts.length?' g':'')+'"><small>'+e(lab(aw))+'</small><b>'+e(av)+'</b></div>'+(nv?'<div class="t w"><small>'+e(lab(cm))+'</small><p>'+e(nv)+'</p></div>':'');
+ var w=sm.parentNode.querySelector(".rtc");if(!w){w=document.createElement("div");w.className="rtc";w.setAttribute("data-noi18n","");sm.parentNode.insertBefore(w,sm.nextSibling)}
+ var f=sm.parentNode.querySelector(".rtf");if(!f){f=document.createElement("p");f.className="rtf";f.setAttribute("data-noi18n","");w.parentNode.insertBefore(f,w.nextSibling)}
+ if(w.innerHTML!==h)w.innerHTML=h;if(f.textContent!==ft)f.textContent=ft;sm.classList.add("rtgone")}
 function done(){sentence();var t=document.getElementById("s3");document.documentElement.classList.toggle("rt-done",!!(t&&!t.hidden))}
 })();</script></body></html>
