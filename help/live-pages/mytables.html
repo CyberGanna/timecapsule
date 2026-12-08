@@ -1817,7 +1817,7 @@ function tiles(sm){var rows=[].slice.call(sm.querySelectorAll(":scope>div"));if(
  var cv=rows[0],aw=rows[rows.length-2],lf=rows[rows.length-1],cm=sm.querySelector(".rtcm");
  var lab=function(d){return d.querySelector("span").textContent.trim()},val=function(d){return d.querySelector("b").textContent.trim()};
  var parts=val(aw).split(" · ").map(function(x){var m=x.match(/^(.*): *([0-9]+)$/);return m?[m[1],+m[2]]:null}).filter(Boolean),tot=0;parts.forEach(function(x){tot+=x[1]});
- var av=!parts.length?(L=="it"?"Nessuno":L=="es"?"Nadie":"No one"):parts.length==1?parts[0][0]+" · "+parts[0][1]:parts.length+" "+(L=="it"?"persone":L=="es"?"personas":"people")+" · "+tot;
+ var tc=function(n){return n+" TimeCoin"+(n==1?"":"s")},to=L=="en"?" to ":" a ";var av=!parts.length?(L=="it"?"Nessuno":L=="es"?"Nadie":"No one"):parts.length==1?tc(parts[0][1])+to+parts[0][0]:tc(tot)+to+parts.length+" "+(L=="it"?"persone":L=="es"?"personas":"people");
  var n=+(val(lf).match(/[0-9]+/)||[0])[0],one=n==1,ft;
  if(L=="it")ft=n?"Ti "+(one?"resta 1 TimeCoin · scade":"restano "+n+" TimeCoins · scadono")+" tra 7 giorni":"Hai dato tutti i tuoi TimeCoins";
  else if(L=="es")ft=n?"Te "+(one?"queda 1 TimeCoin · caduca":"quedan "+n+" TimeCoins · caducan")+" en 7 días":"Diste todos tus TimeCoins";
@@ -2404,7 +2404,7 @@ function tiles(sm){var rows=[].slice.call(sm.querySelectorAll(":scope>div"));if(
  var cv=rows[0],aw=rows[rows.length-2],lf=rows[rows.length-1],cm=sm.querySelector(".rtcm");
  var lab=function(d){return d.querySelector("span").textContent.trim()},val=function(d){return d.querySelector("b").textContent.trim()};
  var parts=val(aw).split(" · ").map(function(x){var m=x.match(/^(.*): *([0-9]+)$/);return m?[m[1],+m[2]]:null}).filter(Boolean),tot=0;parts.forEach(function(x){tot+=x[1]});
- var av=!parts.length?(L=="it"?"Nessuno":L=="es"?"Nadie":"No one"):parts.length==1?parts[0][0]+" · "+parts[0][1]:parts.length+" "+(L=="it"?"persone":L=="es"?"personas":"people")+" · "+tot;
+ var tc=function(n){return n+" TimeCoin"+(n==1?"":"s")},to=L=="en"?" to ":" a ";var av=!parts.length?(L=="it"?"Nessuno":L=="es"?"Nadie":"No one"):parts.length==1?tc(parts[0][1])+to+parts[0][0]:tc(tot)+to+parts.length+" "+(L=="it"?"persone":L=="es"?"personas":"people");
  var n=+(val(lf).match(/[0-9]+/)||[0])[0],one=n==1,ft;
  if(L=="it")ft=n?"Ti "+(one?"resta 1 TimeCoin · scade":"restano "+n+" TimeCoins · scadono")+" tra 7 giorni":"Hai dato tutti i tuoi TimeCoins";
  else if(L=="es")ft=n?"Te "+(one?"queda 1 TimeCoin · caduca":"quedan "+n+" TimeCoins · caducan")+" en 7 días":"Diste todos tus TimeCoins";
