@@ -48,7 +48,7 @@ JS = r'''<script id="tc-pv-js">(function(){
 var D=window.TCI18N_DICT=window.TCI18N_DICT||{};
 var N={
 "Was this conversation worth preserving?":["Questa conversazione meritava di essere conservata?","¿Merecía la pena conservar esta conversación?"],
-"If the table says yes, it will be preserved for others to discover and keep it going.":["Se il tavolo dice sì, verrà preservata perché altri la scoprano e la portino avanti.","Si la mesa dice que sí, se preservará para que otros la descubran y la mantengan viva."],
+"If the table says yes, it will be preserved for others to discover, be inspired, and keep it going.":["Se il tavolo dice sì, verrà preservata perché altri la scoprano, ne traggano ispirazione e la portino avanti.","Si la mesa dice que sí, se preservará para que otros la descubran, se inspiren y la mantengan viva."],
 "Yes, preserve it":["Sì, conserviamola","Sí, conservarla"],
 "No, let it go":["No, lasciamola andare","No, dejarla ir"],
 "Everyone who sat answers. The table has 24 hours.":["Risponde chi era al tavolo. Il tavolo ha 24 ore.","Responde quien estuvo en la mesa. La mesa tiene 24 horas."],
@@ -74,7 +74,7 @@ function has(k){return new RegExp("(^|[#&])"+k+"(=|&|$)").test(location.hash)}
 function sp(t){return '<span>'+t+'</span>'}
 function guest(){var g=document.querySelector(".s-guest");return g&&!g.hidden}
 function run(){var v=$("vsave");if(!v)return;
- if(!$("pvVote")){var lead=document.querySelector("#hHead .lead");v.insertAdjacentHTML("afterbegin",'<div id="pvVote"><nav class="crumb">'+sp("The table just ended")+'</nav><h1>'+sp("Was this conversation worth preserving?")+'</h1><p class="lead" id="pvLead"></p><p class="pvq">'+sp("If the table says yes, it will be preserved for others to discover and keep it going.")+'</p><div class="pvb"><button type="button" id="pvYes">'+sp("Yes, preserve it")+'</button><button type="button" id="pvNo">'+sp("No, let it go")+'</button></div><p class="pvsm">'+sp("Everyone who sat answers. The table has 24 hours.")+'</p></div>');
+ if(!$("pvVote")){var lead=document.querySelector("#hHead .lead");v.insertAdjacentHTML("afterbegin",'<div id="pvVote"><nav class="crumb">'+sp("The table just ended")+'</nav><h1>'+sp("Was this conversation worth preserving?")+'</h1><p class="lead" id="pvLead"></p><p class="pvq">'+sp("If the table says yes, it will be preserved for others to discover, be inspired, and keep it going.")+'</p><div class="pvb"><button type="button" id="pvYes">'+sp("Yes, preserve it")+'</button><button type="button" id="pvNo">'+sp("No, let it go")+'</button></div><p class="pvsm">'+sp("Everyone who sat answers. The table has 24 hours.")+'</p></div>');
   if(lead)$("pvLead").innerHTML=lead.innerHTML;
   function vote(y){v.classList.remove("pv-vote");var tx=y?"You said yes. The table has 24 hours to decide, and we'll let you know.":"You said no. If the table preserves it, your words and face stay out unless you choose to join.";
    ["hHead","hForm","gHead","gForm"].forEach(function(i){if($(i))$(i).hidden=true});
