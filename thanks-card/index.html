@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanks card options</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Newsreader:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1B2144;--panel:#20264A;--field:#252B52;--line:#3A4175;--line2:#525A94;--mute:#A9B0D6;--text:#EEF1FF;--teal:#17C3C8;--gold:#F2C14E}
+*{box-sizing:border-box}body{margin:0;background:#12162F;color:var(--text);font-family:Sora,sans-serif;padding:32px 24px}
+.row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.col{width:380px}.lab{font-size:13px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px 4px}.lab b{color:var(--teal)}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px 26px 24px}
+.x{position:absolute;top:16px;right:18px;color:var(--mute);font-size:22px;line-height:1}
+h2{margin:0 0 22px;font-size:22px;font-weight:600;text-align:center}
+.done{display:block;width:100%;border:0;border-radius:14px;background:var(--teal);color:#0E1430;font:600 17px Sora;padding:15px;margin-top:22px}
+.av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#E79B6B,#B4566B);display:inline-grid;place-items:center;font-size:12px;font-weight:600;color:#fff}
+/* A */
+.A .l{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px}
+.A .l span{color:var(--mute)}.A .l b{font-weight:600}
+.A .q{margin:16px 0 4px;padding:2px 0 2px 14px;border-left:2px solid var(--teal);font-size:15px;line-height:1.5;color:#D9DDF5}
+.A .foot{font-size:13px;color:var(--mute);text-align:center;margin-top:16px}.A .foot b{color:var(--gold);font-weight:600}
+/* B */
+.B .hero{text-align:center;margin:-6px 0 18px}
+.B .hero small{display:block;color:var(--mute);font-size:13px;margin-bottom:8px}
+.B .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(23,195,200,.1);border:1px solid rgba(23,195,200,.35);font-weight:600;font-size:16px}
+.B .pill i{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.B .bub{background:var(--field);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5}
+.B .bub small{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}
+.B .aw{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:15px}.B .aw .c{margin-left:auto;color:var(--gold);font-weight:600}
+.B .foot{font-size:13px;color:var(--mute);margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}.B .foot b{color:var(--gold);font-weight:600}
+/* C */
+.C .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.C .t{background:var(--field);border-radius:14px;padding:14px}
+.C .t small{display:block;color:var(--mute);font-size:12px;margin-bottom:6px}.C .t b{font-size:16px;font-weight:600}
+.C .t.g b{color:var(--gold)}
+.C .t.w{grid-column:1/-1}.C .t.w p{margin:0;font-size:15px;line-height:1.5}
+.C .foot{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
+</style></head><body>
+<div class="row">
+<div class="col"><p class="lab"><b>A</b> · Quiet list</p><div class="card A"><span class="x">×</span><h2>Thanks for your feedback</h2>
+<div class="l"><span>Conversation</span><b>Mind-blowing</b></div>
+<div class="l"><span>Awarded</span><b>Mia · 1 TimeCoin</b></div>
+<div class="q">Lena made me rethink what responsibility means.</div>
+<p class="foot"><b>7 TimeCoins</b> left · they expire in 7 days</p>
+<button class="done">Done</button></div></div>
+
+<div class="col"><p class="lab"><b>B</b> · Your rating first</p><div class="card B"><span class="x">×</span><h2>Thanks for your feedback</h2>
+<div class="hero"><small>You found this conversation</small><span class="pill"><i></i>Mind-blowing</span></div>
+<div class="bub"><small>Your comment</small>Lena made me rethink what responsibility means.</div>
+<div class="aw"><span class="av">M</span>Mia<span class="c">+1 TimeCoin</span></div>
+<p class="foot"><b>7 TimeCoins</b> left · they expire in 7 days</p>
+<button class="done">Done</button></div></div>
+
+<div class="col"><p class="lab"><b>C</b> · Tiles</p><div class="card C"><span class="x">×</span><h2>Thanks for your feedback</h2>
+<div class="tiles"><div class="t"><small>Conversation</small><b>Mind-blowing</b></div><div class="t g"><small>Awarded</small><b>Mia · 1</b></div>
+<div class="t w"><small>Your comment</small><p>Lena made me rethink what responsibility means.</p></div></div>
+<p class="foot">7 TimeCoins left · they expire in 7 days</p>
+<button class="done">Done</button></div></div>
+</div></body></html>
