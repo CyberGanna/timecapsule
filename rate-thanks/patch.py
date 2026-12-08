@@ -69,7 +69,7 @@ function sentence(){var sm=document.getElementById("summary");if(!sm)return;var 
  if(L=="it")t="La conversazione è stata "+R+(aw?" e hai assegnato "+c(aw)+".":" e non hai assegnato TimeCoins.")+(left?" "+c(left)+" rimasti scadono tra 7 giorni.":"");
  else if(L=="es")t="La conversación fue "+R+(aw?" y otorgaste "+c(aw)+".":" y no otorgaste TimeCoins.")+(left?" "+c(left)+" restantes caducan en 7 días.":"");
  else t="The conversation was "+R+(aw?" and you awarded "+c(aw)+".":" and you didn't award any TimeCoins.")+(left?" "+c(left)+" left will expire in 7 days.":"");
- var p=sm.querySelector(".rts");if(!p){p=document.createElement("p");p.className="rts";p.setAttribute("data-noi18n","");sm.parentNode.insertBefore(p,sm.nextSibling)}var nt=document.getElementById("note"),nv=nt&&nt.value.trim();
+ var p=sm.parentNode.querySelector(".rts");if(!p){p=document.createElement("p");p.className="rts";p.setAttribute("data-noi18n","");sm.parentNode.insertBefore(p,sm.nextSibling)}var nt=document.getElementById("note"),nv=nt&&nt.value.trim();
  if(nv){var lb=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";t+='<span class="rtn"><small>'+lb+'</small></span>';}
  p.innerHTML=t;if(nv)p.querySelector(".rtn").appendChild(document.createTextNode(nv))}
 function done(){sentence();var t=document.getElementById("s3");document.documentElement.classList.toggle("rt-done",!!(t&&!t.hidden))}
