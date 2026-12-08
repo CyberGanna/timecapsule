@@ -36,7 +36,7 @@ CSS = r'''<style id="tc-next-card">
 .nxtab .nxn{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--lamp,#17C3C8);color:var(--lamp-ink,#0E1430);font-size:11px;font-weight:700}
 .nxtab .nxn[hidden]{display:none}
 @media (max-width:480px){.nxtab{padding:7px 8px}.nxw .rounds button{padding:7px 6px!important;gap:4px!important}}
-.nxc{margin:12px 0 4px;border:1px solid rgba(124,92,255,.5);border-radius:14px;padding:14px;background:var(--surface,#20264A);transition:box-shadow .6s}
+.nxc{margin:12px 0 4px;border:1px solid var(--line,#3A4175);border-radius:14px;padding:14px;background:var(--surface,#20264A);transition:box-shadow .6s}
 .nxc[hidden]{display:none!important}
 .nxc .nxh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .nxc .nxh .nxt{flex:1 1 auto;font-size:15px;color:var(--soft,#C9CFF0)}
@@ -46,44 +46,50 @@ CSS = r'''<style id="tc-next-card">
 .nxc #nextRound[hidden]{display:none!important}
 .nxc .nxs{margin-top:12px}
 .nxc .nxs[hidden]{display:none}
+.nxc #nxSG,.nxc #nxSV{margin-top:0}
+.nxc .nxp{margin:0 0 4px;font-size:17px;font-weight:600;color:var(--fg,#EEF1FF);line-height:1.35}
+.nxc .nxq{margin:0 0 8px;font-size:14px;color:var(--soft,#C9CFF0);line-height:1.5}
+.nxc #gAskBox{margin-top:10px}
 .nxc .nxs>p.sm{margin:0 0 4px!important;color:var(--mute,#A9B0D6);font-size:12.5px;line-height:1.5}
 .nxc #reqs{margin:0}
-.nxc #gAsk{all:unset;cursor:pointer;color:var(--lamp,#17C3C8);font-size:13.5px;font-weight:500}
-.nxc #gAsk:hover{text-decoration:underline;text-underline-offset:3px}
+.nxc #gAsk{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;padding:9px 16px;border:1px solid var(--lamp,#17C3C8);border-radius:10px;color:var(--lamp,#17C3C8);font-size:14px;font-weight:600}
+.nxc #gAsk:hover{background:rgba(23,195,200,.1)}
 .nxc #gAsked{margin:0;font-size:13.5px}
 .nxc #vMsg{display:block;width:100%;box-sizing:border-box;min-height:72px;margin:6px 0 10px;padding:10px 12px;border:1px solid var(--line,#3A4175);border-radius:10px;background:var(--bg,#1B2144);color:var(--fg,#EEF1FF);font:inherit;font-size:14px;resize:vertical}
 .nxc #vMsg::placeholder{color:var(--mute,#A9B0D6)}
+.nxc #vForm.nxshut>label,.nxc #vForm.nxshut>textarea{display:none!important}
 .nxc #vSend{width:auto!important;padding:0 18px!important}
 </style>'''
 
 JS = r'''<script id="tc-next-card-js">(function(){
-var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"]};for(var k in N)if(!(k in D))D[k]=N[k]}
+var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],"Want to keep talking?":["Vuoi continuare a parlarne?","¿Quieres seguir hablando?","Θέλεις να συνεχίσετε την κουβέντα;"],"Would you like to join this conversation?":["Vuoi unirti a questa conversazione?","¿Te gustaría unirte a esta conversación?","Θα ήθελες να μπεις σε αυτή τη συζήτηση;"],"Ask the host for a chair at the next round. The host chooses who\x27s invited.":["Chiedi all\x27host una sedia al prossimo giro. È l\x27host a scegliere chi invitare.","Pide al anfitrión una silla en la próxima ronda. El anfitrión elige a quién invita.","Ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο. Εκείνος διαλέγει ποιους θα καλέσει."]};for(var k in N)D[k]=N[k]}
 function $(i){return document.getElementById(i)}
 function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var w=document.createElement("div");w.className="nxw";rr.parentNode.insertBefore(w,rr);w.appendChild(rr);
- var tab=document.createElement("button");tab.type="button";tab.className="nxtab";tab.id="nxTab";tab.setAttribute("aria-expanded","false");tab.setAttribute("aria-controls","nxCard");
- tab.innerHTML='<span>Round</span> <span id="nxN" data-noi18n>4</span><span class="nxn" id="nxCount" data-noi18n hidden></span>';w.appendChild(tab);
+ var tab=document.createElement("span");tab.id="nxTab";tab.hidden=true;tab.innerHTML='<span id="nxN"></span><span id="nxCount" hidden></span>';w.appendChild(tab);
  var c=document.createElement("section");c.className="nxc";c.id="nxCard";c.hidden=true;
  c.innerHTML='<div class="nxh"><span class="nxt"><b><span>Round</span> <span id="nxN2" data-noi18n>4</span></b> · <span>Not planned yet</span></span></div>'
-  +'<div class="nxs" id="nxSH"></div><div class="nxs" id="nxSG"></div><div class="nxs" id="nxSV"></div>';
+  +'<div class="nxs" id="nxSH"></div>'
+  +'<div class="nxs" id="nxSG"><p class="nxp"><span>Want to keep talking?</span></p></div>'
+  +'<div class="nxs" id="nxSV"><p class="nxp"><span>Would you like to join this conversation?</span></p><p class="nxq"><span>Ask the host for a chair at the next round. The host chooses who\x27s invited.</span></p></div>';
  w.parentNode.insertBefore(c,w.nextSibling);
  var nr=$("nextRound");if(nr)c.querySelector(".nxh").appendChild(nr);
  var rc=$("reqCard");if(rc){var sm=rc.querySelector("p.sm");if(sm)$("nxSH").appendChild(sm);if($("reqs"))$("nxSH").appendChild($("reqs"))}
  if($("gAskBox"))$("nxSG").appendChild($("gAskBox"));if($("gAsked"))$("nxSG").appendChild($("gAsked"));
- if($("vForm"))$("nxSV").appendChild($("vForm"));if($("vSent"))$("nxSV").appendChild($("vSent"));
- function open(o){c.hidden=!o;tab.setAttribute("aria-expanded",o?"true":"false")}
- tab.onclick=function(){open(c.hidden)};
+ if($("vForm")){$("nxSV").appendChild($("vForm"));$("vForm").classList.add("nxshut");
+  document.addEventListener("click",function(e){var f=$("vForm");if(!f||!f.classList.contains("nxshut")||!(e.target.closest&&e.target.closest("#vSend")))return;e.stopPropagation();e.preventDefault();f.classList.remove("nxshut");var m=$("vMsg");if(m)m.focus()},true)}if($("vSent"))$("nxSV").appendChild($("vSent"));
+ function open(o){c.hidden=!o}
  function role(){var h=document.querySelector("#vrec .grid>aside .card.r-host"),g=document.querySelector("#vrec .grid>aside .card.r-guest"),v=document.querySelector("#vrec .grid>aside .card.r-visitor");
   return h&&!h.hidden?"host":g&&!g.hidden?"guest":v&&!v.hidden?"visitor":""}
  var last="";
- function sync(){var r=role();w.hidden=false;tab.hidden=!r;if(!r)open(false);
+ function sync(){var r=role();w.hidden=false;open(!!r);
   var n=$("nextN")?$("nextN").textContent:"";["nxN","nxN2"].forEach(function(i){if($(i).textContent!==n)$(i).textContent=n});
-  if(nr)nr.hidden=r!="host";
+  if(nr)nr.hidden=r!="host";c.querySelector(".nxh").style.display=r=="host"?"":"none";
   $("nxSH").hidden=r!="host";$("nxSG").hidden=r!="guest";$("nxSV").hidden=r!="visitor";
   var k=parseInt(($("reqN")?$("reqN").textContent:"").trim(),10)||0,cn=$("nxCount");
   var show=r=="host"&&k>0;if(cn.hidden!==!show)cn.hidden=!show;if(cn.textContent!==String(k))cn.textContent=String(k);
   $("nxSH").querySelectorAll("p.sm").forEach(function(p){p.hidden=!k});
-  if(r!==last){if(last)open(false);last=r}}
+  last=r}
  sync();
  new MutationObserver(sync).observe(document.querySelector("#vrec .grid>aside")||document.body,{attributes:true,attributeFilter:["hidden"],subtree:true,childList:true,characterData:true});
  ["nextN","reqN"].forEach(function(i){if($(i))new MutationObserver(sync).observe($(i),{childList:true,characterData:true,subtree:true})});
