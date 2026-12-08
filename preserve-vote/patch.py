@@ -34,10 +34,9 @@ CSS = r'''<style id="tc-pv">
 @media (max-width:760px){#vsave.pv-vote #pvVote{min-height:calc(100vh - 420px);padding:0 20px}}
 #pvVote .lead,#pvVote .pvq{margin-left:auto;margin-right:auto}
 #vsave.pv-vote #hHead,#vsave.pv-vote #hForm,#vsave.pv-vote #gHead,#vsave.pv-vote #gForm{display:none!important}
-#pvVote h1{margin:0 0 12px}
-#pvVote .pvt{margin:0 auto 34px;padding-bottom:26px;border-bottom:1px solid var(--line,rgba(255,255,255,.12));width:min(420px,100%)}
-#pvVote .pvtq{margin:0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:20px;line-height:1.35;color:var(--text,#E9ECF8)}
-#pvVote .pvtm{margin:6px 0 0;font-size:13px;color:var(--mute,#A9B0D6)}
+#pvVote h1{margin:6px 0 12px}
+#pvLead [data-noi18n]{font-weight:600;color:var(--text,#E9ECF8)}
+#pvVote #pvLead{margin:0 auto 26px}
 #pvVote .pvq{font-size:16px;line-height:1.55;color:var(--soft,#C9CFF0);margin:0 0 22px}
 #pvVote .pvb{display:flex;gap:10px;flex-wrap:wrap}
 #pvVote .pvb button{min-height:46px;padding:0 22px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
@@ -77,8 +76,8 @@ function has(k){return new RegExp("(^|[#&])"+k+"(=|&|$)").test(location.hash)}
 function sp(t){return '<span>'+t+'</span>'}
 function guest(){var g=document.querySelector(".s-guest");return g&&!g.hidden}
 function run(){var v=$("vsave");if(!v)return;
- if(!$("pvVote")){var lead=document.querySelector("#hHead .lead");v.insertAdjacentHTML("afterbegin",'<div id="pvVote"><div class="pvt"><p class="pvtq" id="pvQ"></p><p class="pvtm" id="pvM"></p></div><h1>'+sp("Was this conversation worth preserving?")+'</h1><p class="pvq">'+sp("If the table says yes, it will be preserved for others to discover, be inspired, and keep it going.")+'</p><div class="pvb"><button type="button" id="pvYes">'+sp("Yes, preserve it")+'</button><button type="button" id="pvNo">'+sp("No, let it go")+'</button></div><p class="pvsm">'+sp("Everyone who sat answers. The table has 24 hours.")+'</p></div>');
-  if(lead){var q=lead.querySelector("[data-noi18n]");$("pvQ").textContent=q?q.textContent:"";var m=lead.innerHTML.split(" · ");m.splice(0,2);$("pvM").innerHTML=sp("The table just ended")+" · "+m.join(" · ")}
+ if(!$("pvVote")){var lead=document.querySelector("#hHead .lead");v.insertAdjacentHTML("afterbegin",'<div id="pvVote"><nav class="crumb">'+sp("The table just ended")+'</nav><h1>'+sp("Was this conversation worth preserving?")+'</h1><p class="lead" id="pvLead"></p><p class="pvq">'+sp("If the table says yes, it will be preserved for others to discover, be inspired, and keep it going.")+'</p><div class="pvb"><button type="button" id="pvYes">'+sp("Yes, preserve it")+'</button><button type="button" id="pvNo">'+sp("No, let it go")+'</button></div><p class="pvsm">'+sp("Everyone who sat answers. The table has 24 hours.")+'</p></div>');
+  if(lead)$("pvLead").innerHTML=lead.innerHTML;
   function vote(y){v.classList.remove("pv-vote");var tx=y?"You said yes. The table has 24 hours to decide, and we'll let you know.":"You said no. If the table preserves it, your words and face stay out unless you choose to join.";
    ["hHead","hForm","gHead","gForm"].forEach(function(i){if($(i))$(i).hidden=true});
    if($("hSaved")){$("hSaved").hidden=false;$("hSavedTx").innerHTML=sp(tx)}
