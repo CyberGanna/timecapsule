@@ -1772,9 +1772,12 @@ render();
 .step.thanks .summary{max-width:440px;padding:6px 20px!important;border-radius:16px;background:rgba(255,255,255,.03)!important}
 .step.thanks .summary div{padding-block:12px!important;font-size:15px;align-items:baseline}
 .step.thanks .summary div:last-child{border-bottom:0!important}
-.step.thanks .summary span{color:var(--mute,#A9B0D6)}
+.step.thanks .summary span{color:var(--mute,#A9B0D6);white-space:nowrap}
 .step.thanks .summary b{font-weight:600;text-align:right}
 .step.thanks .summary div:last-child b{color:#F2C14E}
+.step.thanks .summary div.rtcm{display:block!important}
+.step.thanks .summary div.rtcm span{display:block;margin-bottom:6px}
+.step.thanks .summary div.rtcm>:not(span){display:block;text-align:left!important;font-weight:400;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
 html:not(.embed) .card.tbl .tbanner,html:not(.embed) .rtpop .card.tbl .tbanner,html:not(.embed) .compact .card.tbl .tbanner{height:136px!important;border-radius:14px!important;opacity:1!important;margin-bottom:6px}
 @media (min-width:700px){html:not(.embed) .card.tbl .tbanner,html:not(.embed) .rtpop .card.tbl .tbanner,html:not(.embed) .compact .card.tbl .tbanner{height:160px!important}}
 html:not(.embed) .card.tbl h1{font-size:21px!important;font-weight:600!important;letter-spacing:-.01em!important}
@@ -1803,12 +1806,14 @@ html.rt-done .step.thanks h2{font-size:21px!important;margin:0 0 6px!important}
 html.rt-done .step.thanks #thanksline{font-size:14px;margin:0 0 18px!important}
 html.rt-done .step.thanks .summary{padding:2px 16px!important;border-radius:14px;background:rgba(255,255,255,.025)!important}
 html.rt-done .step.thanks .summary div{padding-block:10px!important;font-size:14px}
-.step.thanks .summary{display:none!important}
+.step.thanks .rts{display:none!important}
 .step.thanks .rts{margin:0 auto;max-width:340px;font-size:15px;line-height:1.6;color:var(--soft,#C9CFF0);text-align:center}
 .step.thanks .rts b{color:var(--text,#EEF1FF);font-weight:600}.step.thanks .rts b.g{color:#F2C14E}
 html.rt-done .step.thanks #thanksline{margin:0 0 14px!important}
-.step.thanks .rts .rtn{display:block;margin:16px 0 0;padding:12px 14px;border:1px solid var(--line,#3A4175);border-radius:12px;background:rgba(255,255,255,.03);font-family:Newsreader,Georgia,serif;font-style:italic;font-size:16px;line-height:1.5;color:var(--text,#EEF1FF);text-align:left}
-.step.thanks .rts .rtn small{display:block;font-family:Sora,sans-serif;font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute,#A9B0D6);margin-bottom:4px}
+.step.thanks #thanksline{display:none!important}
+html.rt-done .step.thanks h2,.step.thanks h2{margin-bottom:20px!important}
+.step.thanks .rts .rtn{display:block;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line,#3A4175);border-radius:14px;background:rgba(255,255,255,.025);font-size:14px;line-height:1.5;color:var(--text,#EEF1FF);text-align:left}
+.step.thanks .rts .rtn small{display:block;font-size:14px;color:var(--mute,#A9B0D6);margin-bottom:4px}
 .step.thanks .badge{display:none!important}
 .sub2 .subcoin{display:none!important}
 .step.thanks h2{margin-top:0!important}
@@ -1821,7 +1826,9 @@ function go(){var b=document.getElementById("back"),ph=document.querySelector(".
   if(r.dataset.t!==t){r.dataset.t=t;r.innerHTML='<i aria-hidden="true"></i>';r.appendChild(document.createTextNode(t));var d=document.querySelector(".ttl .stp i");if(d)r.firstChild.style.background=getComputedStyle(d).backgroundColor;else r.firstChild.style.display='none'}})}
 if(document.readyState!=="loading")go();document.addEventListener("DOMContentLoaded",go);window.addEventListener("load",go);
 document.addEventListener("click",function(){setTimeout(go,0);setTimeout(done,0)},true);
-function sentence(){var sm=document.getElementById("summary");if(!sm)return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
+function sentence(){var sm=document.getElementById("summary");if(!sm)return;
+ /* Karim 2026-12-08: back to the grid; the note row is called "Your comment" */
+ sm.querySelectorAll(":scope>div>span").forEach(function(x){var L=(document.documentElement.lang||"en").slice(0,2);if(/^(Your note|La tua nota|Tu nota|Your comment|Il tuo commento|Tu comentario)$/.test(x.textContent.trim())){x.textContent=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";x.parentNode.classList.add("rtcm")}});return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
  var r=rows[0].querySelector("b").textContent.trim(),aw=0,left=0;rows.forEach(function(d){var k=d.querySelector("span").textContent.trim(),v=d.querySelector("b").textContent;
   if(d===rows[rows.length-2]&&rows.length>2){(v.match(/[0-9]+/g)||[]).forEach(function(n){aw+=+n})}
   if(d===rows[rows.length-1])left=+(v.match(/[0-9]+/)||[0])[0]});
@@ -1829,9 +1836,9 @@ function sentence(){var sm=document.getElementById("summary");if(!sm)return;var 
  if(L=="it")t="La conversazione è stata "+R+(aw?" e hai assegnato "+c(aw)+".":" e non hai assegnato TimeCoins.")+(left?" "+c(left)+" rimasti scadono tra 7 giorni.":"");
  else if(L=="es")t="La conversación fue "+R+(aw?" y otorgaste "+c(aw)+".":" y no otorgaste TimeCoins.")+(left?" "+c(left)+" restantes caducan en 7 días.":"");
  else t="The conversation was "+R+(aw?" and you awarded "+c(aw)+".":" and you didn't award any TimeCoins.")+(left?" "+c(left)+" left will expire in 7 days.":"");
- var p=sm.querySelector(".rts");if(!p){p=document.createElement("p");p.className="rts";p.setAttribute("data-noi18n","");sm.parentNode.insertBefore(p,sm.nextSibling)}var nt=document.getElementById("note"),nv=nt&&nt.value.trim();
+ var p=sm.parentNode.querySelector(".rts");if(!p){p=document.createElement("p");p.className="rts";p.setAttribute("data-noi18n","");sm.parentNode.insertBefore(p,sm.nextSibling)}var nt=document.getElementById("note"),nv=nt&&nt.value.trim();
  if(nv){var lb=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";t+='<span class="rtn"><small>'+lb+'</small></span>';}
- p.innerHTML=t;if(nv)p.querySelector(".rtn").appendChild(document.createTextNode("“"+nv+"”"))}
+ p.innerHTML=t;if(nv)p.querySelector(".rtn").appendChild(document.createTextNode(nv))}
 function done(){sentence();var t=document.getElementById("s3");document.documentElement.classList.toggle("rt-done",!!(t&&!t.hidden))}
 })();</script></body></html>
 </template>
