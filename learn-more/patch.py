@@ -8,15 +8,15 @@ Re-run after rebuilding the library page."""
 import re, json
 LIB = "library/timecapsule-library.html"
 T = "Preserve it, or let it go"
-P1 = "Not every conversation needs to last, and that's fine. But now and then something rare happens at a table, and it deserves to live on."
+P1 = "Not every conversation needs to last. Some belong to the hour they filled, and letting them go is a fine answer. But now and then something rare happens at a table, and it deserves to live on."
 P2 = ("When the table ends, everyone who sat answers one question: is this conversation worth preserving? "
       "If the table says yes, it goes to Conversations with its transcript and video, joining a growing collection "
       "of ideas and perspectives, ready to inspire others and spark new conversations.")
 P3 = "Only then do you choose how you appear: as yourself or anonymously."
 D = {"Learn more": ["Scopri di più", "Más información"],
      T: ["Preservarla o lasciarla andare", "Preservarla o dejarla ir"],
-     P1: ["Non tutte le conversazioni devono durare, e va bene così. Ma ogni tanto a un tavolo succede qualcosa di raro, e merita di continuare a vivere.",
-          "No todas las conversaciones tienen que durar, y está bien. Pero de vez en cuando en una mesa ocurre algo excepcional, y eso merece seguir vivo."],
+     P1: ["Non tutte le conversazioni devono durare. Alcune appartengono all'ora che hanno riempito, e lasciarle andare è una buona risposta. Ma ogni tanto a un tavolo succede qualcosa di raro, e merita di continuare a vivere.",
+          "No todas las conversaciones tienen que durar. Algunas pertenecen a la hora que llenaron, y dejarlas ir es una buena respuesta. Pero de vez en cuando en una mesa ocurre algo excepcional, y eso merece seguir vivo."],
      P2: ["Quando il tavolo finisce, chi era seduto risponde a una sola domanda: vale la pena preservare questa conversazione? "
           "Se il tavolo dice sì, entra in Conversazioni con la trascrizione e il video, e si unisce a una raccolta di idee e "
           "prospettive che cresce, pronta a ispirare altre persone e ad accendere nuove conversazioni.",
@@ -38,7 +38,7 @@ CSS = """<style id="tc-learn-more">
 #tcLm .lmc{position:relative;width:100%;max-width:460px;max-height:calc(100dvh - 40px);overflow:auto;padding:30px 28px 24px;border-radius:18px;background:var(--surface,#232A55);border:1px solid rgba(238,241,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.5);text-align:left;font-family:Sora,system-ui,sans-serif;transform:translateY(8px);transition:transform .18s ease}
 #tcLm.on .lmc{transform:none}
 #tcLm h2{margin:0 34px 14px 0;font-family:Sora,system-ui,sans-serif;font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--fg,#EEF1FF);text-transform:none}
-#tcLm .lm1{margin:0 0 12px;font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.4;color:var(--fg,#EEF1FF)}
+#tcLm .lm1{margin:0 0 14px;font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.42;color:var(--fg,#EEF1FF)}
 #tcLm .lm2{margin:0 0 12px;font-size:15px;font-weight:300;line-height:1.6;color:var(--soft,#C9CFF0)}
 #tcLm .lm2:last-of-type{margin-bottom:22px}
 #tcLm .lmx{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--mute,#A9B0D6);font-size:22px;line-height:1;cursor:pointer}
