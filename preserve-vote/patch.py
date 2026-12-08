@@ -25,6 +25,7 @@ CSS = r'''<style id="tc-pv">
 .fin .nxt .nsub{margin-bottom:22px}
 .fin .again{margin-bottom:48px}
 #hSaved .nxt{display:none!important}
+#vsave:not(.pv-vote){margin-left:auto!important;margin-right:auto!important}
 #vsave.pv-vote #pvVote{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 260px)}
 #pvVote .pvb{justify-content:center}
 #vsave.pv-vote{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
