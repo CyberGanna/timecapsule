@@ -126,10 +126,12 @@ body.conv-calm #vrec .rounds button[aria-pressed=true]{border-color:var(--lamp,#
 #vrec.nxwide #nxSide .nxsl svg,#vrec.nxwide #nxSide .nxcur{display:none}
 #vrec.nxwide #nxSide.nxshut .nxc{margin-top:14px!important}
 }
+.done .nxwd{all:unset;margin-left:auto;padding-left:12px;flex:none;cursor:pointer;font-size:13px;color:var(--mute,#A9B0D6);text-decoration:underline;text-underline-offset:3px}
+.done .nxwd:hover{color:var(--text,#E9ECF8)}
 </style>'''
 
 JS = r'''<script id="tc-next-card-js">(function(){
-var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],"There\x27s more to explore here.":["C\x27è ancora molto da esplorare.","Aún queda mucho por explorar."],"Rounds":["Giri","Rondas"],"would like a chair":["vorrebbero una sedia","quieren una silla"],"See who":["Vedi chi","Ver quién"],"Would you like a chair at the next round?":["Vuoi una sedia al prossimo giro?","¿Quieres una silla en la próxima ronda?"],"Ask the host for a chair at the next round. The host chooses who\x27s invited.":["Chiedi all\x27host una sedia al prossimo giro. È l\x27host a scegliere chi invitare.","Pide al anfitrión una silla en la próxima ronda. El anfitrión elige a quién invita.","Ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο. Εκείνος διαλέγει ποιους θα καλέσει."]};for(var k in N)D[k]=N[k]}
+var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],"There\x27s more to explore here.":["C\x27è ancora molto da esplorare.","Aún queda mucho por explorar."],"Rounds":["Giri","Rondas"],"Withdraw":["Ritira","Retirar"],"would like a chair":["vorrebbero una sedia","quieren una silla"],"See who":["Vedi chi","Ver quién"],"Would you like a chair at the next round?":["Vuoi una sedia al prossimo giro?","¿Quieres una silla en la próxima ronda?"],"Ask the host for a chair at the next round. The host chooses who\x27s invited.":["Chiedi all\x27host una sedia al prossimo giro. È l\x27host a scegliere chi invitare.","Pide al anfitrión una silla en la próxima ronda. El anfitrión elige a quién invita.","Ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο. Εκείνος διαλέγει ποιους θα καλέσει."]};for(var k in N)D[k]=N[k]}
 function $(i){return document.getElementById(i)}
 function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var w=document.createElement("div");w.className="nxw";rr.parentNode.insertBefore(w,rr);w.appendChild(rr);
@@ -178,6 +180,12 @@ function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
   c.scrollIntoView({block:"center"});c.style.boxShadow="0 0 0 2px #17C3C8";setTimeout(function(){c.style.boxShadow=""},1800)}
  setTimeout(req,450)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+
+/* withdraw a request */
+(function(){function W(box,on){var b=document.getElementById(box);if(!b||b.querySelector(".nxwd"))return;var a=document.createElement("button");a.type="button";a.className="nxwd";a.innerHTML="<span>Withdraw</span>";b.appendChild(a);a.onclick=function(){b.hidden=true;on()}}
+W("gAsked",function(){var x=document.getElementById("gAskBox");if(x)x.hidden=false});
+W("vSent",function(){var f=document.getElementById("vForm"),m=document.getElementById("vMsg");if(m)m.value="";if(f){f.hidden=false;f.classList.add("nxshut")}});
+var d=window.TCI18N_DICT,L=(document.documentElement.lang||"en").slice(0,2),ix={it:0,es:1}[L];if(ix!=null&&d&&d.Withdraw)document.querySelectorAll(".nxwd span").forEach(function(e){e.textContent=d.Withdraw[ix]})})();
 })();</script>'''
 i = s.rfind("</body>")
 s = s[:i] + CSS + JS + s[i:]
