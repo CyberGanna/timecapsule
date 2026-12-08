@@ -1902,7 +1902,7 @@ else if(location.hash==="#new")openCreate();
     box.innerHTML=round?'<p class="nvh tcr"><i>✓</i><span>Round '+c.next+' of</span> '+q+' <span>It goes in the same Conversation.</span></p>'
                       :'<p class="nvh tcr"><span>This looks like round '+c.next+' of</span> '+q+' <button type="button" data-rnd="1">Make it round '+c.next+'</button></p>';
     var A=asked();inv.hidden=!A.length;
-    if(!inv.dataset.ok){inv.dataset.ok=1;inv.innerHTML='<label class="l">Invite</label>'+A.map(function(n){return '<label class="tca"><input type="checkbox"'+(c.ppl?' data-prev="1"':'')+(c.ppl?' data-prev="1"':'')+((!c.ppl&&INV().indexOf(n)>=0)?' checked':'')+' data-n="'+e(n)+'"><span class="tcav" style="--a:'+(AC[n]||PAL[A.indexOf(n)%8])+'" aria-hidden="true">'+e(n[0])+'</span><span><b data-noi18n>'+e(n)+'</b><small>'+(c.ppl?'Was at round '+(c.next-1):'Asked to join you on this question')+'</small></span></label>'}).join("")}
+    if(!inv.dataset.ok){inv.dataset.ok=1;inv.innerHTML='<label class="l">Invite</label>'+A.map(function(n){return '<label class="tca"><input type="checkbox"'+(c.ppl?' data-prev="1"':'')+(c.ppl?' data-prev="1"':'')+((c.ppl||INV().indexOf(n)>=0)?' checked':''/*tc-inv-ticked*/)+' data-n="'+e(n)+'"><span class="tcav" style="--a:'+(AC[n]||PAL[A.indexOf(n)%8])+'" aria-hidden="true">'+e(n[0])+'</span><span><b data-noi18n>'+e(n)+'</b><small>'+(c.ppl?'Was at round '+(c.next-1):'Asked to join you on this question')+'</small></span></label>'}).join("")}
   }
   var oc=openCreate;openCreate=function(){
     oc();var pg=document.getElementById("cpage"),ta=pg.querySelector("#ntq");if(!ta||pg.querySelector("#tcround"))return;

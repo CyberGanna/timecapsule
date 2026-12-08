@@ -1091,7 +1091,7 @@ function render(){
  if(S.role=="visitor"&&$("vt-my").getAttribute("aria-selected")=="true")tab("vt-tx");
  $("nextN").textContent=r.rounds.length+1;
  var last=r.rounds[r.rounds.length-1];
- $("nextRound").href="../help/live-pages/create.html#again=1&th="+encodeURIComponent(r.topic)+"&q="+encodeURIComponent(r.title);
+ $("nextRound").href="../help/live-pages/create.html#again=1&th="+encodeURIComponent(r.topic)+"&rd="+(r.rounds.length+1)+"&ppl="+encodeURIComponent((last.names||[]).slice(1).filter(function(n){return n&&n!=="Anonymous"}).join(","))+"&q="+encodeURIComponent(r.title);/*tc-inv-ticked*/
  document.querySelectorAll(".r-host").forEach(function(e){e.hidden=S.role!="host"});var tcMH=document.getElementById("moreCard");if(tcMH)tcMH.hidden=S.role=="host";/*more-host*/
  document.querySelectorAll(".r-guest").forEach(function(e){e.hidden=S.role!="guest"});
  document.querySelectorAll(".r-visitor").forEach(function(e){e.hidden=S.role!="visitor"});
