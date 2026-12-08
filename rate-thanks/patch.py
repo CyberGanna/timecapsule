@@ -21,8 +21,12 @@ CSS = """<style id="tc-rate-thanks">
 .rtt{margin:0 0 6px;font-size:13px;color:var(--mute,#A9B0D6);display:flex;align-items:center;gap:8px;justify-content:inherit}
 .rtt i{width:8px;height:8px;border-radius:50%;background:#E79BC8;flex:none}
 .step.thanks .rtt{justify-content:center;margin:0 0 22px}
+.step.thanks .badge{display:none!important}
+.step.thanks h2{margin-top:8px!important}
+.ph .back{margin:0!important;padding:0!important;min-height:0;font-size:15px;color:var(--mute,#A9B0D6);margin-right:auto!important}
+.ph:has(.back:not([hidden])) .ended{display:none!important}
 </style>""" + """<script id="tc-rate-thanks-js">(function(){
-function go(){var h=document.querySelector(".tbl h1");if(!h)return;var t=h.textContent.trim();
+function go(){var b=document.getElementById("back"),ph=document.querySelector(".ph");if(b&&ph&&b.parentNode!==ph)ph.insertBefore(b,ph.firstChild);var h=document.querySelector(".tbl h1");if(!h)return;var t=h.textContent.trim();
  ["s2","s3"].forEach(function(id){var s=document.getElementById(id);if(!s)return;var r=s.querySelector(".rtt");
   if(!r){r=document.createElement("p");r.className="rtt";r.setAttribute("data-noi18n","");s.insertBefore(r,s.firstChild)}
   if(r.dataset.t!==t){r.dataset.t=t;r.innerHTML='<i aria-hidden="true"></i>';r.appendChild(document.createTextNode(t));var d=document.querySelector(".ttl .stp i");if(d)r.firstChild.style.background=getComputedStyle(d).backgroundColor}})}
