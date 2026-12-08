@@ -1775,6 +1775,9 @@ render();
 .step.thanks .summary span{color:var(--mute,#A9B0D6);white-space:nowrap}
 .step.thanks .summary b{font-weight:600;text-align:right}
 .step.thanks .summary div:last-child b{color:#F2C14E}
+.step.thanks .summary div.rtcm{display:block!important}
+.step.thanks .summary div.rtcm span{display:block;margin-bottom:6px}
+.step.thanks .summary div.rtcm>:not(span){display:block;text-align:left!important;font-weight:400;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
 html:not(.embed) .card.tbl .tbanner,html:not(.embed) .rtpop .card.tbl .tbanner,html:not(.embed) .compact .card.tbl .tbanner{height:136px!important;border-radius:14px!important;opacity:1!important;margin-bottom:6px}
 @media (min-width:700px){html:not(.embed) .card.tbl .tbanner,html:not(.embed) .rtpop .card.tbl .tbanner,html:not(.embed) .compact .card.tbl .tbanner{height:160px!important}}
 html:not(.embed) .card.tbl h1{font-size:21px!important;font-weight:600!important;letter-spacing:-.01em!important}
@@ -1823,7 +1826,7 @@ if(document.readyState!=="loading")go();document.addEventListener("DOMContentLoa
 document.addEventListener("click",function(){setTimeout(go,0);setTimeout(done,0)},true);
 function sentence(){var sm=document.getElementById("summary");if(!sm)return;
  /* Karim 2026-12-08: back to the grid; the note row is called "Your comment" */
- sm.querySelectorAll(":scope>div>span").forEach(function(x){var L=(document.documentElement.lang||"en").slice(0,2);if(/^(Your note|La tua nota|Tu nota)$/.test(x.textContent.trim()))x.textContent=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment"});return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
+ sm.querySelectorAll(":scope>div>span").forEach(function(x){var L=(document.documentElement.lang||"en").slice(0,2);if(/^(Your note|La tua nota|Tu nota|Your comment|Il tuo commento|Tu comentario)$/.test(x.textContent.trim())){x.textContent=L=="it"?"Il tuo commento":L=="es"?"Tu comentario":"Your comment";x.parentNode.classList.add("rtcm")}});return;var rows=sm.querySelectorAll(":scope>div");if(!rows.length)return;
  var r=rows[0].querySelector("b").textContent.trim(),aw=0,left=0;rows.forEach(function(d){var k=d.querySelector("span").textContent.trim(),v=d.querySelector("b").textContent;
   if(d===rows[rows.length-2]&&rows.length>2){(v.match(/[0-9]+/g)||[]).forEach(function(n){aw+=+n})}
   if(d===rows[rows.length-1])left=+(v.match(/[0-9]+/)||[0])[0]});
