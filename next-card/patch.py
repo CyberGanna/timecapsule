@@ -129,7 +129,7 @@ body.conv-calm #vrec .rounds button[aria-pressed=true]{border-color:var(--lamp,#
 </style>'''
 
 JS = r'''<script id="tc-next-card-js">(function(){
-var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],"Want to keep talking?":["Vuoi continuare a parlarne?","¿Quieres seguir hablando?","Θέλεις να συνεχίσετε την κουβέντα;"],"Rounds":["Giri","Rondas"],"would like a chair":["vorrebbero una sedia","quieren una silla"],"See who":["Vedi chi","Ver quién"],"Would you like a chair at the next round?":["Vuoi una sedia al prossimo giro?","¿Quieres una silla en la próxima ronda?"],"Ask the host for a chair at the next round. The host chooses who\x27s invited.":["Chiedi all\x27host una sedia al prossimo giro. È l\x27host a scegliere chi invitare.","Pide al anfitrión una silla en la próxima ronda. El anfitrión elige a quién invita.","Ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο. Εκείνος διαλέγει ποιους θα καλέσει."]};for(var k in N)D[k]=N[k]}
+var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],"There\x27s more to explore here.":["C\x27è ancora molto da esplorare.","Aún queda mucho por explorar."],"Rounds":["Giri","Rondas"],"would like a chair":["vorrebbero una sedia","quieren una silla"],"See who":["Vedi chi","Ver quién"],"Would you like a chair at the next round?":["Vuoi una sedia al prossimo giro?","¿Quieres una silla en la próxima ronda?"],"Ask the host for a chair at the next round. The host chooses who\x27s invited.":["Chiedi all\x27host una sedia al prossimo giro. È l\x27host a scegliere chi invitare.","Pide al anfitrión una silla en la próxima ronda. El anfitrión elige a quién invita.","Ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο. Εκείνος διαλέγει ποιους θα καλέσει."]};for(var k in N)D[k]=N[k]}
 function $(i){return document.getElementById(i)}
 function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var w=document.createElement("div");w.className="nxw";rr.parentNode.insertBefore(w,rr);w.appendChild(rr);
@@ -137,7 +137,7 @@ function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var c=document.createElement("section");c.className="nxc";c.id="nxCard";c.hidden=true;
  c.innerHTML='<div class="nxh"><span class="nxt"><b><span>Round</span> <span id="nxN2" data-noi18n>4</span></b> · <span>Not planned yet</span></span></div>'
   +'<div class="nxs" id="nxSH"></div>'
-  +'<div class="nxs" id="nxSG"><p class="nxp"><span>Want to keep talking?</span></p></div>'
+  +'<div class="nxs" id="nxSG"><p class="nxp"><span>There\x27s more to explore here.</span></p></div>'
   +'<div class="nxs" id="nxSV"><p class="nxp"><span>Would you like a chair at the next round?</span></p><p class="nxq"><span>Ask the host for a chair at the next round. The host chooses who\x27s invited.</span></p></div>';
  w.parentNode.insertBefore(c,w.nextSibling);
  var nr=$("nextRound");if(nr)c.querySelector(".nxh").appendChild(nr);
