@@ -1898,7 +1898,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .nxc #gAsked{margin:0;font-size:13.5px}
 .nxc #vMsg{display:block;width:100%;box-sizing:border-box;min-height:72px;margin:6px 0 10px;padding:10px 12px;border:1px solid var(--line,#3A4175);border-radius:10px;background:var(--bg,#1B2144);color:var(--fg,#EEF1FF);font:inherit;font-size:14px;resize:vertical}
 .nxc #vMsg::placeholder{color:var(--mute,#A9B0D6)}
-.nxc #vForm.nxshut>label,.nxc #vForm.nxshut>textarea{display:none!important}
+.nxc #vForm.nxshut>label,.nxc #vForm.nxshut>textarea,.nxc #vForm.nxshut>#vCancel{display:none!important}
+.nxc #vCancel{margin-left:8px;min-height:44px;padding:0 16px;border:1px solid var(--line,#3A4175);border-radius:12px;background:none;color:var(--soft,#C9CFF0);font:inherit;font-size:14px;cursor:pointer}
+.nxc #vCancel:hover{color:var(--fg,#EEF1FF)}
 .nxc #vSend{width:auto!important;padding:0 18px!important}
 
 /* separate round pills again (Karim 2026-12-08: each round reads as its own event) */
@@ -1923,7 +1925,8 @@ function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var rc=$("reqCard");if(rc){var sm=rc.querySelector("p.sm");if(sm)$("nxSH").appendChild(sm);if($("reqs"))$("nxSH").appendChild($("reqs"))}
  if($("gAskBox"))$("nxSG").appendChild($("gAskBox"));if($("gAsked"))$("nxSG").appendChild($("gAsked"));
  if($("vForm")){$("nxSV").appendChild($("vForm"));$("vForm").classList.add("nxshut");
-  document.addEventListener("click",function(e){var f=$("vForm");if(!f||!f.classList.contains("nxshut")||!(e.target.closest&&e.target.closest("#vSend")))return;e.stopPropagation();e.preventDefault();f.classList.remove("nxshut");var m=$("vMsg");if(m)m.focus()},true)}if($("vSent"))$("nxSV").appendChild($("vSent"));
+  document.addEventListener("click",function(e){var f=$("vForm");if(!f||!f.classList.contains("nxshut")||!(e.target.closest&&e.target.closest("#vSend")))return;e.stopPropagation();e.preventDefault();f.classList.remove("nxshut");var m=$("vMsg");if(m)m.focus()},true);
+  if(!$("vCancel")&&$("vSend")){$("vSend").insertAdjacentHTML("afterend",'<button type="button" id="vCancel"><span>Cancel</span></button>');$("vCancel").onclick=function(){var f=$("vForm"),m=$("vMsg");if(m)m.value="";f.classList.add("nxshut")}}}if($("vSent"))$("nxSV").appendChild($("vSent"));
  function open(o){c.hidden=!o}
  function role(){var h=document.querySelector("#vrec .grid>aside .card.r-host"),g=document.querySelector("#vrec .grid>aside .card.r-guest"),v=document.querySelector("#vrec .grid>aside .card.r-visitor");
   return h&&!h.hidden?"host":g&&!g.hidden?"guest":v&&!v.hidden?"visitor":""}
