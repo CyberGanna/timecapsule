@@ -55,10 +55,10 @@ html.rt-done .step.thanks #thanksline{margin:0 0 14px!important}
 .step.thanks .rtc{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px;margin:0 auto;text-align:left}
 .step.thanks .rtc .t{background:var(--field,#252B52);border-radius:14px;padding:14px;min-width:0}
 .step.thanks .rtc small{display:block;color:var(--mute,#A9B0D6);font-size:12px;margin-bottom:6px}
-.step.thanks .rtc b{display:block;font-size:16px;font-weight:400;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
+.step.thanks .rtc b{display:block;font-size:15px;font-weight:300;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
 .step.thanks .rtc .g b{color:#F2C14E}
-.step.thanks .rtc .w{grid-column:1/-1}.step.thanks .rtc .w p{margin:0;font-size:15px;line-height:1.5;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
-.step.thanks .rtf{font-size:13px;color:var(--mute,#A9B0D6);text-align:center;margin:14px 0 0}
+.step.thanks .rtc .w{grid-column:1/-1}.step.thanks .rtc .w p{margin:0;font-weight:300;font-size:14.5px;line-height:1.5;color:var(--text,#EEF1FF);overflow-wrap:anywhere}
+.step.thanks .rtf{font-weight:300;font-size:13px;color:var(--mute,#A9B0D6);text-align:center;margin:14px 0 0}
 html.rt-done .step.thanks h2,.step.thanks h2{margin-bottom:20px!important}
 .step.thanks .rts .rtn{display:block;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line,#3A4175);border-radius:14px;background:rgba(255,255,255,.025);font-size:14px;line-height:1.5;color:var(--text,#EEF1FF);text-align:left}
 .step.thanks .rts .rtn small{display:block;font-size:14px;color:var(--mute,#A9B0D6);margin-bottom:4px}
