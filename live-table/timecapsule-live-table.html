@@ -1345,5 +1345,14 @@ document.addEventListener('click',function(e){
   var row=b.closest('.row');if(!row)return;row.classList.add('rmc');
   row.innerHTML='<span class="rmq">'+tt('Remove this question?')+'</span><button type="button" class="ghost" data-rmc>'+tt('Cancel')+'</button><button type="button" class="ghost rmgo" data-li="'+b.dataset.li+'" data-la="rm" data-ok>'+tt('Remove')+'</button>';
 },true);
-})();</script><style id="tc-notedel">.note .delgo{background:rgba(255,107,107,.16);border:1px solid rgba(255,107,107,.45);color:#FF8A8A}.note .ask-c:has(.delgo){border-color:rgba(255,255,255,.14)}</style><style id="tc-fit">@media (min-width:981px){html:not(.real) .stage{width:100%;margin:0 auto}html:not(.real) body.pnl-off .stage{width:min(calc(100% - 380px),1012px)}html:not(.real) body.pnl-off .stagewrap{justify-content:center}}</style></body>
+})();</script><style id="tc-notedel">.note .delgo{background:rgba(255,107,107,.16);border:1px solid rgba(255,107,107,.45);color:#FF8A8A}.note .ask-c:has(.delgo){border-color:rgba(255,255,255,.14)}</style><style id="tc-fit">@media (min-width:981px){html:not(.real) .stage{width:100%;margin:0 auto}html:not(.real) body.pnl-off .stage{width:min(calc(100% - 380px),1012px)}html:not(.real) body.pnl-off .stagewrap{justify-content:center}}</style><style id="tc-toast2">.toast{top:84px!important;bottom:auto!important}</style><script id="tc-toast2-js">(function(){
+var DROP=["Your hand is up","Hand lowered","Now viewing as Gregory, the host","Now viewing as Gabriele, a guest","Kept. It stays with you after the table.","No longer kept","Note deleted","Everyone is muted. Tap the same button to unmute them all.","Everyone can speak again","Everyone is muted. Tap the same button to let everyone speak again.","Everyone can speak again. They unmute themselves when they want to talk.","Now listening, as a listener","You're listening.","Sent to everyone"];
+var PRE=["Sent to ","You muted ",];var SUF=[" can speak again"];
+function tx(x){try{return window.TCI18N&&TCI18N.t?TCI18N.t(x):x}catch(e){return x}}
+function quiet(t){t=String(t||"");for(var i=0;i<DROP.length;i++)if(t===DROP[i]||t===tx(DROP[i]))return true;
+ for(i=0;i<PRE.length;i++)if(t.indexOf(PRE[i])===0||t.indexOf(tx(PRE[i].trim()))===0)return true;
+ for(i=0;i<SUF.length;i++)if(t.slice(-SUF[i].length)===SUF[i])return true;return false}
+function wrap(){if(typeof window.toast!=="function"||window.toast.q)return;var o=window.toast;var w=function(t){if(quiet(t))return;return o.apply(this,arguments)};w.q=1;window.toast=w}
+wrap();document.addEventListener("DOMContentLoaded",wrap);setTimeout(wrap,500);
+})();</script></body>
 </html>
