@@ -109,5 +109,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();</script>'''
 i = s.rfind("</body>")
 s = s[:i] + CSS + JS + s[i:]
+
+# "one question" is not always true (Gabriele 2026-12-08)
+OLD_SIX = "Six people, one question, and an hour of real listening. Something you said will stay with someone, maybe longer than you think."
+NEW_SIX = "Six people and an hour of real listening. Something you said will stay with someone, maybe longer than you think."
+s = s.replace(">" + OLD_SIX + "<", ">" + NEW_SIX + "<")
+s = s.replace('"' + NEW_SIX + '":["Sei persone e un\'ora di ascolto vero. Qualcosa che hai detto resterà a qualcuno, forse più a lungo di quanto pensi.","Seis personas y una hora de escucha de verdad. Algo que dijiste se quedará con alguien, quizá más de lo que crees."],', '')
+s = s.replace('window.TCI18N_DICT={', 'window.TCI18N_DICT={"' + NEW_SIX + '":["Sei persone e un\'ora di ascolto vero. Qualcosa che hai detto resterà a qualcuno, forse più a lungo di quanto pensi.","Seis personas y una hora de escucha de verdad. Algo que dijiste se quedará con alguien, quizá más de lo que crees."],', 1)
 open(P, "w", encoding="utf-8").write(s)
 print("preserve-vote: patched", P)
