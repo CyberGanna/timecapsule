@@ -92,10 +92,29 @@ body.conv-calm #vrec .rounds button[aria-pressed=true]{border-color:var(--lamp,#
 #vrec .nxc #nxSee:hover b{text-decoration:underline;text-underline-offset:3px}
 #vrec .nxc #nxSee[hidden]{display:none!important}
 #vrec .nxc #nxSH.nxfold{display:none!important}
+
+/* desktop side box (Karim 2026-12-08: use the empty space on the right) */
+#nxSide{display:none}
+@media (min-width:1200px){
+html body #vrec.nxwide{max-width:1072px!important;padding-right:312px!important;box-sizing:border-box!important;position:relative}
+#vrec.nxwide #nxSide{display:block;position:absolute;right:0;top:0;width:280px;box-sizing:border-box;border:1px solid var(--line,#3A4175);border-radius:16px;padding:16px;background:var(--surface,#20264A)}
+#nxSide .nxsl{margin:0 0 10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute,#A9B0D6);font-weight:600}
+#nxSide .nxw{display:block!important;margin:0!important}
+#nxSide .nxw>#rRounds.rounds{flex-direction:column!important;flex-wrap:nowrap!important;gap:6px!important}
+#nxSide .rounds button{justify-content:flex-start;gap:6px!important;width:100%;box-sizing:border-box}
+#nxSide .rounds button small{margin-left:auto!important}
+#nxSide .rounds button small{display:inline!important}
+#nxSide .nxc{margin:14px 0 0!important;padding-top:14px!important;border-top:1px solid var(--line,#3A4175)!important}
+#nxSide .nxc .nxh{flex-direction:column;align-items:flex-start;gap:10px}
+#nxSide .nxc #nxSG,#nxSide .nxc #nxSV{flex-direction:column;align-items:flex-start;gap:6px}
+#nxSide .nxc #vForm{width:100%}
+#nxSide .nxc #vForm:not(.nxshut) #vSend,#nxSide .nxc #vForm:not(.nxshut) #vCancel{padding:0 14px!important}
+#nxSide .nxc #vForm #vCancel{margin:8px 0 0 6px}
+}
 </style>'''
 
 JS = r'''<script id="tc-next-card-js">(function(){
-var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],"Want to keep talking?":["Vuoi continuare a parlarne?","¿Quieres seguir hablando?","Θέλεις να συνεχίσετε την κουβέντα;"],"would like a chair":["vorrebbero una sedia","quieren una silla"],"See who":["Vedi chi","Ver quién"],"Would you like a chair at the next round?":["Vuoi una sedia al prossimo giro?","¿Quieres una silla en la próxima ronda?"],"Ask the host for a chair at the next round. The host chooses who\x27s invited.":["Chiedi all\x27host una sedia al prossimo giro. È l\x27host a scegliere chi invitare.","Pide al anfitrión una silla en la próxima ronda. El anfitrión elige a quién invita.","Ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο. Εκείνος διαλέγει ποιους θα καλέσει."]};for(var k in N)D[k]=N[k]}
+var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],"Want to keep talking?":["Vuoi continuare a parlarne?","¿Quieres seguir hablando?","Θέλεις να συνεχίσετε την κουβέντα;"],"Rounds":["Giri","Rondas"],"would like a chair":["vorrebbero una sedia","quieren una silla"],"See who":["Vedi chi","Ver quién"],"Would you like a chair at the next round?":["Vuoi una sedia al prossimo giro?","¿Quieres una silla en la próxima ronda?"],"Ask the host for a chair at the next round. The host chooses who\x27s invited.":["Chiedi all\x27host una sedia al prossimo giro. È l\x27host a scegliere chi invitare.","Pide al anfitrión una silla en la próxima ronda. El anfitrión elige a quién invita.","Ζήτα από τον οικοδεσπότη μια καρέκλα στον επόμενο γύρο. Εκείνος διαλέγει ποιους θα καλέσει."]};for(var k in N)D[k]=N[k]}
 function $(i){return document.getElementById(i)}
 function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var w=document.createElement("div");w.className="nxw";rr.parentNode.insertBefore(w,rr);w.appendChild(rr);
@@ -130,6 +149,12 @@ function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  sync();
  new MutationObserver(sync).observe(document.querySelector("#vrec .grid>aside")||document.body,{attributes:true,attributeFilter:["hidden"],subtree:true,childList:true,characterData:true});
  ["nextN","reqN"].forEach(function(i){if($(i))new MutationObserver(sync).observe($(i),{childList:true,characterData:true,subtree:true})});
+ setTimeout(function(){var mq=matchMedia("(min-width:1200px)"),vr=$("vrec");if(!vr)return;
+  var side=document.createElement("aside");side.id="nxSide";side.setAttribute("aria-label","Rounds");side.innerHTML='<p class="nxsl"><span>Rounds</span></p>';vr.appendChild(side);
+  var mark=document.createComment("nx-home");w.parentNode.insertBefore(mark,w);
+  function place(){if(mq.matches){vr.classList.add("nxwide");if(w.parentNode!==side){side.appendChild(w);side.appendChild(c)}}
+   else{vr.classList.remove("nxwide");if(w.parentNode===side){mark.parentNode.insertBefore(w,mark.nextSibling);w.parentNode.insertBefore(c,w.nextSibling)}}}
+  place();mq.addEventListener("change",place)},0);
  function req(){if(!/(^|&|#)req(&|$)/.test(location.hash)||role()!="host")return;open(true);$("nxSH").classList.remove("nxfold");
   c.scrollIntoView({block:"center"});c.style.boxShadow="0 0 0 2px #17C3C8";setTimeout(function(){c.style.boxShadow=""},1800)}
  setTimeout(req,450)}
