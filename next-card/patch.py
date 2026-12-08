@@ -3,10 +3,10 @@
 mock-ups in end-boxes/).
 
 One quiet card right under "Round 1 · 2 · 3":
-- host:    "ROUND 4  Not planned yet  [Plan round 4]" (violet, it starts hosting) and
+- host:    "The next round isn't planned yet.  [Plan round 4]" (violet, it starts hosting) and
            "• 2 people want a seat · See who"; the requests open inside the card (no pop-up).
-- guest:   "ROUND 4  This conversation is still going." and the "Ask <host> for another round" link.
-- visitor: "ROUND 4  This conversation is still going." and "Would you like a chair next round? · Ask",
+- guest:   "This conversation is still going." and the "Ask <host> for another round" link.
+- visitor: "This conversation is still going." and "Would you like a chair next round? · Ask",
            which opens the short ask form inside the card.
 The old cards after the transcript (Pick it up again, Want a seat next round, Join the next round)
 are hidden; their working parts (#nextRound, #reqs, #gAskBox/#gAsked, #vForm/#vSent) are moved into
@@ -51,7 +51,7 @@ CSS = r'''<style id="tc-next-card">
 </style>'''
 
 JS = r'''<script id="tc-next-card-js">(function(){
-var D=window.TCI18N_DICT;if(D){var N={"Not planned yet":["Non ancora pianificato","Aún sin planificar","Δεν έχει προγραμματιστεί ακόμα"],
+var D=window.TCI18N_DICT;if(D){var N={"The next round isn't planned yet.":["Il prossimo giro non è ancora pianificato.","La próxima ronda aún no está planificada.","Ο επόμενος γύρος δεν έχει προγραμματιστεί ακόμα."],
 "This conversation is still going.":["Questa conversazione continua.","Esta conversación sigue.","Αυτή η συζήτηση συνεχίζεται."],
 "people want a seat":["persone vogliono un posto","personas quieren un lugar","άτομα θέλουν θέση"],
 "person wants a seat":["persona vuole un posto","persona quiere un lugar","άτομο θέλει θέση"],
@@ -62,7 +62,7 @@ for(var k in N)if(!(k in D))D[k]=N[k]}
 function $(i){return document.getElementById(i)}
 function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var c=document.createElement("section");c.className="nxc";c.id="nxCard";c.setAttribute("aria-label","Next round");
- c.innerHTML='<div class="nxr"><span class="nxk"><span>Round</span> <span id="nxN" data-noi18n>4</span></span><span class="nxt" id="nxT"></span></div>'
+ c.innerHTML='<div class="nxr"><span id="nxN" hidden>4</span><span class="nxt" id="nxT"></span></div>'
   +'<div class="nx2" id="nxH"><span class="nxd" id="nxDot"></span><span class="nxl" id="nxHL"></span><button type="button" class="nxtg" id="nxHT" aria-expanded="false" aria-controls="nxHP"><span>See who</span></button></div>'
   +'<div class="nxp" id="nxHP" hidden></div>'
   +'<div class="nx2" id="nxG"></div>'
@@ -81,7 +81,7 @@ function go(){var rr=$("rRounds");if(!rr||$("nxCard"))return;
  var last="";
  function sync(){var r=role();c.hidden=!r;
   var n=$("nextN")?$("nextN").textContent:"";if($("nxN").textContent!==n)$("nxN").textContent=n;
-  var t=r=="host"?"Not planned yet":(r=="guest"||r=="visitor")?"This conversation is still going.":"";
+  var t=r=="host"?"The next round isn\'t planned yet.":(r=="guest"||r=="visitor")?"This conversation is still going.":"";
   if($("nxT").getAttribute("data-k")!==t){$("nxT").setAttribute("data-k",t);$("nxT").innerHTML=t?"<span>"+t+"</span>":""}
   if(nr)nr.hidden=r!="host";
   $("nxH").hidden=r!="host";$("nxG").hidden=r!="guest";$("nxV").hidden=r!="visitor";
