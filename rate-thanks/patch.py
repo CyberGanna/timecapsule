@@ -50,6 +50,8 @@ html.rt-done .step.thanks .summary div{padding-block:10px!important;font-size:14
 .step.thanks .rts{margin:0 auto;max-width:340px;font-size:15px;line-height:1.6;color:var(--soft,#C9CFF0);text-align:center}
 .step.thanks .rts b{color:var(--text,#EEF1FF);font-weight:600}.step.thanks .rts b.g{color:#F2C14E}
 html.rt-done .step.thanks #thanksline{margin:0 0 14px!important}
+.step.thanks #thanksline{display:none!important}
+html.rt-done .step.thanks h2,.step.thanks h2{margin-bottom:20px!important}
 .step.thanks .rts .rtn{display:block;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line,#3A4175);border-radius:14px;background:rgba(255,255,255,.025);font-size:14px;line-height:1.5;color:var(--text,#EEF1FF);text-align:left}
 .step.thanks .rts .rtn small{display:block;font-size:14px;color:var(--mute,#A9B0D6);margin-bottom:4px}
 .step.thanks .badge{display:none!important}
