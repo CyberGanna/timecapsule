@@ -2,7 +2,7 @@
 """After the table: the table votes whether the conversation is preserved (Karim 2026-12-08).
 
 No live transcription. Right after the table everyone who sat (host included) answers ONE question:
-"Was this conversation worth preserving?"  Yes, preserve it / No, let it go.
+"Is this conversation worth preserving?"  Yes, preserve it / No, let it go.
 Kept if most of those who answer within 24h say yes and at least 2 say yes (host breaks ties).
 Only if it is preserved does each person choose how they appear (notification), prototype:
   library #save&as=guest|host                 -> the vote, then the thank-you screen
@@ -25,6 +25,7 @@ CSS = r'''<style id="tc-pv">
 .fin .nxt .nsub{margin-bottom:22px}
 .fin .again{margin-bottom:48px}
 #hSaved .nxt{display:none!important}
+#gSaved .fhead .lead{max-width:640px}
 #vsave:not(.pv-vote){margin-left:auto!important;margin-right:auto!important}
 #vsave.pv-vote #pvVote{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 260px)}
 #pvVote .pvb{justify-content:center}
@@ -51,8 +52,8 @@ var D=window.TCI18N_DICT=window.TCI18N_DICT||{};
 var N={
 "The table":["Il tavolo","La mesa"],
 "just ended":["è appena finito","acaba de terminar"],
-"Was this conversation worth preserving?":["Questa conversazione meritava di essere conservata?","¿Merecía la pena conservar esta conversación?"],
-"If the table says yes, it will be preserved for others to discover, be inspired, and keep it going.":["Se il tavolo dice sì, verrà preservata perché altri la scoprano, ne traggano ispirazione e la portino avanti.","Si la mesa dice que sí, se preservará para que otros la descubran, se inspiren y la mantengan viva."],
+"Is this conversation worth preserving?":["Vale la pena preservare questa conversazione?","¿Merece la pena preservar esta conversación?"],
+"If the table says yes, it will be preserved for others to discover, be inspired, and keep it alive.":["Se il tavolo dice sì, verrà preservata perché altri la scoprano, ne traggano ispirazione e la mantengano viva.","Si la mesa dice que sí, se preservará para que otros la descubran, se inspiren y la mantengan viva."],
 "Yes, preserve it":["Sì, conserviamola","Sí, conservarla"],
 "No, let it go":["No, lasciamola andare","No, dejarla ir"],
 "Everyone who sat answers. The table has 24 hours.":["Risponde chi era al tavolo. Il tavolo ha 24 ore.","Responde quien estuvo en la mesa. La mesa tiene 24 horas."],
@@ -78,7 +79,7 @@ function has(k){return new RegExp("(^|[#&])"+k+"(=|&|$)").test(location.hash)}
 function sp(t){return '<span>'+t+'</span>'}
 function guest(){var g=document.querySelector(".s-guest");return g&&!g.hidden}
 function run(){var v=$("vsave");if(!v)return;
- if(!$("pvVote")){var lead=document.querySelector("#hHead .lead");v.insertAdjacentHTML("afterbegin",'<div id="pvVote"><nav class="crumb" id="pvCrumb">'+sp("The table just ended")+'</nav><h1>'+sp("Was this conversation worth preserving?")+'</h1><p class="pvq">'+sp("If the table says yes, it will be preserved for others to discover, be inspired, and keep it going.")+'</p><div class="pvb"><button type="button" id="pvYes">'+sp("Yes, preserve it")+'</button><button type="button" id="pvNo">'+sp("No, let it go")+'</button></div><p class="pvsm">'+sp("Everyone who sat answers. The table has 24 hours.")+'</p></div>');
+ if(!$("pvVote")){var lead=document.querySelector("#hHead .lead");v.insertAdjacentHTML("afterbegin",'<div id="pvVote"><nav class="crumb" id="pvCrumb">'+sp("The table just ended")+'</nav><h1>'+sp("Is this conversation worth preserving?")+'</h1><p class="pvq">'+sp("If the table says yes, it will be preserved for others to discover, be inspired, and keep it alive.")+'</p><div class="pvb"><button type="button" id="pvYes">'+sp("Yes, preserve it")+'</button><button type="button" id="pvNo">'+sp("No, let it go")+'</button></div><p class="pvsm">'+sp("Everyone who sat answers. The table has 24 hours.")+'</p></div>');
   if(lead){var q=lead.querySelector("[data-noi18n]"),pp=lead.textContent.split(" · ");if(q)$("pvCrumb").innerHTML=sp("The table")+' <b data-noi18n>'+q.textContent+'</b> '+sp("just ended")+' ('+pp[pp.length-1].trim().replace(" ","&nbsp;")+').'}
   function vote(y){v.classList.remove("pv-vote");var tx=y?"You said yes. The table has 24 hours to decide, and we'll let you know.":"You said no. If the table preserves it, your words and face stay out unless you choose to join.";
    ["hHead","hForm","gHead","gForm"].forEach(function(i){if($(i))$(i).hidden=true});
@@ -116,5 +117,13 @@ NEW_SIX = "Six people and an hour of real listening. Something you said will sta
 s = s.replace(">" + OLD_SIX + "<", ">" + NEW_SIX + "<")
 s = s.replace('"' + NEW_SIX + '":["Sei persone e un\'ora di ascolto vero. Qualcosa che hai detto resterà a qualcuno, forse più a lungo di quanto pensi.","Seis personas y una hora de escucha de verdad. Algo que dijiste se quedará con alguien, quizá más de lo que crees."],', '')
 s = s.replace('window.TCI18N_DICT={', 'window.TCI18N_DICT={"' + NEW_SIX + '":["Sei persone e un\'ora di ascolto vero. Qualcosa che hai detto resterà a qualcuno, forse più a lungo di quanto pensi.","Seis personas y una hora de escucha de verdad. Algo que dijiste se quedará con alguien, quizá más de lo que crees."],', 1)
+
+# two lines: break before "Something" (Gabriele 2026-12-08)
+SIX_A = "Six people and an hour of real listening."
+SIX_B = "Something you said will stay with someone, maybe longer than you think."
+s = s.replace(">" + NEW_SIX + "<", "><span>" + SIX_A + "</span><br><span>" + SIX_B + "</span><")
+for k, v in [(SIX_A, '["Sei persone e un\'ora di ascolto vero.","Seis personas y una hora de escucha de verdad."]'), (SIX_B, '["Qualcosa che hai detto resterà a qualcuno, forse più a lungo di quanto pensi.","Algo que dijiste se quedará con alguien, quizá más de lo que crees."]')]:
+    s = s.replace('"' + k + '":' + v + ',', '')
+    s = s.replace('window.TCI18N_DICT={', 'window.TCI18N_DICT={"' + k + '":' + v + ',', 1)
 open(P, "w", encoding="utf-8").write(s)
 print("preserve-vote: patched", P)
