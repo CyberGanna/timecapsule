@@ -1768,7 +1768,9 @@ html.embed .opt.sel{border-color:#17C3C8!important;background:rgba(23,195,200,.1
 html.embed .opt.sel .dot{border-color:#17C3C8!important}
 html.rt-done .rtscrim{align-items:center!important;justify-content:center!important;padding:16px!important}
 html.rt-done .rtpop{width:min(420px,100%)!important;height:auto!important;max-height:calc(100vh - 32px)!important;border:1px solid var(--line,#3A4175)!important;border-radius:20px!important;background:var(--panel,#20264A)!important;box-shadow:0 20px 50px rgba(0,0,0,.45)!important}
-html.rt-done .rtpop header.ph{display:none!important}
+html.rt-done .rtpop{position:relative!important}
+html.rt-done .rtpop header.ph{position:absolute!important;top:10px!important;right:10px!important;left:auto!important;padding:0!important;background:none!important;border:0!important;z-index:2}
+html.rt-done .rtpop header.ph>*:not(.rtx){display:none!important}
 html.rt-done .rtpop main{padding:26px 22px 4px!important;background:transparent!important}
 html.rt-done .rtpop .bar{border-top:0!important;background:transparent!important;padding:14px 22px 20px!important}
 html.rt-done .rtpop .bar .hint{display:none!important}
@@ -2315,7 +2317,9 @@ html.embed .opt.sel{border-color:#17C3C8!important;background:rgba(23,195,200,.1
 html.embed .opt.sel .dot{border-color:#17C3C8!important}
 html.rt-done .rtscrim{align-items:center!important;justify-content:center!important;padding:16px!important}
 html.rt-done .rtpop{width:min(420px,100%)!important;height:auto!important;max-height:calc(100vh - 32px)!important;border:1px solid var(--line,#3A4175)!important;border-radius:20px!important;background:var(--panel,#20264A)!important;box-shadow:0 20px 50px rgba(0,0,0,.45)!important}
-html.rt-done .rtpop header.ph{display:none!important}
+html.rt-done .rtpop{position:relative!important}
+html.rt-done .rtpop header.ph{position:absolute!important;top:10px!important;right:10px!important;left:auto!important;padding:0!important;background:none!important;border:0!important;z-index:2}
+html.rt-done .rtpop header.ph>*:not(.rtx){display:none!important}
 html.rt-done .rtpop main{padding:26px 22px 4px!important;background:transparent!important}
 html.rt-done .rtpop .bar{border-top:0!important;background:transparent!important;padding:14px 22px 20px!important}
 html.rt-done .rtpop .bar .hint{display:none!important}
