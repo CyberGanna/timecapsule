@@ -18,8 +18,14 @@ s = re.sub(r'<style id="tc-pv">.*?</style>', "", s, flags=re.S)
 s = re.sub(r'<script id="tc-pv-js">.*?</script>', "", s, flags=re.S)
 
 CSS = r'''<style id="tc-pv">
-#pvVote{display:none;max-width:620px}
-#vsave.pv-vote #pvVote{display:block}
+#pvVote{display:none;max-width:640px;margin:0 auto;text-align:center}
+#vsave.pv-vote #pvVote{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 260px)}
+#pvVote .pvb{justify-content:center}
+#vsave.pv-vote{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+#vsave.pv-vote~*,main:has(>#vsave.pv-vote){max-width:none!important}
+#pvVote .crumb{justify-content:center;text-align:center;width:100%}
+@media (max-width:760px){#vsave.pv-vote #pvVote{min-height:calc(100vh - 420px);padding:0 20px}}
+#pvVote .lead,#pvVote .pvq{margin-left:auto;margin-right:auto}
 #vsave.pv-vote #hHead,#vsave.pv-vote #hForm,#vsave.pv-vote #gHead,#vsave.pv-vote #gForm{display:none!important}
 #pvVote h1{margin:6px 0 10px}
 #pvVote .pvq{font-size:16px;line-height:1.55;color:var(--soft,#C9CFF0);margin:0 0 22px}
