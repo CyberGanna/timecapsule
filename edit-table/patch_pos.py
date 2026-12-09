@@ -13,7 +13,7 @@ T = '"Drag the picture to choose what shows.":["Trascina l\'immagine per sceglie
 OPEN = "window.TCI18N_DICT={"
 JS = r'''/* tc-etpos: drag the Edit table picture to choose what shows */
 (function(){
-  document.head.insertAdjacentHTML("beforeend","<style>.et-th.has img,.te-th.has img{cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none}body.tcdrag,body.tcdrag *{cursor:grabbing!important}p.et-drag{margin-top:4px}.et-th.has,.te-th.has{position:relative}.et-th.has img,.te-th.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>");
+  document.head.insertAdjacentHTML("beforeend","<style>.et-th.has img,.te-th.has img{cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none}body.tcdrag,body.tcdrag *{cursor:grabbing!important}p.et-drag{margin-top:4px}.et-pic .et-th.has,.sheet.tedit .te-th.has{position:relative;width:160px;height:67px;aspect-ratio:auto}/*tc-etwide*/.et-th.has img,.te-th.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>");
   const key=s=>s.length+":"+s.slice(-40);
   const map=()=>{try{return JSON.parse(sessionStorage.getItem("tc-etpos")||"{}")}catch(e){return {}}};
   const created=()=>{try{return JSON.parse(sessionStorage.getItem("tc-created")||"{}")}catch(e){return {}}};
@@ -50,11 +50,18 @@ JS = r'''/* tc-etpos: drag the Edit table picture to choose what shows */
   },true);
 })();
 '''
+OLD_TH = '.et-th.has,.te-th.has{position:relative}'
+NEW_TH = '.et-pic .et-th.has,.sheet.tedit .te-th.has{position:relative;width:160px;height:67px;aspect-ratio:auto}/*tc-etwide*/'
 ANCHOR = "/* tc-edittable */\ndocument.head.insertAdjacentHTML"
 for rel in FILES:
     p = os.path.join(ROOT, rel)
     s = open(p, encoding="utf8").read()
     if "tc-etpos" in s:
+        # wide preview (the shape the table card and header use), so most pictures can move up and down
+        if "tc-etwide" not in s:
+            assert s.count(OLD_TH) == 1, rel
+            open(p, "w", encoding="utf8").write(s.replace(OLD_TH, NEW_TH))
+            print("wide preview", rel)
         continue
     assert s.count(ANCHOR) == 1, rel
     s = s.replace(ANCHOR, JS + ANCHOR)

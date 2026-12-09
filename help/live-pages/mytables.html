@@ -928,7 +928,7 @@ function sheetInvite(t){
 const pad=n=>String(n).padStart(2,"0");
 /* tc-etpos: drag the Edit table picture to choose what shows */
 (function(){
-  document.head.insertAdjacentHTML("beforeend","<style>.et-th.has img,.te-th.has img{cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none}body.tcdrag,body.tcdrag *{cursor:grabbing!important}p.et-drag{margin-top:4px}.et-th.has,.te-th.has{position:relative}.et-th.has img,.te-th.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>");
+  document.head.insertAdjacentHTML("beforeend","<style>.et-th.has img,.te-th.has img{cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none}body.tcdrag,body.tcdrag *{cursor:grabbing!important}p.et-drag{margin-top:4px}.et-pic .et-th.has,.sheet.tedit .te-th.has{position:relative;width:160px;height:67px;aspect-ratio:auto}/*tc-etwide*/.et-th.has img,.te-th.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>");
   const key=s=>s.length+":"+s.slice(-40);
   const map=()=>{try{return JSON.parse(sessionStorage.getItem("tc-etpos")||"{}")}catch(e){return {}}};
   const created=()=>{try{return JSON.parse(sessionStorage.getItem("tc-created")||"{}")}catch(e){return {}}};
