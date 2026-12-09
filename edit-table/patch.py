@@ -13,6 +13,11 @@ My tables, Edit table (host, upcoming):
 - Question and topic can be changed only while nobody else has saved a chair. After that they are shown
   as plain text with a short reason.
 - New "Picture" field: add or change the table picture.
+- Gabriele 2026-12-09: "Check also the edit when I open a round with people already in it." A new round keeps
+  its question and topic (it belongs to a conversation), and so does a table whose host already invited people.
+  The Host a table page now hands the round number and the invited people to the new table's page (they were
+  dropped since the page opens the table directly), so they show on the chairs and Edit table knows about them.
+  Chairs cannot go below people with a chair plus people invited.
 Past tables the host hosted: three-dot menu gets "Change picture" (the picture is the cover of the conversation).
 Nothing else of a past table can be edited.
 
@@ -57,17 +62,17 @@ function etPicWire(st){
 }
 function sheetEdit(t){
   const d=t.at, dv=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-  const guests=t.people.length-1, locked=guests>0;
+  const guests=t.people.length-1, invited=t.invites>0, locked=guests>0||invited;
   let h=head("Edit table",locked?"Guests will get a note about what changed.":"");
   if(locked){
     h+=`<div class="et-lock"><b>${esc(t.title)}</b><span class="et-tp" style="--c:${THEMES[t.theme]}"><i></i>${t.theme}</span></div>`;
-    h+=`<p class="note" style="margin-top:10px">People have saved a chair for this question, so the question and topic stay as they are.</p>`;
+    h+=`<p class="note" style="margin-top:10px">${guests>0?"People have saved a chair for this question, so the question and topic stay as they are.":"You invited people to this question, so the question and topic stay as they are."}</p>`;
   }else{
     h+=`<span class="lbl">Question</span><div class="fld"><textarea id="ed-q" rows="2" maxlength="120" autofocus>${esc(t.title)}</textarea></div>`;
     h+=`<span class="lbl">Topic</span><div class="tags" id="ed-tags">${Object.keys(THEMES).map(k=>`<button type="button" data-tag="${k}" style="--c:${THEMES[k]}" aria-pressed="${k===t.theme}"><i></i>${k}</button>`).join("")}</div>`;
   }
   h+=`<div class="g2"><label class="fld">Day<input type="date" id="ed-d" value="${dv}"></label><label class="fld">Time<input type="time" id="ed-t" value="${hhmm(d)}" step="300"></label></div>`;
-  if(locked) h+=`<p class="note" style="margin-top:10px">If you move the day or time, guests can give their chair back and it won't count against them.</p>`;
+  if(guests>0) h+=`<p class="note" style="margin-top:10px">If you move the day or time, guests can give their chair back and it won't count against them.</p>`;
   h+=etPic(t);
   h+=`<span class="lbl">Chairs</span><div class="step"><button type="button" data-st="-1" aria-label="Fewer chairs">−</button><b id="ed-s"><span data-noi18n>${t.seats}</span> <span>chairs</span></b><button type="button" data-st="1" aria-label="More chairs">+</button></div>`;
   h+=`<p class="note"><span>Up to 8 chairs are free.</span> <span>More than 8, or more time?</span> <button type="button" class="et-lnk" data-et-go="${t.id}">Add them on the table page</button></p>`;
@@ -84,7 +89,7 @@ function sheetEdit(t){
       const [y,m,dd]=($("#ed-d").value||dv).split("-").map(Number), [hh,mm]=($("#ed-t").value||hhmm(d)).split(":").map(Number);
       const nd=new Date(y,m-1,dd,hh,mm);
       t.seats=seats; if(st.pic) t.pic=st.pic; if(!isNaN(nd)&&nd>Date.now()) t.at=nd;
-      closeSheet(); render(); toast(locked?`Saved. ${guests} guests will be told.`:"Saved.");
+      closeSheet(); render(); toast(guests>0?`Saved. ${guests} guests will be told.`:"Saved.");
     }
   });
 }
@@ -108,6 +113,8 @@ DICT = {
  "People have saved a chair for this question, so the question and topic stay as they are.": ["Ci sono persone che hanno già un posto per questa domanda, quindi domanda e tema restano così.", "Ya hay personas con sitio para esta pregunta, así que la pregunta y el tema se quedan como están."],
  "If you move the day or time, guests can give their chair back and it won't count against them.": ["Se sposti il giorno o l'ora, gli ospiti possono lasciare il posto senza conseguenze.", "Si cambias el día o la hora, los invitados pueden dejar su sitio sin consecuencias."],
  "Picture saved.": ["Immagine salvata.", "Imagen guardada."],
+ "You invited people to this question, so the question and topic stay as they are.": ["Hai invitato delle persone a questa domanda, quindi domanda e tema restano così.", "Has invitado a personas a esta pregunta, así que la pregunta y el tema se quedan como están."],
+ "This table is a new round of a conversation, so the question and topic stay the same.": ["Questo tavolo è un nuovo giro di una conversazione, quindi domanda e tema restano gli stessi.", "Esta mesa es una nueva ronda de una conversación, así que la pregunta y el tema siguen siendo los mismos."],
  "Up to 8 chairs are free.": ["Fino a 8 posti sono gratuiti.", "Hasta 8 sitios son gratis."],
  "More than 8, or more time?": ["Più di 8, o più tempo?", "¿Más de 8, o más tiempo?"],
  "For more than 8, or more time, see Details on this page.": ["Per più di 8, o più tempo, guarda Dettagli in questa pagina.", "Para más de 8, o más tiempo, mira Detalles en esta página."],
@@ -180,18 +187,18 @@ TP_FN = r"""/* tc-edittable */
 document.head.insertAdjacentHTML("beforeend",CSS_JSON);
 function tcEditTable(){
   const t=T(), d=new Date(st.startAt), p2=n=>String(n).padStart(2,"0"), dv=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
-  const locked=(t.people||[]).filter(x=>x!=="You").length>0, e=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const guests=(t.people||[]).filter(x=>x!=="You").length, invited=(t.pending||[]).length, round=t.round>=2, locked=guests>0||invited>0||round, e=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   let cr={};try{cr=JSON.parse(sessionStorage.getItem("tc-created")||"{}")}catch(x){}
-  let pic=cr.img||null, topic=t.topic, seats=t.seats; const smin=Math.max(3,(t.people||[]).length), smax=Math.max(8,t.seats);
-  let h=`<button class="x" data-close aria-label="Close">×</button><h2 id="sh-t">Edit table</h2>${locked?`<p class="te-sub">Guests will get a note about what changed.</p>`:""}`;
+  let pic=cr.img||null, topic=t.topic, seats=t.seats; const smin=Math.max(3,(t.people||[]).length+(t.pending||[]).length), smax=Math.max(8,t.seats);
+  let h=`<button class="x" data-close aria-label="Close">×</button><h2 id="sh-t">Edit table</h2>${guests||invited?`<p class="te-sub">Guests will get a note about what changed.</p>`:""}`;
   if(locked){
-    h+=`<div class="te-lock"><b>${e(t.title)}</b><span style="--c:${TOPIC_C[t.topic]}"><i></i>${t.topic}</span></div><p class="te-n">People have saved a chair for this question, so the question and topic stay as they are.</p>`;
+    h+=`<div class="te-lock"><b>${e(t.title)}</b><span style="--c:${TOPIC_C[t.topic]}"><i></i>${t.topic}</span></div><p class="te-n">${round?"This table is a new round of a conversation, so the question and topic stay the same.":guests?"People have saved a chair for this question, so the question and topic stay as they are.":"You invited people to this question, so the question and topic stay as they are."}</p>`;
   }else{
     h+=`<span class="te-l">Question</span><textarea id="te-q" rows="2" maxlength="120">${e(t.title)}</textarea>`;
     h+=`<span class="te-l">Topic</span><div class="te-tags">${Object.keys(TOPIC_C).filter(k=>k!=="Memoir").map(k=>`<button type="button" data-te-tag="${k}" style="--c:${TOPIC_C[k]}" aria-pressed="${k===t.topic}"><i></i>${k}</button>`).join("")}</div>`;
   }
   h+=`<div class="te-g2"><label><span>Day</span><input type="date" id="te-d" value="${dv}"></label><label><span>Time</span><input type="time" id="te-t" value="${hhmm(d)}" step="300"></label></div>`;
-  if(locked) h+=`<p class="te-n">If you move the day or time, guests can give their chair back and it won't count against them.</p>`;
+  if(guests) h+=`<p class="te-n">If you move the day or time, guests can give their chair back and it won't count against them.</p>`;
   h+=`<span class="te-l">Picture</span><div class="te-pic"><div class="te-th${pic?" has":""}" id="te-th">${pic?`<img src="${pic}" alt="">`:`<span>No picture yet</span>`}</div><div class="te-side"><label class="te-pb"><span id="te-pl">${pic?"Change picture":"Add a picture"}</span><input type="file" id="te-f" accept="image/*"></label><p>It shows on the table card and later on the conversation.</p></div></div>`;
   h+=`<span class="te-l">Chairs</span><div class="te-step"><button type="button" data-te-st="-1" aria-label="Fewer chairs">−</button><b><span id="te-s" data-noi18n>${t.seats}</span> <span>chairs</span></b><button type="button" data-te-st="1" aria-label="More chairs">+</button></div>`;
   h+=`<p class="te-n"><span>Up to 8 chairs are free.</span> <span>For more than 8, or more time, see Details on this page.</span></p>`;
@@ -217,7 +224,7 @@ function tcEditTable(){
     t.seats=seats;
     if(!isNaN(nd)&&+nd>Date.now())st.startAt=+nd;
     if(pic){cr.img=pic;try{sessionStorage.setItem("tc-created",JSON.stringify(cr))}catch(x){}}
-    closeSheet();render();toast(tt(locked?"Saved. Your guests will be told.":"Saved."));
+    closeSheet();render();toast(tt(guests||invited?"Saved. Your guests will be told.":"Saved."));
   };
 }
 """
@@ -229,6 +236,8 @@ def patch_table(rel):
     s = s.replace(old, 'else if(a==="edit"&&T().past==null){tcEditTable()}\n  ' + old)
     paid = 'if(k==="chairs"){var mx=12-t.seats;'; assert s.count(paid) == 1, rel
     s = s.replace(paid, 'if(k==="chairs"&&t.seats<8)return "";/*tc-edittable: the first 8 chairs are free, set in Edit table*/\n  ' + paid)
+    new = 'st.kind="host";st.isNew=1;'; assert s.count(new) == 1, rel
+    s = s.replace(new, new + 'TABLES.host.round=+h.get("rd")||0;/*tc-edittable*/')
     anchor = 'function openScrim(cls,html,focusSel){'; assert s.count(anchor) == 1, rel
     s = s.replace(anchor, TP_FN.replace("CSS_JSON", js(TP_CSS).replace("</", "<\\/")) + anchor)
     key = "window.TCI18N_DICT={"; assert s.count(key) >= 1, rel
@@ -237,3 +246,16 @@ def patch_table(rel):
     p.write_text(s); print("patched", rel)
 
 patch_table("table-detail/timecapsule-table.html")
+
+def patch_create(rel):
+    """Hand the round number and the invited people to the new table's page."""
+    import re
+    p = ROOT / rel; s = p.read_text()
+    if "tcNewExtra" in s: print("already", rel); return
+    nav = 'window.tcNewTable+"&made=1"'; assert s.count(nav) == 1, rel
+    m = re.search(r'(names=pg\?[^;]*:\[\];\s*)(dc\(L\);)', s); assert m, rel
+    s = s[:m.start(2)] + 'window.tcNewExtra=(names.length?"&inv="+encodeURIComponent(names.join(",")):"")+((c&&c.next&&(r||c.ppl))?"&rd="+c.next:"");/*tc-edittable*/' + s[m.start(2):]
+    s = s.replace(nav, 'window.tcNewTable+(window.tcNewExtra||"")+"&made=1"')
+    p.write_text(s); print("patched", rel)
+
+patch_create("help/live-pages/create.html")

@@ -1854,7 +1854,7 @@ function doCreate(L){
     </div></div>`;
   window.tcNewTable=new URLSearchParams({new:"1",q:t.title,th:nt.theme,seats:String(nt.seats),tl:nt.lang,tr:nt.capsule?"1":"0",vis:nt.vis,now:now?"1":"0",at:now?"0":String(Math.round((Date.now()+t.when*60000)/9e5)*9e5)}).toString();
 try{sessionStorage.setItem("tc-created",JSON.stringify({nt:snap,img:simg,link,pos:tcPos()}))}catch(e){try{sessionStorage.setItem("tc-created",JSON.stringify({nt:Object.assign(snap,{img:null}),img:null,link}))}catch(x){}}
-  try{document.getElementById("cpage").style.visibility="hidden"}catch(e){}/* tc-made: straight to the new table (Gabriele 2026-11-30) */try{sessionStorage.removeItem("tc-created")}catch(e){}top.location.replace((window.TCI18N?TCI18N.u:(x=>x))((/\/(help\/live-pages|invite\/pages)\//.test(location.pathname)?"../../":"../")+"table-detail/timecapsule-table.html#"+window.tcNewTable+"&made=1"));return;
+  try{document.getElementById("cpage").style.visibility="hidden"}catch(e){}/* tc-made: straight to the new table (Gabriele 2026-11-30) */try{sessionStorage.removeItem("tc-created")}catch(e){}top.location.replace((window.TCI18N?TCI18N.u:(x=>x))((/\/(help\/live-pages|invite\/pages)\//.test(location.pathname)?"../../":"../")+"table-detail/timecapsule-table.html#"+window.tcNewTable+(window.tcNewExtra||"")+"&made=1"));return;
 Object.assign(nt,{title:"",img:null,rep:"none"});
   render();
 }
@@ -1923,7 +1923,7 @@ else if(location.hash==="#new")openCreate();
   var dc=doCreate;doCreate=function(L){
     var pg=document.getElementById("cpage"),c=conv(),r=round,
         names=pg?[].slice.call(pg.querySelectorAll("#tcasked:not([hidden]) input:checked")).map(function(i){return i.dataset.n}):[];
-    dc(L);
+    window.tcNewExtra=(names.length?"&inv="+encodeURIComponent(names.join(",")):"")+((c&&c.next&&(r||c.ppl))?"&rd="+c.next:"");/*tc-edittable*/dc(L);
     var sh=document.getElementById("ntshare");if(!sh)return;
     var AC={"Amara":"#E07A5F","Yuki":"#3D9BE9"},ce=document.querySelectorAll(".ckfaces>em");
     names.slice(0,ce.length).forEach(function(x,k){var m=ce[k];m.className="tcpi";m.style.setProperty("--a",AC[x]||["#E07A5F","#3D9BE9","#3DBE8B","#C9A0FF","#F2C14E","#FF8A5C","#5FA8E0","#E05FA8"][names.indexOf(x)%8]);m.textContent=x[0];m.title=x});
