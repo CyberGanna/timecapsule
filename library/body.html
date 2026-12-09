@@ -425,7 +425,7 @@ function line(l,i){
  if(you&&S.mine=="out")return '<li class="out"><div><span>A participant\'s words are left out</span></div></li>';
  var sp=who(l[1]);
  return '<li class="'+(you?"you":"")+'"><span class="av" style="--a:'+(AC[sp]||"#7C5CFF")+'" aria-hidden="true">'+sp[0]+'</span><div><div class="who"><b><span data-noi18n>'+esc(sp)+'</span>'+(you?' <span>(you)</span>':'')+'</b>'+(l[1]==(rec().host||"Gregory")?'<em>Host</em>':'')+'<small>'+esc(l[0])+'</small></div><p data-noi18n>'+esc(l[2])+'</p></div></li>'}
-// In the "wasn't there" view Gabriele is the visitor, so the same seat belongs to Elias
+// In the "wasn't there" view Gabriele is the visitor, so the same chair belongs to Elias
 function who(n){return n=="Gabriele"&&S.role=="visitor"?"Elias":n}
 // Download transcript / my notes as a text file (Gabriele 2026-11-18: moved here from My tables)
 function dlFile(kind){

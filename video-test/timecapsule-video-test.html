@@ -201,7 +201,7 @@ body.show-side .side{display:flex}
     if (!name) { $("msg").textContent = errors.bad_name; $("name").focus(); return; }
     if (!LK) { $("msg").textContent = "The video library didn't load. Check the connection and reload."; return; }
     try { localStorage.setItem("tc-video-name", name); } catch (e) {}
-    $("go").disabled = true; $("msg").textContent = "Finding your seat…";
+    $("go").disabled = true; $("msg").textContent = "Finding your chair…";
     let pass;
     try {
       const res = await fetch("../api/video-token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, table, role }) });

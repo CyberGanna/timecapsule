@@ -357,7 +357,7 @@
     if (!name) { if (msg) msg.textContent = T(ERR.bad_name); if (i) i.focus(); return; }
     if (!LK) { if (msg) msg.textContent = T("The video library didn't load. Check the connection and reload."); return; }
     myName = name; try { localStorage.setItem("tc-video-name", name); } catch (e) {}
-    var go = $("rgo"); if (go) go.disabled = true; if (msg) msg.textContent = T("Finding your seat…");
+    var go = $("rgo"); if (go) go.disabled = true; if (msg) msg.textContent = T("Finding your chair…");
     connect(myRole).catch(function (e) {
       if (go) go.disabled = false;
       if (msg) msg.textContent = T(ERR[e.message] || "Couldn't connect to the video. Try again in a moment.");
