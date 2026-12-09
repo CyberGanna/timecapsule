@@ -1612,7 +1612,7 @@ function openJoin(t){
   const sh=document.getElementById("sheet"); sh.style.setProperty("--c",c); sh.classList.add("join");
   sh.innerHTML=`
     <button class="x" data-close aria-label="Close">×</button>
-    <div class="jg"><div class="jl">
+    <div class="jg tc-jv"><div class="jl">
     <div class="pv" id="pv">
       <video id="vid" autoplay playsinline muted></video>
       <div class="fake" id="fake"></div>
@@ -2136,4 +2136,34 @@ var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function()
 var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file|color)$/.test(t.type)))};
 document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
 document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});
-})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style></body></html>
+})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style><style id="tc-joinlayout">
+.tc-jv .shlive{display:inline-block;margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.14em;color:#3DDC84;white-space:nowrap}
+.tc-jv .shlive span{color:#A9B0D6;font-weight:400;letter-spacing:0;margin-left:6px}
+.tc-jv .jl{position:relative}
+.tc-jv .ctl{position:absolute;left:0;right:0;bottom:14px;margin:0;gap:10px;z-index:2;pointer-events:none}
+.tc-jv .cb,.tc-jv .cb[data-cam=blur]{pointer-events:auto;position:relative;width:46px;height:46px;padding:0;border-radius:50%;justify-content:center;gap:0;background:rgba(9,11,28,.62);border:1px solid rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .15s,border-color .15s}
+.tc-jv .cb svg{width:22px;height:22px}
+.tc-jv .cb:not(.on):not([data-cam=blur]){background:rgba(229,84,104,.92);border-color:transparent;color:#fff}
+.tc-jv .cb[data-cam=blur].on{background:rgba(23,195,200,.92);border-color:transparent;color:#0B1030}
+.tc-jv .cb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tc-jv .cb span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:4px 9px;border-radius:8px;background:rgba(9,11,28,.85);color:#EEF1FF;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+@media (hover:hover){.tc-jv .cb:hover span{opacity:1}}
+.tc-jv .cb:focus-visible span{opacity:1}
+.tc-jv .tagme{top:12px;bottom:auto}
+.tc-jv .lvl{top:12px;bottom:auto}
+@media (min-width:761px){
+.sheet.join .jg.tc-jv{align-items:stretch;gap:30px}
+.tc-jv .jl{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.tc-jv .jl::before{content:"";grid-area:1/1;align-self:start;width:100%;aspect-ratio:16/9;pointer-events:none}
+.tc-jv .jl .pv{grid-area:1/1;aspect-ratio:auto;width:auto;height:auto;min-width:0;margin:0}
+.tc-jv .jr{display:flex;flex-direction:column;min-width:0}
+.tc-jv .jr .shd{padding-top:2px}
+.tc-jv .jr .acts{margin-top:auto;padding-top:22px}
+}
+@media (max-width:760px){
+.sheet.join .jg.tc-jv .jl{display:block;order:1;margin-top:16px}
+.sheet.join .jg.tc-jv .pv{display:block;width:100%;height:auto;max-height:none;aspect-ratio:5/4;margin:0;align-self:auto}
+.sheet.join .jg.tc-jv .selfie{width:72%}
+.sheet.join .jg.tc-jv .jr>.sum{margin-top:14px}
+}
+</style></body></html>
