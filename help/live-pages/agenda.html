@@ -2996,11 +2996,11 @@ decorate();
 @media (max-width:760px){.toast.tsn{left:16px;right:16px;max-width:none;transform:translate(0,20px);justify-content:flex-start;text-align:left;line-height:1.4}.toast.tsn.on{transform:translate(0,0)}.toast.tsn .tsn-undo{margin-left:auto}}
 .toast .tsn-undo{appearance:none;background:none;border:0;padding:4px 2px 4px 8px;margin:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style><style id="tc-rowlines">@media (max-width:640px){
-body main#main .agenda{border-top-color:#FFFFFF}
-body main#main .agenda .ev{border-bottom-color:#FFFFFF}
-body.tp2 main#main .agenda .ev.tp2-sw{border-bottom-color:transparent}
-body.tp2 main#main .agenda .ev.tp2-sw:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:#FFFFFF;z-index:3;pointer-events:none;transition:left .25s ease,right .25s ease}
-body.tp2 main#main .agenda .ev.tp2-sw{transition:box-shadow .25s ease;box-shadow:0 -1px 0 transparent}
-body.tp2 main#main .agenda .ev.tp2-sw.tp2-open:after,body.tp2 main#main .agenda .ev.tp2-sw.tp2-drag:after{left:0;right:0}
-body.tp2 main#main .agenda .ev.tp2-sw.tp2-open,body.tp2 main#main .agenda .ev.tp2-sw.tp2-drag{box-shadow:0 -1px 0 #FFFFFF}
+body main#main .agenda{position:relative;border-top-color:transparent}
+body main#main .agenda:before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;transform:scaleY(.5);background:#FFFFFF;pointer-events:none}
+body main#main .agenda .ev{position:relative;border-bottom-color:transparent}
+body main#main .agenda .ev:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;transform:scaleY(.5);background:#FFFFFF;z-index:3;pointer-events:none;transition:left .25s ease,right .25s ease}
+body.tp2 main#main .agenda .ev.tp2-sw:after{left:20px;right:20px;bottom:0}
+body.tp2 main#main .agenda .ev.tp2-sw.tp2-open:after,body.tp2 main#main .agenda .ev.tp2-sw.tp2-drag:after,body.tp2 main#main .agenda .ev.tp2-sw:has(+ .ev.tp2-open):after,body.tp2 main#main .agenda .ev.tp2-sw:has(+ .ev.tp2-drag):after{left:0;right:0}
+body.tp2 main#main .agenda .ev:not(.tp2-sw):has(+ .ev.tp2-open):after,body.tp2 main#main .agenda .ev:not(.tp2-sw):has(+ .ev.tp2-drag):after{left:-20px;right:-20px}
 }</style></body></html>
