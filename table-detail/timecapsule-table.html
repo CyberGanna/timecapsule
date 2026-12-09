@@ -1810,7 +1810,7 @@ function tcEditTable(){
   if(guests) h+=`<p class="te-n">If you move the day or time, guests can give their chair back and it won't count against them.</p>`;
   h+=`<span class="te-l">Picture</span><div class="te-pic"><div class="te-th${pic?" has":""}" id="te-th">${pic?`<img src="${pic}" alt="">`:`<span>No picture yet</span>`}</div><div class="te-side"><label class="te-pb"><span id="te-pl">${pic?"Change picture":"Add a picture"}</span><input type="file" id="te-f" accept="image/*"></label><p>It shows on the table card and later on the conversation.</p></div></div>`;
   h+=`<span class="te-l">Chairs</span><div class="te-step"><button type="button" data-te-st="-1" aria-label="Fewer chairs">−</button><b><span id="te-s" data-noi18n>${t.seats}</span> <span>chairs</span></b><button type="button" data-te-st="1" aria-label="More chairs">+</button></div>`;
-  h+=`<p class="te-n"><span>Up to 8 chairs are free.</span> <span>For more than 8, or more time, see Details on this page.</span></p>`;
+  h+=`<p class="te-n"><span>Up to 8 chairs are free.</span></p>`;
   h+=`<div class="te-acts"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn go" id="te-save">Save changes</button></div>`;
   openScrim("tedit",h,locked?"#te-d":"#te-q");
   const sh=document.getElementById("sheet");
