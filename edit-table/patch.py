@@ -4,8 +4,10 @@ and "What about past tables?". He chose "Lock topic once chairs are saved".
 
 My tables, Edit table (host, upcoming):
 - Day, time and the picture can always be changed.
-- Chairs are NOT in this pop-up (Gabriele 2026-12-09 chose "One pop-up, extras stay separate"): more chairs and
-  more time are paid extras and stay on the Table page; the pop-up has a link to it.
+- Chairs (Gabriele 2026-12-09: "if I originally chose 4 chairs and I want to increase to 8 (which is free) how do
+  I do that?"): the pop-up has a chairs control for the FREE range, 3 to 8 (never below the people who have a
+  chair). More than 8 chairs and more time are paid extras and stay on the Table page; "Add more chairs" there
+  only shows once the table has 8.
 - The Table page (host view, upcoming) opens the SAME kind of pop-up from Host tools > Edit table instead of the
   Host a table form. For a past table that button still plans the next round.
 - Question and topic can be changed only while nobody else has saved a chair. After that they are shown
@@ -35,7 +37,6 @@ CSS = """<style id="tc-edittable">
 .et-pic .et-side{min-width:0}
 .et-pic .et-side p{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
 .et-pic input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.et-x{margin-top:20px}
 .et-lnk{background:none;border:0;padding:0;font:inherit;color:var(--lamp,#17C3C8);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>"""
 
@@ -68,19 +69,21 @@ function sheetEdit(t){
   h+=`<div class="g2"><label class="fld">Day<input type="date" id="ed-d" value="${dv}"></label><label class="fld">Time<input type="time" id="ed-t" value="${hhmm(d)}" step="300"></label></div>`;
   if(locked) h+=`<p class="note" style="margin-top:10px">If you move the day or time, guests can give their chair back and it won't count against them.</p>`;
   h+=etPic(t);
-  h+=`<p class="note et-x"><span>More chairs or more time?</span> <button type="button" class="et-lnk" data-et-go="${t.id}">Add them on the table page</button></p>`;
+  h+=`<span class="lbl">Chairs</span><div class="step"><button type="button" data-st="-1" aria-label="Fewer chairs">−</button><b id="ed-s"><span data-noi18n>${t.seats}</span> <span>chairs</span></b><button type="button" data-st="1" aria-label="More chairs">+</button></div>`;
+  h+=`<p class="note"><span>Up to 8 chairs are free.</span> <span>More than 8, or more time?</span> <button type="button" class="et-lnk" data-et-go="${t.id}">Add them on the table page</button></p>`;
   h+=`<div class="acts"><button class="btn" data-close>Cancel</button><button class="btn go" id="ed-save" data-id="${t.id}">Save changes</button></div>`;
   openSheet(h);
-  let theme=t.theme; const st={pic:t.pic};
+  let theme=t.theme, seats=t.seats; const st={pic:t.pic}, smin=Math.max(3,t.people.length), smax=Math.max(8,t.seats);
   etPicWire(st);
   sheet.addEventListener("click",e=>{
     const tg=e.target.closest("[data-tag]"); if(tg){theme=tg.dataset.tag;sheet.querySelectorAll("[data-tag]").forEach(b=>b.setAttribute("aria-pressed",b===tg))}
+    const sb=e.target.closest("[data-st]"); if(sb){seats=Math.min(smax,Math.max(smin,seats+ +sb.dataset.st));$("#ed-s").firstElementChild.textContent=seats;return}
     const go=e.target.closest("[data-et-go]"); if(go){ if(TPAGE(+go.dataset.etGo)) goTable(+go.dataset.etGo); return }
     if(e.target.closest("#ed-save")){
       if(!locked){const q=$("#ed-q").value.trim(); if(!q){$("#ed-q").focus();return} t.title=q; t.theme=theme}
       const [y,m,dd]=($("#ed-d").value||dv).split("-").map(Number), [hh,mm]=($("#ed-t").value||hhmm(d)).split(":").map(Number);
       const nd=new Date(y,m-1,dd,hh,mm);
-      if(st.pic) t.pic=st.pic; if(!isNaN(nd)&&nd>Date.now()) t.at=nd;
+      t.seats=seats; if(st.pic) t.pic=st.pic; if(!isNaN(nd)&&nd>Date.now()) t.at=nd;
       closeSheet(); render(); toast(locked?`Saved. ${guests} guests will be told.`:"Saved.");
     }
   });
@@ -105,9 +108,11 @@ DICT = {
  "People have saved a chair for this question, so the question and topic stay as they are.": ["Ci sono persone che hanno già un posto per questa domanda, quindi domanda e tema restano così.", "Ya hay personas con sitio para esta pregunta, así que la pregunta y el tema se quedan como están."],
  "If you move the day or time, guests can give their chair back and it won't count against them.": ["Se sposti il giorno o l'ora, gli ospiti possono lasciare il posto senza conseguenze.", "Si cambias el día o la hora, los invitados pueden dejar su sitio sin consecuencias."],
  "Picture saved.": ["Immagine salvata.", "Imagen guardada."],
- "More chairs or more time?": ["Più posti o più tempo?", "¿Más sitios o más tiempo?"],
+ "Up to 8 chairs are free.": ["Fino a 8 posti sono gratuiti.", "Hasta 8 sitios son gratis."],
+ "More than 8, or more time?": ["Più di 8, o più tempo?", "¿Más de 8, o más tiempo?"],
+ "For more than 8, or more time, see Details on this page.": ["Per più di 8, o più tempo, guarda Dettagli in questa pagina.", "Para más de 8, o más tiempo, mira Detalles en esta página."],
+ "chairs": ["posti", "sitios"],
  "Add them on the table page": ["Aggiungili nella pagina del tavolo", "Añádelos en la página de la mesa"],
- "Add them under Details on this page.": ["Aggiungili in Dettagli, in questa pagina.", "Añádelos en Detalles, en esta página."],
  "Question": ["Domanda", "Pregunta"],
  "Day": ["Giorno", "Día"],
  "Time": ["Ora", "Hora"],
@@ -164,6 +169,9 @@ TP_CSS = """<style id="tc-edittable-css">
 .sheet.tedit .te-pb{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--fg,#fff);font-size:14.5px;font-weight:500;cursor:pointer}
 .sheet.tedit .te-pb input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .sheet.tedit .te-side p{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+.sheet.tedit .te-step{display:flex;align-items:center;justify-content:space-between;height:52px;border:1px solid var(--line);border-radius:12px;background:var(--raise);padding:0 6px}
+.sheet.tedit .te-step button{width:44px;height:40px;border:0;background:none;color:var(--fg,#fff);font-size:20px;cursor:pointer}
+.sheet.tedit .te-step b{font-weight:500;font-size:16px}
 .sheet.tedit .te-acts{display:flex;gap:10px;margin-top:22px}
 .sheet.tedit .te-acts .btn{flex:1;width:auto;cursor:pointer;font-family:inherit}
 </style>"""
@@ -174,7 +182,7 @@ function tcEditTable(){
   const t=T(), d=new Date(st.startAt), p2=n=>String(n).padStart(2,"0"), dv=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
   const locked=(t.people||[]).filter(x=>x!=="You").length>0, e=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   let cr={};try{cr=JSON.parse(sessionStorage.getItem("tc-created")||"{}")}catch(x){}
-  let pic=cr.img||null, topic=t.topic;
+  let pic=cr.img||null, topic=t.topic, seats=t.seats; const smin=Math.max(3,(t.people||[]).length), smax=Math.max(8,t.seats);
   let h=`<button class="x" data-close aria-label="Close">×</button><h2 id="sh-t">Edit table</h2>${locked?`<p class="te-sub">Guests will get a note about what changed.</p>`:""}`;
   if(locked){
     h+=`<div class="te-lock"><b>${e(t.title)}</b><span style="--c:${TOPIC_C[t.topic]}"><i></i>${t.topic}</span></div><p class="te-n">People have saved a chair for this question, so the question and topic stay as they are.</p>`;
@@ -185,7 +193,8 @@ function tcEditTable(){
   h+=`<div class="te-g2"><label><span>Day</span><input type="date" id="te-d" value="${dv}"></label><label><span>Time</span><input type="time" id="te-t" value="${hhmm(d)}" step="300"></label></div>`;
   if(locked) h+=`<p class="te-n">If you move the day or time, guests can give their chair back and it won't count against them.</p>`;
   h+=`<span class="te-l">Picture</span><div class="te-pic"><div class="te-th${pic?" has":""}" id="te-th">${pic?`<img src="${pic}" alt="">`:`<span>No picture yet</span>`}</div><div class="te-side"><label class="te-pb"><span id="te-pl">${pic?"Change picture":"Add a picture"}</span><input type="file" id="te-f" accept="image/*"></label><p>It shows on the table card and later on the conversation.</p></div></div>`;
-  h+=`<p class="te-n" style="margin-top:20px"><span>More chairs or more time?</span> <span>Add them under Details on this page.</span></p>`;
+  h+=`<span class="te-l">Chairs</span><div class="te-step"><button type="button" data-te-st="-1" aria-label="Fewer chairs">−</button><b><span id="te-s" data-noi18n>${t.seats}</span> <span>chairs</span></b><button type="button" data-te-st="1" aria-label="More chairs">+</button></div>`;
+  h+=`<p class="te-n"><span>Up to 8 chairs are free.</span> <span>For more than 8, or more time, see Details on this page.</span></p>`;
   h+=`<div class="te-acts"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn go" id="te-save">Save changes</button></div>`;
   openScrim("tedit",h,locked?"#te-d":"#te-q");
   const sh=document.getElementById("sheet");
@@ -199,10 +208,13 @@ function tcEditTable(){
     if(!sh.classList.contains("tedit"))return;
     const tg=ev.target.closest("[data-te-tag]");
     if(tg){ev.stopPropagation();topic=tg.dataset.teTag;sh.querySelectorAll("[data-te-tag]").forEach(b=>b.setAttribute("aria-pressed",b===tg));return}
+    const sb=ev.target.closest("[data-te-st]");
+    if(sb){ev.stopPropagation();seats=Math.min(smax,Math.max(smin,seats+ +sb.dataset.teSt));document.getElementById("te-s").textContent=seats;return}
     if(!ev.target.closest("#te-save"))return;
     ev.stopPropagation();
     if(!locked){const q=document.getElementById("te-q").value.trim();if(!q){document.getElementById("te-q").focus();return}t.title=q;t.topic=topic}
     const a=(document.getElementById("te-d").value||dv).split("-").map(Number), b=(document.getElementById("te-t").value||hhmm(d)).split(":").map(Number), nd=new Date(a[0],a[1]-1,a[2],b[0],b[1]);
+    t.seats=seats;
     if(!isNaN(nd)&&+nd>Date.now())st.startAt=+nd;
     if(pic){cr.img=pic;try{sessionStorage.setItem("tc-created",JSON.stringify(cr))}catch(x){}}
     closeSheet();render();toast(tt(locked?"Saved. Your guests will be told.":"Saved."));
@@ -215,6 +227,8 @@ def patch_table(rel):
     if MARK in s: print("already", rel); return
     old = 'else if(a==="edit"){const t=T();'; assert s.count(old) == 1, rel
     s = s.replace(old, 'else if(a==="edit"&&T().past==null){tcEditTable()}\n  ' + old)
+    paid = 'if(k==="chairs"){var mx=12-t.seats;'; assert s.count(paid) == 1, rel
+    s = s.replace(paid, 'if(k==="chairs"&&t.seats<8)return "";/*tc-edittable: the first 8 chairs are free, set in Edit table*/\n  ' + paid)
     anchor = 'function openScrim(cls,html,focusSel){'; assert s.count(anchor) == 1, rel
     s = s.replace(anchor, TP_FN.replace("CSS_JSON", js(TP_CSS).replace("</", "<\\/")) + anchor)
     key = "window.TCI18N_DICT={"; assert s.count(key) >= 1, rel
