@@ -700,7 +700,7 @@ h1{font-weight:400;font-size:clamp(32px,4.6vw,46px);line-height:1.05;letter-spac
         <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div>Never shown to anyone: tables you only joined, private tables, and when you were last seen.</div></div>
       </section>
 
-      <section class="sec" id="aliases" data-t="Aliases">
+      <section class="sec-off" data-tc-no-alias id="aliases" data-t="Aliases">
         <h2>Aliases<span class="cnt" id="acount"></span></h2>
         <p class="lead">Take a chair under another name. Nobody can link an alias to you, and its tables never show on your profile. You can keep up to 3.</p>
         <p class="lead"><!--tc-alias-nudge-set-->Your name carries your ideas. What you say as yourself builds your profile, your TimeCoins and the Conversations you'll come back to. Under an alias, it stays at the table, but it doesn't come back to you.</p>
@@ -911,4 +911,4 @@ var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function()
 var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file|color)$/.test(t.type)))};
 document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
 document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});
-})();</script></body></html>
+})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style></body></html>

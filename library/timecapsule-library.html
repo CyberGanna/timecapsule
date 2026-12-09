@@ -1220,8 +1220,8 @@ function syncMine(){document.querySelectorAll("[data-mine]").forEach(function(x)
  var hi=$("mineHint");if(hi)hi.textContent=S.mine=="in"?"Your name is on your words.":S.mine=="anon"?"Your words stay, without your name.":"All your words will be left out."}
 document.querySelectorAll(".rmwrap").forEach(rmWire);
 /* tc-alias: guest who sat under an alias */
-S.alias=/[#&]alias=1\b/.test(location.hash);var ALN="Quiet Heron";AC[ALN]="#6F7FA8";
-function aliasUI(){var g=S.role=="guest";$("aliasLbl").hidden=!g;document.querySelectorAll("[data-al]").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.al=="1")==String(S.alias))});
+S.alias=false/*tc-no-alias*/&&/[#&]alias=1\b/.test(location.hash);var ALN="Quiet Heron";AC[ALN]="#6F7FA8";
+function aliasUI(){var g=S.role=="guest";$("aliasLbl").hidden=true/*tc-no-alias*/||!g;document.querySelectorAll("[data-al]").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.al=="1")==String(S.alias))});
  var sm=document.querySelector('#gForm input[name=me][value=in]');sm=sm&&sm.parentNode.querySelector("small");
  /*tc-alias-appear*//*tc-alias-anon*/var an=document.querySelector('#gForm input[name=me][value=anon]');an=an&&an.parentNode.querySelector("small");if(an){if(!an.dataset.orig)an.dataset.orig=an.innerHTML;an.innerHTML=S.alias?'<span>Your words stay in the transcript, with no name at all.</span>':an.dataset.orig}var lb=sm&&sm.parentNode.querySelector(".tcal");if(sm&&!lb){lb=document.createElement("span");lb.className="tcal";for(var n=sm.parentNode.firstChild;n&&n!==sm;n=n.nextSibling)if(n.nodeType===3&&n.textContent.trim()){lb.textContent=n.textContent;sm.parentNode.replaceChild(lb,n);break}}if(lb)lb.textContent=S.alias?"As my alias":"As myself";
   if(sm)sm.innerHTML=S.alias?'<span data-noi18n>'+ALN+'</span> <span>is on your words. You\'re not in the video.</span>':'<span>Your name is on your words, and you\'re in the video.</span>';

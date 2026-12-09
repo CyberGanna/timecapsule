@@ -1557,7 +1557,7 @@ function openSheet(t){
   document.getElementById("confirm").focus({preventScroll:true});
 }
 
-function aliasHTML(){return `    <div class="opt"><label class="l">Show me at the table as</label>
+function aliasHTML(){return `    <div class="opt" data-tc-no-alias><label class="l">Show me at the table as</label>
       <div class="seg" role="group"><button aria-pressed="${me.mode==="name"}" data-as="name">Gabriele</button><button aria-pressed="${me.mode==="alias"}" data-as="alias">An alias</button></div>
       <div class="alias" id="alias" ${me.mode==="alias"?"":"hidden"}>
         <p class="anudge">Your name carries your ideas. What you say as yourself builds your profile, your TimeCoins and the Conversations you'll come back to. Under an alias, it stays at the table, but it doesn't come back to you.</p>
@@ -1598,7 +1598,7 @@ function confirmSeat(){
       ${ringHtml}
       <h2 id="sh-t">You're in!</h2>
       <span class="when">${longWhen(t.when)}</span>${okFaces(t)}
-      <p>Your seat at <b style="color:var(--text);font-weight:500">${t.title}</b> is saved. You'll sit as ${as}.${rem?" We'll remind you 10 minutes before.":""}${cal?" It's in your calendar.":""}</p>
+      <p>Your seat at <b style="color:var(--text);font-weight:500">${t.title}</b> is saved.<!--tc-no-alias-->${rem?" We'll remind you 10 minutes before.":""}${cal?" It's in your calendar.":""}</p>
       <div class="acts"><button class="cta" data-close data-release>Cancel my seat</button><button class="cta go" data-close>Done</button></div>
     </div>`;
   render();
@@ -1672,7 +1672,7 @@ document.getElementById("scrim").addEventListener("click",e=>{
   if(b.dataset.cam){cam[b.dataset.cam]=!cam[b.dataset.cam];paintCam();return}
   if(b.id==="enter"){if(b.disabled)return;const t=cur;b.textContent="Joining…";b.disabled=true;
     {const LT="../../live-table/timecapsule-live-table.html";let w=null;try{w=window.open(LT,"_blank");if(w)w.opener=null}catch(e){}if(!w){const a=document.createElement("a");a.href=LT;a.target="_top";document.body.appendChild(a);a.click();a.remove()}}
-    setTimeout(()=>{state.joined.add(t.id);t._new=1;closeSheet();render();toast(`You're in as ${me.mode==="alias"?me.alias:"Gabriele"}. Say hello!`)},700);return}
+    setTimeout(()=>{state.joined.add(t.id);t._new=1;closeSheet();render();toast(/*tc-no-alias*/`You're in. Say hello!`)},700);return}
   if(b.dataset.as){me.mode=b.dataset.as;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("alias").hidden=me.mode!=="alias";updAlias();if(me.mode==="alias")document.getElementById("ain").focus();return}
   if(b.id==="adice"){document.getElementById("ain").value=rndAlias();fillSugg();updAlias();return}
   if(b.dataset.sugg){document.getElementById("ain").value=b.dataset.sugg;updAlias();return}
@@ -1858,9 +1858,9 @@ var v=d?[d,h,m]:[h,p(m),p(x)],u=e.querySelectorAll(".u");if(d){u[0].lastChild.te
 function tcSatAll(){try{return JSON.parse(localStorage.getItem("tc-sat")||"{}")}catch(e){return {}}}
 function tcSatGet(t){const r=tcSatAll()[t&&t.title];return r&&Date.now()-r.at<3*3600e3?r:null}
 function tcSatSet(t){if(!t)return;const a=tcSatAll();a[t.title]={mode:me.mode,alias:me.alias,col:me.col,at:Date.now()};try{localStorage.setItem("tc-sat",JSON.stringify(a))}catch(e){}}
-function tcSatHTML(t){const r=tcSatGet(t);me.mode=r.mode;me.alias=r.alias||me.alias;if(r.col)me.col=r.col;
+function tcSatHTML(t){const r=tcSatGet(t);me.mode="name"/*tc-no-alias*/;me.alias=r.alias||me.alias;if(r.col)me.col=r.col;
   const al=r.mode==="alias",nm=al?r.alias:"Gabriele",face=al?mono(nm,me.col,40):av("You");
-  return `<div class="opt sat"><label class="l">You're back as</label>
+  return `<div class="opt sat" data-tc-no-alias><label class="l">You're back as</label>
     <div class="satrow">${face}<b data-noi18n>${nm}</b>${al?'<span class="satal">Alias</span>':""}<svg class="satlk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
     <p class="satn">You keep the same name until this table ends, so everyone knows who's back and the record stays clear.</p></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#enter");if(b)tcSatSet(window.__satT)},true);
@@ -2136,4 +2136,4 @@ var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function()
 var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file|color)$/.test(t.type)))};
 document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
 document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});
-})();</script></body></html>
+})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style></body></html>

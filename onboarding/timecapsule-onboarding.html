@@ -372,7 +372,7 @@ function vWelcome(){return `<section class="step">
   <div class="or">or</div>
   <button class="a2" type="button" data-act="next">${ICON.mail}Continue with email</button>
  </div>
- <p class="fine">We never sell or mine your data. You can join with a first name or an alias.</p>
+ <p class="fine">We never sell or mine your data. A first name is enough to join.</p>
  <p class="fine">Already have an account? <a href="../auth/timecapsule-signin.html" target="_top" style="color:var(--teal)">Sign in</a></p>
 </section>`}
 
@@ -382,7 +382,7 @@ function vName(){return `<section class="step">${prog(1)}
   <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
   <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>Optional. A friendly face helps people say hello.</small></div>
  </div>
- <div class="field"><label for="nm">First name or alias</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
+ <div class="field"><label for="nm">First name</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
  <p class="fine">This is the only name people see. No surname needed.</p>
  ${bar(`${backBtn}<span class="spacer"></span><button class="primary" type="button" data-act="next" id="go" ${S.name.trim()?"":"disabled"}>Continue</button>`)}
 </section>`}

@@ -1255,8 +1255,8 @@ function openJ(){var n=0;try{n=S.people.filter(function(p){return !p.out&&p.n!==
   w.innerHTML='<div class="lc"><button type="button" class="x" data-jx aria-label="Close">×</button><div><div class="pv"><video id="ljv" autoplay playsinline muted></video><div class="me"></div><span class="offt"><span>Camera is off</span></span><span class="tag" data-noi18n></span></div>'+
    '<div class="ctl"><button type="button" class="jic" data-jc="mic" aria-label="'+E(tr("Mic"))+'" title="'+E(tr("Mic"))+'"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg></button><button type="button" class="jic" data-jc="cam" aria-label="'+E(tr("Camera"))+'" title="'+E(tr("Camera"))+'"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/><path class="sl" d="M4 4l16 16"/></svg></button></div></div>'+
    '<div><span class="lv">LIVE</span><h2 id="ljsh">Ready to join?</h2><p class="tt" data-noi18n>Is free will an illusion?</p><p class="sub"><span data-noi18n>'+n+'</span> <span>people talking with Gregory</span></p>'+
-   '<p class="lab">Show me at the table as</p><div class="seg"><button type="button" data-jm="me"><span>As myself</span></button><button type="button" data-jm="alias"><span>An alias</span></button></div>'+
-   '<div class="al" hidden><input id="lja" maxlength="24" value="'+E(J.alias)+'" aria-label="Alias"><small>Only the host can see it&#39;s you.</small></div>'+
+   '<div data-tc-no-alias><p class="lab">Show me at the table as</p><div class="seg"><button type="button" data-jm="me"><span>As myself</span></button><button type="button" data-jm="alias"><span>An alias</span></button></div>'+
+   '<div class="al" hidden><input id="lja" maxlength="24" value="'+E(J.alias)+'" aria-label="Alias"><small>Only the host can see it&#39;s you.</small></div></div><!--tc-no-alias-->'+
    '<p class="note"><span>Listen first and speak in turns. The host can mute anyone to keep the table calm.</span> <span>You keep listening while you get ready.</span></p>'+
    '<div class="ljacts"><button type="button" data-jx>Not now</button><button type="button" class="go" data-jgo>Join the table</button></div></div></div>';
   w.hidden=false;paint();var g=w.querySelector("[data-jgo]");if(g)g.focus();
@@ -1359,5 +1359,5 @@ window.tqa=window.tqa||function(x){return window.TCI18N&&TCI18N.t?TCI18N.t(x):x}
 function wrap(){if(typeof window.showBanner!=="function"||window.showBanner.q)return;var o=window.showBanner;
  var w=function(from,t){try{S.msgs.push({to:"all",t:String(t),at:stamp(),q:from});renderMsgs();document.querySelector("#msgs .empty")&&document.querySelector("#msgs .empty").remove()}catch(e){}return o.apply(this,arguments)};
  w.q=1;window.showBanner=w}
-wrap();setTimeout(wrap,500);})();</script></body>
+wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style></body>
 </html>
