@@ -26,7 +26,7 @@ CSS = """<style id="tc-convcover">
 .card .cvr{display:none}
 @media(min-width:641px){
 .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px!important}
-.card{aspect-ratio:2/3;overflow:hidden;border-radius:12px!important;box-shadow:0 14px 28px rgba(4,6,20,.5)!important;padding:0!important;gap:0!important;border:0!important;background:#2A3162!important}
+.card{aspect-ratio:2/3;overflow:hidden;border-radius:12px!important;box-shadow:0 14px 28px rgba(4,6,20,.5)!important;padding:0!important;gap:0!important;border:0!important;background:#20264A!important}
 .card .cvr{display:block;height:54%;margin:0;overflow:hidden;background:#252B52;flex:none}
 .card .cvr img{width:100%;height:100%;object-fit:cover;display:block}
 .card blockquote,.card cite,.card .cf .fc{display:none!important}
