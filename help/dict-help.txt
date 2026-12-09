@@ -172,7 +172,7 @@ Keep my chair|Tengo il mio posto|Mantener mi sitio
 Swap tables|Cambia tavolo|Cambiar de mesa
 Your chair at the other table is free again|Il tuo posto all'altro tavolo è di nuovo libero|Tu sitio en la otra mesa vuelve a estar libre
 You have 5 saved chairs|Hai 5 posti tenuti|Tienes 5 sitios guardados
-You can save up to 5 chairs at a time, so others get a seat too. Give one back in My tables, or save this one after one of your tables ends.|Puoi tenere fino a 5 posti alla volta, così c'è posto anche per gli altri. Liberane uno in I miei tavoli, oppure tieni questo quando uno dei tuoi tavoli è finito.|Puedes guardar hasta 5 sitios a la vez, para que otros también tengan sitio. Libera uno en Mis mesas, o guarda este cuando termine una de tus mesas.
+You can save up to 5 chairs at a time, so others get a chair too. Give one back in My tables, or save this one after one of your tables ends.|Puoi tenere fino a 5 posti alla volta, così c'è posto anche per gli altri. Liberane uno in I miei tavoli, oppure tieni questo quando uno dei tuoi tavoli è finito.|Puedes guardar hasta 5 sitios a la vez, para que otros también tengan sitio. Libera uno en Mis mesas, o guarda este cuando termine una de tus mesas.
 Open My tables|Apri I miei tavoli|Abrir Mis mesas
 How many chairs can I save?|Quanti posti posso tenere?|¿Cuántos sitios puedo guardar?
 One chair per table, at up to 5 upcoming tables at a time, and never at two tables that overlap. Tables you host don't count.|Un posto per tavolo, fino a 5 tavoli in arrivo alla volta, e mai a due tavoli che si sovrappongono. I tavoli che ospiti non contano.|Un sitio por mesa, en hasta 5 mesas próximas a la vez, y nunca en dos mesas que se solapen. Las mesas que organizas no cuentan.
