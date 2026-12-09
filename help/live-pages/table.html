@@ -1617,18 +1617,17 @@ function openScrim(cls,html,focusSel){
 function openJoin(){
   const t=T();
   openScrim("join",`<button class="x" data-close aria-label="Close">×</button>
-    <div class="jg"><div class="jl">
+    <div class="jg tc-jv"><div class="jl">
     <div class="pv" id="pv"><video id="vid" autoplay playsinline muted></video><div class="fake" id="fake"></div><div class="off" id="off"></div><div class="tagme" id="tagme"></div><div class="lvl" id="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="ctl">
       <button class="cb on" data-cam="mic" aria-pressed="true" aria-label="Microphone"><svg viewBox="0 0 24 24"><path d="M12 3A3 3 0 0 0 9 6V12A3 3 0 0 0 15 12V6A3 3 0 0 0 12 3ZM5 11A7 7 0 0 0 19 11M12 18V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="sl" d="M4 4L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Mic</span></button>
       <button class="cb on" data-cam="video" aria-pressed="true" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M3 7H15V17H3ZM15 10L21 7V17L15 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="sl" d="M4 4L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Camera</span></button>
       <button class="cb" data-cam="blur" aria-pressed="false" aria-label="Blur background"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20C6 15.5 9 14 12 14C15 14 18 15.5 19 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4" cy="5" r="1" fill="currentColor"/><circle cx="20" cy="5" r="1" fill="currentColor"/><circle cx="3" cy="11" r="1" fill="currentColor"/><circle cx="21" cy="11" r="1" fill="currentColor"/></svg><span>Blur</span></button>
     </div></div><div class="jr">
-    <div class="shd"><span class="badge live" style="margin-bottom:12px"><span class="blink"></span>LIVE · <b class="lmin" style="font-weight:inherit">${Math.round((Date.now()-st.liveSince)/60000)} min</b></span><h2 id="sh-t">Ready to join?</h2></div>
+    <div class="shd"><span class="cc-live shlive">LIVE<span class="lmin" data-of="1">${Math.round((Date.now()-st.liveSince)/60000)} of 60 min</span></span><h2 id="sh-t">Ready to join?</h2></div>
     <div class="sum">${sumHTML()}</div>
     <div class="who" style="margin-top:16px"><span class="ppl">${t.people.slice(1,7).map(p=>`<span>${av(p)}</span>`).join("")}</span><span>${t.people.length-1} people talking with ${t.host}</span></div>
     ${aliasHTML()}
-    <p class="anote" style="margin-top:16px">Listen first and speak in turns. The host can mute anyone to keep the table calm.</p>
     <div class="acts"><button class="cta" data-close>Not now</button><a class="cta go" id="enter" href="${URL_LIVE}" target="_top">Join the table</a></div></div></div>`,"#enter");
   wireAlias();paintCam();startCam();
 }
@@ -1883,4 +1882,34 @@ var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function()
 var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file|color)$/.test(t.type)))};
 document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
 document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});
-})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style></body></html>
+})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style><style id="tc-joinlayout">
+.tc-jv .shlive{display:inline-block;margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.14em;color:#3DDC84;white-space:nowrap}
+.tc-jv .shlive span{color:#A9B0D6;font-weight:400;letter-spacing:0;margin-left:6px}
+.tc-jv .jl{position:relative}
+.tc-jv .ctl{position:absolute;left:0;right:0;bottom:14px;margin:0;gap:10px;z-index:2;pointer-events:none}
+.tc-jv .cb,.tc-jv .cb[data-cam=blur]{pointer-events:auto;position:relative;width:46px;height:46px;padding:0;border-radius:50%;justify-content:center;gap:0;background:rgba(9,11,28,.62);border:1px solid rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .15s,border-color .15s}
+.tc-jv .cb svg{width:22px;height:22px}
+.tc-jv .cb:not(.on):not([data-cam=blur]){background:rgba(229,84,104,.92);border-color:transparent;color:#fff}
+.tc-jv .cb[data-cam=blur].on{background:rgba(23,195,200,.92);border-color:transparent;color:#0B1030}
+.tc-jv .cb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tc-jv .cb span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:4px 9px;border-radius:8px;background:rgba(9,11,28,.85);color:#EEF1FF;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+@media (hover:hover){.tc-jv .cb:hover span{opacity:1}}
+.tc-jv .cb:focus-visible span{opacity:1}
+.tc-jv .tagme{top:12px;bottom:auto}
+.tc-jv .lvl{top:12px;bottom:auto}
+@media (min-width:761px){
+.sheet.join .jg.tc-jv{align-items:stretch;gap:30px}
+.tc-jv .jl{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.tc-jv .jl::before{content:"";grid-area:1/1;align-self:start;width:100%;aspect-ratio:16/9;pointer-events:none}
+.tc-jv .jl .pv{grid-area:1/1;aspect-ratio:auto;width:auto;height:auto;min-width:0;margin:0}
+.tc-jv .jr{display:flex;flex-direction:column;min-width:0}
+.tc-jv .jr .shd{padding-top:2px}
+.tc-jv .jr .acts{margin-top:auto;padding-top:22px}
+}
+@media (max-width:760px){
+.sheet.join .jg.tc-jv .jl{display:block;order:1;margin-top:16px}
+.sheet.join .jg.tc-jv .pv{display:block;width:100%;height:auto;max-height:none;aspect-ratio:5/4;margin:0;align-self:auto}
+.sheet.join .jg.tc-jv .selfie{width:72%}
+.sheet.join .jg.tc-jv .jr>.sum{margin-top:14px}
+}
+</style></body></html>
