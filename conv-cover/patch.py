@@ -40,6 +40,8 @@ CSS = """<style id="tc-convcover">
 .card .cvr.cvd svg{width:46%;height:auto;color:var(--c);opacity:.7}
 }
 /* big one on top: no border, same shadow and blue as the cards, half picture half text */
+a.feat h2{font-family:var(--serif)!important;font-weight:600!important;letter-spacing:-.01em;font-size:30px!important;line-height:1.15!important;color:#fff}
+@media(max-width:640px){a.feat h2{font-size:24px!important}}
 a.feat{border:0!important;border-radius:12px!important;background:#20264A!important;box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
 @media(min-width:641px) and (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.card h3{font-size:21px!important}}
 @media(min-width:641px) and (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
