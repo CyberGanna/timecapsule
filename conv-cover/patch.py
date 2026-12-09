@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Conversations page: the table's picture carries into its conversation.
 
-- Every conversation card opens with the picture as a cover (136px tall).
-  Hidden on phones, like the pictures on the Tables page.
-- The featured conversation shows the picture behind its quote. The picture
-  is not dimmed; the words are white with a soft shadow so they read on
-  light pictures too.
+- Desktop and tablet: every conversation is an upright cover card (2:3):
+  picture on the top half, then topic, a serif title on a band in the topic
+  colour, host and date. No quote and no faces on the cover, no book spine.
+  Four to a row (three, then two on narrower screens).
+- Phones: the cards stay as they were, without a picture.
+- The featured conversation shows the picture behind its quote, not dimmed,
+  white words with a soft shadow.
 - The saved conversation page itself gets no picture.
 
 Sample pictures (the ones the Tables page uses) are in conv-cover/pictures.json;
@@ -20,9 +22,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ["help/live-pages/discussions.html"]
 PICS = json.load(open(os.path.join(HERE, "pictures.json")))
 CSS = """<style id="tc-convcover">
-.card .cvr{height:136px;margin:-20px -20px 2px;border-radius:15px 15px 0 0;overflow:hidden;background:#252B52;flex:none}
+/* cover cards: picture on top, serif title on a band in the topic colour (no spine) */
+.card .cvr{display:none}
+@media(min-width:641px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px!important}
+.card{aspect-ratio:2/3;overflow:hidden;border-radius:12px!important;box-shadow:0 14px 28px rgba(4,6,20,.5)!important;padding:0!important;gap:0!important;border:0!important;background:color-mix(in srgb,var(--c) 30%,#1A2048)!important}
+.card .cvr{display:block;height:54%;margin:0;overflow:hidden;background:#252B52;flex:none}
 .card .cvr img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:640px){.card .cvr{display:none}}
+.card blockquote,.card cite,.card .cf .fc{display:none!important}
+.card .ct{padding:16px 20px 0}
+.card h3{font-family:var(--serif)!important;font-weight:600!important;letter-spacing:-.01em;font-size:23px!important;line-height:1.15!important;padding:8px 20px 0;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card h3::after{content:"";display:block;width:34px;height:2px;background:var(--c);margin-top:12px;border-radius:2px}
+.card .cf{border:0!important;margin-top:auto!important;padding:0 20px 16px!important}
+.card .cf .dt{margin-left:auto}
+.card:hover{transform:translateY(-3px)}
+}
+@media(min-width:641px) and (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.card h3{font-size:21px!important}}
+@media(min-width:641px) and (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .feat .fq.haspic{background:#18204A!important;overflow:hidden}
 .feat .fq>.cvbg{position:absolute;inset:0;z-index:0}
 .feat .fq>.cvbg img{width:100%;height:100%;object-fit:cover;display:block}
