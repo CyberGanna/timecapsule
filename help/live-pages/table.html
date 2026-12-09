@@ -1624,9 +1624,12 @@ function openJoin(){
       <button class="cb on" data-cam="video" aria-pressed="true" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M3 7H15V17H3ZM15 10L21 7V17L15 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="sl" d="M4 4L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Camera</span></button>
       <button class="cb" data-cam="blur" aria-pressed="false" aria-label="Blur background"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20C6 15.5 9 14 12 14C15 14 18 15.5 19 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4" cy="5" r="1" fill="currentColor"/><circle cx="20" cy="5" r="1" fill="currentColor"/><circle cx="3" cy="11" r="1" fill="currentColor"/><circle cx="21" cy="11" r="1" fill="currentColor"/></svg><span>Blur</span></button>
     </div></div><div class="jr">
-    <div class="shd"><span class="cc-live shlive">LIVE<span class="lmin" data-of="1">${Math.round((Date.now()-st.liveSince)/60000)} of 60 min</span></span><h2 id="sh-t">Ready to join?</h2></div>
-    <div class="sum">${sumHTML()}</div>
-    <div class="who" style="margin-top:16px"><span class="ppl">${t.people.slice(1,7).map(p=>`<span>${av(p)}</span>`).join("")}</span><span>${t.people.length-1} people talking with ${t.host}</span></div>
+    <div class="shd"><h2 id="sh-t">Ready to join?</h2></div>
+    <div class="jc"><!--tc-joincard--><div class="jc-top"><span class="jc-topic"><i></i>${t.topic}</span><span class="cc-live shlive">LIVE<span class="lmin" data-of="1">${Math.round((Date.now()-st.liveSince)/60000)} of 60 min</span></span></div>
+    <h3 class="jc-t">${t.title}</h3>
+    <div class="jc-host">with <b>${t.host}</b>${(typeof PROF!=="undefined"&&PROF[t.host])?" · "+PROF[t.host][0]:""}</div>
+    <div class="jc-faces">${t.people.map(p=>`<span>${av(p)}</span>`).join("")}${Array.from({length:Math.max(0,t.seats-t.people.length)},()=>`<em aria-hidden="true"></em>`).join("")}</div>
+    <div class="jc-free">${(n=>n>0?`${n} ${n===1?"chair":"chairs"} free`:"Table full")(t.seats-t.people.length)}</div></div>
     ${aliasHTML()}
     <div class="acts"><button class="cta" data-close>Not now</button><a class="cta go" id="enter" href="${URL_LIVE}" target="_top">Join the table</a></div></div></div>`,"#enter");
   wireAlias();paintCam();startCam();
@@ -1912,4 +1915,33 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 .sheet.join .jg.tc-jv .selfie{width:72%}
 .sheet.join .jg.tc-jv .jr>.sum{margin-top:14px}
 }
+</style><style id="tc-joinunify">
+#sheet .tc-jv .sum{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin-top:20px;gap:16px}
+#sheet .tc-jv .sum .sth{width:72px;height:72px}
+#sheet .tc-jv .who{margin-top:18px!important}
+@media (min-width:761px){#sheet .tc-jv .jr .shd h2{margin-bottom:0}}
+@media (max-width:760px){.sheet.join .jg.tc-jv .jr>.sum{margin-top:18px}}
+</style><style id="tc-jointitle">
+#sheet .tc-jv .jr .shd{display:flex;flex-direction:column;align-items:flex-start}
+#sheet .tc-jv .jr .shd h2{order:0;margin:0}
+#sheet .tc-jv .jr .shd .shlive{order:1;margin:16px 0 0}
+#sheet .tc-jv .sum{margin-top:12px}
+@media (max-width:760px){.sheet.join .jg.tc-jv .jr>.sum{margin-top:16px}.sheet.join .jg.tc-jv .jl{margin-top:14px}}
+</style><style id="tc-joincard">
+#sheet .tc-jv .jr .shd h2{margin:0}
+#sheet .tc-jv .jc{margin-top:18px;min-width:0}
+#sheet .tc-jv .jc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#C9CFF0}
+#sheet .tc-jv .jc-topic{display:flex;align-items:center;gap:8px;min-width:0}
+#sheet .tc-jv .jc-topic i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+#sheet .tc-jv .jc-top .shlive{display:inline;margin:0;order:0}
+#sheet .tc-jv .jc-t{font-family:Literata,Georgia,serif;font-weight:500;font-size:23px;line-height:1.28;letter-spacing:-.005em;color:#EEF1FF;margin:14px 0 4px;padding-bottom:.12em}
+#sheet .tc-jv .jc-host{font-size:13.5px;color:#A9B0D6}
+#sheet .tc-jv .jc-host b{color:#C9CFF0;font-weight:500}
+#sheet .tc-jv .jc-faces{display:flex;justify-content:space-between;gap:5px;margin-top:22px}
+#sheet .tc-jv .jc-faces>span,#sheet .tc-jv .jc-faces>em{flex:0 1 40px;min-width:0;aspect-ratio:1;border-radius:50%;overflow:hidden;display:block}
+#sheet .tc-jv .jc-faces svg,#sheet .tc-jv .jc-faces img{width:100%;height:100%;display:block}
+#sheet .tc-jv .jc-faces>em{box-sizing:border-box;border:1.5px dashed rgba(238,241,255,.28)}
+#sheet .tc-jv .jc-free{margin-top:10px;font-size:13px;color:#A9B0D6;text-align:center}
+@media (min-width:761px){#sheet .tc-jv .jr .acts{padding-top:18px}}
+@media (max-width:760px){#sheet .tc-jv .jc-t{font-size:21px}#sheet .tc-jv .jc-faces{margin-top:18px}}
 </style></body></html>
