@@ -3,9 +3,9 @@ it repeated the time, the chairs and the title one second after the pop-up where
 He chose "Remove it, show a short note".
 
 After Confirm seat the pop-up now simply closes. The table's button says "Chair saved" (as before) and a
-small note at the bottom says "You're in. We'll remind you 10 minutes before." (+ "It's in your calendar."
+small note at the bottom says "Seat reserved. We'll remind you 10 minutes before." (+ "It's in your calendar."
 if chosen) with an Undo link that gives the seat back ("Seat released."). The note stays 7 seconds.
-New strings in EN/IT/ES (Greek paused): "You're in.", "We'll remind you 10 minutes before.",
+New strings in EN/IT/ES (Greek paused): "Seat reserved.", "We'll remind you 10 minutes before.",
 "It's in your calendar.". The old screen is kept in the page as confirmSeatOld (not called) so it can come back.
 Tables page and Host a table. Run after seat-sheet/patch.py, before fouc/. Idempotent, marker "tc-seatnote".
 """
@@ -19,7 +19,7 @@ function confirmSeat(){/*tc-seatnote*/
   state.joined.add(t.id); t._new=1;
   closeSheet(); render();
   const el=document.getElementById("toast");
-  el.innerHTML=`<span>You're in.</span>${rem?` <span>We'll remind you 10 minutes before.</span>`:""}${cal?` <span>It's in your calendar.</span>`:""} <button type="button" class="tsn-undo">Undo</button>`;
+  el.innerHTML=`<span>Seat reserved.</span>${rem?` <span>We'll remind you 10 minutes before.</span>`:""}${cal?` <span>It's in your calendar.</span>`:""} <button type="button" class="tsn-undo">Undo</button>`;
   el.classList.add("on","tsn"); clearTimeout(tt);
   const off=()=>{el.classList.remove("on","tsn")};
   el.querySelector(".tsn-undo").onclick=e=>{e.stopPropagation();state.joined.delete(t.id);delete t._new;render();off();toast("Seat released.")};
@@ -31,7 +31,7 @@ CSS = '''<style id="tc-seatnote">
 @media (max-width:760px){.toast.tsn{left:16px;right:16px;max-width:none;transform:translate(0,20px);justify-content:flex-start;text-align:left;line-height:1.4}.toast.tsn.on{transform:translate(0,0)}.toast.tsn .tsn-undo{margin-left:auto}}
 .toast .tsn-undo{appearance:none;background:none;border:0;padding:4px 2px 4px 8px;margin:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>'''
-DICT = {"You're in.": ["Ci sei.", "Ya estás dentro."],
+DICT = {"Seat reserved.": ["Posto riservato.", "Asiento reservado."],
         "We'll remind you 10 minutes before.": ["Ti avvisiamo 10 minuti prima.", "Te avisamos 10 minutos antes."],
         "It's in your calendar.": ["È nel tuo calendario.", "Está en tu calendario."]}
 for rel in FILES:
