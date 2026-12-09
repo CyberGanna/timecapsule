@@ -1511,27 +1511,21 @@ function openSheet(t){
   cur=t; lastFocus=document.activeElement;
   const left=t.seats-taken(t), c=THEMES[t.theme];
   const thumb= t.img!=null ? `<img src="${IMGS[t.img]}" alt="">` : art(t.theme);
-  document.getElementById("sheet").style.setProperty("--c",c); document.getElementById("sheet").classList.add("join");
+  document.getElementById("sheet").style.setProperty("--c",c); document.getElementById("sheet").classList.remove("join");
   document.getElementById("sheet").innerHTML=`
     <button class="x" data-close aria-label="Close">×</button>
-    <div class="jg"><div class="jl">
-    <div class="sum" style="margin-top:0">${sumHTML(t)}</div>
-    <ul class="facts">
-      <li>${IC.cal}${longWhen(t.when)}</li>
-      <li>${IC.time}60 minutes</li>
-      <li>${IC.seat}${taken(t)} of ${t.seats} seats taken</li>
-      <li>${IC.lang}${t.lang}</li>
-    </ul>
-    <div class="whobox all" id="whobox"><label class="l" style="display:block;font-size:13px;color:var(--mute);margin-top:18px">At the table (${t.people.length})</label>
-      <ul class="plist">${t.people.map((p,i)=>`<li${i===0?' class="pmod"':""}>${av(p)}<b>${p}</b><span>${i===0?`<i class="mt">Host</i> · ${t.country}`:(PLACE[p]||"")}</span></li>`).join("")}</ul></div>
-    </div><div class="jr">
-    <div class="shd"><h2 id="sh-t">Reserve your seat</h2>
-    <p class="sub">${left} ${left===1?"seat":"seats"} left at this table</p></div>
+    <div class="rs tc-jv"><!--tc-seatcard--><div class="shd"><h2 id="sh-t">Reserve your seat</h2></div>
+    <div class="jc"><div class="jc-top"><span class="jc-topic"><i></i>${t.theme}</span><span class="rs-when">${longWhen(t.when)}</span></div>
+    <h3 class="jc-t">${t.title}</h3>
+    <div class="jc-host">with <b>${t.host}</b>${t.country?" · "+t.country:""}</div>
+    <div class="jc-host rs-meta"><span>60 minutes</span> · <span>${t.lang}</span></div>
+    <div class="jc-faces">${t.people.map(p=>`<span>${av(p)}</span>`).join("")}${Array.from({length:Math.max(0,left)},()=>`<em aria-hidden="true"></em>`).join("")}</div>
+    <div class="jc-free">${left>0?`${left} ${left===1?"chair":"chairs"} free`:"Table full"}</div></div>
     ${aliasHTML()}
-    <label class="tog">Remind me 10 minutes before<input type="checkbox" id="rem" checked></label>
-    <label class="tog">Add to my calendar<input type="checkbox" id="cal"></label>
+    <div class="rs-opts"><label class="tog">Remind me 10 minutes before<input type="checkbox" id="rem" checked></label>
+    <label class="tog">Add to my calendar<input type="checkbox" id="cal"></label></div>
     <div class="coinnote"><i></i>After the table you get 8 TimeCoins to award the people who inspired you.</div>
-    <div class="acts"><button class="cta" data-close>Cancel</button><button class="cta go" id="confirm">Confirm seat</button></div></div></div>`;
+    <div class="acts"><button class="cta" data-close>Cancel</button><button class="cta go" id="confirm">Confirm seat</button></div></div>`;
   const wb=document.getElementById("whobox"), mb=document.getElementById("more");
   if(mb){const set=o=>{wb.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)};
     wb.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")set(true)});
@@ -2177,4 +2171,16 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 #sheet .tc-jv .jc-free{margin-top:10px;font-size:13px;color:#A9B0D6;text-align:center}
 @media (min-width:761px){#sheet .tc-jv .jr .acts{padding-top:18px}}
 @media (max-width:760px){#sheet .tc-jv .jc-t{font-size:21px}#sheet .tc-jv .jc-faces{margin-top:18px}}
+</style><style id="tc-seatcard">
+#sheet .rs{min-width:0}
+#sheet .rs .shd{padding-right:40px}
+#sheet .rs .rs-when{color:#A9B0D6;white-space:nowrap}
+#sheet .rs .rs-meta{margin-top:3px}
+#sheet .rs .jc-faces{justify-content:flex-start;gap:10px}
+#sheet .rs .jc-free{text-align:left}
+#sheet .rs .rs-opts{margin-top:22px;padding-top:8px;border-top:1px solid var(--line)}
+#sheet .rs .coinnote{background:none;padding:0;border-radius:0;margin-top:18px;align-items:flex-start}
+#sheet .rs .coinnote i{margin-top:2px}
+#sheet .rs .acts{margin-top:22px}
+@media (min-width:761px){#sheet:has(.rs){max-width:500px;padding:28px}}
 </style></body></html>
