@@ -1774,7 +1774,7 @@ function openCreate(){
         </div></div>
       <div class="opt"><label class="l">Who can join</label>${seg("nv",[["open","Open"],["private","Private"]],nt.vis)}<p class="nvh" id="nvh">${VISH[nt.vis]}</p></div>
       <div class="ntgrid">
-        <div class="opt"><label class="l">Seats</label><div class="step"><button data-ns="-1" aria-label="Fewer seats">−</button><b id="nts">${nt.seats}</b><button data-ns="1" aria-label="More seats">+</button></div></div>
+        <div class="opt"><label class="l"><!--tc-chairslbl-->Chairs</label><div class="step"><button data-ns="-1" aria-label="Fewer chairs">−</button><b id="nts">${nt.seats}</b><button data-ns="1" aria-label="More chairs">+</button></div></div>
         <div class="opt"><label class="l" for="ntl">Language</label><select id="ntl" class="fsel ntsel">${["English","Italiano","Deutsch","Français","Español"].map(l=>`<option${l===nt.lang?" selected":""}>${l}</option>`).join("")}</select></div>
       </div>
       ${aliasHTML().replace("Show me at the table as","Host as")}

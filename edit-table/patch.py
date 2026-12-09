@@ -259,3 +259,31 @@ def patch_create(rel):
     p.write_text(s); print("patched", rel)
 
 patch_create("help/live-pages/create.html")
+
+
+def patch_round_label(rel):
+    """Gabriele 2026-12-09: the Table page of a new round says "Round N" next to the topic."""
+    p = ROOT / rel; s = p.read_text()
+    if "tc-roundlbl" in s: print("already", rel); return
+    old = '<span class="cc-topic"><i></i>${t.topic}</span>${w}'; assert s.count(old) == 1, rel
+    s = s.replace(old, '<span class="cc-topic"><i></i>${t.topic}${t.round>=2?`<em class="tc-roundlbl"><span>Round</span> <span data-noi18n>${t.round}</span></em>`:""}</span>${w}')
+    css = '<style id="tc-roundlbl-css">.cc-topic .tc-roundlbl{font-style:normal;color:var(--mute);margin-left:2px}.cc-topic .tc-roundlbl::before{content:"·";margin-right:8px}</style>'
+    anchor = '/* tc-edittable */\n'; assert s.count(anchor) == 1, rel
+    s = s.replace(anchor, anchor + 'document.head.insertAdjacentHTML("beforeend",' + js(css).replace("</", "<\\/") + ');\n')
+    key = "window.TCI18N_DICT={"
+    if '"Round":[' not in s: s = s.replace(key, key + '"Round":["Giro","Ronda"],')
+    p.write_text(s); print("patched", rel)
+
+
+def patch_seats_label(rel):
+    """Gabriele 2026-12-09: Host a table says "Chairs" like the rest of the product (was "Seats")."""
+    p = ROOT / rel; s = p.read_text()
+    if "tc-chairslbl" in s: print("already", rel); return
+    assert s.count(">Seats<") == 1, rel
+    s = s.replace(">Seats<", "><!--tc-chairslbl-->Chairs<")
+    s = s.replace('aria-label="Fewer seats"', 'aria-label="Fewer chairs"').replace('aria-label="More seats"', 'aria-label="More chairs"')
+    assert '"Chairs":[' in s, rel
+    p.write_text(s); print("patched", rel)
+
+patch_round_label("table-detail/timecapsule-table.html")
+for rel in ("help/live-pages/create.html", "invite/pages/create.html"): patch_seats_label(rel)
