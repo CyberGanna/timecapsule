@@ -1542,7 +1542,7 @@ function openSheet(t){
   document.getElementById("confirm").focus({preventScroll:true});
 }
 
-function aliasHTML(){return `    <div class="opt"><label class="l">Show me at the table as</label>
+function aliasHTML(){return `    <div class="opt" data-tc-no-alias><label class="l">Show me at the table as</label>
       <div class="seg" role="group"><button aria-pressed="${me.mode==="name"}" data-as="name">Gabriele</button><button aria-pressed="${me.mode==="alias"}" data-as="alias">An alias</button></div>
       <div class="alias" id="alias" ${me.mode==="alias"?"":"hidden"}>
         <p class="anudge">Your name carries your ideas. What you say as yourself builds your profile, your TimeCoins and the Conversations you'll come back to. Under an alias, it stays at the table, but it doesn't come back to you.</p>
@@ -1584,7 +1584,7 @@ function confirmSeat(){
       ${ringHtml}
       <h2 id="sh-t">You're in!</h2>
       <span class="when">${longWhen(t.when)}</span>${okFaces(t)}
-      <p>Your seat at <b style="color:var(--text);font-weight:500">${t.title}</b> is saved. You'll sit as ${as}.${rem?" We'll remind you 10 minutes before.":""}${cal?" It's in your calendar.":""}</p>
+      <p>Your seat at <b style="color:var(--text);font-weight:500">${t.title}</b> is saved.<!--tc-no-alias-->${rem?" We'll remind you 10 minutes before.":""}${cal?" It's in your calendar.":""}</p>
       <div class="acts"><button class="cta" data-close data-release>Cancel my seat</button><button class="cta go" data-close>Done</button></div>
     </div>`;
   render();
@@ -1657,7 +1657,7 @@ document.getElementById("scrim").addEventListener("click",e=>{
   if(b.id==="confirm"){confirmSeat();return}
   if(b.dataset.cam){cam[b.dataset.cam]=!cam[b.dataset.cam];paintCam();return}
   if(b.id==="enter"){if(b.disabled)return;const t=cur;b.textContent="Joining…";b.disabled=true;
-    setTimeout(()=>{state.joined.add(t.id);t._new=1;closeSheet();render();toast(`You're in as ${me.mode==="alias"?me.alias:"Gabriele"}. Say hello!`)},700);return}
+    setTimeout(()=>{state.joined.add(t.id);t._new=1;closeSheet();render();toast(/*tc-no-alias*/`You're in. Say hello!`)},700);return}
   if(b.dataset.as){me.mode=b.dataset.as;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("alias").hidden=me.mode!=="alias";updAlias();if(me.mode==="alias")document.getElementById("ain").focus();return}
   if(b.id==="adice"){document.getElementById("ain").value=rndAlias();fillSugg();updAlias();return}
   if(b.dataset.sugg){document.getElementById("ain").value=b.dataset.sugg;updAlias();return}
@@ -2117,4 +2117,4 @@ var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function()
 var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file|color)$/.test(t.type)))};
 document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
 document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});
-})();</script></body></html>
+})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style></body></html>
