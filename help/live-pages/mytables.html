@@ -2501,5 +2501,6 @@ body .row .act .btn svg{display:none}
 body .row .act .more{width:36px;height:36px;margin:0 -9px 0 0}
 }
 @media (hover:none){.ei:hover h3{text-decoration:none}}</style><style id="tc-rowlines">@media (max-width:640px){
-body .row{border-bottom-color:#FFFFFF}
+body .row{position:relative;border-bottom-color:transparent}
+body .row:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;transform:scaleY(.5);background:#FFFFFF;pointer-events:none}
 }</style></body></html>
