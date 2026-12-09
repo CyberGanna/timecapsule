@@ -75,7 +75,7 @@ function sheetEdit(t){
   if(guests>0) h+=`<p class="note" style="margin-top:10px">If you move the day or time, guests can give their chair back and it won't count against them.</p>`;
   h+=etPic(t);
   h+=`<span class="lbl">Chairs</span><div class="step"><button type="button" data-st="-1" aria-label="Fewer chairs">−</button><b id="ed-s"><span data-noi18n>${t.seats}</span> <span>chairs</span></b><button type="button" data-st="1" aria-label="More chairs">+</button></div>`;
-  h+=`<p class="note"><span>Up to 8 chairs are free.</span> <span>More than 8, or more time?</span> <button type="button" class="et-lnk" data-et-go="${t.id}">Add them on the table page</button></p>`;
+  h+=`<p class="note"><span>Up to 8. Add extras from the table page.</span></p>`;
   h+=`<div class="acts"><button class="btn" data-close>Cancel</button><button class="btn go" id="ed-save" data-id="${t.id}">Save changes</button></div>`;
   openSheet(h);
   let theme=t.theme, seats=t.seats; const st={pic:t.pic}, smin=Math.max(3,t.people.length), smax=Math.max(8,t.seats);
@@ -116,6 +116,8 @@ DICT = {
  "You invited people to this question, so the question and topic stay as they are.": ["Hai invitato delle persone a questa domanda, quindi domanda e tema restano così.", "Has invitado a personas a esta pregunta, así que la pregunta y el tema se quedan como están."],
  "This table is a new round of a conversation, so the question and topic stay the same.": ["Questo tavolo è un nuovo giro di una conversazione, quindi domanda e tema restano gli stessi.", "Esta mesa es una nueva ronda de una conversación, así que la pregunta y el tema siguen siendo los mismos."],
  "Up to 8 chairs are free.": ["Fino a 8 posti sono gratuiti.", "Hasta 8 sitios son gratis."],
+ "Up to 8. Add extras from the table page.": ["Fino a 8. Aggiungi extra dalla pagina del tavolo.", "Hasta 8. Añade extras desde la página de la mesa."],
+ "Up to 8. Add extras under Details.": ["Fino a 8. Aggiungi extra in Dettagli.", "Hasta 8. Añade extras en Detalles."],
  "More than 8, or more time?": ["Più di 8, o più tempo?", "¿Más de 8, o más tiempo?"],
  "For more than 8, or more time, see Details on this page.": ["Per più di 8, o più tempo, guarda Dettagli in questa pagina.", "Para más de 8, o más tiempo, mira Detalles en esta página."],
  "chairs": ["posti", "sitios"],
@@ -201,7 +203,7 @@ function tcEditTable(){
   if(guests) h+=`<p class="te-n">If you move the day or time, guests can give their chair back and it won't count against them.</p>`;
   h+=`<span class="te-l">Picture</span><div class="te-pic"><div class="te-th${pic?" has":""}" id="te-th">${pic?`<img src="${pic}" alt="">`:`<span>No picture yet</span>`}</div><div class="te-side"><label class="te-pb"><span id="te-pl">${pic?"Change picture":"Add a picture"}</span><input type="file" id="te-f" accept="image/*"></label><p>It shows on the table card and later on the conversation.</p></div></div>`;
   h+=`<span class="te-l">Chairs</span><div class="te-step"><button type="button" data-te-st="-1" aria-label="Fewer chairs">−</button><b><span id="te-s" data-noi18n>${t.seats}</span> <span>chairs</span></b><button type="button" data-te-st="1" aria-label="More chairs">+</button></div>`;
-  h+=`<p class="te-n"><span>Up to 8 chairs are free.</span> <span>For more than 8, or more time, see Details on this page.</span></p>`;
+  h+=`<p class="te-n"><span>Up to 8. Add extras under Details.</span></p>`;
   h+=`<div class="te-acts"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn go" id="te-save">Save changes</button></div>`;
   openScrim("tedit",h,locked?"#te-d":"#te-q");
   const sh=document.getElementById("sheet");
