@@ -1,7 +1,7 @@
 """Tables page and My tables on phones: the lines between tables are slightly whiter, so each table
 reads as its own row (Gabriele 2026-12-09, "make the lines between tables more visible on mobile.
 Try slightly whiter", then "Also on my tables").
-Phones only (max-width 640px); desktop and tablet unchanged. Colour only: #3A4175 -> #666EA6,
+Phones only (max-width 640px); desktop and tablet unchanged. Colour only: #3A4175 -> #FFFFFF,
 same 1px, same position.
 - agenda.html: the line above the first row and the line under every row, in every list section.
 - mytables.html: the line under every row, Upcoming and Past.
@@ -12,8 +12,8 @@ mytables-rows/; both before fouc/.
 import os, re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'help', 'live-pages')
 RULES = {
- 'agenda.html': "body main#main .agenda{border-top-color:#666EA6}\nbody main#main .agenda .ev{border-bottom-color:#666EA6}",
- 'mytables.html': "body .row{border-bottom-color:#666EA6}",
+ 'agenda.html': "body main#main .agenda{border-top-color:#FFFFFF}\nbody main#main .agenda .ev{border-bottom-color:#FFFFFF}",
+ 'mytables.html': "body .row{border-bottom-color:#FFFFFF}",
 }
 for name, rules in RULES.items():
     P = os.path.join(D, name)
