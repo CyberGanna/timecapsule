@@ -26,13 +26,13 @@ CSS = """<style id="tc-convcover">
 .card .cvr{display:none}
 @media(min-width:641px){
 .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px!important}
-.card{aspect-ratio:2/3;overflow:hidden;border-radius:12px!important;box-shadow:0 14px 28px rgba(4,6,20,.5)!important;padding:0!important;gap:0!important;border:0!important;background:color-mix(in srgb,var(--c) 30%,#1A2048)!important}
+.card{aspect-ratio:2/3;overflow:hidden;border-radius:12px!important;box-shadow:0 14px 28px rgba(4,6,20,.5)!important;padding:0!important;gap:0!important;border:0!important;background:#2A3162!important}
 .card .cvr{display:block;height:54%;margin:0;overflow:hidden;background:#252B52;flex:none}
 .card .cvr img{width:100%;height:100%;object-fit:cover;display:block}
 .card blockquote,.card cite,.card .cf .fc{display:none!important}
 .card .ct{padding:16px 20px 0}
 .card h3{font-family:var(--serif)!important;font-weight:600!important;letter-spacing:-.01em;font-size:23px!important;line-height:1.15!important;padding:8px 20px 0;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card h3::after{content:"";display:block;width:34px;height:2px;background:var(--c);margin-top:12px;border-radius:2px}
+.card h3::after{content:"";display:block;width:34px;height:2px;background:rgba(255,255,255,.38);margin-top:12px;border-radius:2px}
 .card .cf{border:0!important;margin-top:auto!important;padding:0 20px 16px!important}
 .card .cf .dt{margin-left:auto}
 .card:hover{transform:translateY(-3px)}
