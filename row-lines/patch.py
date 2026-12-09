@@ -4,6 +4,8 @@ Try slightly whiter", then "Also on my tables").
 Phones only (max-width 640px); desktop and tablet unchanged. Colour only: #3A4175 -> #FFFFFF,
 same 1px, same position.
 - agenda.html: the line above the first row and the line under every row, in every list section.
+  Every line has the SAME inset length (page margins): swipe-to-listen rows stretch to the screen
+  edges, so their line is drawn inside them (Gabriele "Why is it shorter?" ... "Ok").
 - mytables.html: the line under every row, Upcoming and Past.
 Idempotent. ORDER after a rebuild: agenda.html after tables-phone-v2/, mytables.html after
 mytables-rows/; both before fouc/.
@@ -12,7 +14,10 @@ mytables-rows/; both before fouc/.
 import os, re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'help', 'live-pages')
 RULES = {
- 'agenda.html': "body main#main .agenda{border-top-color:#FFFFFF}\nbody main#main .agenda .ev{border-bottom-color:#FFFFFF}",
+ 'agenda.html': "body main#main .agenda{border-top-color:#FFFFFF}\nbody main#main .agenda .ev{border-bottom-color:#FFFFFF}\n"
+   # swipe-to-listen rows run edge to edge, so their own border did too: draw their line inset instead
+   "body.tp2 main#main .agenda .ev.tp2-sw{border-bottom-color:transparent}\n"
+   "body.tp2 main#main .agenda .ev.tp2-sw:after{content:\"\";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:#FFFFFF;z-index:3;pointer-events:none}",
  'mytables.html': "body .row{border-bottom-color:#FFFFFF}",
 }
 for name, rules in RULES.items():
