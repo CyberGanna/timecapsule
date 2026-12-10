@@ -206,6 +206,15 @@ h1{margin:0;font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-1px;
 .pop{list-style:none;margin:0;padding:0}
 </style>
 
+<style id="tc-location">
+.chosen.place{align-items:center}
+.chosen.place .pin{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(23,195,200,.14);color:#17C3C8}
+.chosen.place .pin svg{width:26px;height:26px}
+.res .add.pinb{color:#17C3C8}
+.res .add.pinb svg{width:18px;height:18px}
+.summary .pk svg{flex:none}
+.prog .bars{grid-template-columns:repeat(5,1fr)!important}
+</style>
 <div class="app">
 <header>
  <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="TimeCapsule">
@@ -285,8 +294,8 @@ B("My Neighbor Totoro","Hayao Miyazaki",1988,["Home"]),
 B("Schindler's List","Steven Spielberg",1993,["History"]),
 B("Koyaanisqatsi","Godfrey Reggio",1982,["Climate","Music"])];
 
-const STEPS=["welcome","name","topics","book","film","done"];
-const S={i:0,name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""};
+const STEPS=["welcome","name","place","topics","book","film","done"];
+const S={i:0,city:"",country:"",name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
@@ -351,6 +360,7 @@ function drawUni(){
  const cap={
   welcome:["Everyone here carries a small universe","The books and films that moved you become stars around your name. Yours starts in a minute."],
   name:["This is you","Your name sits at the centre of your universe."],
+  place:["Your corner of the world","Tables happen everywhere. Your city tells people where you are joining from."],
   topics:["Your orbits","Each topic becomes an orbit around you."],
   book:[S.book?"Your first star":"Your first star goes here",S.book?"Your book now orbits you. Add more favourites anytime on your profile.":"Pick a book that moved you. It becomes a star around your name."],
   film:[S.film?"A second star":"Add a film",S.film?"Where your orbits cross someone else's, there's an opportunity for an exchange.":"A film that moved you joins the orbit."],
@@ -359,7 +369,7 @@ function drawUni(){
 }
 
 /* ---------- screens ---------- */
-function prog(n){return `<div class="prog"><small>Step ${n} of 4</small><div class="bars">${[1,2,3,4].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`}
+function prog(n){return `<div class="prog"><small>Step ${n} of 5</small><div class="bars">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`}
 function bar(inner){return `<div class="actions bar">${inner}</div>`}
 const backBtn=`<button class="back" type="button" data-act="back" aria-label="Back">${ICON.back}</button>`;
 
@@ -395,7 +405,7 @@ function vPick(kind){
  if(sel){body=`<div class="chosen">${cover(sel,kind,"lg")}<div class="cinfo"><h2>${esc(sel.t)}</h2><p class="by">${esc(sel.a)}${sel.y?` · ${sel.y}`:""}</p><span class="added">${ICON.star}Added to your universe</span>
    <button class="change" type="button" data-act="clear">Choose another</button></div></div>`}
  else{body=`<div class="search">${ICON.search}<input class="inp" id="q" autocomplete="off" placeholder="${isB?"Search title or author":"Search title or director"}" value="${esc(S.q)}" aria-describedby="qh"></div><div id="results"></div>`}
- return `<section class="step">${prog(isB?3:4)}${head}${body}
+ return `<section class="step">${prog(isB?4:5)}${head}${body}
  ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${sel?"":"disabled"}>Continue</button>`)}
  </section>`;
 }
@@ -411,7 +421,7 @@ function results(kind){
 function vTopics(){
  const all=Object.keys(TOPICS),full=S.topics.length>=5;
  const btn=t=>`<button type="button" data-topic="${t}" style="--c:${TOPICS[t]}" aria-pressed="${S.topics.includes(t)}" ${full&&!S.topics.includes(t)?"disabled":""}>${t}</button>`;
- return `<section class="step">${prog(2)}
+ return `<section class="step">${prog(3)}
  <h1>What do you love to talk about?</h1>
  <p class="lead">Pick up to five. We use them to suggest tables, and they show on your profile.</p>
  <div class="tgroup"><div class="pick">${all.map(btn).join("")}</div></div>
@@ -421,7 +431,7 @@ function vTopics(){
 
 function vDone(){
  const nm=S.name.trim()||"friend";
- const picks=[S.book&&`<span class="pk">${ICON.book}${esc(S.book.t)}</span>`,S.film&&`<span class="pk">${ICON.film}${esc(S.film.t)}</span>`].filter(Boolean);
+ const picks=[S.city&&`<span class="pk">${PIN}${esc(S.city)}</span>`,S.book&&`<span class="pk">${ICON.book}${esc(S.book.t)}</span>`,S.film&&`<span class="pk">${ICON.film}${esc(S.film.t)}</span>`].filter(Boolean);
  const tops=S.topics.map(t=>`<span><i style="--c:${TOPICS[t]}"></i>${t}</span>`);
  return `<section class="step">
  <h1>Welcome, ${esc(nm)}. Your universe has begun.</h1>
@@ -433,10 +443,10 @@ function vDone(){
 function render(focus=true){
  const step=STEPS[S.i];
  document.body.className="s-"+step;
- $("#flow").innerHTML={welcome:vWelcome,name:vName,book:()=>vPick("book"),film:()=>vPick("film"),topics:vTopics,done:vDone}[step]();
- if(step==="book"||step==="film")results(step);
+ $("#flow").innerHTML={welcome:vWelcome,name:vName,place:vPlace,book:()=>vPick("book"),film:()=>vPick("film"),topics:vTopics,done:vDone}[step]();
+ if(step==="book"||step==="film")results(step);if(step==="place")placeRes();
  drawUni();
- if(focus){const f=$("#nm")||$("#q");if(f&&matchMedia("(min-width:901px)").matches)f.focus({preventScroll:true})}
+ if(focus){const f=$("#nm")||$("#q")||$("#cq");if(f&&matchMedia("(min-width:901px)").matches)f.focus({preventScroll:true})}
  try{if(location.hash.slice(1)!==step)history.replaceState(null,"","#"+step)}catch(e){}
 }
 function go(d){S.i=Math.max(0,Math.min(STEPS.length-1,S.i+d));S.q="";render();window.scrollTo({top:0})}
@@ -445,7 +455,7 @@ function toast(msg){return;/* the universe strip now shows each pick on mobile, 
 document.addEventListener("click",e=>{
  const a=e.target.closest("[data-act],[data-pick],[data-custom],[data-topic]");if(!a)return;
  const step=STEPS[S.i],kind=step==="book"?"book":"film";
- if(a.dataset.act==="next"||a.dataset.act==="skip"){if(a.dataset.act==="skip"){if(step==="book"){S.book=null}if(step==="film"){S.film=null}if(step==="topics")S.topics=[]}go(1)}
+ if(a.dataset.act==="next"||a.dataset.act==="skip"){if(a.dataset.act==="skip"){if(step==="book"){S.book=null}if(step==="film"){S.film=null}if(step==="topics")S.topics=[];if(step==="place"){S.city="";S.country=""}}go(1)}
  else if(a.dataset.act==="back")go(-1);
  else if(a.dataset.act==="clear"){S[kind]=null;render()}
  else if(a.dataset.pick){const it=(kind==="book"?BOOKS:FILMS)[+a.dataset.pick];S[kind]=it;S.q="";render(false);toast("Added to your universe")}
@@ -468,7 +478,37 @@ document.addEventListener("keydown",e=>{
  if(t.id==="nm"&&S.name.trim())go(1);
  if(t.id==="q"){const f=document.querySelector("#results [data-pick],#results [data-custom]");if(f)f.click()}
 });
-$("#restart").onclick=()=>{Object.assign(S,{i:0,name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""});render()};
+$("#restart").onclick=()=>{Object.assign(S,{i:0,city:"",country:"",name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""});render()};
+
+/* tc-location: optional step "Where are you based?" */
+const CITIES=[["Amsterdam", "Netherlands"], ["Athens", "Greece"], ["Austin", "United States"], ["Bangkok", "Thailand"], ["Barcelona", "Spain"], ["Beirut", "Lebanon"], ["Berlin", "Germany"], ["Bogotá", "Colombia"], ["Boston", "United States"], ["Buenos Aires", "Argentina"], ["Cairo", "Egypt"], ["Cape Town", "South Africa"], ["Chicago", "United States"], ["Copenhagen", "Denmark"], ["Dublin", "Ireland"], ["Istanbul", "Turkey"], ["Kyoto", "Japan"], ["Lagos", "Nigeria"], ["Lisbon", "Portugal"], ["London", "United Kingdom"], ["Los Angeles", "United States"], ["Lugano", "Switzerland"], ["Madrid", "Spain"], ["Melbourne", "Australia"], ["Mexico City", "Mexico"], ["Milan", "Italy"], ["Montreal", "Canada"], ["Mumbai", "India"], ["Nairobi", "Kenya"], ["Naples", "Italy"], ["New York", "United States"], ["Paris", "France"], ["Rabat", "Morocco"], ["Rome", "Italy"], ["San Francisco", "United States"], ["São Paulo", "Brazil"], ["Seoul", "South Korea"], ["Singapore", "Singapore"], ["Stockholm", "Sweden"], ["Sydney", "Australia"], ["Thessaloniki", "Greece"], ["Tokyo", "Japan"], ["Toronto", "Canada"], ["Vienna", "Austria"], ["Zurich", "Switzerland"]];
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+function vPlace(){
+ const body=S.city?`<div class="chosen place"><span class="pin">${PIN}</span><div class="cinfo"><h2>${esc(S.city)}</h2>${S.country?`<p class="by">${esc(S.country)}</p>`:""}<button class="change" type="button" data-act="clearcity">Choose another</button></div></div>`
+  :`<div class="search">${ICON.search}<input class="inp" id="cq" autocomplete="off" placeholder="Search your city" value="${esc(S.q)}" aria-label="Search your city"></div><div id="results"></div>`;
+ return `<section class="step">${prog(2)}
+ <h1>Where are you based?</h1>
+ <p class="lead">Your city shows on your profile and puts your tables on the map.</p>
+ ${body}
+ <p class="fine">You type it yourself. We never read your device's location. In Settings you can show only your country, or hide it.</p>
+ ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${S.city?"":"disabled"}>Continue</button>`)}
+ </section>`}
+function placeRes(){
+ const box=$("#results"),q=S.q.trim().toLowerCase();if(!box)return;
+ if(!q){box.innerHTML="";return}
+ const m=CITIES.map((c,i)=>[c,i]).filter(([c])=>(c[0]+" "+c[1]).toLowerCase().includes(q)).slice(0,6);
+ const exact=m.some(([c])=>c[0].toLowerCase()===q);
+ box.innerHTML=`<ul class="res">${m.map(([c,i])=>`<li><button type="button" data-city="${i}"><span class="add pinb">${PIN}</span><span class="t"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span></button></li>`).join("")}
+  ${exact?"":`<li><button type="button" data-cityadd="1"><span class="add">+</span><span class="t"><b>Use “${esc(S.q.trim())}”</b><small>Can’t find it? Type it your way</small></span></button></li>`}</ul>`;
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-city],[data-cityadd],[data-act=clearcity]");if(!a)return;
+ if(a.dataset.city){const c=CITIES[+a.dataset.city];S.city=c[0];S.country=c[1]}
+ else if(a.dataset.cityadd){S.city=S.q.trim();S.country=""}
+ else{S.city="";S.country=""}
+ S.q="";render(a.dataset.act==="clearcity")});
+document.addEventListener("input",e=>{if(e.target.id==="cq"){S.q=e.target.value;placeRes()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="cq"){const f=document.querySelector("#results [data-city],#results [data-cityadd]");if(f)f.click()}});
 function fromHash(){const h=location.hash.slice(1),i=STEPS.indexOf(h);if(i>=0&&i!==S.i){S.i=i;if(i>0&&!S.name)S.name="Gabriele";render()}}
 window.addEventListener("hashchange",fromHash);
 const h0=STEPS.indexOf(location.hash.slice(1));if(h0>0){S.i=h0;S.name="Gabriele"}
