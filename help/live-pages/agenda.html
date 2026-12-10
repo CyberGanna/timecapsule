@@ -1046,8 +1046,12 @@ body .fl[aria-pressed=true] .c{color:#0E7F83}
 }
 </style>
 <style id="tc-tblshadow">
-html main .live article.tbl.cc::after,html main .live article.tbl.cc:hover::after{border:0!important}
-html main .live article.tbl.cc,html main .live article.tbl.cc:hover{border-color:transparent!important;box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
+html main .live article.tbl.cc::after,html main .live article.tbl.cc:hover::after{border:0!important;display:none!important}
+html main .live article.tbl.cc,html main .live article.tbl.cc:hover{border:0!important;box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
+html main .live article.tbl.cc .cc-hd,html main .live article.tbl.cc .cc-hour{border-radius:0!important}
+/* the Host a table preview card follows the same rule */
+html .pcard .pvc::after{display:none!important}
+html .pcard .pvc{box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
 </style>
 <header id="tch" class="" role="banner">
 <div class="tch-bar">
