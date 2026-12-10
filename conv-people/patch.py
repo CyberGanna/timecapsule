@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Saved conversation page: the people at the table are shown one by one,
-each with a face circle and a name (host marked), instead of a small
-overlapping stack. They are the contributors of the conversation.
+each as its own circle side by side (no overlap); the name shows on hover,
+tap or keyboard focus (host marked in the name bubble). They are the contributors of the conversation.
 
 Idempotent, marker "tc-convpeople". Run after the other library page patches
 (appear-line/, after-transcript/ ...), before fouc/.
@@ -10,19 +10,20 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ["library/timecapsule-library.html"]
 CSS = """<style id="tc-convpeople">
-.people{display:block!important}
-.people .plist{display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:0 0 12px}
-.people .plist .pp{display:inline-flex;align-items:center;gap:10px;margin:0!important;width:auto!important;height:auto!important;border:0!important;background:none!important;border-radius:0!important;font-size:14.5px;color:inherit;box-shadow:none!important}
-.people .plist .pp i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--a);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px;color:#fff}
-.people .plist .pp b{font-weight:500}
-.people .plist .pp em{font-style:normal;font-size:12px;opacity:.65;margin-left:-3px}
-@media(max-width:640px){.people .plist{gap:10px 18px}.people .plist .pp i{width:32px;height:32px;font-size:13px}}
+.people{display:flex!important;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.people .plist{display:flex!important;flex-wrap:wrap;gap:8px;margin:0}
+.people .plist .pp{position:relative;flex:none;display:grid!important;place-items:center;width:36px!important;height:36px!important;margin:0!important;border:0!important;border-radius:50%!important;background:var(--a)!important;box-shadow:none!important;font-weight:600;font-size:14px;color:#fff;cursor:default;outline:none}
+.people .plist .pp:focus-visible{box-shadow:0 0 0 2px #1B2144,0 0 0 4px #17C3C8!important}
+.people .plist .pp::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(3px);padding:6px 10px;border-radius:8px;background:#0E1330;color:#EEF1FF;font-weight:500;font-size:13px;line-height:1.2;white-space:nowrap;box-shadow:0 8px 20px rgba(4,6,20,.5);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;z-index:20}
+.people .plist .pp:hover::after,.people .plist .pp:focus::after{opacity:1;transform:translateX(-50%)}
+.people .plist .pp:first-child::after{left:0;transform:translateY(3px)}
+.people .plist .pp:first-child:hover::after,.people .plist .pp:first-child:focus::after{transform:none}
 </style>
 """
 A1 = '<div class="people"><span class="stack" id="rStack"></span>'
 B1 = CSS + '<div class="people"><span class="plist" id="rStack"></span>'
 A2 = """$("rStack").innerHTML=names.slice(0,6).map(function(x){return '<span style="--a:'+(AC[x]||"#7C5CFF")+'" title="'+esc(x)+'">'+x[0]+'</span>'}).join("");"""
-B2 = """/*tc-convpeople*/$("rStack").innerHTML=names.map(function(x){return '<span class="pp" style="--a:'+(AC[x]||"#7C5CFF")+'"><i aria-hidden="true" data-noi18n>'+esc(x[0])+'</i><b data-noi18n>'+esc(x)+'</b>'+(x==(r.host||"Gregory")?'<em>Host</em>':'')+'</span>'}).join("");"""
+B2 = """/*tc-convpeople*/$("rStack").innerHTML=names.map(function(x){var h=x==(r.host||"Gregory"),t=x+(h?" \u00b7 "+(window.TCI18N&&TCI18N.t?TCI18N.t("Host"):"Host"):"");return '<span class="pp" tabindex="0" role="img" style="--a:'+(AC[x]||"#7C5CFF")+'" data-n="'+esc(t)+'" aria-label="'+esc(t)+'" data-noi18n>'+esc(x[0])+'</span>'}).join("");"""
 for rel in FILES:
     p = os.path.join(ROOT, rel)
     s = open(p, encoding="utf8").read()
