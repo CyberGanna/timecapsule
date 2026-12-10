@@ -215,6 +215,13 @@ h1{margin:0;font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-1px;
 .summary .pk svg{flex:none}
 .prog .bars{grid-template-columns:repeat(5,1fr)!important}
 </style>
+<style id="tc-usebtn">
+.res .userow{display:flex;align-items:center;gap:14px;width:100%}
+.res .userow .t{flex:1;min-width:0}
+.res .userow .t b{overflow-wrap:anywhere}
+.res .usebtn{flex:none;margin-left:auto;padding:9px 16px;border-radius:999px;background:#17C3C8;color:#0E1430;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}
+.res .userow:hover .usebtn,.res .userow:focus-visible .usebtn{background:#3ED6DA}
+</style>
 <div class="app">
 <header>
  <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="TimeCapsule">
@@ -415,7 +422,7 @@ function results(kind){
   box.innerHTML=`<div class="tgroup"><p class="sub" id="qh">${hit?`Loved by people who talk about ${S.topics.slice(0,2).join(" and ")}`:isB?"Loved at TimeCapsule tables":"Often mentioned at tables"}</p><ul class="pop">${ranked.slice(0,10).map(([it,i])=>`<li><button type="button" data-pick="${i}" aria-label="${esc(it.t)} by ${esc(it.a)}">${cover(it,kind)}<small>${esc(it.t)}</small></button></li>`).join("")}</ul></div>`;return}
  const m=list.map((it,i)=>[it,i]).filter(([it])=>(it.t+" "+it.a).toLowerCase().includes(q)).slice(0,6);
  box.innerHTML=`<ul class="res">${m.map(([it,i])=>`<li><button type="button" data-pick="${i}">${cover(it,kind,"sm")}<span class="t"><b>${esc(it.t)}</b><small>${esc(it.a)} · ${it.y}</small></span></button></li>`).join("")}
-  <li><button type="button" data-custom="1"><span class="add">+</span><span class="t"><b>Add “${esc(S.q.trim())}”</b><small>Can’t find it? Add it yourself</small></span></button></li></ul>`;
+  <li><button type="button" class="userow" data-custom="1"><span class="t"><b>“${esc(S.q.trim())}”</b><small>Not in the list? Add it as you typed it.</small></span><span class="usebtn">${isB?"Add this book":"Add this film"}</span></button></li></ul>`;
 }
 
 function vTopics(){
@@ -499,7 +506,7 @@ function placeRes(){
  const m=CITIES.map((c,i)=>[c,i]).filter(([c])=>(c[0]+" "+c[1]).toLowerCase().includes(q)).slice(0,6);
  const exact=m.some(([c])=>c[0].toLowerCase()===q);
  box.innerHTML=`<ul class="res">${m.map(([c,i])=>`<li><button type="button" data-city="${i}"><span class="add pinb">${PIN}</span><span class="t"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span></button></li>`).join("")}
-  ${exact?"":`<li><button type="button" data-cityadd="1"><span class="add">+</span><span class="t"><b>Use “${esc(S.q.trim())}”</b><small>Can’t find it? Type it your way</small></span></button></li>`}</ul>`;
+  ${exact?"":`<li><button type="button" class="userow" data-cityadd="1"><span class="t"><b>“${esc(S.q.trim())}”</b><small>Not in the list? Use it as you typed it.</small></span><span class="usebtn">Use this city</span></button></li>`}</ul>`;
 }
 document.addEventListener("click",e=>{
  const a=e.target.closest("[data-city],[data-cityadd],[data-act=clearcity]");if(!a)return;
