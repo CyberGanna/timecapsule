@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sign-up search lists (city, book, film): the "use what I typed" row.
+"""Sign-up city search: the "use what I typed" row.
 Gabriele 2026-12-10: the dashed "+" tile did not look like a call to action; it read as
 "click to add something else". Now the row shows the typed text and a clear teal button.
 Idempotent. Run after location/patch.py, before fouc/."""
@@ -13,8 +13,7 @@ if MARK not in s:
         global s
         assert s.count(a) == 1, a[:60]
         s = s.replace(a, b)
-    rep('<li><button type="button" data-custom="1"><span class="add">+</span><span class="t"><b>Add “${esc(S.q.trim())}”</b><small>Can’t find it? Add it yourself</small></span></button></li>',
-        '<li><button type="button" class="userow" data-custom="1"><span class="t"><b>“${esc(S.q.trim())}”</b><small>Not in the list? Add it as you typed it.</small></span><span class="usebtn">${isB?"Add this book":"Add this film"}</span></button></li>')
+    # Book and film rows stay as they were (Gabriele 2026-12-10: "change the book part like before").
     rep('<li><button type="button" data-cityadd="1"><span class="add">+</span><span class="t"><b>Use “${esc(S.q.trim())}”</b><small>Can’t find it? Type it your way</small></span></button></li>',
         '<li><button type="button" class="userow" data-cityadd="1"><span class="t"><b>“${esc(S.q.trim())}”</b><small>Not in the list? Use it as you typed it.</small></span><span class="usebtn">Use this city</span></button></li>')
     css = ('<style id="%s">\n'
