@@ -834,7 +834,16 @@ body .fl[aria-pressed=true] .c{color:#0E7F83}
     </div>
   </section>
   <div class="rounds" id="rRounds" role="group" aria-label="Rounds"></div>
-  <div class="people"><span class="stack" id="rStack"></span><span id="rPeople"></span></div>
+  <style id="tc-convpeople">
+.people{display:block!important}
+.people .plist{display:flex!important;flex-wrap:wrap;gap:12px 24px;margin:0 0 12px}
+.people .plist .pp{display:inline-flex;align-items:center;gap:10px;margin:0!important;width:auto!important;height:auto!important;border:0!important;background:none!important;border-radius:0!important;font-size:14.5px;color:inherit;box-shadow:none!important}
+.people .plist .pp i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--a);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px;color:#fff}
+.people .plist .pp b{font-weight:500}
+.people .plist .pp em{font-style:normal;font-size:12px;opacity:.65;margin-left:-3px}
+@media(max-width:640px){.people .plist{gap:10px 18px}.people .plist .pp i{width:32px;height:32px;font-size:13px}}
+</style>
+<div class="people"><span class="plist" id="rStack"></span><span id="rPeople"></span></div>
 
   <!--tc-vconv--><section class="vplay" id="vidBox" hidden aria-label="Video recording">
     <div class="vhd"><span class="vidm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Video recording</span></span><span class="vrd" id="vRd"></span></div>
@@ -1075,7 +1084,7 @@ function render(){
  var rb=$("rRounds");rb.hidden=r.rounds.length<2;
  rb.innerHTML=r.rounds.map(function(x,i){return (i?'<span class="rline" aria-hidden="true"></span>':'')+'<button type="button" data-r="'+i+'" aria-pressed="'+(i==S.round)+'"><span>Round</span> '+(i+1)+' <small>'+esc(x.date)+'</small></button>'}).join("");
  var names=rd.names.slice();if(rd.tx.some(function(l){return l[1]=="Gabriele"})&&names.indexOf("Gabriele")<0)names.splice(1,0,"Gabriele");names=names.map(who);
- $("rStack").innerHTML=names.slice(0,6).map(function(x){return '<span style="--a:'+(AC[x]||"#7C5CFF")+'" title="'+esc(x)+'">'+x[0]+'</span>'}).join("");
+ /*tc-convpeople*/$("rStack").innerHTML=names.map(function(x){return '<span class="pp" style="--a:'+(AC[x]||"#7C5CFF")+'"><i aria-hidden="true" data-noi18n>'+esc(x[0])+'</i><b data-noi18n>'+esc(x)+'</b>'+(x==(r.host||"Gregory")?'<em>Host</em>':'')+'</span>'}).join("");
  var lo=left+(S.role=="guest"&&S.mine=="out"?1:0);
  $("rPeople").innerHTML=n+' <span>people at the table</span>'+(lo?' · <span>Left out of the transcript:</span> '+lo:'');
  var ek=r.id+":"+S.round,ed=EDIT[ek];
