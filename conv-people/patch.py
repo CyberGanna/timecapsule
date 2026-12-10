@@ -18,6 +18,12 @@ CSS = """<style id="tc-convpeople">
 .people .plist .pp:hover::after,.people .plist .pp:focus::after{opacity:1;transform:translateX(-50%)}
 .people .plist .pp:first-child::after{left:0;transform:translateY(3px)}
 .people .plist .pp:first-child:hover::after,.people .plist .pp:first-child:focus::after{transform:none}
+@media(max-width:640px){
+.people .plist .pp::after{max-width:62vw;overflow:hidden;text-overflow:ellipsis}
+.people .plist .pp:nth-child(-n+4)::after{left:0;transform:translateY(3px)}
+.people .plist .pp:nth-child(n+5)::after{left:auto;right:0;transform:translateY(3px)}
+.people .plist .pp:hover::after,.people .plist .pp:focus::after{transform:none}
+}
 </style>
 """
 A1 = '<div class="people"><span class="stack" id="rStack"></span>'
