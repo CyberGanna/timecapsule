@@ -7,7 +7,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 p = os.path.join(ROOT, "onboarding/timecapsule-onboarding.html")
 s = open(p, encoding="utf8").read()
-MARK = "tc-usebtn"
+MARK = "tc-usebtn2"
 if MARK not in s:
     def rep(a, b):
         global s
@@ -23,6 +23,8 @@ if MARK not in s:
            '.res .userow .t b{overflow-wrap:anywhere}\n'
            '.res .usebtn{flex:none;margin-left:auto;padding:9px 16px;border-radius:999px;background:#17C3C8;color:#0E1430;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}\n'
            '.res .userow:hover .usebtn,.res .userow:focus-visible .usebtn{background:#3ED6DA}\n'
+           '.res .add.pinb{border:0!important;background:none!important;width:28px!important;min-width:28px}\n'
+           '.res .add.pinb svg{width:22px!important;height:22px!important}\n'
            '</style>\n') % MARK
     rep('<div class="app">', css + '<div class="app">')
     open(p, "w", encoding="utf8").write(s)
