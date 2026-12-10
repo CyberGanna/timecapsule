@@ -834,7 +834,23 @@ body .fl[aria-pressed=true] .c{color:#0E7F83}
     </div>
   </section>
   <div class="rounds" id="rRounds" role="group" aria-label="Rounds"></div>
-  <div class="people"><span class="stack" id="rStack"></span><span id="rPeople"></span></div>
+  <style id="tc-convpeople">
+.people{display:flex!important;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.people .plist{display:flex!important;flex-wrap:wrap;gap:8px;margin:0}
+.people .plist .pp{position:relative;flex:none;display:grid!important;place-items:center;width:36px!important;height:36px!important;margin:0!important;border:0!important;border-radius:50%!important;background:var(--a)!important;box-shadow:none!important;font-weight:600;font-size:14px;color:#fff;cursor:default;outline:none}
+.people .plist .pp:focus-visible{box-shadow:0 0 0 2px #1B2144,0 0 0 4px #17C3C8!important}
+.people .plist .pp::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(3px);padding:6px 10px;border-radius:8px;background:#0E1330;color:#EEF1FF;font-weight:500;font-size:13px;line-height:1.2;white-space:nowrap;box-shadow:0 8px 20px rgba(4,6,20,.5);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;z-index:20}
+.people .plist .pp:hover::after,.people .plist .pp:focus::after{opacity:1;transform:translateX(-50%)}
+.people .plist .pp:first-child::after{left:0;transform:translateY(3px)}
+.people .plist .pp:first-child:hover::after,.people .plist .pp:first-child:focus::after{transform:none}
+@media(max-width:640px){
+.people .plist .pp::after{max-width:62vw;overflow:hidden;text-overflow:ellipsis}
+.people .plist .pp:nth-child(-n+4)::after{left:0;transform:translateY(3px)}
+.people .plist .pp:nth-child(n+5)::after{left:auto;right:0;transform:translateY(3px)}
+.people .plist .pp:hover::after,.people .plist .pp:focus::after{transform:none}
+}
+</style>
+<div class="people"><span class="plist" id="rStack"></span><span id="rPeople"></span></div>
 
   <!--tc-vconv--><section class="vplay" id="vidBox" hidden aria-label="Video recording">
     <div class="vhd"><span class="vidm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Video recording</span></span><span class="vrd" id="vRd"></span></div>
@@ -1075,7 +1091,7 @@ function render(){
  var rb=$("rRounds");rb.hidden=r.rounds.length<2;
  rb.innerHTML=r.rounds.map(function(x,i){return (i?'<span class="rline" aria-hidden="true"></span>':'')+'<button type="button" data-r="'+i+'" aria-pressed="'+(i==S.round)+'"><span>Round</span> '+(i+1)+' <small>'+esc(x.date)+'</small></button>'}).join("");
  var names=rd.names.slice();if(rd.tx.some(function(l){return l[1]=="Gabriele"})&&names.indexOf("Gabriele")<0)names.splice(1,0,"Gabriele");names=names.map(who);
- $("rStack").innerHTML=names.slice(0,6).map(function(x){return '<span style="--a:'+(AC[x]||"#7C5CFF")+'" title="'+esc(x)+'">'+x[0]+'</span>'}).join("");
+ /*tc-convpeople*/$("rStack").innerHTML=names.map(function(x){var h=x==(r.host||"Gregory"),t=x+(h?" · "+(window.TCI18N&&TCI18N.t?TCI18N.t("Host"):"Host"):"");return '<span class="pp" tabindex="0" role="img" style="--a:'+(AC[x]||"#7C5CFF")+'" data-n="'+esc(t)+'" aria-label="'+esc(t)+'" data-noi18n>'+esc(x[0])+'</span>'}).join("");
  var lo=left+(S.role=="guest"&&S.mine=="out"?1:0);
  $("rPeople").innerHTML=n+' <span>people at the table</span>'+(lo?' · <span>Left out of the transcript:</span> '+lo:'');
  var ek=r.id+":"+S.round,ed=EDIT[ek];
