@@ -90,23 +90,10 @@ def profile(s):
     s = s[:a] + region + s[b:]
     return put(s, prof_css())
 
-# ---------- Tables page: "Tables people are asking for" ----------
-TCI_CSS = """<style id="tc-covercards">
-html .tci-c{border:0!important;background:#20264A!important;box-shadow:%(sh)s!important}
-html .tci-c.on{box-shadow:inset 0 0 0 1.5px var(--teal,#17C3C8),%(sh)s!important}
-html .tci-c.ask{background:none!important;border:1px dashed var(--line,#3A4175)!important;box-shadow:none!important}
-html .tci-row{padding-bottom:40px!important;margin-bottom:-38px!important}
-@media(min-width:641px){html .tci-row{padding-left:24px!important;padding-right:24px!important;margin-left:-24px!important;margin-right:-24px!important;scroll-padding-left:24px}}
-</style>
-""" % {"sh": SH}
-def agenda(s):
-    a = '<header id="tch"'
-    assert s.count(a) == 1
-    return s.replace(a, TCI_CSS + a)
-
+# The "Tables people are asking for" cards keep their outline on purpose:
+# those tables are not published yet, so they look different.
 JOBS = [("help/live-pages/myconversations.html", myconv),
-        ("profile/timecapsule-profile-v2.html", profile),
-        ("help/live-pages/agenda.html", agenda)]
+        ("profile/timecapsule-profile-v2.html", profile)]
 for rel, fn in JOBS:
     p = os.path.join(ROOT, rel)
     s = open(p, encoding="utf8").read()
