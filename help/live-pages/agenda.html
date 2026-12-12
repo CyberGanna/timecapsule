@@ -2433,7 +2433,7 @@ document.addEventListener("click",e=>{
     if(asking){const q=document.getElementById("tci-q"),t=q?q.value.trim():"";if(!t){say("Write what you'd like to talk about first.");q&&q.focus();return}
       const th=document.getElementById("tci-th").value;
       confirmPledge(()=>{IDEAS.unshift({title:t,theme:th,n:1,backed:amt,mine:true,host});asking=false;paint();say("Asked. Your coins are on hold until the table happens.")});return}
-    confirmPledge(()=>{const x=IDEAS[open];if(x){x.backed=amt;x.host=host;x.n++}open=-1;paint();say("Backed. Your coins are on hold until the table happens.")});return}
+    /*tc-backdirect*/{const x=IDEAS[open];if(x){x.backed=amt;x.host=host;x.n++}open=-1;paint();say("Backed. Your coins are on hold until the table happens.")}return}
   if(d.tciBack!=null){const x=IDEAS[+d.tciBack];if(x){if(x.mine)IDEAS.splice(+d.tciBack,1);else{x.backed=0;x.n--}}paint();say("Your coins are back in To use.");return}
 },true);
 /* confirm before coins move (Gabriele 2026-11-28: "you are pledging 10 TimeCoins, OK, Cancel") */
