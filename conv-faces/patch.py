@@ -18,7 +18,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ["help/live-pages/discussions.html"]
 # conversation id -> Unsplash photo id
 COVERS = {
- "free-will": "1504609813442-a8924e83f76e",      # dancers and long shadows from above
  "phenomenology": "1444703686981-a3abbc4d4fe3",  # one person under the Milky Way
  "repair-ethics": "1530124566582-a618bc2615dc",  # worn pliers on a rack
  "faith": "1438032005730-c779502df39b",          # stained glass at night
@@ -447,12 +446,17 @@ FACES = {
  "Amara": "1614174756993-80e8a9ca854b", "Omar": "1758874574397-e56dfcfc116d", "Priya": "1767607740661-05e668190cdc",
  "Elena": "1758686254563-5c5ab338c8b9",
 }
+# Conversations that keep the picture they had before (Gabriele 2026-12-12: "Leave previous
+# picture" on the featured box): index into conv-cover/pictures.json, embedded as before.
+KEEP = {"free-will": 6}
+PICS = json.load(open(os.path.join(ROOT, "conv-cover", "pictures.json")))
+COVERS.update({k: PICS[v] for k, v in KEEP.items()})
 CSS = """<style id="tc-realfaces">
 .fc span,.dp .hhost .hav{position:relative}
 img.rf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 </style>"""
 JS = ("/*tc-realfaces*/const CVONE=%s,CVSUB=%s,CVTOP=%s,RFACE=%s,UNS='https://images.unsplash.com/photo-';"
-      "function cvPic(d,big){let h=0;for(const ch of String(d.id))h=(h*31+ch.charCodeAt(0))>>>0;const t=CVSUB[d.topic+'/'+d.sub]||CVTOP[d.topic]||CVTOP.Philosophy;"
+      "function cvPic(d,big){let h=0;for(const ch of String(d.id))h=(h*31+ch.charCodeAt(0))>>>0;const t=CVSUB[d.topic+'/'+d.sub]||CVTOP[d.topic]||CVTOP.Philosophy;if(CVONE[d.id]&&CVONE[d.id].slice(0,5)=='data:')return CVONE[d.id];"
       "return UNS+(CVONE[d.id]||t[h%%t.length])+(big?'?w=1200&h=900':'?w=600&h=520')+'&fit=crop&q=70&auto=format'}"
       "const avDrawn=av;av=function(n){const f=RFACE[n];return avDrawn(n)+(f?'<img class=\"rf\" src=\"'+UNS+f+'?w=128&h=128&fit=crop&crop=faces&q=80&auto=format\" alt=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.remove()\">':'')};")
 OLD = re.compile(r"/\*tc-convcover\*/const CVPIC=\[.*?\];function cvPic\(d\)\{.*?return CVPIC\[h%CVPIC\.length\]\}", re.S)
