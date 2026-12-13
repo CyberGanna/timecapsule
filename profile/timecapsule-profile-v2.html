@@ -2686,4 +2686,24 @@ html #p-lb .lbc a[data-r="room-home"] .cvr{background-image:url(https://images.u
 html #p-lb .lbc a[data-r="fix-it"] .cvr{background-image:url(https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=160&h=160&fit=crop&q=70&auto=format)}
 html #p-lb .lbc a[data-r="candles"] .cvr{background-image:url(https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=160&h=160&fit=crop&q=70&auto=format)}
 </style><script id="tc-proflist-js">(function(){var M={"Phenomenology vs. God": "1444703686981-a3abbc4d4fe3", "Wind and the future of energy": "1532601224476-15c79f2f7a51", "Fix it yourself": "1452860606245-08befc0ff44b", "Road trips that changed us": "1469854523086-cc02fe5d8800", "What makes a room feel like home": "1511379938547-c1f69419868d", "Is faith a choice?": "1438032005730-c779502df39b", "Slow travel": "1474487548417-781cb71495f3", "The ethics of repair": "1530124566582-a618bc2615dc", "Homes that hold us": "1519710164239-da123dc03ef4", "Solar on every roof?": "1497435334941-8c899ee9e8e9", "Kierkegaard on anxiety": "1444703686981-a3abbc4d4fe3", "Walking as thinking": "1441974231531-c6227db76b6e", "Is free will an illusion?": "1545987796-200677ee1011", "Stoics at the kitchen table": "1505664194779-8beaceb93744"},U="https://images.unsplash.com/photo-%s?w=160&h=160&fit=crop&q=70&auto=format";function go(){document.querySelectorAll("#p-tb .trow").forEach(function(li){var b=li.querySelector(".tinfo b"),im=li.querySelector("img.tpic");if(!b||!im)return;var t=b.textContent.trim(),s="";try{s=(window.TCI18N&&TCI18N.src?TCI18N.src(b):"").trim()}catch(e){}var p=M[s]||M[t];if(p&&im.dataset.p!==p){im.dataset.p=p;im.referrerPolicy="no-referrer";im.src=U.replace("%s",p)}})}
-go();var ul=document.querySelector("#p-tb .list");if(ul)new MutationObserver(go).observe(ul,{childList:true,subtree:true,characterData:true})})();</script></body></html>
+go();var ul=document.querySelector("#p-tb .list");if(ul)new MutationObserver(go).observe(ul,{childList:true,subtree:true,characterData:true})})();</script><style id="tc-profdiff">
+.trow .dtile{width:52px;height:52px;flex:none;border-radius:12px;background:#262D57;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.trow .dtile u{text-decoration:none;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#A9B0D6}
+.trow .dtile b{font-size:19px;font-weight:600;color:#fff}
+.trow .dtile.lv{background:rgba(52,211,153,.14)}
+.trow .dtile.lv b{font-size:12px;color:#4ADE80;letter-spacing:.06em}
+html body #p-lb .lbcs .lbc a .qt{display:block!important;visibility:visible!important;height:auto!important;-webkit-line-clamp:unset!important;grid-column:2/-1;grid-row:2;margin:0;padding:0;font-family:Newsreader,Literata,Georgia,serif;font-style:italic;font-size:15.5px;line-height:1.35;color:#DCE0F7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:760px}
+#p-lb .lbc .cf{grid-row:3!important}
+#p-lb .lbc .ct{grid-row:3!important;grid-column:3!important;justify-self:end}
+@media (max-width:640px){#p-lb .lbc .ct{grid-row:4!important;grid-column:2/-1!important;justify-self:start}}
+</style><script id="tc-profdiff-js">(function(){
+function tile(r){var im=r.querySelector("img.tpic"),sm=r.querySelector("small");if(!im||!sm)return;
+var s=sm.textContent.split("\u00b7")[0].trim(),d=document.createElement("span");d.className="dtile";d.setAttribute("aria-hidden","true");
+var m=s.match(/(\d{1,2})\s+([^\s\d.]{3})/);
+if(r.querySelector(".tstat.live")){d.className+=" lv";d.innerHTML="<b>LIVE</b>"}
+else if(m){var u=document.createElement("u"),b=document.createElement("b");u.textContent=m[2];b.textContent=m[1];d.appendChild(u);d.appendChild(b)}
+else return;
+im.replaceWith(d)}
+function run(){document.querySelectorAll("li.trow").forEach(tile)}
+run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+})();</script></body></html>
