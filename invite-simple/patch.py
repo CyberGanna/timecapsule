@@ -109,9 +109,9 @@ OLD_H = '<h2 id="l-t">Your invites</h2>'
 assert s.count(OLD_H) == 1
 s = s.replace(OLD_H, '<h2 id="l-t"><span>Your invites</span> · <span id="fx-n" data-noi18n>4</span> <span>of 10 this week</span></h2>')
 
-# friend's link, join case (Gabriele 2026-12-12): the personal line sits under the description and reads "This place was made for you."
+# friend's link, join case (Gabriele 2026-12-12): the personal line sits under the description and reads "This place needs your voice."
 for a, b in (
-    ("'You are the best conversation I know. This place was made for you.'", "'This place was made for you.'"),
+    ("'You are the best conversation I know. This place was made for you.'", "'This place needs your voice.'"),
     (' <q data-noi18n>\u201c${esc(note)}\u201d</q>\n ${mid}', " ${st.to==='table'?`<q data-noi18n>\u201c${esc(note)}\u201d</q>`:''}\n ${mid}"),
     ("one question worth an hour.</p><ul>", "one question worth an hour.</p><q data-noi18n>\u201c${esc(note)}\u201d</q><ul>"),
 ):
