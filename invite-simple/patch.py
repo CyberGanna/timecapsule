@@ -109,10 +109,14 @@ OLD_H = '<h2 id="l-t">Your invites</h2>'
 assert s.count(OLD_H) == 1
 s = s.replace(OLD_H, '<h2 id="l-t"><span>Your invites</span> · <span id="fx-n" data-noi18n>4</span> <span>of 10 this week</span></h2>')
 
-# friend's link: sample note (Gabriele 2026-12-12: end with "This place needs your voice!")
-OLD_N = "You are the best conversation I know. This place was made for you."
-if OLD_N in s:
-    s = s.replace(OLD_N, "You always make me see things differently. This place needs your voice!")
+# friend's link, join case (Gabriele 2026-12-12): the personal line sits under the description and reads "This place was made for you."
+for a, b in (
+    ("'You are the best conversation I know. This place was made for you.'", "'This place was made for you.'"),
+    (' <q data-noi18n>\u201c${esc(note)}\u201d</q>\n ${mid}', " ${st.to==='table'?`<q data-noi18n>\u201c${esc(note)}\u201d</q>`:''}\n ${mid}"),
+    ("one question worth an hour.</p><ul>", "one question worth an hour.</p><q data-noi18n>\u201c${esc(note)}\u201d</q><ul>"),
+):
+    if a in s:
+        s = s.replace(a, b)
 
 # css before </head>
 assert s.count("</head>") == 1

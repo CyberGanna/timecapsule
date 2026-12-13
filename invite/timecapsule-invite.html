@@ -1077,18 +1077,18 @@ let fstate='open';
 function friend(){
  const fw=$('#fw');
  if(fstate==='no'){fw.innerHTML=`<div class="bye"><h1>No problem.</h1><p>Gabriele won't be told. The link stays open for 30 days if you change your mind.</p><button class="btn" data-f="back" type="button">Go back</button></div>`;return}
- const note=(st.to==='table'?$('#note').value.trim():'')||(st.to==='table'?'I keep thinking about our talk on free will. Come and pick it up with me.':'You always make me see things differently. This place needs your voice!');
+ const note=(st.to==='table'?$('#note').value.trim():'')||(st.to==='table'?'I keep thinking about our talk on free will. Come and pick it up with me.':'This place was made for you.');
  const x=T.find(t=>t.id===st.tb);
  let mid;
  if(st.to==='table'){
   const seats=[];const n=8;for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;const cls=i===0?'k':i===1?'you':i<5?'':'free';seats.push(`<i class="${cls}" style="left:${60+48*Math.cos(a)}px;top:${60+48*Math.sin(a)}px"></i>`)}
   mid=`<div class="ftbl"><div class="mini" aria-hidden="true"><div class="tb2"></div>${seats.join('')}</div><div class="t"><b data-noi18n>${esc(x.t)}</b><small><span class="dot" style="background:${x.c}"></span><span>${x.when}</span> · <span>${x.by}</span></small><span class="yc">Your chair is next to Gabriele's until 17:00.</span><a href="${U.table}" target="_top">See the table</a></div></div>`;
  }else{
-  mid=`<div class="pitch"><p>A place to talk, listen and think out loud. Small tables, a handful of real people, one question worth an hour.</p><ul><li><i></i><span>No feed, no followers, no ads.</span></li><li><i></i><span>A first name is enough.</span></li><li><i></i><span>Your data is never sold.</span></li></ul></div>`;
+  mid=`<div class="pitch"><p>A place to talk, listen and think out loud. Small tables, a handful of real people, one question worth an hour.</p><q data-noi18n>“${esc(note)}”</q><ul><li><i></i><span>No feed, no followers, no ads.</span></li><li><i></i><span>A first name is enough.</span></li><li><i></i><span>Your data is never sold.</span></li></ul></div>`;
  }
  fw.innerHTML=`<div class="who"><span class="a">${av('Gabriele')}</span></div>
  <h1><b>Gabriele</b> <span>${st.to==='table'?'saved you a chair.':"thinks you'd love it here."}</span></h1>
- <q data-noi18n>“${esc(note)}”</q>
+ ${st.to==='table'?`<q data-noi18n>“${esc(note)}”</q>`:''}
  ${mid}
  <div class="fbtn"><a class="btn p" href="${U.onb}" target="_top">Accept and join TimeCapsule</a><a class="btn" href="${U.signin}" target="_top">I already have an account</a></div>
  <div class="fgift">${coinSvg}<span>${st.to==='table'?'You both receive 5 free TimeCoins when you sit at this table together, the small thank-you people give each other here.':'You both receive 2 free TimeCoins when you sign in, the small thank-you people give each other here.'}</span></div>
