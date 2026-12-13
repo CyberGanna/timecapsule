@@ -19,6 +19,7 @@ if "tc-invsimple" in s:
 CK = '<i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i>'
 
 CSS = """<style id="tc-invsimple">
+.fw .pitch q{font-style:italic;font-weight:700;font-size:17px;color:#fff}
 .fx-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
 .fx-c{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;display:flex;flex-direction:column;min-height:300px;min-width:0}
 .fx-c .tag{display:inline-flex;align-items:center;gap:11px;font-size:14px;font-weight:600;color:var(--k)}
