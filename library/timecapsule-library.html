@@ -2251,4 +2251,12 @@ function add(){document.querySelectorAll("#pvVote .pvq,#pvThanks .tl").forEach(f
  if(p.querySelector(".tc-lm"))return;
  p.insertAdjacentHTML("beforeend",'<br><button type="button" class="tc-lm" aria-haspopup="dialog"><span>Learn more</span></button>')})}
 add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
+})();</script><script id="tc-roundsopen">(function(){
+var done="";
+function go(){var c=document.getElementById("nxCard"),f=document.getElementById("nxSH"),b=document.getElementById("nxSee");
+if(!c||!f||!b||!c.classList.contains("nxhost")||!b.offsetWidth)return;
+var k=location.hash;if(done===k)return;
+if(f.classList.contains("nxfold")&&f.querySelectorAll("#reqs li").length){done=k;b.click()}else done=k}
+function later(){setTimeout(go,300);setTimeout(go,1200)}
+later();addEventListener("hashchange",later);addEventListener("load",later);
 })();</script></body></html>

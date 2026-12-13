@@ -959,7 +959,7 @@ function card(r){return `<article class="card" style="--c:${r.col}"><a class="lk
   <div class="ct"><i></i><span>${esc(r.topic)}</span><span class="sub">· <span>${esc(r.sub)}</span></span>${r.video?VIDCHIP:""}<span class="rn">${r.rounds>1?`<span>Round</span> ${r.rounds}`:""}</span>${r.private?`<span class="priv">${LOCK}<span>Private</span></span>`:""}</div>
   <h3 data-noi18n>${esc(r.title)}</h3>
   <blockquote data-noi18n>“${esc(r.quote[1])}”</blockquote><cite><span>said</span> <span data-noi18n>${esc(r.quote[0])}</span></cite>
-  <div class="cf">${stack(r)}<span class="host">You host</span><span class="dt">${r.day} <span>${esc(r.mon3)}</span></span><a class="nr" href="${again(r)}" target="_top">New round</a></div>
+  <div class="cf">${stack(r)}<span class="host">You host</span><span class="dt">${r.day} <span>${esc(r.mon3)}</span></span><a class="nr" href="${again(r)}" target="_top">Open</a></div>
 </article>`}
 const TOPS=[];D.forEach(r=>{if(!TOPS.some(t=>t.n===r.topic))TOPS.push({n:r.topic,c:r.col})});
 function pills(){$("dpills").innerHTML=`<button type="button" data-t="" aria-pressed="${!S.t}">All</button>`+TOPS.map(t=>`<button type="button" data-t="${esc(t.n)}" style="--c:${t.c}" aria-pressed="${S.t===t.n}"><i></i><span>${esc(t.n)}</span></button>`).join("")}
@@ -1117,4 +1117,8 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 .mu .cf .nr:after{content:"\2192";display:inline-block;margin-left:6px;transition:transform .15s}
 .mu .cf .nr:hover:after{transform:translateX(3px)}
 @media (prefers-reduced-motion:reduce){.mu .cf .nr:after{transition:none}}
-</style></body></html>
+</style><script id="tc-clearcards-js">(function(){
+/* the link says "Open" and opens the full conversation as host (rounds, chair requests, Plan round N) */
+function fix(){document.querySelectorAll(".mu .card a.nr").forEach(function(a){var c=a.closest(".card"),l=c&&c.querySelector("a.lk");if(!l)return;var h=l.getAttribute("href");if(h.indexOf("as=")<0)h+="&as=host";if(a.getAttribute("href")!==h)a.setAttribute("href",h)})}
+fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+})();</script></body></html>
