@@ -2511,14 +2511,14 @@ document.addEventListener("keydown",function(e){var li=e.target.matches&&e.targe
 @keyframes tclbe{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 #tclb.paused .eq i{animation:none;transform:scaleY(.25);background:#6F78A8}
 #tclb .lbb{flex:none;display:flex;align-items:center;gap:6px}
-#tclb button,#tclb a.lbgo{all:unset;box-sizing:border-box;cursor:pointer;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
+#tclb button,#tclb .lbgo{all:unset;box-sizing:border-box;cursor:pointer;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
 #tclb .ic{width:38px;color:#C9CFF0}
 #tclb [data-lb=pp]{border:1px solid rgba(255,255,255,.16);color:#E9ECF8}
 #tclb .ic:hover{background:rgba(255,255,255,.08);color:#fff}
 #tclb .lbvid{padding:0 12px;border:1px solid rgba(255,255,255,.16);color:#E9ECF8}
 #tclb .lbvid[aria-pressed=true]{border-color:#5FE0DE;color:#5FE0DE}
-#tclb a.lbgo{padding:0 14px;background:#5FE0DE;color:#0D1433}
-#tclb a.lbgo:hover{filter:brightness(1.08)}
+#tclb .lbgo{padding:0 14px;background:#5FE0DE;color:#0D1433}
+#tclb .lbgo:hover{filter:brightness(1.08)}
 #tclb svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body.tclb-on{padding-bottom:110px}
 body.tclb-on.tclb-v{padding-bottom:350px}
@@ -2529,7 +2529,7 @@ body.tclb-on.tclb-v{padding-bottom:350px}
  #tclb .lbc{width:40px;height:40px}
  #tclb .lbm{flex:1 1 calc(100% - 100px)}
  #tclb .lbb{width:100%;justify-content:space-between}
- #tclb a.lbgo{flex:1}
+ #tclb .lbgo{flex:1}
  #tclb .lbv{height:180px;grid-template-columns:1.6fr 1fr}
  #tclb .lbt:nth-child(n+4){display:none}
  body.tclb-on{padding-bottom:150px}
@@ -2540,8 +2540,10 @@ body.tclb-on.tclb-v{padding-bottom:350px}
 }
 
 #tclb .lbs q{display:none}
-</style><script id="tc-lbar">(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Listening": ["In ascolto", "Escuchando", "Ακούς"], "Listening to a live table": ["In ascolto di un tavolo dal vivo", "Escuchando una mesa en vivo", "Ακούς ένα ζωντανό τραπέζι"], "Video": ["Video", "Vídeo", "Βίντεο"], "Hide video": ["Nascondi video", "Ocultar vídeo", "Απόκρυψη βίντεο"], "Enter as listener": ["Entra in ascolto", "Entra a escuchar", "Πλήρης προβολή"], "Pause": ["Pausa", "Pausa", "Παύση"], "Play": ["Riproduci", "Reproducir", "Αναπαραγωγή"], "Stop listening": ["Smetti di ascoltare", "Dejar de escuchar", "Σταμάτα να ακούς"]});
-window.TCLB_HREF="../live-table/timecapsule-live-table.html#listen";window.TCLB_SRC=function(){var t=T(),p=people().filter(function(x){return x!=="You"});return [{id:"td",title:t.title,theme:t.topic,people:p,talk:t.talk,src:(document.querySelector(".tdhd img")||{}).src}]};
+/* the player steps aside while a pop-up is open (Ready to join?), and comes back if it is closed */
+body:has(#scrim.on) #tclb,body:has(.sheet.on) #tclb,body:has(dialog[open]) #tclb{display:none!important}
+</style><script id="tc-lbar">(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Listening": ["In ascolto", "Escuchando", "Ακούς"], "Listening to a live table": ["In ascolto di un tavolo dal vivo", "Escuchando una mesa en vivo", "Ακούς ένα ζωντανό τραπέζι"], "Video": ["Video", "Vídeo", "Βίντεο"], "Hide video": ["Nascondi video", "Ocultar vídeo", "Απόκρυψη βίντεο"], "Enter as listener": ["Entra in ascolto", "Entra a escuchar", "Πλήρης προβολή"], "Join table": ["Entra al tavolo", "Unirse a la mesa", "Μπες στο τραπέζι"], "Pause": ["Pausa", "Pausa", "Παύση"], "Play": ["Riproduci", "Reproducir", "Αναπαραγωγή"], "Stop listening": ["Smetti di ascoltare", "Dejar de escuchar", "Σταμάτα να ακούς"]});
+window.TCLB_HREF="../live-table/timecapsule-live-table.html#listen";window.TCLB_SRC=function(){var t=T(),p=people().filter(function(x){return x!=="You"});return [{id:"td",title:t.title,theme:t.topic,people:p,talk:t.talk,free:document.querySelector('.acts2 [data-act="join"]')?1:0,src:(document.querySelector(".tdhd img")||{}).src}]};window.TCLB_JOIN=function(){openJoin()};
 /*tc-lbar*/(function(){
 function tr(s){return window.TCI18N&&TCI18N.t?TCI18N.t(s):s}
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -2556,6 +2558,8 @@ function lines(t){var q=(typeof CCQ!=="undefined"&&CCQ[t.title])||null,out=[];if
 function speakers(t){var p=t.people.slice();var s=t.talk&&p.indexOf(t.talk)>=0?t.talk:p[0];return [s].concat(p.filter(function(x){return x!==s}))}
 function cover(t){var src=t.src||null;try{if(!src)if(t.img!=null&&typeof IMGS!=="undefined")src=IMGS[t.img];else if(typeof CCIMG!=="undefined"&&CCIMG[t.id]!=null)src=CCPOOL[CCIMG[t.id]]}catch(e){}
   var c=(typeof THEMES!=="undefined"&&THEMES[t.theme])||"#5FE0DE";return 'style="--c:'+c+(src?';background-image:url(\''+src+'\')':'')+'"'}
+/* the player is already listening, so its button is the next step: Join table while a chair is free, Enter as listener only when the table is full (Gabriele 2026-12-13) */
+function free(t){if(t.free!=null)return t.free;return t.seats!=null?t.seats-t.people.length:0}
 function el(){var b=document.getElementById("tclb");if(!b){document.body.insertAdjacentHTML("beforeend",'<div id="tclb" role="region" hidden></div>');b=document.getElementById("tclb")}return b}
 function avs(n){try{return av(n)}catch(e){return '<span>'+E(n[0])+'</span>'}}
 function tick(){if(!cur||paused)return;var t=cur,sp=speakers(t),L=lines(t);k++;
@@ -2570,7 +2574,7 @@ function draw(){var t=cur,b=el();if(!t){b.hidden=true;document.body.classList.re
    '<div class="lbtt" data-noi18n title="'+E(t.title)+'">'+E(t.title)+'</div><div class="lbs"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b data-noi18n>'+E(sp[0])+'</b> <q data-noi18n>'+E(lines(t)[0])+'</q></div></div>'+
    '<div class="lbb"><button type="button" class="ic" data-lb="pp" aria-label="'+E(tr(paused?"Play":"Pause"))+'" title="'+E(tr(paused?"Play":"Pause"))+'">'+(paused?IC.play:IC.pause)+'</button>'+
    '<button type="button" class="lbvid" data-lb="vid" aria-pressed="'+vid+'">'+IC.cam+'<span>'+(vid?"Hide video":"Video")+'</span></button>'+
-   '<a class="lbgo" href="'+href+'" target="_top">'+'<span>Enter as listener</span>'+IC.go+'</a>'+
+   (free(t)>0?'<button type="button" class="lbgo" data-lb="join" data-id="'+E(t.id)+'"><span>Join table</span>'+IC.go+'</button>':'<a class="lbgo" href="'+href+'" target="_top">'+'<span>Enter as listener</span>'+IC.go+'</a>')+
    '<button type="button" class="ic" data-lb="x" aria-label="'+E(tr("Stop listening"))+'" title="'+E(tr("Stop listening"))+'">'+IC.x+'</button></div></div>';
   b.hidden=false;document.body.classList.add("tclb-on");document.body.classList.toggle("tclb-v",vid);mark()}
 function mark(){document.querySelectorAll(".lsn[data-lid]").forEach(function(a){a.classList.toggle("tclb-cur",!!cur&&a.dataset.lid==cur.id)})}
@@ -2580,7 +2584,7 @@ document.addEventListener("click",function(e){
   var a=e.target.closest&&e.target.closest("a.lsn[data-lid]");
   if(a){if(start(a.dataset.lid)){e.preventDefault();e.stopPropagation()}return}
   var b=e.target.closest&&e.target.closest("#tclb [data-lb]");if(!b)return;
-  var w=b.dataset.lb;if(w=="x")stop();else if(w=="pp"){paused=!paused;draw()}else if(w=="vid"){vid=!vid;draw()}
+  var w=b.dataset.lb;if(w=="join"){if(window.TCLB_JOIN){e.preventDefault();window.TCLB_JOIN(cur)}return}if(w=="x")stop();else if(w=="pp"){paused=!paused;draw()}else if(w=="vid"){vid=!vid;draw()}
 },true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur&&!document.querySelector("dialog[open],.sheet.on"))stop()});
 new MutationObserver(function(){if(cur)mark()}).observe(document.body,{childList:true,subtree:true});
