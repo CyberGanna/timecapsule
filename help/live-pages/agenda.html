@@ -1477,7 +1477,7 @@ document.addEventListener("click",e=>{
 });
 /* table detail page: title links there; a click on the card body follows the same link (Join/Save buttons, faces and links keep their own action) */
 const TD_URL="../../table-detail/timecapsule-table.html";
-function tdUrl(t){return TD_URL+(t.live?"#live":"")}
+function tdUrl(t){/*tc-fulltbl*/return TD_URL+(t.live?"#live"+(t.people.length>=t.seats?"&tb="+t.id:""):"")}
 document.addEventListener("click",e=>{const card=e.target.closest("article.tbl,article.ev");if(!card||e.target.closest("button,a,input,select,label,[data-u],.ucard"))return;
   /*tc-deadzone*/{const P=24,x=e.clientX,y=e.clientY,bs=[...card.querySelectorAll("button,a.jbtn,.lsw")].filter(b=>b.offsetParent).map(b=>b.getBoundingClientRect());
    if(e.target.closest(".cc-foot"))return;
