@@ -64,7 +64,7 @@ NEW = f""" <div class="fx-row">
    <span class="tag"><i></i><span>Step 1</span></span><h2 id="fx-h1">Pick</h2>
    <div class="fx-pick" role="group" aria-label="Invite to">
     <button type="button" data-to="any" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/></svg><span>Join TimeCapsule</span>{CK}</button>
-    <button type="button" data-to="table" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5"/><rect x="10" y="2" width="4" height="2.6" rx="1.3"/><rect x="10" y="19.4" width="4" height="2.6" rx="1.3"/><rect x="2" y="10" width="2.6" height="4" rx="1.3"/><rect x="19.4" y="10" width="2.6" height="4" rx="1.3"/></svg><span>Join a table</span>{CK}</button>
+    <button type="button" data-to="table" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M8.34 5.11A7.8 7.8 0 0 1 15.66 5.11M18.89 8.34A7.8 7.8 0 0 1 18.89 15.66M15.66 18.89A7.8 7.8 0 0 1 8.34 18.89M5.11 15.66A7.8 7.8 0 0 1 5.11 8.34"/></svg><span>Join a table</span>{CK}</button>
    </div>
    <div id="pick" hidden><ul class="tbls" id="tbls"></ul></div>
   </section>
