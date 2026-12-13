@@ -21,9 +21,9 @@ CK = '<i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" s
 CSS = """<style id="tc-invsimple">
 .fx-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
 .fx-c{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;display:flex;flex-direction:column;min-height:300px;min-width:0}
-.fx-c .tag{display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:600;color:var(--k)}
+.fx-c .tag{display:inline-flex;align-items:center;gap:11px;font-size:14px;font-weight:600;color:var(--k)}
 .fx-c .tag i{width:8px;height:8px;border-radius:50%;background:var(--k)}
-.fx-c h2{font-size:36px;font-weight:600;margin:6px 0 14px;color:var(--fg);letter-spacing:-.01em;line-height:1.15}
+.fx-c h2{font-size:34px;font-weight:600;margin:6px 0 14px;color:var(--fg);letter-spacing:-.01em;line-height:1.15}
 .fx-c p{margin:auto 0 0;color:var(--soft);font-size:18px;line-height:1.5}
 .fx-c p b{display:block;white-space:nowrap;color:var(--gold);font-weight:600}
 .fx-pick{display:grid;gap:10px;margin-top:auto}
