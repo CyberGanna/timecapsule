@@ -12,7 +12,7 @@ Upcoming tables keep their compact rows and lines.
 - Motion stops for people who ask their phone for reduced motion.
 - NO CARD VIEW ON PHONES (Gabriele 2026-12-13, "Do we need card view now?" ... "Remove"): phones always
   show the list and the view switch is hidden; a saved desktop choice is left alone. Desktop keeps the switch.
-- Video faces (swiped card, Video): the strip is part of the SAME card box, the card extends down
+- Video faces (swiped card, Video): the strip is part of the SAME card box, no line between, the card extends down
   (Gabriele 2026-12-13, "When open make it part of the same box. Extend"); the green ring in the strip
   follows the ring in the card's cluster.
 - Faces on the cards are a picture only: no person pop-up on tap (Gabriele 2026-12-13).
@@ -58,7 +58,7 @@ body.tp2 main#main .agenda .ev.lc>.jbtn,body.tp2 main#main .agenda .ev.lc>.lsw .
 body.tp2 main#main .agenda .ev.lc.tp2-open,body.tp2 main#main .agenda .ev.lc.tp2-drag{box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
 body.tp2 main#main .agenda .ev.lc:has(+.tp2-faces){margin-bottom:0!important;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:none!important}
 body.tp2 main#main .agenda .ev.lc.tp2-sw:has(+.tp2-faces):before{border-bottom-left-radius:0;border-bottom-right-radius:0}
-body.tp2 main#main .agenda .ev.lc+.tp2-faces{margin:0 0 12px;padding:14px 16px 16px;background:#20264A;border:0;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 16px 16px;box-shadow:0 14px 28px rgba(4,6,20,.5)}
+body.tp2 main#main .agenda .ev.lc+.tp2-faces{margin:0 0 12px;padding:4px 16px 16px;background:#20264A;border:0;border-radius:0 0 16px 16px;box-shadow:0 14px 28px rgba(4,6,20,.5)}
 body.tp2 main#main .agenda .ev.lc+.tp2-faces .tp2-face{background:#2C3360}
 body.tp2 main#main .agenda .ev.lc+.tp2-tip,body.tp2 main#main .agenda .tp2-tip{margin:0 0 16px}
 }
