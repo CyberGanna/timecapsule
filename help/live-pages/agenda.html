@@ -3022,8 +3022,9 @@ body.tp2 main#main .agenda .ev.tp2-sw.tp2-open:after,body.tp2 main#main .agenda 
 body.tp2 main#main .agenda .ev.tp2-sw.tp2-open,body.tp2 main#main .agenda .ev.tp2-sw.tp2-drag{box-shadow:0 -1px 0 rgba(255,255,255,.82)}
 }</style><style id="tc-livecards">.lc-faces,.lc-bars{display:none}
 @media (max-width:640px){
+body.tp2 main#main .sh .vsw{display:none!important}
 body.tp2 main#main .agenda.lc-ag{border-top:0!important;padding-top:2px}
-body.tp2 main#main .agenda .ev.lc{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"tm tm" "ei fc" "ch bt"!important;column-gap:10px!important;row-gap:0!important;align-items:start!important;margin:0 0 12px!important;padding:15px 16px 14px!important;border:0!important;border-radius:16px;box-shadow:0 14px 28px rgba(4,6,20,.5)!important;position:relative;overflow:hidden}
+body.tp2 main#main .agenda .ev.lc{display:grid!important;grid-template-columns:minmax(0,1fr) 104px!important;grid-template-areas:"tm tm" "ei fc" "ft ft"!important;column-gap:10px!important;row-gap:0!important;align-items:start!important;margin:0 0 12px!important;padding:15px 16px 14px!important;border:0!important;border-radius:16px;box-shadow:0 14px 28px rgba(4,6,20,.5)!important;position:relative;overflow:hidden}
 body.tp2 main#main .agenda .ev.lc:not(.tp2-sw){background:#20264A!important}
 body.tp2 main#main .agenda .ev.lc.tp2-sw{background:#1F3A44!important}
 body.tp2 main#main .agenda .ev.lc.tp2-sw:before{background:#20264A;border-radius:16px}
@@ -3037,7 +3038,7 @@ body.tp2 main#main .agenda .ev.lc>.ei{grid-area:ei!important;align-self:start!im
 body.tp2 main#main .agenda .ev.lc h3{font-size:18px!important;line-height:1.3!important;font-weight:600!important;display:block!important;overflow:visible!important;text-wrap:wrap!important}
 body.tp2 main#main .agenda .ev.lc .meta{font-size:14px!important;margin-top:8px!important;white-space:normal!important;overflow:visible!important;line-height:1.45}
 body.tp2 main#main .agenda .ev.lc>.chairs{display:contents!important}
-body.tp2 main#main .agenda .ev.lc>.chairs>.cfr{grid-area:ch;align-self:center;justify-self:start;margin-top:8px!important;position:relative;z-index:2;transform:translateX(var(--dx,0));transition:transform .25s ease}
+body.tp2 main#main .agenda .ev.lc>.chairs>.cfr{grid-area:ft;align-self:center;justify-self:start;margin-top:8px!important;position:relative;z-index:2;transform:translateX(var(--dx,0));transition:transform .25s ease}
 body.tp2 main#main .agenda .ev.lc>.chairs>.cfr,body.tp2 main#main .agenda .ev.lc>.chairs>.cfr *{font-size:14px!important}
 body.tp2 main#main .agenda .ev.lc>.chairs .full{max-width:none!important;display:inline!important}
 body.tp2 main#main .agenda .ev.lc>.lc-faces{display:block!important;grid-area:fc;position:relative;width:104px;height:92px;margin:4px -4px 0 0;flex:none}
@@ -3050,7 +3051,7 @@ body.tp2 main#main .agenda .ev.lc .lc-faces .f:nth-child(2){left:4px;top:6px;wid
 body.tp2 main#main .agenda .ev.lc .lc-faces .f:nth-child(3){left:70px;top:0;width:32px;height:32px;z-index:3}
 body.tp2 main#main .agenda .ev.lc .lc-faces .f:nth-child(4){left:8px;top:52px;width:30px;height:30px;z-index:2}
 body.tp2 main#main .agenda .ev.lc .lc-faces .more{position:absolute;left:74px;top:60px;width:30px;height:30px;z-index:6;border-radius:50%;background:#2C3360;color:#B9C0E6;font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px #20264A}
-body.tp2 main#main .agenda .ev.lc>.jbtn,body.tp2 main#main .agenda .ev.lc>.lsw{grid-area:bt!important;justify-self:end!important;align-self:center!important;margin-top:8px!important}
+body.tp2 main#main .agenda .ev.lc>.jbtn,body.tp2 main#main .agenda .ev.lc>.lsw{grid-area:ft!important;justify-self:end!important;align-self:center!important;margin-top:8px!important}
 body.tp2 main#main .agenda .ev.lc>.jbtn,body.tp2 main#main .agenda .ev.lc>.lsw .jbtn{width:auto!important;min-width:104px;height:40px!important;min-height:40px!important;padding:0 22px!important;font-size:15px!important}
 body.tp2 main#main .agenda .ev.lc.tp2-open,body.tp2 main#main .agenda .ev.lc.tp2-drag{box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
 body.tp2 main#main .agenda .ev.lc+.tp2-faces{margin-top:-4px;border-bottom:0;padding-bottom:16px}
@@ -3059,6 +3060,7 @@ body.tp2 main#main .agenda .ev.lc+.tp2-tip,body.tp2 main#main .agenda .tp2-tip{m
 @media (max-width:640px) and (prefers-reduced-motion:reduce){body.tp2 main#main .agenda .ev.lc .lc-bars i{animation:none}}</style><script id="tc-livecards-js">(function(){
 var main=document.getElementById("main");if(!main)return;
 var mq=window.matchMedia("(max-width:640px)"),BH=[7,14,9,16,11,5],busy=false;
+function listOnly(){if(!mq.matches)return;try{if(typeof S!=="undefined"&&S.view!=="list"){S.view="list";render()}}catch(e){}}
 function deco(){
  if(!mq.matches)return;busy=true;
  [].forEach.call(main.querySelectorAll(".agenda"),function(ag){
@@ -3086,8 +3088,8 @@ function speak(){
   if(nx===cur)return;if(cur)cur.classList.remove("sp");nx.classList.add("sp");
  });
 }
-deco();
+listOnly();deco();
 new MutationObserver(function(m){if(busy)return;if(m.some(function(x){return x.target===main||(x.target.classList&&x.target.classList.contains("agenda"))}))deco()}).observe(main,{childList:true,subtree:true});
-if(mq.addEventListener)mq.addEventListener("change",deco);
+if(mq.addEventListener)mq.addEventListener("change",function(){listOnly();deco()});
 if(!(window.matchMedia("(prefers-reduced-motion:reduce)").matches))setInterval(speak,2600);
 })();</script></body></html>
