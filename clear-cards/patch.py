@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """My conversations cards: only what can be tapped looks tappable.
-The whole card opens the conversation; "New round" is the one separate link.
+The whole card opens the conversation; "New round" is the one separate link: violet (it leads to hosting) and it opens
+the full conversation as host, where rounds and chair requests are.
 "Video" loses its pill outline (it is a label, not a button) and "You host"
 goes neutral (gold belongs to TimeCoins). Idempotent. Run before fouc/."""
 import re,sys
@@ -12,10 +13,16 @@ CSS='''<style id="tc-clearcards">
 .mu .cf .nr:after{content:"\\2192";display:inline-block;margin-left:6px;transition:transform .15s}
 .mu .cf .nr:hover:after{transform:translateX(3px)}
 @media (prefers-reduced-motion:reduce){.mu .cf .nr:after{transition:none}}
-</style>'''
+.mu .cf .nr,.mu .cf .nr:after{color:#9E9EFF!important}
+</style><script id="tc-clearcards-js">(function(){
+/* "New round" opens the full conversation as host (rounds, chair requests, Plan round N), not Host a table */
+function fix(){document.querySelectorAll(".mu .card a.nr").forEach(function(a){var c=a.closest(".card"),l=c&&c.querySelector("a.lk");if(!l)return;var h=l.getAttribute("href");if(h.indexOf("as=")<0)h+="&as=host";if(a.getAttribute("href")!==h)a.setAttribute("href",h)})}
+fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+})();</script>'''
 for f in FILES:
     s=open(f,encoding="utf-8").read()
     s=re.sub(r'<style id="tc-clearcards">.*?</style>','',s,flags=re.S)
+    s=re.sub(r'<script id="tc-clearcards-js">.*?</script>','',s,flags=re.S)
     i=s.rindex("</body>")
     new=s[:i]+CSS+s[i:]
     open(f,"w",encoding="utf-8").write(new); print("patched",f)
