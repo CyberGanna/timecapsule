@@ -109,6 +109,11 @@ OLD_H = '<h2 id="l-t">Your invites</h2>'
 assert s.count(OLD_H) == 1
 s = s.replace(OLD_H, '<h2 id="l-t"><span>Your invites</span> · <span id="fx-n" data-noi18n>4</span> <span>of 10 this week</span></h2>')
 
+# friend's link: sample note (Karim 2026-12-12: end with "This place needs your voice!")
+OLD_N = "You are the best conversation I know. This place was made for you."
+if OLD_N in s:
+    s = s.replace(OLD_N, "You always make me see things differently. This place needs your voice!")
+
 # css before </head>
 assert s.count("</head>") == 1
 s = s.replace("</head>", CSS + "\n</head>")
