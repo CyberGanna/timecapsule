@@ -55,6 +55,10 @@ body.tp2 main#main .agenda .ev.lc .lc-faces .f:nth-child(4){left:8px;top:52px;wi
 body.tp2 main#main .agenda .ev.lc .lc-faces .more{position:absolute;left:74px;top:60px;width:30px;height:30px;z-index:6;border-radius:50%;background:#2C3360;color:#B9C0E6;font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px #20264A}
 body.tp2 main#main .agenda .ev.lc>.jbtn,body.tp2 main#main .agenda .ev.lc>.lsw{grid-area:ft!important;justify-self:end!important;align-self:center!important;margin-top:8px!important}
 body.tp2 main#main .agenda .ev.lc>.jbtn,body.tp2 main#main .agenda .ev.lc>.lsw .jbtn{width:auto!important;min-width:104px;height:40px!important;min-height:40px!important;padding:0 22px!important;font-size:15px!important}
+/* full live table: "Enter as listener" is a calm teal link with an arrow, not a button (Gabriele 2026-12-13) */
+body.tp2 main#main .agenda .ev.lc>.lsw a.jbtn.lsn.solo{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-width:0!important;padding:0 2px!important;color:#5FE0DE!important;font-weight:600!important;font-size:15px!important;gap:6px!important}
+body.tp2 main#main .agenda .ev.lc>.lsw a.jbtn.lsn.solo svg{display:none!important}
+body.tp2 main#main .agenda .ev.lc>.lsw a.jbtn.lsn.solo span:after{content:" \2192"}
 body.tp2 main#main .agenda .ev.lc.tp2-open,body.tp2 main#main .agenda .ev.lc.tp2-drag{box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
 body.tp2 main#main .agenda .ev.lc:has(+.tp2-faces){margin-bottom:0!important;border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:none!important}
 body.tp2 main#main .agenda .ev.lc.tp2-sw:has(+.tp2-faces):before{border-bottom-left-radius:0;border-bottom-right-radius:0}
