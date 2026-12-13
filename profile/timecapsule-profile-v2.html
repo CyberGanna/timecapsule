@@ -2659,4 +2659,31 @@ tip.addEventListener('click',done);
 // the map and its rows are built after the page loads
 var k=0;(function wait(){if(document.querySelector('.opt-rows')&&document.getElementById('uniview'))go();else if(k++<40)setTimeout(wait,100)})();
 })();
-</script></body></html>
+</script><style id="tc-proflist">
+.tpic{border-radius:12px!important;border:0!important}
+html #p-lb .lbcs{display:block!important}
+html #p-lb .lbc{border-bottom:1px solid var(--line)}
+html #p-lb .lbc a{display:grid!important;grid-template-columns:52px minmax(0,1fr) auto;gap:3px 12px!important;align-items:center;aspect-ratio:auto!important;height:auto!important;padding:14px 4px!important;border:0!important;border-radius:10px!important;background:none!important;box-shadow:none!important;overflow:visible!important;transform:none!important}
+html #p-lb .lbc a:hover{background:rgba(255,255,255,.03)!important}
+html #p-lb .lbc .cvr{display:block!important;grid-column:1;grid-row:1/span 3;width:52px!important;height:52px!important;min-height:52px!important;margin:0!important;transform:none!important;position:static!important;border-radius:12px!important;align-self:center;background-color:#181D3E;background-size:cover;background-position:center}
+html #p-lb .lbc .ttl{grid-column:2;grid-row:1;padding:0!important;font-family:inherit!important;font-weight:500!important;font-size:15px!important;line-height:1.3!important;letter-spacing:0!important;display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html #p-lb .lbc .cf{grid-column:2;grid-row:2;margin:0!important;padding:0!important;border:0!important;gap:0!important;font-size:13px!important;color:var(--mute)}
+html #p-lb .lbc .cf .pp{margin-left:0!important}
+html #p-lb .lbc .cf .pp::before{content:"\00a0· "}
+html #p-lb .lbc .ct{grid-column:2;grid-row:3;padding:0!important;font-size:12px!important;margin-top:1px}
+html #p-lb .lbc .ct .rn{margin-left:10px!important}
+html #p-lb .lbc .qt,html #p-lb .lbc .said,html #p-lb .lbc .cf .fc{display:none!important}
+@media(max-width:640px){html #p-lb .lbc .ttl{white-space:normal}}
+html #p-lb .lbc a[data-r="phenomenology"] .cvr{background-image:url(https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="repair-ethics"] .cvr{background-image:url(https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="faith"] .cvr{background-image:url(https://images.unsplash.com/photo-1438032005730-c779502df39b?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="wind"] .cvr{background-image:url(https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="nuclear"] .cvr{background-image:url(https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="road-trips"] .cvr{background-image:url(https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="trains"] .cvr{background-image:url(https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="homes"] .cvr{background-image:url(https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="room-home"] .cvr{background-image:url(https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="fix-it"] .cvr{background-image:url(https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=160&h=160&fit=crop&q=70&auto=format)}
+html #p-lb .lbc a[data-r="candles"] .cvr{background-image:url(https://images.unsplash.com/photo-1519791883288-dc8bd696e667?w=160&h=160&fit=crop&q=70&auto=format)}
+</style><script id="tc-proflist-js">(function(){var M={"Phenomenology vs. God": "1444703686981-a3abbc4d4fe3", "Wind and the future of energy": "1532601224476-15c79f2f7a51", "Fix it yourself": "1452860606245-08befc0ff44b", "Road trips that changed us": "1469854523086-cc02fe5d8800", "What makes a room feel like home": "1511379938547-c1f69419868d", "Is faith a choice?": "1438032005730-c779502df39b", "Slow travel": "1474487548417-781cb71495f3", "The ethics of repair": "1530124566582-a618bc2615dc", "Homes that hold us": "1519710164239-da123dc03ef4", "Solar on every roof?": "1497435334941-8c899ee9e8e9", "Kierkegaard on anxiety": "1444703686981-a3abbc4d4fe3", "Walking as thinking": "1441974231531-c6227db76b6e", "Is free will an illusion?": "1545987796-200677ee1011", "Stoics at the kitchen table": "1505664194779-8beaceb93744"},U="https://images.unsplash.com/photo-%s?w=160&h=160&fit=crop&q=70&auto=format";function go(){document.querySelectorAll("#p-tb .trow").forEach(function(li){var b=li.querySelector(".tinfo b"),im=li.querySelector("img.tpic");if(!b||!im)return;var t=b.textContent.trim(),s="";try{s=(window.TCI18N&&TCI18N.src?TCI18N.src(b):"").trim()}catch(e){}var p=M[s]||M[t];if(p&&im.dataset.p!==p){im.dataset.p=p;im.referrerPolicy="no-referrer";im.src=U.replace("%s",p)}})}
+go();var ul=document.querySelector("#p-tb .list");if(ul)new MutationObserver(go).observe(ul,{childList:true,subtree:true,characterData:true})})();</script></body></html>
