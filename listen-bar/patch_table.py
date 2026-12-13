@@ -7,7 +7,7 @@ CSS = (H / "bar.css").read_text(); JS = (H / "bar.js").read_text()
 DICT = {"Listening": ["In ascolto", "Escuchando", "Ακούς"],
  "Listening to a live table": ["In ascolto di un tavolo dal vivo", "Escuchando una mesa en vivo", "Ακούς ένα ζωντανό τραπέζι"],
  "Video": ["Video", "Vídeo", "Βίντεο"], "Hide video": ["Nascondi video", "Ocultar vídeo", "Απόκρυψη βίντεο"],
- "Full view": ["Vista completa", "Vista completa", "Πλήρης προβολή"],
+ "Enter as listener": ["Entra in ascolto", "Entra a escuchar", "Πλήρης προβολή"],
  "Pause": ["Pausa", "Pausa", "Παύση"], "Play": ["Riproduci", "Reproducir", "Αναπαραγωγή"],
  "Stop listening": ["Smetti di ascoltare", "Dejar de escuchar", "Σταμάτα να ακούς"]}
 HS = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>'

@@ -26,7 +26,7 @@ function draw(){var t=cur,b=el();if(!t){b.hidden=true;document.body.classList.re
    '<div class="lbtt" data-noi18n title="'+E(t.title)+'">'+E(t.title)+'</div><div class="lbs"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b data-noi18n>'+E(sp[0])+'</b> <q data-noi18n>'+E(lines(t)[0])+'</q></div></div>'+
    '<div class="lbb"><button type="button" class="ic" data-lb="pp" aria-label="'+E(tr(paused?"Play":"Pause"))+'" title="'+E(tr(paused?"Play":"Pause"))+'">'+(paused?IC.play:IC.pause)+'</button>'+
    '<button type="button" class="lbvid" data-lb="vid" aria-pressed="'+vid+'">'+IC.cam+'<span>'+(vid?"Hide video":"Video")+'</span></button>'+
-   '<a class="lbgo" href="'+href+'" target="_top">'+'<span>Full view</span>'+IC.go+'</a>'+
+   '<a class="lbgo" href="'+href+'" target="_top">'+'<span>Enter as listener</span>'+IC.go+'</a>'+
    '<button type="button" class="ic" data-lb="x" aria-label="'+E(tr("Stop listening"))+'" title="'+E(tr("Stop listening"))+'">'+IC.x+'</button></div></div>';
   b.hidden=false;document.body.classList.add("tclb-on");document.body.classList.toggle("tclb-v",vid);mark()}
 function mark(){document.querySelectorAll(".lsn[data-lid]").forEach(function(a){a.classList.toggle("tclb-cur",!!cur&&a.dataset.lid==cur.id)})}
