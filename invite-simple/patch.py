@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Invite page as three step boxes (Pick, Send, Win) + message preview.
 
-Karim 2026-12-12: "Need to simplify the invite page: Simpler. Maybe 3 easy steps?"
+Gabriele 2026-12-12: "Need to simplify the invite page: Simpler. Maybe 3 easy steps?"
 Approved mock-up: invite-simple/mockups/v12-*.png.
 
 Patches invite/timecapsule-invite.html in place (never rebuild it with invite/build.py).
@@ -19,11 +19,12 @@ if "tc-invsimple" in s:
 CK = '<i class="ck"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i>'
 
 CSS = """<style id="tc-invsimple">
+.fw .pitch q{font-style:italic;font-weight:700;font-size:17px;color:#fff}
 .fx-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
 .fx-c{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;display:flex;flex-direction:column;min-height:300px;min-width:0}
-.fx-c .tag{display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:600;color:var(--k)}
+.fx-c .tag{display:inline-flex;align-items:center;gap:11px;font-size:14px;font-weight:600;color:var(--k)}
 .fx-c .tag i{width:8px;height:8px;border-radius:50%;background:var(--k)}
-.fx-c h2{font-size:36px;font-weight:600;margin:6px 0 14px;color:var(--fg);letter-spacing:-.01em;line-height:1.15}
+.fx-c h2{font-size:34px;font-weight:600;margin:6px 0 14px;color:var(--fg);letter-spacing:-.01em;line-height:1.15}
 .fx-c p{margin:auto 0 0;color:var(--soft);font-size:18px;line-height:1.5}
 .fx-c p b{display:block;white-space:nowrap;color:var(--gold);font-weight:600}
 .fx-pick{display:grid;gap:10px;margin-top:auto}
@@ -64,7 +65,7 @@ NEW = f""" <div class="fx-row">
    <span class="tag"><i></i><span>Step 1</span></span><h2 id="fx-h1">Pick</h2>
    <div class="fx-pick" role="group" aria-label="Invite to">
     <button type="button" data-to="any" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/></svg><span>Join TimeCapsule</span>{CK}</button>
-    <button type="button" data-to="table" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5"/><rect x="10" y="2" width="4" height="2.6" rx="1.3"/><rect x="10" y="19.4" width="4" height="2.6" rx="1.3"/><rect x="2" y="10" width="2.6" height="4" rx="1.3"/><rect x="19.4" y="10" width="2.6" height="4" rx="1.3"/></svg><span>Join a table</span>{CK}</button>
+    <button type="button" data-to="table" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M8.34 5.11A7.8 7.8 0 0 1 15.66 5.11M18.89 8.34A7.8 7.8 0 0 1 18.89 15.66M15.66 18.89A7.8 7.8 0 0 1 8.34 18.89M5.11 15.66A7.8 7.8 0 0 1 5.11 8.34"/></svg><span>Join a table</span>{CK}</button>
    </div>
    <div id="pick" hidden><ul class="tbls" id="tbls"></ul></div>
   </section>
@@ -108,6 +109,15 @@ s = s.replace(OLD_P, "<p>Three easy steps, and you both receive free TimeCoins.<
 OLD_H = '<h2 id="l-t">Your invites</h2>'
 assert s.count(OLD_H) == 1
 s = s.replace(OLD_H, '<h2 id="l-t"><span>Your invites</span> · <span id="fx-n" data-noi18n>4</span> <span>of 10 this week</span></h2>')
+
+# friend's link, join case (Gabriele 2026-12-12): the personal line sits under the description and reads "This place needs your voice."
+for a, b in (
+    ("'You are the best conversation I know. This place was made for you.'", "'This place needs your voice.'"),
+    (' <q data-noi18n>\u201c${esc(note)}\u201d</q>\n ${mid}', " ${st.to==='table'?`<q data-noi18n>\u201c${esc(note)}\u201d</q>`:''}\n ${mid}"),
+    ("one question worth an hour.</p><ul>", "one question worth an hour.</p><q data-noi18n>\u201c${esc(note)}\u201d</q><ul>"),
+):
+    if a in s:
+        s = s.replace(a, b)
 
 # css before </head>
 assert s.count("</head>") == 1
