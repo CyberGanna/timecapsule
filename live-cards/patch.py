@@ -12,6 +12,7 @@ Upcoming tables keep their compact rows and lines.
 - Motion stops for people who ask their phone for reduced motion.
 - NO CARD VIEW ON PHONES (Gabriele 2026-12-13, "Do we need card view now?" ... "Remove"): phones always
   show the list and the view switch is hidden; a saved desktop choice is left alone. Desktop keeps the switch.
+- Faces on the cards are a picture only: no person pop-up on tap (Gabriele 2026-12-13).
 No new words, so nothing to translate. Idempotent.
 ORDER after a rebuild of agenda.html: after tables-phone-v2/, tables-faces/ and row-lines/; before fouc/.
   python3 live-cards/patch.py
@@ -39,7 +40,7 @@ body.tp2 main#main .agenda .ev.lc>.chairs{display:contents!important}
 body.tp2 main#main .agenda .ev.lc>.chairs>.cfr{grid-area:ft;align-self:center;justify-self:start;margin-top:8px!important;position:relative;z-index:2;transform:translateX(var(--dx,0));transition:transform .25s ease}
 body.tp2 main#main .agenda .ev.lc>.chairs>.cfr,body.tp2 main#main .agenda .ev.lc>.chairs>.cfr *{font-size:14px!important}
 body.tp2 main#main .agenda .ev.lc>.chairs .full{max-width:none!important;display:inline!important}
-body.tp2 main#main .agenda .ev.lc>.lc-faces{display:block!important;grid-area:fc;position:relative;width:104px;height:92px;margin:4px -4px 0 0;flex:none}
+body.tp2 main#main .agenda .ev.lc>.lc-faces{display:block!important;pointer-events:none;grid-area:fc;position:relative;width:104px;height:92px;margin:4px -4px 0 0;flex:none}
 body.tp2 main#main .agenda .ev.lc.tp2-drag>.chairs>.cfr{transition:none!important}
 body.tp2 main#main .agenda .ev.lc .lc-faces .f{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2.5px #20264A;transition:box-shadow .5s ease;margin:0;padding:0}
 body.tp2 main#main .agenda .ev.lc .lc-faces .f svg{width:100%;height:100%;display:block}
@@ -69,7 +70,7 @@ function deco(){
    if(r.classList.contains("lc"))return;r.classList.add("lc");
    if(!tm.querySelector(".lc-bars"))tm.insertAdjacentHTML("beforeend",'<span class="lc-bars" aria-hidden="true">'+BH.map(function(h,i){return '<i style="height:'+h+'px;animation-delay:'+(i*0.13).toFixed(2)+'s"></i>'}).join("")+'</span>');
    var ppl=[].slice.call(r.querySelectorAll(".chairs .fc>span[data-u]")),k=Math.min(ppl.length,4),h="";
-   for(var i=0;i<k;i++){var s=ppl[i].querySelector("svg");h+='<span class="f" data-u="'+ppl[i].getAttribute("data-u").replace(/"/g,"&quot;")+'">'+(s?s.outerHTML:"")+'</span>'}
+   for(var i=0;i<k;i++){var s=ppl[i].querySelector("svg");h+='<span class="f">'+(s?s.outerHTML:"")+'</span>'}
    if(ppl.length>k)h+='<span class="more">+'+(ppl.length-k)+'</span>';
    var ch=r.querySelector(":scope>.chairs"),old=r.querySelector(":scope>.lc-faces");if(old)old.remove();
    if(ch)ch.insertAdjacentHTML("beforebegin",'<div class="lc-faces">'+h+'</div>');
