@@ -692,7 +692,9 @@ function av(name){
 }
 
 
-let ME="Gabriele"; const MOD="Gregory";
+/*tc-room: which table this room belongs to (from the link)*/
+const TBD=(function(){try{const m=(location.hash||"").match(/[#&]tbd=([\w-]+)/);if(!m)return null;const d=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));return d&&d.title&&d.host&&Array.isArray(d.people)?d:null}catch(e){return null}})();window.TC_TBD=TBD;
+let ME="Gabriele"; const MOD=TBD?TBD.host:"Gregory";
 /* placeholder: who counts as trusted is not decided yet (feedback + TimeCoins) */
 const TRUSTED=new Set(["Mia","Priya","Kofi"]);
 const SHIELD='<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.5l5 2v4c0 3.2-2.1 5.7-5 7-2.9-1.3-5-3.8-5-7v-4z" fill="#12304A"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4" fill="none" stroke="#7FF0F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -700,6 +702,7 @@ const trust=(n,short)=>TRUSTED.has(n)?`<span class="tchip" title="Trusted">${SHI
 /* each camera gets its own "room": a wall colour and a warm lamp glow */
 const ROOM={Gregory:["#5b4632","#e9b46a"],Mia:["#5a3a55","#f2a6c8"],Omar:["#2f4f5a","#7fd3e0"],Priya:["#3d3a6e","#c9a7ff"],Gabriele:["#33515a","#9fe3c8"],Tom:["#4b4038","#f2c14e"],Kofi:["#2f5140","#b8e986"],Ana:["#56403f","#ff9e8a"]};
 const S={later:[],laterOpen:true,role:"guest",format:"moderated",questions:[],people:["Gregory","Mia","Omar","Priya","Gabriele","Tom","Kofi","Ana"].map(n=>({n,muted:false,hand:false,out:false})),speaking:null,tab:"tr",to:"all",msgs:[],unread:0,myMic:true,myCam:true,follow:true};
+if(TBD){const R0=Object.values(ROOM);TBD.people.forEach((n,i)=>{if(!ROOM[n])ROOM[n]=R0[i%R0.length]});S.people=TBD.people.concat(["Gabriele"]).map(n=>({n,muted:false,hand:false,out:false}))}
 const who=n=>S.people.find(p=>p.n===n);
 const here=()=>S.people.filter(p=>!p.out);
 
@@ -796,10 +799,11 @@ const SCRIPT=[
  ["Priya","Honestly, not much. I'd still have to get up and decide what to cook. The feeling of choosing doesn't go away."],
  ["Mia","That's my point. The feeling is the thing we're actually talking about."]
 ];
+if(TBD){const o=TBD.people.filter(n=>n!==TBD.host),M={Gregory:TBD.host};let k=0;SCRIPT.forEach(x=>{if(x[0]==="Gabriele")return;if(!M[x[0]])M[x[0]]=o.length?o[k++%o.length]:TBD.host;x[0]=M[x[0]]})}
 let si=0;
 const CLIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg>';
 function line(n,t,cur){return `<div class="ln${cur?" cur":""}" data-n="${n}"><div class="a">${av(n)}</div><div><div class="w"><b>${n===ME?"You":n}</b>${trust(n,true)}${stamp()}</div><p>${t}</p></div><button class="clip" type="button" data-clip title="Add to my notes" aria-label="Add this line to my notes">${CLIP}</button></div>`}
-let T0=41*60; const START=Date.now();
+let T0=((TBD&&TBD.live)||41)*60; const START=Date.now();
 const stamp=()=>{const s=T0+Math.floor((Date.now()-START)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
 function sys(t){const tr=document.getElementById("tr");tr.insertAdjacentHTML("beforeend",`<div class="sys">${t}</div>`);stick()}
 function stick(){const tr=document.getElementById("tr");if(S.follow)tr.scrollTop=tr.scrollHeight}
@@ -1020,7 +1024,7 @@ document.getElementById("tr").addEventListener("click",e=>{
 });
 document.getElementById("nexp").addEventListener("click",async()=>{
   const k=myNotes().filter(n=>n.keep);
-  const txt=`Is free will an illusion?\nMy kept notes\n\n`+k.map(n=>`[${n.at}]${n.q?`\n  ${n.q.n}: "${n.q.t}"`:""}${n.t?`\n  ${n.t}`:""}`).join("\n\n")+"\n";
+  const txt=`${TBD?TBD.title:"Is free will an illusion?"}\nMy kept notes\n\n`+k.map(n=>`[${n.at}]${n.q?`\n  ${n.q.n}: "${n.q.t}"`:""}${n.t?`\n  ${n.t}`:""}`).join("\n\n")+"\n";
   const dl=window.claude&&claude.use?await claude.use("downloads"):null;
   if(dl){
     try{await dl.save({filename:"my-notes-free-will.txt",data:txt});toast(`Exported ${k.length} kept note${k.length>1?"s":""}`)}
@@ -1232,7 +1236,7 @@ if(/#listen/.test(location.hash))window.addEventListener("load",function(){setTi
 .nm small.alz{font-weight:400;opacity:.8}
 @media(max-width:700px){#ljs{place-items:end center;padding:0}#ljs .lc{grid-template-columns:1fr;border-radius:20px 20px 0 0;max-height:92vh;gap:14px;padding:20px 16px}#ljs .pv{aspect-ratio:16/10}}
 </style><script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Ready to join?": ["Pronto per entrare?", "¿Listo para entrar?", "Έτοιμος να μπεις;"], "Show me at the table as": ["Mostrami al tavolo come", "Mostrarme en la mesa como", "Δείξε με στο τραπέζι ως"], "As myself": ["Con il mio nome", "Con mi nombre", "Με το όνομά μου"], "An alias": ["Un alias", "Un alias", "Ένα ψευδώνυμο"], "Only the host can see it's you.": ["Solo chi ospita sa che sei tu.", "Solo quien organiza sabe que eres tú.", "Μόνο ο οικοδεσπότης βλέπει ότι είσαι εσύ."], "Listen first and speak in turns. The host can mute anyone to keep the table calm.": ["Prima ascolta e parla a turno. Chi ospita può silenziare chiunque per mantenere il tavolo tranquillo.", "Primero escucha y habla por turnos. Quien organiza puede silenciar a cualquiera para mantener la calma.", "Πρώτα άκου και μίλα με τη σειρά σου. Ο οικοδεσπότης μπορεί να κλείσει το μικρόφωνο οποιουδήποτε για να μείνει ήρεμο το τραπέζι."], "Not now": ["Non ora", "Ahora no", "Όχι τώρα"], "Join the table": ["Entra al tavolo", "Unirse a la mesa", "Μπες στο τραπέζι"], "Mic": ["Microfono", "Micro", "Μικρόφωνο"], "Camera": ["Videocamera", "Cámara", "Κάμερα"], "Camera is off": ["Videocamera spenta", "Cámara apagada", "Η κάμερα είναι κλειστή"], "You keep listening while you get ready.": ["Continui ad ascoltare mentre ti prepari.", "Sigues escuchando mientras te preparas.", "Συνεχίζεις να ακούς όσο ετοιμάζεσαι."], "people talking with Gregory": ["persone parlano con Gregory", "personas hablan con Gregory", "άτομα μιλούν με τον Gregory"], "Join table": ["Siediti al tavolo", "Unirse a la mesa", "Μπες στο τραπέζι"], "chairs free": ["posti liberi", "sillas libres", "θέσεις ελεύθερες"], "1 chair free": ["1 posto libero", "1 silla libre", "1 θέση ελεύθερη"], "You took a chair. You're at the table now.": ["Hai preso un posto. Ora sei al tavolo.", "Tomaste una silla. Ya estás en la mesa.", "Πήρες μια θέση. Είσαι τώρα στο τραπέζι."]});</script><script>(function(){
-var SEATS=8;
+var SEATS=(window.TC_TBD&&TC_TBD.seats)||8;
 function tr(x){return window.TCI18N&&TCI18N.t?TCI18N.t(x):x}
 function free(){try{return SEATS-S.people.filter(function(p){return !p.out&&p.n!=="Gabriele"}).length}catch(e){return 0}}
 function put(){var r=document.querySelector("#lbar .lrow");if(!r)return;var b=document.getElementById("ljoin");
@@ -1254,7 +1258,7 @@ function openJ(){var n=0;try{n=S.people.filter(function(p){return !p.out&&p.n!==
   var w=document.getElementById("ljs");if(!w){document.body.insertAdjacentHTML("beforeend",'<div id="ljs" hidden role="dialog" aria-modal="true" aria-labelledby="ljsh"></div>');w=document.getElementById("ljs")}
   w.innerHTML='<div class="lc"><button type="button" class="x" data-jx aria-label="Close">×</button><div><div class="pv"><video id="ljv" autoplay playsinline muted></video><div class="me"></div><span class="offt"><span>Camera is off</span></span><span class="tag" data-noi18n></span></div>'+
    '<div class="ctl"><button type="button" class="jic" data-jc="mic" aria-label="'+E(tr("Mic"))+'" title="'+E(tr("Mic"))+'"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg></button><button type="button" class="jic" data-jc="cam" aria-label="'+E(tr("Camera"))+'" title="'+E(tr("Camera"))+'"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/><path class="sl" d="M4 4l16 16"/></svg></button></div></div>'+
-   '<div><span class="lv">LIVE</span><h2 id="ljsh">Ready to join?</h2><p class="tt" data-noi18n>Is free will an illusion?</p><p class="sub"><span data-noi18n>'+n+'</span> <span>people talking with Gregory</span></p>'+
+   '<div><span class="lv">LIVE</span><h2 id="ljsh">Ready to join?</h2><p class="tt" data-noi18n>'+E(window.TC_TBD?TC_TBD.title:"Is free will an illusion?")+'</p><p class="sub"><span data-noi18n>'+n+'</span> '+(window.TC_TBD?'<span>people talking with</span> <span data-noi18n>'+E(TC_TBD.host)+'</span>':'<span>people talking with Gregory</span>')+'</p>'+
    '<div data-tc-no-alias><p class="lab">Show me at the table as</p><div class="seg"><button type="button" data-jm="me"><span>As myself</span></button><button type="button" data-jm="alias"><span>An alias</span></button></div>'+
    '<div class="al" hidden><input id="lja" maxlength="24" value="'+E(J.alias)+'" aria-label="Alias"><small>Only the host can see it&#39;s you.</small></div></div><!--tc-no-alias-->'+
    '<p class="note"><span>Listen first and speak in turns. The host can mute anyone to keep the table calm.</span> <span>You keep listening while you get ready.</span></p>'+
@@ -1359,5 +1363,5 @@ window.tqa=window.tqa||function(x){return window.TCI18N&&TCI18N.t?TCI18N.t(x):x}
 function wrap(){if(typeof window.showBanner!=="function"||window.showBanner.q)return;var o=window.showBanner;
  var w=function(from,t){try{S.msgs.push({to:"all",t:String(t),at:stamp(),q:from});renderMsgs();document.querySelector("#msgs .empty")&&document.querySelector("#msgs .empty").remove()}catch(e){}return o.apply(this,arguments)};
  w.q=1;window.showBanner=w}
-wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style></body>
+wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style><script id="tc-room">(function(D,N){if(D)for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"people talking with":["persone parlano con","personas hablan con"]});(function(){var d=window.TC_TBD;if(!d)return;function go(){var h=document.querySelector("header.top h1");if(h){h.textContent=d.title;h.setAttribute("data-noi18n","")}var c=document.getElementById("clock");if(c)c.textContent=(d.live||41)+":00";try{document.title=d.title+" · TimeCapsule"}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><style id="tc-bugtoast">@media(max-width:640px){.toast{top:auto!important;bottom:84px!important;max-width:calc(100vw - 32px);text-align:center}}</style></body>
 </html>
