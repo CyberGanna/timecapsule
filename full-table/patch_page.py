@@ -8,6 +8,9 @@ before fouc/.
   python3 full-table/patch_page.py
 """
 import os
+# A full table has no Invite: the two buttons are Listen in (plays here) and Enter as listener
+# (opens the Live Table as a listener). Gabriele 2026-12-13: "We can lose the invite when the table is full."
+ENTER = '<a class="btn tcenter" href="../live-table/timecapsule-live-table.html#listen" target="_top"><span>Enter as listener</span></a>'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 A = os.path.join(ROOT, 'help', 'live-pages', 'agenda.html')
 T = os.path.join(ROOT, 'table-detail', 'timecapsule-table.html')
@@ -24,7 +27,18 @@ else:
 
 # 2. Table page: #live&tb=17 shows that table, full
 t = open(T, encoding='utf-8').read()
-if 'tc-fulltbl' in t: print('table page: already patched')
+if 'tc-fulltbl' in t:
+    old = '</a>${share}</div>\n      <p class="hint tcfull">'
+    if old in t:
+        t = t.replace(old, '</a>' + ENTER + '</div>\n      <p class="hint tcfull">')
+        t = t.replace('"You can still listen in.":["Puoi comunque ascoltare.","Aún puedes escuchar."]});</script>',
+                      '"You can still listen in.":["Puoi comunque ascoltare.","Aún puedes escuchar."],"Enter as listener":["Entra in ascolto","Entra a escuchar"]});</script>')
+        t = t.replace('color:#5FE0DE!important}</style></body>', 'color:#5FE0DE!important}.acts2 a.btn.lsn:has(+ .tcenter),.acts2 a.btn.tcenter{min-width:0;padding:0 8px;white-space:nowrap}@media(max-width:389px){.acts2:has(.tcenter){grid-template-columns:1fr!important}}</style></body>')
+        i = t.index('/*tc-fulltbl: no chair left'); j = t.index('</a>', i)
+        t = t[:i] + t[i:j].replace('class="btn go lsn"', 'class="btn lsn"') + t[j:]
+        assert '.acts2 a.btn.tcenter{' in t and '"Enter as listener":["Entra in ascolto","Entra a escuchar"]});' in t
+        open(T, 'w', encoding='utf-8').write(t); print('table page: full table has Enter as listener, no Invite')
+    else: print('table page: already patched')
 else:
     anchor = 'function setTimes(){const now=Date.now();'
     data = ('/*tc-fulltbl*/(function(){const m=(location.hash||"").match(/[#&]tb=(\\d+)/);if(!m||m[1]!=="17"||st.kind!=="open")return;'
@@ -39,15 +53,16 @@ else:
     assert out.count(live) == 1, 'live actions not found'
     i = out.index(live)
     j = out.index('<a class="btn lsn" data-lid="td"', i); k = out.index('</a>', j) + 4
-    lsn = out[j:k].replace('class="btn lsn"', 'class="btn go lsn"')
+    lsn = out[j:k]  # outlined like Enter as listener (Gabriele 2026-12-13: "make listen in just with white border")
     full = ('  if(isLive()&&!hasChair()&&t.seats-people().length<=0){/*tc-fulltbl: no chair left, listening is the way in*/\n'
-            '    return `<div class="acts2">' + lsn + '${share}</div>\n'
+            '    return `<div class="acts2">' + lsn + ENTER + '</div>\n'
             '      <p class="hint tcfull"><span>All chairs are taken.</span> <span>You can still listen in.</span></p>`;\n  }\n')
     out = out[:i] + full + out[i:]
     dic = ('<script id="tc-fulltbl-i18n">(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,'
            '{"All chairs are taken.":["Tutti i posti sono occupati.","Todos los sitios están ocupados."],'
-           '"You can still listen in.":["Puoi comunque ascoltare.","Aún puedes escuchar."]});</script>')
-    css = '<style id="tc-fulltbl">.acts2 a.btn.go.lsn{background:var(--lamp)!important;border-color:var(--lamp)!important;color:var(--lamp-ink)!important}.acts2 a.btn.go.lsn svg{color:inherit}.tdc p.hint.tcfull{display:block!important;margin-top:12px;color:#A9B0D6;font-size:14px}.acts2 a.btn.go.lsn.tclb-cur{background:transparent!important;border-color:rgba(95,224,222,.45)!important;color:#5FE0DE!important}</style>'
+           '"You can still listen in.":["Puoi comunque ascoltare.","Aún puedes escuchar."],'
+           '"Enter as listener":["Entra in ascolto","Entra a escuchar"]});</script>')
+    css = '<style id="tc-fulltbl">.acts2 a.btn.go.lsn{background:var(--lamp)!important;border-color:var(--lamp)!important;color:var(--lamp-ink)!important}.acts2 a.btn.go.lsn svg{color:inherit}.tdc p.hint.tcfull{display:block!important;margin-top:12px;color:#A9B0D6;font-size:14px}.acts2 a.btn.go.lsn.tclb-cur{background:transparent!important;border-color:rgba(95,224,222,.45)!important;color:#5FE0DE!important}.acts2 a.btn.lsn:has(+ .tcenter),.acts2 a.btn.tcenter{min-width:0;padding:0 8px;white-space:nowrap}@media(max-width:389px){.acts2:has(.tcenter){grid-template-columns:1fr!important}}</style>'
     b = out.rindex('</body>')
     out = out[:b] + css + out[b:]
     # the dictionary goes before the page's own script, so the first render already finds it
