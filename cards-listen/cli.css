@@ -47,3 +47,8 @@ body.cli-away #cli-bar{display:flex;align-items:center;gap:16px;position:fixed;l
 @keyframes clieq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 @keyframes cliin{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.cli-bars i,.cli-tag,.cli-vbtn,.cli-vid,#cli-bar{animation:none!important}}
+/* calmer: the speaker line is dim on a card at rest and white on the card you listen to (Gabriele 2026-12-14) */
+@media (min-width:641px){main .live article.tbl.cc .bc-sp,main .live article.tbl.cc .bc-sp b{transition:color .25s ease}
+main .live article.tbl.cc:not(.cli-on) .bc-sp{color:rgba(238,241,255,.42)}
+main .live article.tbl.cc:not(.cli-on) .bc-sp b{color:rgba(238,241,255,.6)}
+main .live article.tbl.cc.cli-on .bc-sp,main .live article.tbl.cc.cli-on .bc-sp b{color:#fff}}
