@@ -1111,10 +1111,10 @@ function gcHint(now){
   const L=(window.TCI18N&&TCI18N.lang)||"en",tx=({it:[ "clicca un punto per ascoltare","tocca un punto per ascoltare"],es:["haz clic en un punto para escuchar","toca un punto para escuchar"]}[L]||["click a dot to listen in","tap a dot to listen in"])[ph?1:0];
   ctx.save();ctx.globalAlpha=GC.a;ctx.font='italic 500 '+(ph?14:15)+'px Sora, system-ui, sans-serif';ctx.textAlign="center";ctx.textBaseline="alphabetic";
   const tw=ctx.measureText(tx).width,cx=Math.max(tw/2+12,Math.min(W-tw/2-12,lx));
-  ctx.shadowColor="rgba(4,6,20,.9)";ctx.shadowBlur=8;ctx.fillStyle="#EEF1FF";ctx.fillText(tx,cx,ly);ctx.shadowBlur=0;
+  /* soft dark shadow so the words read over bright land */ctx.shadowColor="rgba(4,6,20,.95)";ctx.shadowBlur=12;ctx.shadowOffsetY=1;ctx.fillStyle="#fff";ctx.fillText(tx,cx,ly);ctx.shadowBlur=5;ctx.fillText(tx,cx,ly);ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.fillText(tx,cx,ly);
   /* a curved arrow from under the words to the dot, like the onboarding "you're here" */
   const sx=cx,sy=ly+9,kx=cx,ky=y,dd=Math.hypot(x-kx,y-ky)||1,ex=x-(x-kx)/dd*11,ey=y-(y-ky)/dd*11;
-  ctx.strokeStyle="#EEF1FF";ctx.lineWidth=1.6;ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.shadowColor="rgba(4,6,20,.9)";ctx.shadowBlur=6;ctx.shadowOffsetY=1;ctx.lineCap="round";ctx.lineJoin="round";
   ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(kx,ky,ex,ey);ctx.stroke();
   const an=Math.atan2(ey-ky,ex-kx);ctx.beginPath();ctx.moveTo(ex-9*Math.cos(an-.5),ey-9*Math.sin(an-.5));ctx.lineTo(ex,ey);ctx.lineTo(ex-9*Math.cos(an+.5),ey-9*Math.sin(an+.5));ctx.stroke();
   ctx.restore();
