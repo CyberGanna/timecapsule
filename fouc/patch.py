@@ -1,4 +1,4 @@
-"""Stop the flash of unstyled content on refresh (Karim 2026-11-30).
+"""Stop the flash of unstyled content on refresh (Gabriele 2026-11-30).
 Patched pages carry their late styles at the end of a large file, so a browser can paint
 a few frames before those styles arrive (huge black headset icons, bare buttons).
 This hides the page until the whole file is parsed (DOMContentLoaded), 3 s fallback.
