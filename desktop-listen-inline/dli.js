@@ -18,7 +18,7 @@ function place(r){var w=r.querySelector(":scope>.lsw"),c=r.querySelector(":scope
  /* the buttons move left by the panel width; if they would touch the faces, the faces move too */
  r.classList.remove("dli-shift");r.style.removeProperty("--dli-s");
  if(c&&w.offsetTop<c.offsetTop+c.offsetHeight&&c.offsetTop<w.offsetTop+w.offsetHeight){var inner=0;[].forEach.call(c.querySelectorAll(".fc,.cfn"),function(x){inner=Math.max(inner,x.getBoundingClientRect().right)});if(!inner)inner=c.getBoundingClientRect().right;
-  var gap=(w.getBoundingClientRect().left-150)-inner-16,on=r.classList.contains("dli-on");if(on)gap+=150;
+  var gap=(w.getBoundingClientRect().left-126)-inner-16,on=r.classList.contains("dli-on");if(on)gap+=126;
   if(gap<0){r.classList.add("dli-shift");r.style.setProperty("--dli-s",Math.min(-gap,90)+"px")}}}
 function tbl(id){try{return G("T").filter(function(x){return x.id==id})[0]}catch(e){return null}}
 function faces(r,on){var f=r.querySelector(":scope>.dli-faces"),b=r.querySelector(".dli-vid");
