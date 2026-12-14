@@ -1,0 +1,42 @@
+/*tc-dli: desktop list rows listen in place*/
+.dli-pan,.dli-faces{display:none}
+@media (min-width:641px){
+#main .agenda>.ev.dli{position:relative;--dli-w:150px}
+#main .agenda>.ev.dli>.lsw{transition:transform .28s ease}
+#main .agenda>.ev.dli-on>.lsw{transform:translateX(calc(-1*var(--dli-w)))}
+#main .agenda>.ev.dli-shift>.chairs{transition:transform .28s ease}
+#main .agenda>.ev.dli-on.dli-shift>.chairs{transform:translateX(calc(-1*var(--dli-s,0px)))}
+#main .agenda>.ev.dli .dli-pan{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;position:absolute;right:4px;top:var(--dli-y,50%);transform:translate(16px,-50%);width:calc(var(--dli-w) - 18px);padding-left:16px;border-left:1px solid rgba(238,241,255,.14);box-sizing:border-box;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .28s ease,visibility 0s .28s}
+#main .agenda>.ev.dli-on .dli-pan{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%);transition:opacity .25s ease .08s,transform .28s ease,visibility 0s}
+.dli-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#3DDC84;white-space:nowrap}
+.dli-bars{display:inline-flex;align-items:center;gap:2.5px;height:20px;flex:none}
+.dli-bars i{display:block;width:3px;border-radius:2px;background:#3DDC84;transform-origin:center}
+.ev.dli-on .dli-bars i{animation:dlieq 1s ease-in-out infinite}
+.dli-b{display:flex;align-items:center;gap:6px}
+.dli-vid{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:14px;border:1px solid rgba(238,241,255,.28);background:none;color:#EEF1FF;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.dli-vid:hover{border-color:rgba(238,241,255,.55)}
+.dli-vid.on{border-color:#3DDC84;color:#3DDC84}
+.dli-vid svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.dli-x{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:0;background:none;color:#A9B0DA;cursor:pointer;padding:0}
+.dli-x:hover{background:rgba(238,241,255,.1);color:#EEF1FF}
+.dli-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dli-vid:focus-visible,.dli-x:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
+/* the listening row follows the page, just under the header */
+#main .agenda>.ev.dli-on.dli-stuck{position:fixed;top:var(--dli-top,64px);left:var(--dli-l,0px);width:var(--dli-wd,100%);box-sizing:border-box;margin:0;z-index:20;background:var(--dli-bg,#1B2144);box-shadow:0 14px 24px -14px rgba(5,7,20,.75);border-bottom-color:transparent}
+.dli-ph{display:block;border-bottom:1px solid transparent}
+/* faces, inside the row so they stay with it */
+#main .agenda>.ev.dli .dli-faces{display:flex;grid-column:1/-1;gap:10px;overflow-x:auto;scrollbar-width:none;padding:14px 0 2px;animation:dliin .25s ease-out}
+.dli-face{flex:none;width:132px;height:112px;border-radius:12px;position:relative;background:#2A3270;overflow:hidden;transition:box-shadow .3s ease}
+.dli-face.sp{box-shadow:inset 0 0 0 2px #3DDC84}
+.dli-fa{position:absolute;inset:0 0 20px;display:flex;align-items:center;justify-content:center}
+.dli-fa svg,.dli-fa img,.dli-fa>span{width:64px;height:64px;border-radius:50%}
+.dli-face b{position:absolute;left:10px;right:8px;bottom:7px;font-size:12px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .agenda>.ev.dli .dli-faces::-webkit-scrollbar{display:none}
+/* no floating player while a row is listening in place */
+body.dli-row #tclb{display:none!important}
+body.dli-row.tclb-on{padding-bottom:0!important}
+}
+@media (min-width:641px) and (max-width:900px){#main .agenda>.ev.dli .et{transition:padding .28s ease}#main .agenda>.ev.dli-on .et{padding-right:150px}}
+@keyframes dlieq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes dliin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ev.dli-on .dli-bars i,.dli-faces{animation:none!important}#main .agenda>.ev.dli>.lsw,#main .agenda>.ev.dli>.chairs,#main .agenda>.ev.dli .dli-pan{transition:none!important}}
