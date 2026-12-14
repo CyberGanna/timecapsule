@@ -26,7 +26,7 @@ def step2(t):
     b = t.rindex('</body>')
     return t[:b] + CSS2 + t[b:]
 # Gabriele 2026-12-13 ("Vcenter Table full line"): same space above the line and below it, inside the card
-CSS3 = '<style id="tc-fulltbl3">.tdc p.hint.tcfull{margin-top:20px!important;margin-bottom:-8px!important}@media(max-width:640px){.tdc p.hint.tcfull{margin-top:16px!important;margin-bottom:-4px!important}}</style>'
+CSS3 = '<style id="tc-fulltbl3">.tdc p.hint.tcfull{margin-top:20px!important;margin-bottom:-8px!important;text-align:center}@media(max-width:640px){.tdc p.hint.tcfull{margin-top:16px!important;margin-bottom:-4px!important}}</style>'
 def step3(t):
     if 'tc-fulltbl3' in t: return t
     b = t.rindex('</body>')
