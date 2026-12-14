@@ -979,14 +979,14 @@ function draw(now){
   // arcs: only the speaker's own links show, in green, fading in and out
   const trace=A=>{let pen=false;for(const [lo,la,al] of A.pts){const [x,y,z]=proj(lo,la,al);if(seen(x,y,z)){pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true}else pen=false}};
   for(const T of TABLES){
-    const age=T.spT?now-T.spT:1e9;if(age>7500)continue;
-    const fa=Math.max(0,Math.min(1,age/600)*Math.min(1,(7500-age)/1500)*cutF(T,now));if(fa<=0)continue;
-    ctx.beginPath();for(const A of T.arcs)if(A.i===T.spI||A.j===T.spI)trace(A);
+    const gcF=T===LT()/*tc-globe-calm: the host's star*/,age=T.spT?now-T.spT:1e9;if(age>7500&&!gcF)continue;
+    const fa=gcF?1:Math.max(0,Math.min(1,age/600)*Math.min(1,(7500-age)/1500)*cutF(T,now));if(fa<=0)continue;
+    ctx.beginPath();for(const A of T.arcs)if(A.i===0)trace(A);
     ctx.strokeStyle=`rgba(61,220,132,${.85*fa})`;ctx.lineWidth=1.4;ctx.stroke();
   }
   // a voice drifts across the planet to everyone at the table: a thin thread of light that draws itself, rests, and fades
   ctx.globalCompositeOperation="lighter";ctx.lineCap="round";ctx.lineJoin="round";
-  for(let i=shots.length-1;i>=0;i--){const s=shots[i],k=(now-s.t0)/5200;if(k>1){shots.splice(i,1);continue}if(k<0)continue;
+  for(let i=shots.length-1;i>=0;i--){const s=shots[i],k=(now-s.t0)/5200;if(k>1){shots.splice(i,1);continue}if(k<0)continue;if(shots)continue;/*tc-globe-calm: no threads from the speaker*/
     const grow=Math.min(1,k/.45),e=grow<.5?2*grow*grow:1-Math.pow(-2*grow+2,2)/2, fade=k<.6?1:1-(k-.6)/.4;
     const N=s.pts.length-1,end=Math.max(1,Math.floor(e*N));
     ctx.beginPath();let pen=false;
@@ -1052,6 +1052,7 @@ function draw(now){
   }
   ctx.globalAlpha=1;
   }
+  try{gcHint(now)}catch(e){}
   // ripples: one slow, faint ring
   for(let i=ripples.length-1;i>=0;i--){const r=ripples[i],k=(now-r.t0)/3200;if(k>1){ripples.splice(i,1);continue}
     const [x,y,z]=proj(r.l,r.p);if(z<=0)continue;ctx.strokeStyle="rgba(255,214,160,1)";ctx.globalAlpha=(1-k)*.35;ctx.lineWidth=.8;
@@ -1064,7 +1065,7 @@ function draw(now){
   const maxQ=Math.min(300,W-60), QF='400 14px Sora, system-ui, sans-serif', HF='500 11px "JetBrains Mono", ui-monospace, monospace';
   const FOCT=typeof LIS!=="undefined"?LIS.T:null;
   {const qd=Math.min(80,now-QL);QL=now;const qt=now-QT<QUIET?0:1;QA+=(qt-QA)*Math.min(1,qd/(qt?450:160));if(QA<.003)QA=0;if(QA>.997)QA=1}
-  for(const b of (W<760?[]:bubbles)){if(!card.hidden||(FOCT&&b.T!==FOCT))continue;const k=(now-b.t0)/7500;
+  for(const b of (W<760?[]:bubbles)){continue;/*tc-globe-calm: no speech bubbles, at rest or while listening*/if(!FOCT||!card.hidden||b.T!==FOCT)continue;const k=(now-b.t0)/7500;
     const [x,y,z]=proj(b.l,b.p);if(z<=.2)continue;
     // cards are fully solid: a quick fade in and out, and an older card vanishes as soon as a new voice starts
     if(b.cut)continue;const age=now-b.t0,a=Math.min(1,age/250,(7500-age)/400);if(a<=0)continue;
@@ -1092,6 +1093,32 @@ function draw(now){
     ctx.font=QF;ctx.fillStyle="#FFFFFF";lines.forEach((t,n)=>ctx.fillText(t,x0+PX,y0+PY+17+n*19));
     ctx.textBaseline="alphabetic";ctx.globalAlpha=1}
   captioned=shownNow;
+}
+/*tc-globe-calm: label on the globe*/
+const GC={T:null,a:0,done:false,side:1};try{GC.done=!!sessionStorage.getItem("tc-gc-done")}catch(e){}
+function gcHint(now){
+  if(typeof LIS!=="undefined"&&LIS.T&&!GC.done){GC.done=true;try{sessionStorage.setItem("tc-gc-done","1")}catch(e){}}
+  const ph=W<760, bx=ph?[54,W-54,H*.5,H*.8]:[W*.3,W*.8,H*.4,H*.76];
+  const at=T=>{const c=CITY[T.p[0][1]];if(!c)return null;const q=proj(c[0],c[1]);return q[2]>.45?q:null};
+  const inb=(q,m)=>q&&q[0]>bx[0]-m&&q[0]<bx[1]+m&&q[1]>bx[2]-m&&q[1]<bx[3]+m;
+  const show=!GC.done&&card.hidden&&!dragging&&!(typeof LIS!=="undefined"&&LIS.T);
+  let q=GC.T?at(GC.T):null;const ok=show&&inb(q,40);
+  /* a click on a dot (listening or card open): the label goes at once, it does not ride the turning globe */if(!show&&!dragging)GC.a=0;GC.a+=((ok?1:0)-GC.a)*.07;if(GC.a<.01)GC.a=0;
+  if(!ok&&!GC.a){GC.T=null;if(!show)return;let best=null,bd=1e9;
+    for(const T of TABLES){if(T.lis===false)continue;const p=at(T);if(!inb(p,0))continue;const d=Math.hypot(p[0]-(bx[0]+bx[1])/2,p[1]-(bx[2]+bx[3])/2)-p[2]*60;if(d<bd){bd=d;best=T}}
+    if(best){GC.T=best;const p=at(best);GC.side=p[0]>W*.55?-1:1}return}
+  if(!q||!GC.a)return;
+  const [x,y]=q,s=GC.side,lx=x+s*(ph?62:84),ly=y-(ph?54:64);
+  const L=(window.TCI18N&&TCI18N.lang)||"en",tx=({it:[ "clicca un punto per ascoltare","tocca un punto per ascoltare"],es:["haz clic en un punto para escuchar","toca un punto para escuchar"]}[L]||["click a dot to listen in","tap a dot to listen in"])[ph?1:0];
+  ctx.save();ctx.globalAlpha=GC.a;ctx.font='italic 500 '+(ph?14:15)+'px Sora, system-ui, sans-serif';ctx.textAlign="center";ctx.textBaseline="alphabetic";
+  const tw=ctx.measureText(tx).width,cx=Math.max(tw/2+12,Math.min(W-tw/2-12,lx));
+  /* soft dark shadow so the words read over bright land */ctx.shadowColor="rgba(4,6,20,.95)";ctx.shadowBlur=12;ctx.shadowOffsetY=1;ctx.fillStyle="#fff";ctx.fillText(tx,cx,ly);ctx.shadowBlur=5;ctx.fillText(tx,cx,ly);ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.fillText(tx,cx,ly);
+  /* a curved arrow from under the words to the dot, like the onboarding "you're here" */
+  const sx=cx,sy=ly+9,kx=cx,ky=y,dd=Math.hypot(x-kx,y-ky)||1,ex=x-(x-kx)/dd*11,ey=y-(y-ky)/dd*11;
+  ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.shadowColor="rgba(4,6,20,.9)";ctx.shadowBlur=6;ctx.shadowOffsetY=1;ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(kx,ky,ex,ey);ctx.stroke();
+  const an=Math.atan2(ey-ky,ex-kx);ctx.beginPath();ctx.moveTo(ex-9*Math.cos(an-.5),ey-9*Math.sin(an-.5));ctx.lineTo(ex,ey);ctx.lineTo(ex-9*Math.cos(an+.5),ey-9*Math.sin(an+.5));ctx.stroke();
+  ctx.restore();
 }
 let last=performance.now(), spin=1, FLY=null, SEL=null, HOV=null;
 const LT=()=>typeof LIS!=="undefined"?LIS.T:null;
@@ -1147,7 +1174,7 @@ function flyTo(T){
   const ch=mob?(card.offsetHeight||300):0, ty=mob?Math.max(H*.36+40,Math.min(H*.52,H-ch-60)):H*.56;
   const yn=Math.max(-.95,Math.min(.95,(CY-ty)/R));
   const p1=Math.max(-60,Math.min(60,p-Math.asin(yn)/rad));
-  const dx=mob?0:-170, off=Math.asin(Math.max(-.9,Math.min(.9,dx/(R*Math.cos(p*rad)||1))))/rad;
+  const dx=0/*tc-globe-calm: host in the middle*/, off=Math.asin(Math.max(-.9,Math.min(.9,dx/(R*Math.cos(p*rad)||1))))/rad;
   const d=((-l+off-rot.lon)%360+540)%360-180;
   FLY={t0:performance.now(),d:Math.min(1300,500+Math.abs(d)*8+Math.abs(p1-rot.lat)*8),l0:rot.lon,l1:rot.lon+d,p0:rot.lat,p1};
 }
@@ -1389,7 +1416,7 @@ body.lis.lis-far #lmini{display:flex}
   <span class="lb-faces" aria-hidden="true"></span>
   <div class="lb-btns"><a class="lb-chair" href="#" target="_top">Join on video</a><button class="lb-x" type="button">Stop listening</button><button class="ic pp" type="button" aria-label="Pause"></button></div>
 </div>
-<div id="lmini" role="region" aria-label="Listening to a live table"><span class="lb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="t" type="button"></button><button class="x" type="button" aria-label="Stop listening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="lmini" role="region" aria-label="Listening to a live table"><span class="lb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="t" type="button"></button><button class="x" type="button" aria-label="Stop listening"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg></button></div>
 <script id="tc-globe-direct-js">(function(){
   var mini=document.getElementById("lmini");
   function far(){document.body.classList.toggle("lis-far",window.scrollY>window.innerHeight*.55)}
@@ -1555,4 +1582,29 @@ document.addEventListener('click',function(e){var b=e.target.closest('#lproto [d
 <style id="tc-popbtn">.tcp .tcpa button,.tcp .tcpa a.ic{height:34px!important;min-height:34px;border-radius:10px!important;border:1px solid var(--line,#3A4175)!important;background:rgba(255,255,255,.05)!important;color:#EEF1FF!important;padding:0 11px!important;width:auto!important;font-size:13px;font-weight:500;gap:6px}.tcp .tcpa{gap:6px!important}.tcp .tcpa a.pf{white-space:nowrap}.tcp .tcpa svg{width:15px!important;height:15px!important;stroke-width:1.9!important}.tcp .tcpa a.ic svg{color:#A48DFF}.tcp .tcpa a.ic:hover{border-color:#7C5CFF!important;background:rgba(124,92,255,.14)!important}.tcp .tcpa button.tcpf svg{color:#7FF0F2}.tcp .tcpa button.tcpf:hover{border-color:#17C3C8!important;background:rgba(23,195,200,.14)!important}.tcp .tcpa button.tcpf.on{border-color:rgba(23,195,200,.55)!important;background:rgba(23,195,200,.12)!important;color:#EEF1FF!important}</style><style id="tc-world-nojoin">body:not(.out) .hud .cta{display:none!important}</style><style id="tc-tl-break">@media (max-width:700px){.tc-tl .tl2{display:block}}</style><style id="tc-colour-rule">#tch .tch-auth a.j{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}
 .tcp .tcpa a.ic svg{color:#17C3C8!important}
 .tcp .tcpa a.ic:hover{border-color:#17C3C8!important;background:rgba(23,195,200,.14)!important}
-.toast button{color:#17C3C8!important}</style></body></html>
+.toast button{color:#17C3C8!important}</style><style id="tc-globe-calm">
+#lbar .lb-x{display:inline-flex;align-items:center;gap:9px}
+#lbar .lb-x:before{content:"";flex:none;width:10px;height:10px;border-radius:2px;background:currentColor}
+/* the listening line reads like the cards and the Table page */
+#lbar .lb-s .lb-live{font-weight:600;letter-spacing:.14em}
+#lbar .lb-eq,#lmini .lb-eq{display:inline-flex!important;align-items:center!important;gap:2.5px!important;width:auto!important;height:18px!important}
+#lbar .lb-eq i,#lmini .lb-eq i{flex:none!important;width:3px;height:8px;border-radius:2px;background:#3DDC84!important;transform-origin:center!important;animation:gceq 1s ease-in-out infinite!important}
+#lbar .lb-eq i:nth-child(2),#lmini .lb-eq i:nth-child(2){height:15px;animation-delay:.12s!important}
+#lbar .lb-eq i:nth-child(3),#lmini .lb-eq i:nth-child(3){height:6px;animation-delay:.24s!important}
+#lbar .lb-eq i:nth-child(4),#lmini .lb-eq i:nth-child(4){height:18px;animation-delay:.36s!important}
+#lbar .lb-eq:after,#lmini .lb-eq:after{content:"";flex:none;width:3px;height:11px;border-radius:2px;background:#3DDC84;animation:gceq 1s ease-in-out .48s infinite}
+#lbar.paused .lb-eq i,#lbar.off .lb-eq i,#lbar.paused .lb-eq:after,#lbar.off .lb-eq:after{animation:none!important;transform:scaleY(.4);background:var(--mute)!important}
+#lbar .lb-free .lb-left{font-family:inherit;font-size:inherit;color:inherit;font-variant-numeric:tabular-nums}
+@keyframes gceq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){#lbar .lb-eq i,#lmini .lb-eq i,#lbar .lb-eq:after,#lmini .lb-eq:after{animation:none!important}}
+
+/* listening line locked under the header once the globe is scrolled away (was a floating pill bottom right) */
+#lmini{left:0!important;right:0!important;bottom:auto!important;top:calc(64px + env(safe-area-inset-top,0px))!important;max-width:none!important;box-sizing:border-box;gap:14px!important;padding:8px max(24px,env(safe-area-inset-right,0px)) 8px max(24px,env(safe-area-inset-left,0px))!important;border-radius:0!important;background:rgba(20,25,54,.96)!important;backdrop-filter:blur(10px);box-shadow:0 14px 24px -14px rgba(5,7,20,.75)!important;z-index:19!important}
+#lmini:before{content:"LIVE";flex:none;color:#3DDC84;font-size:12px;font-weight:600;letter-spacing:.14em}
+#lmini .t{font-size:15px!important}
+#lmini .t:hover{text-decoration:underline}
+#lmini .x{width:auto!important;height:34px!important;display:inline-flex!important;align-items:center;gap:8px;padding:0 14px!important;border:1px solid #5FE0DE!important;border-radius:10px!important;color:#5FE0DE!important;font:inherit;font-size:13.5px;font-weight:600}
+#lmini .x svg{width:14px;height:14px;margin:0 -2px}
+#lmini .x:after{content:"Stop"}
+@media (max-width:640px){#lmini{top:calc(56px + env(safe-area-inset-top,0px))!important;padding-left:16px!important;padding-right:16px!important;gap:10px!important}#lmini .t{font-size:14px!important}}
+</style></body></html>
