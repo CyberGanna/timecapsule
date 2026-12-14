@@ -7,8 +7,8 @@
 #main .agenda>.ev.dli-shift>.chairs{transition:transform .28s ease}
 #main .agenda>.ev.dli-on.dli-shift>.chairs{transform:translateX(calc(-1*var(--dli-s,0px)))}
 #main .agenda>.ev.dli .dli-pan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:absolute;right:0;top:0;height:var(--dli-h,100%);width:calc(var(--dli-w) - 14px);background:#1F3A44;box-sizing:border-box;clip-path:inset(0 0 0 100%);visibility:hidden;pointer-events:none;transition:clip-path .28s ease,visibility 0s .28s}
-#main .agenda>.ev.dli .dli-pan :is(.dli-h,.dli-vid){transform:translateX(calc(var(--dli-w) - 14px));transition:transform .28s ease}
-#main .agenda>.ev.dli-on .dli-pan :is(.dli-h,.dli-vid){transform:none}
+#main .agenda>.ev.dli .dli-pan :is(.dli-h,.dli-vid,.dli-stop){transform:translateX(calc(var(--dli-w) - 14px));transition:transform .28s ease}
+#main .agenda>.ev.dli-on .dli-pan :is(.dli-h,.dli-vid,.dli-stop){transform:none}
 #main .agenda>.ev.dli-on .dli-pan{clip-path:inset(0);visibility:visible;pointer-events:auto;transition:clip-path .28s ease,visibility 0s}
 .dli-h{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#3DDC84;white-space:nowrap}
 .dli-bars{display:inline-flex;align-items:center;gap:2.5px;height:20px;flex:none}
@@ -19,6 +19,10 @@
 .dli-vid:hover{border-color:rgba(238,241,255,.55)}
 .dli-vid.on{border-color:#3DDC84;color:#3DDC84}
 .dli-vid svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.dli-stop{display:none;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:13px;border:1px solid rgba(238,241,255,.28);background:none;color:#EEF1FF;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.dli-stop i{display:block;width:9px;height:9px;border-radius:2px;background:currentColor}
+.dli-stop:hover{border-color:rgba(238,241,255,.55)}
+.dli-stop:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
 .dli-vid:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
 /* while it plays, Listen in is the stop button */
 #main .agenda>.ev.dli-on>.lsw a.lsn svg{display:none!important}

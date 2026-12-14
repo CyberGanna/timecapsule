@@ -8,6 +8,8 @@ Hides, without deleting anything:
 - the Video button, the faces in the picture and the "Listening" tag on desktop cards (cards-listen/;
   the tag repeated what the wave, the lit face and "Stop listening" already say),
 - the Video button and the tiles of the floating player (listen-bar/), on the Tables page and the Table page.
+- on the desktop list the freed place in the green panel holds a "Stop" button (Gabriele: "Maybe we have
+  space for a stop button here now"), so the row's Listen in button hides while it plays (one stop, not two).
 To bring video back, remove the block (python3 listen-no-video/patch.py --undo).
 Idempotent, marker "tc-novideo". ORDER after a rebuild: after listen-bar/, tables-phone-v2/,
 desktop-listen-inline/, cards-listen/; before lang-dormant/ and fouc/.
@@ -16,7 +18,8 @@ desktop-listen-inline/, cards-listen/; before lang-dormant/ and fouc/.
 import pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 CSS = """.tp2-vid,.tp2-faces,.dli-vid,.dli-faces,.cli-vbtn,.cli-vid,.cli-tag,#tclb .lbvid,#tclb .lbv{display:none!important}
-body.tclb-on.tclb-v{padding-bottom:110px}"""
+body.tclb-on.tclb-v{padding-bottom:110px}
+@media (min-width:641px){.dli-stop{display:inline-flex!important}#main .agenda>.ev.dli-on>.lsw a.lsn{display:none!important}}"""
 undo = "--undo" in sys.argv
 for rel in ("help/live-pages/agenda.html", "table-detail/timecapsule-table.html"):
     f = root / rel
