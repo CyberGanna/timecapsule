@@ -2179,52 +2179,54 @@ html.lp-has-lang{scroll-padding-top:108px}
 
 
 <style id="tc-globe-direct-css">
-#lbar{display:block;width:min(372px,calc(100vw - 24px));padding:14px 16px 14px;border:0;border-radius:16px;background:#20264A;backdrop-filter:none;box-shadow:0 14px 28px rgba(4,6,20,.5)}
+/* low, wide strip in the look of the live cards (Gabriele: "too big. Make it smaller. longer") */
+#lbar{width:min(720px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:10px 8px 10px 14px;border:0;border-radius:16px;background:#20264A;backdrop-filter:none;box-shadow:0 14px 28px rgba(4,6,20,.5)}
 #lbar[hidden]{display:none}
-.lb-top{display:flex;align-items:center;gap:8px;min-height:28px}
-.lb-live{flex:none;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--live,#3DDC84)}
-#lbar.paused .lb-live,#lbar.off .lb-live{color:var(--mute)}
-#lbar .lb-s{flex:1;min-width:0;font-size:12.5px;color:var(--soft)}
-#lbar .lb-eq{flex:none;width:auto;height:16px;align-items:center;gap:2.5px;margin-right:2px}
-#lbar .lb-eq i{flex:none;width:2.5px;border-radius:2px;background:#3DDC84;transform-origin:center}
-#lbar .lb-eq i:nth-child(1){height:7px}#lbar .lb-eq i:nth-child(2){height:14px}#lbar .lb-eq i:nth-child(3){height:9px}#lbar .lb-eq i:nth-child(4){height:16px}#lbar .lb-eq i:nth-child(5){height:11px;animation-delay:-.7s}#lbar .lb-eq i:nth-child(6){height:5px;animation-delay:-.35s}
-#lbar button.ic{width:30px;height:30px;margin-right:-4px}
-.lb-mid{display:grid;grid-template-columns:minmax(0,1fr) 104px;column-gap:10px;align-items:start;margin-top:8px}
-#lbar .lb-tx{display:block;min-width:0}
-#lbar .lb-t{display:block;width:100%;font-size:18px;line-height:1.3;font-weight:600;color:var(--fg);text-align:left;cursor:pointer}
-#lbar .lb-t i{display:none}
-#lbar .lb-t span{display:block;white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance}
-.lb-meta{margin-top:8px;font-size:14px;line-height:1.45;color:var(--mute)}
-.lb-meta i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
-.lb-meta b{font-weight:500;color:var(--soft)}
-.lb-faces{display:block;position:relative;width:104px;height:92px;margin:2px -4px 0 0;pointer-events:none}
-.lb-faces .f{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2.5px #20264A;transition:box-shadow .5s ease}
+.lb-faces{flex:none;display:flex;align-items:center;pointer-events:none}
+.lb-faces .f{width:32px;height:32px;border-radius:50%;overflow:hidden;margin-left:-9px;box-shadow:0 0 0 2.5px #20264A;transition:box-shadow .5s ease;position:relative}
+.lb-faces .f:nth-child(1){margin-left:0;width:40px;height:40px;z-index:5}
+.lb-faces .f:nth-child(2){z-index:4}.lb-faces .f:nth-child(3){z-index:3}.lb-faces .f:nth-child(4){z-index:2}
 #lbar .lb-faces .f svg{width:100%;height:100%;display:block;stroke:none;fill:initial}
-.lb-faces .f.sp{box-shadow:0 0 0 2.5px #20264A,0 0 0 4.5px #3DDC84,0 0 14px 3px rgba(61,220,132,.35)}
-.lb-faces .f:nth-child(1){left:38px;top:22px;width:50px;height:50px;z-index:5}
-.lb-faces .f:nth-child(2){left:4px;top:6px;width:34px;height:34px;z-index:4}
-.lb-faces .f:nth-child(3){left:70px;top:0;width:32px;height:32px;z-index:3}
-.lb-faces .f:nth-child(4){left:8px;top:52px;width:30px;height:30px;z-index:2}
-.lb-faces .more{position:absolute;left:74px;top:60px;width:30px;height:30px;z-index:6;border-radius:50%;background:#2C3360;color:#B9C0E6;font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px #20264A}
+.lb-faces .f.sp{z-index:6;box-shadow:0 0 0 2.5px #20264A,0 0 0 4.5px #3DDC84,0 0 12px 2px rgba(61,220,132,.35)}
+.lb-faces .more{margin-left:-9px;width:32px;height:32px;border-radius:50%;background:#2C3360;color:#B9C0E6;font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px #20264A;position:relative;z-index:1}
 #lbar.off .lb-faces,#lbar.paused .lb-faces{opacity:.6}
-.lb-bot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;min-height:40px}
-#lbar .lb-free{font-size:14px;color:var(--mute)}
-#lbar .lb-chair{display:inline-flex!important;margin-left:auto;height:40px;min-width:104px;justify-content:center;padding:0 22px;border:0;border-radius:10px;background:var(--teal,#17C3C8);color:#0E1430;font-size:15px;font-weight:600}
+#lbar .lb-tx{flex:1;min-width:0;display:grid;gap:3px}
+#lbar .lb-s{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden}
+.lb-live{flex:none;font-weight:700;letter-spacing:.04em;color:var(--live,#3DDC84)}
+#lbar.paused .lb-live,#lbar.off .lb-live{color:var(--mute)}
+#lbar .lb-eq{flex:none;width:14px;height:12px}
+#lbar .lb-who{overflow:hidden;text-overflow:ellipsis}
+#lbar .lb-free{flex:none;color:var(--mute)}
+#lbar .lb-t{font-size:15.5px;line-height:1.25;font-weight:600;cursor:pointer}
+#lbar .lb-t i{display:none}
+#lbar .lb-chair{display:inline-flex!important;flex:none;height:36px;padding:0 16px;border:0;border-radius:10px;background:var(--teal,#17C3C8);color:#0E1430;font-size:14px;font-weight:600}
 #lbar.off .lb-chair{display:none!important}
-@media (max-width:900px) and (min-width:761px){body.lis #lproto{bottom:246px}}
-@media (max-width:760px){#lbar{left:12px;right:12px;bottom:12px;width:auto;padding:14px 16px}body.lis #lproto{bottom:236px}}
-@media (prefers-reduced-motion:reduce){#lbar .lb-eq i{animation:none;transform:none}}
+#lbar button.ic{width:32px;height:32px}
+#lbar .pp{margin-left:-4px}#lbar .lb-x{margin-left:-10px}
+@media (max-width:760px){
+  #lbar{left:12px;right:12px;bottom:12px;width:auto;gap:10px;padding:10px 8px 10px 12px}
+  .lb-faces .f:nth-child(n+4),.lb-faces .more{display:none}
+  .lb-faces .f{width:28px;height:28px}.lb-faces .f:nth-child(1){width:34px;height:34px}
+  #lbar .lb-free>span:first-child{display:none}
+  #lbar .lb-chair{height:34px;padding:0 12px;font-size:13px}
+}
+@media (max-width:560px){
+  #lbar{flex-wrap:wrap;row-gap:8px;padding:10px 8px 10px 12px}
+  #lbar .lb-tx{order:1}#lbar .pp{order:2}#lbar .lb-x{order:3}.lb-faces{order:0}
+  #lbar .lb-chair{order:4;flex:1 0 100%;justify-content:center;height:36px;font-size:14px;margin-right:4px}
+  body.lis #lproto{bottom:128px}
+}
 </style>
 <div id="lbar" hidden role="region" aria-label="Listening to a live table">
-  <div class="lb-top"><b class="lb-live" data-noi18n>LIVE</b><div class="lb-s" aria-live="polite"><span class="lb-who">Listening</span></div><span class="lb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <button class="ic pp" type="button" aria-label="Pause"></button>
-    <button class="ic lb-x" type="button" aria-label="Stop listening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="lb-mid"><div class="lb-tx">
+  <span class="lb-faces" aria-hidden="true"></span>
+  <div class="lb-tx">
+    <div class="lb-s" aria-live="polite"><b class="lb-live" data-noi18n>LIVE</b><span class="lb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lb-who">Listening</span><span class="lb-free" hidden> · <span>Free listen</span> <span class="lb-left mono">5:00</span></span></div>
     <button class="lb-t" type="button" title="Show this table"><i></i><span></span></button>
-    <div class="lb-meta"></div></div>
-    <span class="lb-faces" aria-hidden="true"></span></div>
-  <div class="lb-bot"><span class="lb-free" hidden><span>Free listen</span> <span class="lb-left mono">5:00</span></span>
-    <a class="lb-chair" href="#" target="_top">Join on video</a></div>
+    <div class="lb-meta" hidden></div>
+  </div>
+  <a class="lb-chair" href="#" target="_top">Join on video</a>
+  <button class="ic pp" type="button" aria-label="Pause"></button>
+  <button class="ic lb-x" type="button" aria-label="Stop listening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 
 <div id="lgate" hidden role="dialog" aria-modal="true" aria-labelledby="lgh">
@@ -2302,7 +2304,7 @@ function voice(n,text,done){
 }
 function hush(){try{SS&&SS.cancel()}catch(e){}}
 
-function setWho(n){{const fs=[...bar.querySelectorAll(".lb-faces .f")];if(n&&fs.length&&!fs.some(s=>s.dataset.n===n)){const l=fs[fs.length-1];l.dataset.n=n;l.innerHTML=face(n)}fs.forEach(s=>s.classList.toggle("sp",!!n&&s.dataset.n===n))}const w=bar.querySelector(".lb-who");w.innerHTML=n?`<b>${n}</b> <span>is speaking</span>`:`<span>${LIS.on?"Listening":"Paused"}</span>`}
+function setWho(n){{const fs=[...bar.querySelectorAll(".lb-faces .f")];if(n&&fs.length&&!fs.some(s=>s.dataset.n===n)){const vis=fs.filter(x=>x.offsetParent),l=vis[vis.length-1]||fs[fs.length-1];l.dataset.n=n;l.innerHTML=face(n)}fs.forEach(s=>s.classList.toggle("sp",!!n&&s.dataset.n===n))}const w=bar.querySelector(".lb-who");w.innerHTML=n?`<b>${n}</b> <span>is speaking</span>`:`<span>${LIS.on?"Listening":"Paused"}</span>`}
 function fmtLeft(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function renderBar(){
   const T=LIS.T;bar.classList.remove("off");bar.style.setProperty("--c",T.c);
