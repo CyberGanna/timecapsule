@@ -3119,4 +3119,22 @@ listOnly();deco();
 new MutationObserver(function(m){if(busy)return;if(m.some(function(x){return x.target===main||(x.target.classList&&x.target.classList.contains("agenda"))}))deco()}).observe(main,{childList:true,subtree:true});
 if(mq.addEventListener)mq.addEventListener("change",function(){listOnly();deco()});
 if(!(window.matchMedia("(prefers-reduced-motion:reduce)").matches))setInterval(speak,2600);
+})();</script><style id="tc-wsw-css">@media (min-width:641px){
+.tp2-pan,.tp2-tip,.tp2-faces,.tp2-more,.tp2-fold,.tp2-grab,.tp2-shd,#tp2-scrim,.lc-faces,.lc-bars{display:none!important}
+#main .agenda>.ev.tp2-sw{transform:none!important}
+html.tp2-lock,html.tp2-lock body{overflow:visible!important}
+}</style><script id="tc-wsw">(function(){
+var mq=window.matchMedia("(max-width:640px)"),built=mq.matches,K="tc-wsw-at";
+function real(){return window.innerWidth>0&&!document.hidden}
+function check(){
+ if(!real()||mq.matches===built)return;
+ var now=Date.now(),last=0;try{last=+sessionStorage.getItem(K)||0}catch(e){}
+ if(now-last<4000)return;
+ try{sessionStorage.setItem(K,String(now))}catch(e){}
+ location.reload();
+}
+if(mq.addEventListener)mq.addEventListener("change",check);else if(mq.addListener)mq.addListener(check);
+window.addEventListener("pageshow",function(){setTimeout(check,0)});
+document.addEventListener("visibilitychange",check);
+window.addEventListener("resize",function(){clearTimeout(check.t);check.t=setTimeout(check,150)});
 })();</script></body></html>
