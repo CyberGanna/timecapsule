@@ -2709,7 +2709,7 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 </style><style id="tc-tdrule">.tdc{border-radius:12px!important;background:#20264A!important;box-shadow:0 14px 28px rgba(4,6,20,.5)!important}.tdc::after{border:0!important}</style><style id="tc-fulltbl">.acts2 a.btn.go.lsn{background:var(--lamp)!important;border-color:var(--lamp)!important;color:var(--lamp-ink)!important}.acts2 a.btn.go.lsn svg{color:inherit}.tdc p.hint.tcfull{display:block!important;margin-top:12px;color:#A9B0D6;font-size:14px}.acts2 a.btn.go.lsn.tclb-cur{background:transparent!important;border-color:rgba(95,224,222,.45)!important;color:#5FE0DE!important}.acts2 a.btn.lsn:has(+ .tcenter),.acts2 a.btn.tcenter{min-width:0;padding:0 8px;white-space:nowrap}@media(max-width:389px){.acts2:has(.tcenter){grid-template-columns:1fr!important}}</style><style id="tc-fulltbl2">.acts2 a.btn.go.tcenter{background:var(--lamp)!important;border-color:var(--lamp)!important;color:var(--lamp-ink)!important}.tdc p.hint.tcfull b{color:#fff;font-weight:600}</style><style id="tc-fulltbl3">.tdc p.hint.tcfull{margin-top:20px!important;margin-bottom:-8px!important;text-align:center}@media(max-width:640px){.tdc p.hint.tcfull{margin-top:16px!important;margin-bottom:-4px!important}}</style><style id="tc-novideo">.tp2-vid,.tp2-faces,.dli-vid,.dli-faces,.cli-vbtn,.cli-vid,.cli-tag,#tclb .lbvid,#tclb .lbv{display:none!important}
 body.tclb-on.tclb-v{padding-bottom:110px}
 @media (min-width:641px){.dli-stop{display:inline-flex!important}#main .agenda>.ev.dli-on>.lsw a.lsn{display:none!important}}</style><style id="tc-tsp-css">/*tc-tsp: Table page, live table: who is speaking, just above the buttons*/
-.tsp{display:flex;align-items:center;gap:9px;min-height:22px;margin:0 0 14px;font-size:15px;line-height:1.3;color:var(--mute,#A9B0D6)}
+.tsp{display:flex;align-items:center;gap:9px;min-height:22px;margin:0 0 26px;font-size:15px;line-height:1.3;color:var(--mute,#A9B0D6)}
 .tsp b{font-weight:600;color:#EEF1FF}
 .tsp-bars{display:none;align-items:center;gap:2.5px;height:18px;flex:none}
 .tsp-bars i{display:block;width:3px;border-radius:2px;background:#3DDC84;transform-origin:center;animation:tspeq 1s ease-in-out infinite}
@@ -2723,6 +2723,8 @@ body.tsp-see #tclb{display:none!important}
 body.tsp-see.tclb-on{padding-bottom:0!important}
 @keyframes tspeq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.tsp-bars i{animation:none}}
+/* no divider above the line, and the line sits closer to the host (Gabriele: "lose break line. raise the line a bit") */
+.tda:has(>.tsp){border-top-color:transparent!important;padding-top:4px!important}
 </style><script id="tc-tsp">/*tc-tsp: Table page, live table: who is speaking, just above the buttons*/(function(){
 var G=function(n){try{return(0,eval)(n)}catch(e){return undefined}};
 var L=(window.TCI18N&&TCI18N.lang)||"en",LI={it:0,es:1}[L];
