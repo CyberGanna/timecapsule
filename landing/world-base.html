@@ -1508,7 +1508,7 @@ function fmtLeft(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).pad
 function renderBar(){
   const T=LIS.T;bar.classList.remove("off");bar.style.setProperty("--c",T.c);
   bar.querySelector(".lb-t span").textContent=T.t;
-  {const lf=bar.querySelector(".lb-faces");if(lf&&lf.dataset.t!==T.t){lf.dataset.t=T.t;bar.dataset.sz=T.t.length<=30?"l":T.t.length<=60?"m":"s";lf.innerHTML=T.p.slice(0,5).map(([n])=>`<span class="f" data-n="${n}">${face(n)}</span>`).join("")+(T.p.length>5?`<span class="more">+${T.p.length-5}</span>`:"");bar.querySelector(".lb-meta").innerHTML=`<i></i><span>${T.th}</span><span> · </span><span>Host</span> <b data-noi18n>${T.p[0][0]}</b>`;const mt=document.querySelector("#lmini .t");if(mt)mt.textContent=T.t}}
+  {const lf=bar.querySelector(".lb-faces");if(lf&&lf.dataset.t!==T.t){lf.dataset.t=T.t;bar.dataset.sz=T.t.length<=30?"l":T.t.length<=60?"m":"s";lf.innerHTML=T.p.map(([n])=>`<span class="f" data-n="${n}">${face(n)}</span>`).join("")/*tc-globe-calm: all faces*/;bar.querySelector(".lb-meta").innerHTML=`<i></i><span>${T.th}</span><span> · </span><span>Host</span> <b data-noi18n>${T.p[0][0]}</b>`;const mt=document.querySelector("#lmini .t");if(mt)mt.textContent=T.t}}
   bar.classList.toggle("paused",!LIS.on);
   const pp=bar.querySelector(".pp");pp.innerHTML=LIS.on?I_PAUSE:I_PLAY;pp.setAttribute("aria-label",LIS.on?"Pause":"Play");
   bar.querySelector(".lb-free").hidden=!SO;bar.querySelector(".lb-left").textContent=fmtLeft(LIS.left);
@@ -1606,4 +1606,8 @@ if(/[#&]out\b/.test(location.hash))proto.querySelector('[data-so="1"]').click();
 #lmini .x svg{width:14px;height:14px;margin:0 -2px}
 #lmini .x:after{content:"Stop"}
 @media (max-width:640px){#lmini{top:calc(56px + env(safe-area-inset-top,0px))!important;padding-left:16px!important;padding-right:16px!important;gap:10px!important}#lmini .t{font-size:14px!important}}
+/* all faces of the table; leftmost on top, the speaker above all */
+.lb-faces .f:nth-child(1){z-index:12}.lb-faces .f:nth-child(2){z-index:11}.lb-faces .f:nth-child(3){z-index:10}.lb-faces .f:nth-child(4){z-index:9}.lb-faces .f:nth-child(5){z-index:8}.lb-faces .f:nth-child(6){z-index:7}.lb-faces .f:nth-child(7){z-index:6}.lb-faces .f:nth-child(8){z-index:5}.lb-faces .f:nth-child(9){z-index:4}.lb-faces .f:nth-child(10){z-index:3}.lb-faces .f:nth-child(11){z-index:2}.lb-faces .f:nth-child(12){z-index:1}
+.lb-faces .f.sp{z-index:20!important}
+@media (max-width:760px){.lb-faces .f{width:34px;height:34px}}
 </style></body></html>
