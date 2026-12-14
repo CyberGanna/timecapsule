@@ -6,8 +6,8 @@
 #main .agenda>.ev.dli-on>.lsw{transform:translateX(calc(-1*var(--dli-w)))}
 #main .agenda>.ev.dli-shift>.chairs{transition:transform .28s ease}
 #main .agenda>.ev.dli-on.dli-shift>.chairs{transform:translateX(calc(-1*var(--dli-s,0px)))}
-#main .agenda>.ev.dli .dli-pan{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;position:absolute;right:4px;top:var(--dli-y,50%);transform:translate(16px,-50%);width:calc(var(--dli-w) - 18px);padding-left:16px;border-left:1px solid rgba(238,241,255,.14);box-sizing:border-box;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .28s ease,visibility 0s .28s}
-#main .agenda>.ev.dli-on .dli-pan{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%);transition:opacity .25s ease .08s,transform .28s ease,visibility 0s}
+#main .agenda>.ev.dli .dli-pan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:absolute;right:0;top:0;height:var(--dli-h,100%);transform:translateX(16px);width:calc(var(--dli-w) - 14px);background:#1F3A44;box-sizing:border-box;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .28s ease,visibility 0s .28s}
+#main .agenda>.ev.dli-on .dli-pan{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .25s ease .08s,transform .28s ease,visibility 0s}
 .dli-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#3DDC84;white-space:nowrap}
 .dli-bars{display:inline-flex;align-items:center;gap:2.5px;height:20px;flex:none}
 .dli-bars i{display:block;width:3px;border-radius:2px;background:#3DDC84;transform-origin:center}

@@ -15,7 +15,7 @@ function rows(){return [].filter.call(main.querySelectorAll(".agenda>.ev"),funct
 function bg(){var e=main,c;while(e&&e.nodeType===1){c=getComputedStyle(e).backgroundColor;if(c&&c!=="transparent"&&!/rgba\(.*,\s*0\)$/.test(c))return c;e=e.parentElement}return "#1B2144"}
 function top(){var h=document.querySelector("header.tch,body>header,header");if(!h)return 0;var p=getComputedStyle(h).position;return(p==="sticky"||p==="fixed")?Math.round(h.getBoundingClientRect().height):0}
 function place(r){var w=r.querySelector(":scope>.lsw"),c=r.querySelector(":scope>.chairs");if(!w)return;
- r.style.setProperty("--dli-y",(w.offsetTop+w.offsetHeight/2)+"px");r.style.setProperty("--dli-top",top()+"px");r.style.setProperty("--dli-bg",bg());
+ var fc=r.querySelector(":scope>.dli-faces");r.style.setProperty("--dli-h",(fc?fc.offsetTop:r.clientHeight)+"px");r.style.setProperty("--dli-top",top()+"px");r.style.setProperty("--dli-bg",bg());
  /* the buttons move left by the panel width; if they would touch the faces, the faces move too */
  r.classList.remove("dli-shift");r.style.removeProperty("--dli-s");
  if(c&&w.offsetTop<c.offsetTop+c.offsetHeight&&c.offsetTop<w.offsetTop+w.offsetHeight){var inner=0;[].forEach.call(c.children,function(k){[].forEach.call(k.children.length?k.children:[k],function(x){inner=Math.max(inner,x.getBoundingClientRect().right)})});
@@ -24,9 +24,9 @@ function place(r){var w=r.querySelector(":scope>.lsw"),c=r.querySelector(":scope
 function tbl(id){try{return G("T").filter(function(x){return x.id==id})[0]}catch(e){return null}}
 function faces(r,on){var f=r.querySelector(":scope>.dli-faces"),b=r.querySelector(".dli-vid");
  if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.querySelector("span").textContent=on?t("Hide"):t("Video")}
- if(!on){if(f)f.remove();return}if(f)return;
+ if(!on){if(f){f.remove();place(r)}return}if(f)return;
  var tb=tbl(link(r).dataset.lid);if(!tb)return;var av=G("av"),ppl=tb.people.slice(),sp=tb.talk&&ppl.indexOf(tb.talk)>=0?tb.talk:ppl[0];
- r.insertAdjacentHTML("beforeend",'<div class="dli-faces" data-noi18n>'+ppl.map(function(n){var a;try{a=av(n)}catch(e){a="<span>"+E(n[0])+"</span>"}return '<div class="dli-face'+(n===sp?" sp":"")+'"><span class="dli-fa">'+a+'</span><b>'+E(n)+'</b></div>'}).join("")+'</div>')}
+ r.insertAdjacentHTML("beforeend",'<div class="dli-faces" data-noi18n>'+ppl.map(function(n){var a;try{a=av(n)}catch(e){a="<span>"+E(n[0])+"</span>"}return '<div class="dli-face'+(n===sp?" sp":"")+'"><span class="dli-fa">'+a+'</span><b>'+E(n)+'</b></div>'}).join("")+'</div>');place(r)}
 function speak(){var fs=main.querySelectorAll(".ev.dli-on .dli-face");if(fs.length<2)return;var cur=main.querySelector(".ev.dli-on .dli-face.sp"),n;do{n=fs[Math.floor(Math.random()*Math.min(fs.length,5))]}while(n===cur);if(cur)cur.classList.remove("sp");n.classList.add("sp")}
 function setOn(r,on){if(on)place(r);r.classList.toggle("dli-on",on);var a=link(r);if(a)a.setAttribute("aria-pressed",on?"true":"false");
  var p=r.querySelector(".dli-pan");if(p)p.setAttribute("aria-hidden",on?"false":"true");
