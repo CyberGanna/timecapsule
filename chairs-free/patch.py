@@ -21,7 +21,7 @@ for f in FILES:
     if s!=o: open(f,'w').write(s); print('patched',f)
     else: print('unchanged',f)
 
-# Stage 2 (Karim 2026-11-30): no dots, no total; say "3 chairs left".
+# Stage 2 (Gabriele 2026-11-30): no dots, no total; say "3 chairs left".
 PI='[/^(\\d+) chairs? left$/,function(m){return +m[1]===1?["Resta 1 posto","Queda 1 sitio"]:["Restano "+m[1]+" posti","Quedan "+m[1]+" sitios"]}],\n'
 PEI='[/^(\\d+) chairs? left$/,function(m){return +m[1]===1?"Μένει 1 καρέκλα":"Μένουν "+m[1]+" καρέκλες"}],\n'
 for f in FILES:
