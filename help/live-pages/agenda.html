@@ -2859,7 +2859,7 @@ var BARS=function(){return '<span class="tp2-bars" aria-hidden="true">'+[10,18,8
 
 var CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg>';
 var vidId=null;
-var open={live:false,soon:false,fold:false},busy=false,peeked=false;
+var open={live:false,soon:false,fold:true/*tc-weekopen*/},busy=false,peeked=false;
 function day(){var S=G("S");return S?S.day:"all"}
 function todayHasMore(){try{var T=G("T"),m=G("match"),N=G("NOW"),soon=G("isSoon"),dk=G("dayKey");return T.filter(m).some(function(x){return x.at&&x.at>N&&!soon(x)&&dk(x.at)===0})}catch(e){return true}}
 function decorate(){
