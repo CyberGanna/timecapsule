@@ -11,12 +11,10 @@ main .live article.tbl.cc.cli .cc-hd{position:relative}
 main .live article.tbl.cc.cli-on .cli-tag{display:inline-flex;align-items:center;gap:7px;position:absolute;left:12px;top:12px;z-index:3;height:28px;padding:0 11px;border-radius:14px;background:rgba(18,23,50,.82);color:#3DDC84;font-size:12.5px;font-weight:600;animation:cliin .25s ease-out}
 .cli-bars{display:inline-flex;align-items:center;gap:2.5px;height:16px}
 .cli-bars i{display:block;width:3px;border-radius:2px;background:#3DDC84;transform-origin:center;animation:clieq 1s ease-in-out infinite}
-main .live article.tbl.cc.cli-on .cli-vbtn{display:inline-flex;align-items:center;gap:6px;position:absolute;right:12px;top:12px;z-index:3;height:28px;padding:0 11px;border-radius:14px;border:0;background:rgba(18,23,50,.82);color:#EEF1FF;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;animation:cliin .25s ease-out}
-main .live article.tbl.cc.cli-on .cli-vbtn:hover{background:rgba(18,23,50,.95)}
-main .live article.tbl.cc.cli-on .cli-vbtn.on{color:#3DDC84}
-main .live article.tbl.cc.cli-on .cli-vbtn.on{right:9px;top:9px;width:26px;height:26px;padding:0;justify-content:center;border-radius:50%}
-main .live article.tbl.cc.cli-on .cli-vbtn.on span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-main .live article.tbl.cc.cli-on .cli-vbtn.on svg{width:14px;height:14px}
+main .live article.tbl.cc.cli-on .bc-sp .cli-vbtn{display:inline-flex;align-items:center;gap:6px;flex:none;margin:-6px 0 -6px auto;height:28px;padding:0 11px;border-radius:14px;border:1px solid rgba(238,241,255,.28);background:none;color:#EEF1FF;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap;animation:cliin .25s ease-out}
+main .live article.tbl.cc.cli-on .bc-sp .cli-vbtn:hover{border-color:rgba(238,241,255,.55)}
+main .live article.tbl.cc.cli-on .bc-sp .cli-vbtn.on{border-color:#3DDC84;color:#3DDC84}
+main .live article.tbl.cc.cli-on .bc-sp>span:last-of-type{flex:0 1 auto}
 .cli-vbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .cli-vbtn:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
 /* video: the picture becomes the faces */

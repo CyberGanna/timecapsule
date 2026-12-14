@@ -10,7 +10,8 @@ click on the listen in button. Still need to find a solution for the video").
 - Click "Listen in" on a card: that card comes alive. A small "Listening" tag sits on the picture, the wave
   appears before "<name> is speaking", the speaker's face gets the green ring and grows (as built in big-cards-live/), and the
   button reads "Stop listening". No floating player. One table at a time; Esc stops too.
-- Video (my proposal, he had no solution yet): a "Video" button on the picture of the listening card.
+- Video (my proposal, he had no solution yet): a "Video" button at the right end of the "<name> is speaking"
+  line of the listening card (his pin: "Would put video/hide button here").
   It turns the picture itself into the faces of the people at the table; "Hide" brings the picture back.
   Nothing floats and the card keeps its size.
 - When the listening card is scrolled out of sight, one slim line locks under the header (Live, title,

@@ -41,7 +41,8 @@ function watch(c){if(c===watched)return;if(io){io.disconnect();io=null}watched=c
  io=new IntersectionObserver(function(es){document.body.classList.toggle("cli-away",!es[es.length-1].isIntersecting)},{rootMargin:"-"+(hdr()+40)+"px 0px -40px 0px"});io.observe(c)}
 function sync(){if(busy)return;busy=true;try{var any=null;
  cards().forEach(function(c){
-  if(!c.classList.contains("cli")){var hd=c.querySelector(".cc-hd");c.classList.add("cli");if(hd)hd.insertAdjacentHTML("beforeend",'<span class="cli-tag" role="status" data-noi18n>'+E(t("Listening"))+'</span><button type="button" class="cli-vbtn" aria-pressed="false" data-noi18n>'+CAM+'<span>'+E(t("Video"))+'</span></button>')}
+  if(!c.classList.contains("cli")){var hd=c.querySelector(".cc-hd");c.classList.add("cli");if(hd)hd.insertAdjacentHTML("beforeend",'<span class="cli-tag" role="status" data-noi18n>'+E(t("Listening"))+'</span>')}
+  var sp=c.querySelector(".bc-sp");if(sp&&!sp.querySelector(".cli-vbtn"))sp.insertAdjacentHTML("beforeend",'<button type="button" class="cli-vbtn" aria-pressed="false" data-noi18n>'+CAM+'<span>'+E(t("Video"))+'</span></button>');
   var a=link(c),on=a.classList.contains("tclb-cur");if(on!==c.classList.contains("cli-on"))setOn(c,on);else if(on&&vidId===a.dataset.lid&&!c.querySelector(".cli-vid"))video(c,true);if(on){any=c;mark(c)}});
  document.body.classList.toggle("cli-card",!!any);
  if(any&&!spT)spT=setInterval(speak,3200);if(!any&&spT){clearInterval(spT);spT=null}
