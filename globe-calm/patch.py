@@ -114,8 +114,10 @@ CSS = '''<style id="tc-globe-calm">
 #lbar:not([hidden]){display:flex!important;flex-direction:column;align-items:flex-start}
 #lbar>.lb-meta{order:1;margin-top:8px!important}
 #lbar>.lb-t{order:2;margin-top:5px!important}
-#lbar>.lb-s{order:3;margin-top:14px;max-width:100%}
-#lbar>.lb-faces{order:4;margin-top:20px!important}
+#lbar>.lb-s{order:3;margin-top:6px;max-width:100%}
+#lbar>.lb-faces{order:4;margin-top:18px!important}
+/* one rhythm: the same visible gap topic > question > speaking line > faces (measured on screen) */
+@media (max-width:760px){#lbar>.lb-t{margin-top:10px!important}#lbar>.lb-s{margin-top:10px}#lbar>.lb-faces{margin-top:20px!important}}
 #lbar>.lb-btns{order:5}
 </style>'''
 for rel in FILES:
