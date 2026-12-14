@@ -24,7 +24,9 @@
 .dli-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .dli-vid:focus-visible,.dli-x:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
 /* the listening row follows the page, just under the header */
-#main .agenda>.ev.dli-on.dli-stuck{position:fixed;top:var(--dli-top,64px);left:var(--dli-l,0px);width:var(--dli-wd,100%);box-sizing:border-box;margin:0;z-index:20;background:var(--dli-bg,#1B2144);box-shadow:0 14px 24px -14px rgba(5,7,20,.75);border-bottom-color:transparent}
+#main .agenda>.ev.dli-on.dli-stuck{position:fixed;top:var(--dli-top,64px);left:var(--dli-l,0px);width:var(--dli-wd,100%);box-sizing:border-box;margin:0;z-index:20;background:var(--dli-bg,#1B2144);border-bottom-color:transparent}
+/* locked: the page blue runs from one edge of the window to the other */
+#main .agenda>.ev.dli-on.dli-stuck:before{content:"";position:absolute;top:0;bottom:0;left:calc(-1*var(--dli-l,0px));right:calc(-1*var(--dli-r,0px));z-index:-1;background:var(--dli-bg,#1B2144);box-shadow:0 14px 24px -14px rgba(5,7,20,.75);pointer-events:none}
 .dli-ph{display:block;border-bottom:1px solid transparent}
 /* faces, inside the row so they stay with it */
 #main .agenda>.ev.dli .dli-faces{display:flex;grid-column:1/-1;gap:10px;overflow-x:auto;scrollbar-width:none;padding:14px 0 2px;animation:dliin .25s ease-out}
