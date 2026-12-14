@@ -16,6 +16,13 @@ consistency with the rest of the platform."
 3. "Stop listening" carries the square stop icon; the small pill's close cross becomes the same square.
 4. The listening line matches the cards and the Table page: LIVE spaced out as on cards, the same
    green five-bar wave (not teal bars), free-listen time in the text face.
+5. CONNECTIONS START FROM THE HOST (Gabriele: "the behaviour of the dots and connections is not really
+   clear... if I click on a dot the globe scrolls to the host position so you see all the connections
+   starting from the host"). The green lines of a table always run from its host to each guest, never
+   from whoever is speaking; while you listen they stay on (they used to fade and jump with each
+   speaker). The speaker is shown by the glow on their dot only; the thin threads of light that flew
+   from the speaker are no longer drawn. A click on any dot of a table already turned the globe to
+   its host (flyTo); that is unchanged.
 Idempotent, marker "tc-globe-calm". Re-run after rebuilding World or the landing: after listen-voice/,
 globe-join/, globe-direct/, globe-faces/, globe-touch/; before lang-dormant/ and fouc/.
   python3 globe-calm/patch.py
@@ -56,6 +63,14 @@ R = [
   'for(const b of (W<760?[]:bubbles)){if(!FOCT/*tc-globe-calm: no bubbles at rest*/||!card.hidden||b.T!==FOCT)continue;'),
  ('<path d="M6 6l12 12M18 6L6 18"/></svg></button></div>',
   '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg></button></div>'),
+ # 5. connections always start from the HOST (not from whoever speaks), and stay while you listen
+ ('    const age=T.spT?now-T.spT:1e9;if(age>7500)continue;\n    const fa=Math.max(0,Math.min(1,age/600)*Math.min(1,(7500-age)/1500)*cutF(T,now));if(fa<=0)continue;\n    ctx.beginPath();for(const A of T.arcs)if(A.i===T.spI||A.j===T.spI)trace(A);',
+  '    const gcF=T===LT()/*tc-globe-calm: the host\'s star*/,age=T.spT?now-T.spT:1e9;if(age>7500&&!gcF)continue;\n    const fa=gcF?1:Math.max(0,Math.min(1,age/600)*Math.min(1,(7500-age)/1500)*cutF(T,now));if(fa<=0)continue;\n    ctx.beginPath();for(const A of T.arcs)if(A.i===0)trace(A);'),
+ ('const s=shots[i],k=(now-s.t0)/5200;if(k>1){shots.splice(i,1);continue}if(k<0)continue;',
+  'const s=shots[i],k=(now-s.t0)/5200;if(k>1){shots.splice(i,1);continue}if(k<0)continue;if(shots)continue;/*tc-globe-calm: no threads from the speaker*/'),
+ # 6. the globe turns until the host sits in the MIDDLE (it used to stop 170px left of centre, a
+ #    leftover from the old details card), so the whole star is in view
+ ('const dx=mob?0:-170, off=', 'const dx=0/*tc-globe-calm: host in the middle*/, off='),
  ('  // ripples: one slow, faint ring\n',
   '  try{gcHint(now)}catch(e){}\n  // ripples: one slow, faint ring\n'),
  ('let last=performance.now(), spin=1, FLY=null, SEL=null, HOV=null;',

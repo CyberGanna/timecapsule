@@ -979,14 +979,14 @@ function draw(now){
   // arcs: only the speaker's own links show, in green, fading in and out
   const trace=A=>{let pen=false;for(const [lo,la,al] of A.pts){const [x,y,z]=proj(lo,la,al);if(seen(x,y,z)){pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true}else pen=false}};
   for(const T of TABLES){
-    const age=T.spT?now-T.spT:1e9;if(age>7500)continue;
-    const fa=Math.max(0,Math.min(1,age/600)*Math.min(1,(7500-age)/1500)*cutF(T,now));if(fa<=0)continue;
-    ctx.beginPath();for(const A of T.arcs)if(A.i===T.spI||A.j===T.spI)trace(A);
+    const gcF=T===LT()/*tc-globe-calm: the host's star*/,age=T.spT?now-T.spT:1e9;if(age>7500&&!gcF)continue;
+    const fa=gcF?1:Math.max(0,Math.min(1,age/600)*Math.min(1,(7500-age)/1500)*cutF(T,now));if(fa<=0)continue;
+    ctx.beginPath();for(const A of T.arcs)if(A.i===0)trace(A);
     ctx.strokeStyle=`rgba(61,220,132,${.85*fa})`;ctx.lineWidth=1.4;ctx.stroke();
   }
   // a voice drifts across the planet to everyone at the table: a thin thread of light that draws itself, rests, and fades
   ctx.globalCompositeOperation="lighter";ctx.lineCap="round";ctx.lineJoin="round";
-  for(let i=shots.length-1;i>=0;i--){const s=shots[i],k=(now-s.t0)/5200;if(k>1){shots.splice(i,1);continue}if(k<0)continue;
+  for(let i=shots.length-1;i>=0;i--){const s=shots[i],k=(now-s.t0)/5200;if(k>1){shots.splice(i,1);continue}if(k<0)continue;if(shots)continue;/*tc-globe-calm: no threads from the speaker*/
     const grow=Math.min(1,k/.45),e=grow<.5?2*grow*grow:1-Math.pow(-2*grow+2,2)/2, fade=k<.6?1:1-(k-.6)/.4;
     const N=s.pts.length-1,end=Math.max(1,Math.floor(e*N));
     ctx.beginPath();let pen=false;
@@ -1174,7 +1174,7 @@ function flyTo(T){
   const ch=mob?(card.offsetHeight||300):0, ty=mob?Math.max(H*.36+40,Math.min(H*.52,H-ch-60)):H*.56;
   const yn=Math.max(-.95,Math.min(.95,(CY-ty)/R));
   const p1=Math.max(-60,Math.min(60,p-Math.asin(yn)/rad));
-  const dx=mob?0:-170, off=Math.asin(Math.max(-.9,Math.min(.9,dx/(R*Math.cos(p*rad)||1))))/rad;
+  const dx=0/*tc-globe-calm: host in the middle*/, off=Math.asin(Math.max(-.9,Math.min(.9,dx/(R*Math.cos(p*rad)||1))))/rad;
   const d=((-l+off-rot.lon)%360+540)%360-180;
   FLY={t0:performance.now(),d:Math.min(1300,500+Math.abs(d)*8+Math.abs(p1-rot.lat)*8),l0:rot.lon,l1:rot.lon+d,p0:rot.lat,p1};
 }
