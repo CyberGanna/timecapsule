@@ -49,7 +49,7 @@ else:
       '  if(typeof PROF!=="undefined")d.people.forEach(p=>{if(!PROF[p])PROF[p]=[p===d.host?(d.country||""):"","",[d.theme],2025,false];else if(p===d.host&&d.country)PROF[p]=[d.country].concat(PROF[p].slice(1))});\n'
       '  if(d.live)st.time="live";if(d.in)st.saved=true;st.room=d;return "&tbd="+m[1]}catch(e){return ""}})();\n')
     t = sub(t, anchor, block + anchor)
-    t = sub(t, 'st.liveSince=now-41*60000;}', 'st.liveSince=now-((st.room&&st.room.live)||41)*60000;if(st.room&&st.room.at&&!st.room.live)st.startAt=st.room.at;}')
+    t = sub(t, 'st.liveSince=now-41*60000;}', 'st.liveSince=now-((st.room&&st.room.live)||(st.tb===17?17:41))*60000;if(st.room&&st.room.at&&!st.room.live)st.startAt=st.room.at;}')
     t = sub(t, 'href="../live-table/timecapsule-live-table.html#listen" target="_top"', 'href="../live-table/timecapsule-live-table.html#listen${TCR}" target="_top"', 3)
     t = sub(t, 'window.TCLB_HREF="../live-table/timecapsule-live-table.html#listen";', 'window.TCLB_HREF="../live-table/timecapsule-live-table.html#listen"+(typeof TCR==="string"?TCR:"");')
     t = sub(t, 'href="${URL_LIVE}${st.kind==="host"?"#as=host":""}"', 'href="${URL_LIVE}${st.kind==="host"?"#as=host":(TCR?"#"+TCR.slice(1):"")}"')

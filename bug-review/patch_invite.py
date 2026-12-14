@@ -22,6 +22,7 @@ else:
     t = sub(t, "{n:'Kofi',s:'j',d:'The ethics of remembering · Thu 20:00'}", "{n:'Kofi',s:'j',d:'Happiness at work, with Camus · Thu 19:00'}")
     t = sub(t, "{n:'Ruth',s:'s',d:'Slow cities, small homes · Tomorrow',rem:0}", "{n:'Ruth',s:'s',d:'Small homes, big lives · Tomorrow',rem:0}")
     t = sub(t, "catch(_){}sent('Link copied. Paste it wherever you talk.');return}", "catch(_){}toast('Link copied. Paste it wherever you talk.');return}")
+    t = sub(t, "navigator.clipboard.writeText('https://'+$('#url').textContent)}catch(_){}toast(", "navigator.clipboard.writeText('https://'+$('#url').textContent).catch(function(){})}catch(_){}toast(")
     t = sub(t, 'The circle of ten chairs is only on your own page.', 'Your list of invites is only on your own page.')
     t = sub(t, '.rt .nx span.b{flex:none;height:32px;padding:0 12px;border-radius:9px;background:var(--violet);color:#fff;', '.rt .nx span.b{flex:none;height:32px;padding:0 12px;border-radius:9px;background:var(--lamp,#17C3C8);color:var(--lamp-ink,#0E1430);')
     open(P, 'w', encoding='utf-8').write(t); print('invite: real tables, Copy only copies, prototype tabs tidied')

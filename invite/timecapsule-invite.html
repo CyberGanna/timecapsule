@@ -1050,7 +1050,7 @@ document.addEventListener('click',e=>{
  if(to){st.to=to.dataset.to;document.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b===to));$('#pick').hidden=st.to!=='table';preview();ring();rows();return}
  const sh=e.target.closest('[data-sh]');
  if(sh){const k=sh.dataset.sh;
-  if(k==='copy'){try{navigator.clipboard.writeText('https://'+$('#url').textContent)}catch(_){}toast('Link copied. Paste it wherever you talk.');return}
+  if(k==='copy'){try{navigator.clipboard.writeText('https://'+$('#url').textContent).catch(function(){})}catch(_){}toast('Link copied. Paste it wherever you talk.');return}
   if(k==='wa'){sent('Opening WhatsApp with your invite');return}
   if(k==='mail'){sent('Opening your email with your invite');return}
   if(k==='more'){if(navigator.share){navigator.share({title:'TimeCapsule',url:'https://'+$('#url').textContent}).then(()=>sent('Invite shared')).catch(()=>{})}else sent('Invite shared');return}

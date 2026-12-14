@@ -19,13 +19,3 @@ else:
                '${live.filter(x=>x.people.length<x.seats).length} ${live.filter(x=>x.people.length<x.seats).length===1?"open table":"open tables"}')
     t = sub(t, '''left>0?`<button class="jbtn" data-id="${t.id}">Save chair</button>`''', '''left>0?`<button class="jbtn" data-id="${t.id}">Save a chair</button>`''')
     open(P, 'w', encoding='utf-8').write(t); print('agenda: wording unified')
-
-# Table page: on a full live table the prototype bar marks "Full", not "Open table" (item 17)
-T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'table-detail', 'timecapsule-table.html')
-t = open(T, encoding='utf-8').read()
-if 'tc-bugbar' in t: print('table page: already patched')
-else:
-    s = ('<script id="tc-bugbar">(function(){function f(){if(!document.querySelector(".tdc .tcfull"))return;var g=document.querySelector(".proto .pg");if(!g)return;'
-         'g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-e")==="full")})}'
-         'addEventListener("load",function(){setTimeout(f,400)})})();</script>')
-    b = t.rindex('</body>'); open(T, 'w', encoding='utf-8').write(t[:b] + s + t[b:]); print('table page: prototype bar marks Full')
