@@ -1102,7 +1102,7 @@ function gcHint(now){
   const inb=(q,m)=>q&&q[0]>bx[0]-m&&q[0]<bx[1]+m&&q[1]>bx[2]-m&&q[1]<bx[3]+m;
   const show=!GC.done&&card.hidden&&!dragging&&!(typeof LIS!=="undefined"&&LIS.T);
   let q=GC.T?at(GC.T):null;const ok=show&&inb(q,40);
-  GC.a+=((ok?1:0)-GC.a)*.07;if(GC.a<.01)GC.a=0;
+  /* a click on a dot (listening or card open): the label goes at once, it does not ride the turning globe */if(!show&&!dragging)GC.a=0;GC.a+=((ok?1:0)-GC.a)*.07;if(GC.a<.01)GC.a=0;
   if(!ok&&!GC.a){GC.T=null;if(!show)return;let best=null,bd=1e9;
     for(const T of TABLES){if(T.lis===false)continue;const p=at(T);if(!inb(p,0))continue;const d=Math.hypot(p[0]-(bx[0]+bx[1])/2,p[1]-(bx[2]+bx[3])/2)-p[2]*60;if(d<bd){bd=d;best=T}}
     if(best){GC.T=best;const p=at(best);GC.side=p[0]>W*.55?-1:1}return}
