@@ -114,8 +114,8 @@ CSS = '''<style id="tc-globe-calm">
 #lbar:not([hidden]){display:flex!important;flex-direction:column;align-items:flex-start}
 #lbar>.lb-meta{order:1;margin-top:0!important}
 #lbar>.lb-t{order:2;margin-top:10px!important}
-#lbar>.lb-s{order:3;margin-top:16px;max-width:100%}
-#lbar>.lb-faces{order:4;margin-top:12px!important}
+#lbar>.lb-s{order:3;margin-top:14px;max-width:100%}
+#lbar>.lb-faces{order:4;margin-top:20px!important}
 #lbar>.lb-btns{order:5}
 </style>'''
 for rel in FILES:
