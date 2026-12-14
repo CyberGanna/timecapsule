@@ -5,12 +5,13 @@ Without the floater. Maybe just like when you swipe left on mobile. You click, t
 the left for a bit and the wave shows and you can select video from there." and "when you scroll and it
 is still activated that line locks on the header until you close it").
 - Click "Listen in" on a live row: the buttons slide left and a small panel appears at the right end of
-  the row: moving green sound bars + "Listening", a "Video" button and a x that stops.
+  the row: moving green sound bars + "Listening", and a "Video" button. The "Listen in" button itself
+  becomes "Stop listening" (no x: "Not sure about the x. Shall we turn the listen in button into stop listening instead?").
 - "Video" opens the faces of the people at the table inside the row, under its text ("Hide" closes).
   The green edge moves to the person speaking (prototype: at random).
 - No floating player while the listening row exists (list view). Cards view keeps the floating player.
 - While it is listening the row sticks just under the header when the page scrolls, until it is closed.
-- Stop: the x, a second click on "Listen in", or Esc. One table at a time.
+- Stop: the "Stop listening" button, or Esc. One table at a time.
 - Phones (640px and below) are untouched: they keep the swipe (tables-phone-v2/).
 Strings carry their own IT/ES (data-noi18n); no Greek (Greek is paused).
 It rides on listen-bar/ (which plays and marks the current link with .tclb-cur), so no other script changes.

@@ -7,8 +7,8 @@
 #main .agenda>.ev.dli-shift>.chairs{transition:transform .28s ease}
 #main .agenda>.ev.dli-on.dli-shift>.chairs{transform:translateX(calc(-1*var(--dli-s,0px)))}
 #main .agenda>.ev.dli .dli-pan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:absolute;right:0;top:0;height:var(--dli-h,100%);width:calc(var(--dli-w) - 14px);background:#1F3A44;box-sizing:border-box;clip-path:inset(0 0 0 100%);visibility:hidden;pointer-events:none;transition:clip-path .28s ease,visibility 0s .28s}
-#main .agenda>.ev.dli .dli-pan :is(.dli-h,.dli-vid,.dli-x){transform:translateX(calc(var(--dli-w) - 14px));transition:transform .28s ease}
-#main .agenda>.ev.dli-on .dli-pan :is(.dli-h,.dli-vid,.dli-x){transform:none}
+#main .agenda>.ev.dli .dli-pan :is(.dli-h,.dli-vid){transform:translateX(calc(var(--dli-w) - 14px));transition:transform .28s ease}
+#main .agenda>.ev.dli-on .dli-pan :is(.dli-h,.dli-vid){transform:none}
 #main .agenda>.ev.dli-on .dli-pan{clip-path:inset(0);visibility:visible;pointer-events:auto;transition:clip-path .28s ease,visibility 0s}
 .dli-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#3DDC84;white-space:nowrap}
 .dli-bars{display:inline-flex;align-items:center;gap:2.5px;height:20px;flex:none}
@@ -19,10 +19,10 @@
 .dli-vid:hover{border-color:rgba(238,241,255,.55)}
 .dli-vid.on{border-color:#3DDC84;color:#3DDC84}
 .dli-vid svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.dli-x{position:absolute;top:1px;right:1px;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:0;background:none;color:#A9B0DA;cursor:pointer;padding:0}
-.dli-x:hover{background:rgba(238,241,255,.1);color:#EEF1FF}
-.dli-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.dli-vid:focus-visible,.dli-x:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
+.dli-vid:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
+/* while it plays, Listen in is the stop button */
+#main .agenda>.ev.dli-on>.lsw a.lsn svg{display:none!important}
+#main .agenda>.ev.dli-on>.lsw a.lsn:before{content:"";flex:none;width:10px;height:10px;border-radius:2px;background:currentColor}
 /* the listening row follows the page, just under the header */
 #main .agenda>.ev.dli-on.dli-stuck{position:fixed;top:var(--dli-top,64px);left:var(--dli-l,0px);width:var(--dli-wd,100%);box-sizing:border-box;margin:0;z-index:20;background:var(--dli-bg,#1B2144);border-bottom-color:transparent}
 /* locked: the page blue runs from one edge of the window to the other */
