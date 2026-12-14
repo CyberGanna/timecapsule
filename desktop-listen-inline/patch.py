@@ -11,6 +11,8 @@ is still activated that line locks on the header until you close it").
   The green edge moves to the person speaking (prototype: at random).
 - No floating player while the listening row exists (list view). Cards view keeps the floating player.
 - While it is listening the row sticks just under the header when the page scrolls, until it is closed.
+  Locked, it is one slim line: Live, title, Stop listening, wave + Listening + Video (faces smaller).
+- Video frames sit at the right under the Video button and read left to right, host first.
 - Stop: the "Stop listening" button, or Esc. One table at a time.
 - Phones (640px and below) are untouched: they keep the swipe (tables-phone-v2/).
 Strings carry their own IT/ES (data-noi18n); no Greek (Greek is paused).

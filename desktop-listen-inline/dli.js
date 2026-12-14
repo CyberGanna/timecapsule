@@ -20,6 +20,7 @@ function place(r){var w=r.querySelector(":scope>.lsw"),c=r.querySelector(":scope
  if(c&&w.offsetTop<c.offsetTop+c.offsetHeight&&c.offsetTop<w.offsetTop+w.offsetHeight){var inner=0;[].forEach.call(c.querySelectorAll(".fc,.cfn"),function(x){inner=Math.max(inner,x.getBoundingClientRect().right)});if(!inner)inner=c.getBoundingClientRect().right;
   var gap=(w.getBoundingClientRect().left-126)-inner-16,on=r.classList.contains("dli-on");if(on)gap+=126;
   if(gap<0){r.classList.add("dli-shift");r.style.setProperty("--dli-s",Math.min(-gap,90)+"px")}}}
+function hfix(r){var fc=r.querySelector(":scope>.dli-faces");r.style.setProperty("--dli-h",(fc?fc.offsetTop:r.clientHeight)+"px")}
 function tbl(id){try{return G("T").filter(function(x){return x.id==id})[0]}catch(e){return null}}
 function faces(r,on){var f=r.querySelector(":scope>.dli-faces"),b=r.querySelector(".dli-vid");
  if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.querySelector("span").textContent=on?t("Hide"):t("Video")}
@@ -47,8 +48,8 @@ function stuck(){busy=true;try{var r=main.querySelector(".agenda>.ev.dli-on"),ph
  if(!r)return;var tp=top();r.style.setProperty("--dli-top",tp+"px");
  var a=(ph||r).getBoundingClientRect();
  if(a.top<tp){if(!ph){ph=document.createElement("div");ph.className="dli-ph";ph.setAttribute("aria-hidden","true");ph.style.height=r.offsetHeight+"px";r.parentNode.insertBefore(ph,r);a=ph.getBoundingClientRect()}
-  r.style.setProperty("--dli-l",a.left+"px");r.style.setProperty("--dli-r",Math.max(0,document.documentElement.clientWidth-a.right)+"px");r.style.setProperty("--dli-wd",a.width+"px");r.classList.add("dli-stuck")}
- else{if(ph)ph.remove();unfix(r)}}finally{busy=false}}
+  r.style.setProperty("--dli-l",a.left+"px");r.style.setProperty("--dli-r",Math.max(0,document.documentElement.clientWidth-a.right)+"px");r.style.setProperty("--dli-wd",a.width+"px");if(!r.classList.contains("dli-stuck")){r.classList.add("dli-stuck");hfix(r)}}
+ else{if(ph)ph.remove();if(r.classList.contains("dli-stuck")){unfix(r);hfix(r)}}}finally{busy=false}}
 document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".dli-vid");if(!c)return;e.preventDefault();e.stopPropagation();var r=c.closest(".ev"),a=link(r);
  var on=!c.classList.contains("on");vidId=on?a.dataset.lid:null;faces(r,on)},true);
 var raf=0;function later(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;sync()})}
