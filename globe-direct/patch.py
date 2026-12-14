@@ -51,6 +51,8 @@ CSS = '''<style id="tc-globe-direct-css">
 .lb-faces .f.sp{z-index:6;box-shadow:0 0 0 2.5px #20264A,0 0 0 4.5px #3DDC84,0 0 12px 2px rgba(61,220,132,.35)}
 .lb-faces .more{margin-left:-9px;width:32px;height:32px;border-radius:50%;background:#2C3360;color:#B9C0E6;font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px #20264A;position:relative;z-index:1}
 #lbar.off .lb-faces,#lbar.paused .lb-faces{opacity:.6}
+.lb-faces .more{z-index:7}
+@media (max-width:1640px){body.lis .lp-down{opacity:0;pointer-events:none}}
 #lbar .lb-tx{flex:1;min-width:0;display:grid;gap:3px}
 #lbar .lb-s{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden}
 .lb-live{flex:none;font-weight:700;letter-spacing:.04em;color:var(--live,#3DDC84)}
