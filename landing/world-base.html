@@ -1097,6 +1097,8 @@ function draw(now){
 /*tc-globe-calm: label on the globe*/
 const GC={T:null,a:0,done:false,side:1};try{GC.done=!!sessionStorage.getItem("tc-gc-done")}catch(e){}
 function gcHint(now){
+  /* a click that starts listening: the hover label of that table goes at once, it does not ride the turning globe to the host */
+  {const lt=typeof LIS!=="undefined"?LIS.T:null;if(lt!==GC.lt){GC.lt=lt;if(lt){try{HOV=null;tip.hidden=true;cv.classList.remove("on")}catch(e){}}}}
   if(typeof LIS!=="undefined"&&LIS.T&&!GC.done){GC.done=true;try{sessionStorage.setItem("tc-gc-done","1")}catch(e){}}
   const ph=W<760, bx=ph?[54,W-54,H*.5,H*.8]:[W*.3,W*.8,H*.4,H*.76];
   const at=T=>{const c=CITY[T.p[0][1]];if(!c)return null;const q=proj(c[0],c[1]);return q[2]>.45?q:null};
