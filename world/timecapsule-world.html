@@ -1613,4 +1613,11 @@ document.addEventListener('click',function(e){var b=e.target.closest('#lproto [d
 .lb-faces .f:nth-child(1){z-index:12}.lb-faces .f:nth-child(2){z-index:11}.lb-faces .f:nth-child(3){z-index:10}.lb-faces .f:nth-child(4){z-index:9}.lb-faces .f:nth-child(5){z-index:8}.lb-faces .f:nth-child(6){z-index:7}.lb-faces .f:nth-child(7){z-index:6}.lb-faces .f:nth-child(8){z-index:5}.lb-faces .f:nth-child(9){z-index:4}.lb-faces .f:nth-child(10){z-index:3}.lb-faces .f:nth-child(11){z-index:2}.lb-faces .f:nth-child(12){z-index:1}
 .lb-faces .f.sp{z-index:20!important}
 @media (max-width:760px){.lb-faces .f{width:34px;height:34px}}
+/* order while listening: topic and host, the question, "<name> is speaking", the faces, the buttons */
+#lbar:not([hidden]){display:flex!important;flex-direction:column;align-items:flex-start}
+#lbar>.lb-meta{order:1;margin-top:0!important}
+#lbar>.lb-t{order:2;margin-top:10px!important}
+#lbar>.lb-s{order:3;margin-top:16px;max-width:100%}
+#lbar>.lb-faces{order:4;margin-top:12px!important}
+#lbar>.lb-btns{order:5}
 </style></body></html>
