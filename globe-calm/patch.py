@@ -72,6 +72,9 @@ R = [
   'const s=shots[i],k=(now-s.t0)/5200;if(k>1){shots.splice(i,1);continue}if(k<0)continue;if(shots)continue;/*tc-globe-calm: no threads from the speaker*/'),
  # 6. the globe turns until the host sits in the MIDDLE (it used to stop 170px left of centre, a
  #    leftover from the old details card), so the whole star is in view
+ # 7. every person at the table is shown in the faces row (there is room; no "+3")
+ ('lf.innerHTML=T.p.slice(0,5).map(([n])=>`<span class="f" data-n="${n}">${face(n)}</span>`).join("")+(T.p.length>5?`<span class="more">+${T.p.length-5}</span>`:"");',
+  'lf.innerHTML=T.p.map(([n])=>`<span class="f" data-n="${n}">${face(n)}</span>`).join("")/*tc-globe-calm: all faces*/;'),
  ('const dx=mob?0:-170, off=', 'const dx=0/*tc-globe-calm: host in the middle*/, off='),
  ('  // ripples: one slow, faint ring\n',
   '  try{gcHint(now)}catch(e){}\n  // ripples: one slow, faint ring\n'),
@@ -103,6 +106,10 @@ CSS = '''<style id="tc-globe-calm">
 #lmini .x svg{width:14px;height:14px;margin:0 -2px}
 #lmini .x:after{content:"Stop"}
 @media (max-width:640px){#lmini{top:calc(56px + env(safe-area-inset-top,0px))!important;padding-left:16px!important;padding-right:16px!important;gap:10px!important}#lmini .t{font-size:14px!important}}
+/* all faces of the table; leftmost on top, the speaker above all */
+.lb-faces .f:nth-child(1){z-index:12}.lb-faces .f:nth-child(2){z-index:11}.lb-faces .f:nth-child(3){z-index:10}.lb-faces .f:nth-child(4){z-index:9}.lb-faces .f:nth-child(5){z-index:8}.lb-faces .f:nth-child(6){z-index:7}.lb-faces .f:nth-child(7){z-index:6}.lb-faces .f:nth-child(8){z-index:5}.lb-faces .f:nth-child(9){z-index:4}.lb-faces .f:nth-child(10){z-index:3}.lb-faces .f:nth-child(11){z-index:2}.lb-faces .f:nth-child(12){z-index:1}
+.lb-faces .f.sp{z-index:20!important}
+@media (max-width:760px){.lb-faces .f{width:34px;height:34px}}
 </style>'''
 for rel in FILES:
     f = os.path.join(ROOT, rel)
