@@ -778,7 +778,7 @@ h1{font-weight:400;font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spac
 .rt .nx{margin-top:16px;padding:12px;border-radius:12px;background:var(--raise);border:1px solid var(--line);display:flex;gap:10px;align-items:center;font-size:13px}
 .rt .nx .tx{flex:1;min-width:0}
 .rt .nx small{display:block;color:var(--mute);font-size:12px}
-.rt .nx span.b{flex:none;height:32px;padding:0 12px;border-radius:9px;background:var(--violet);color:#fff;display:inline-flex;align-items:center;font-size:12.5px;font-weight:500}
+.rt .nx span.b{flex:none;height:32px;padding:0 12px;border-radius:9px;background:var(--lamp,#17C3C8);color:var(--lamp-ink,#0E1430);display:inline-flex;align-items:center;font-size:12.5px;font-weight:500}
 .sh .o{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;font-size:13.5px;color:var(--soft)}
 .sh .o i{width:30px;height:30px;border-radius:9px;background:var(--raise);display:grid;place-items:center;flex:none;font-style:normal}
 .sh .o.h{background:rgba(124,92,255,.14);color:var(--fg)}
@@ -941,7 +941,7 @@ body.friend #tch{display:none}
    <li><b>Easy to understand.</b> One link, one number. A sign-in is clear to everyone, a "finished table" would need explaining.</li>
    <li><b>Sitting together is worth more.</b> The table invite pays 5, because a friend who talks with you is the point.</li>
    <li><b>It stays small next to tips.</b> One table gives each person 8 TimeCoins to award, so inviting never outweighs being good company.</li>
-   <li><b>Nobody is ranked.</b> No leaderboard, no invite count on profiles. The circle of ten chairs is only on your own page.</li>
+   <li><b>Nobody is ranked.</b> No leaderboard, no invite count on profiles. Your list of invites is only on your own page.</li>
   </ul>
   <h2>Risks and how the rule answers them</h2>
   <div class="risk">
@@ -971,9 +971,9 @@ P.Gabriele=["#E6E0FF","#7C5CFF","#E8B994","#3A2A20","short"];
 P.Sara=["#FFE9C7","#7C5CFF","#F1C9A5","#5A3A22","long"];
 const U={agenda:'../help/live-pages/agenda.html',table:'../table-detail/timecapsule-table.html',signin:'../auth/timecapsule-signin.html',onb:'../onboarding/timecapsule-onboarding.html',rate:'../rate-tip/timecapsule-rate-tip.html',ntf:'../notifications/notifications.html',live:'../live-table/timecapsule-live-table.html',chats:'../help/live-pages/chats.html'};
 const T=[
- {id:'fw',t:'Is free will an illusion?',top:'Philosophy',c:'#F29BD0',when:'Today · 19:00',by:'Hosted by Gregory',left:'3 chairs left'},
- {id:'sc',t:'Slow cities, small homes',top:'Cities',c:'#17C3C8',when:'Tomorrow · 18:30',by:'Hosted by Lena',left:'5 chairs left'},
- {id:'em',t:'The ethics of remembering',top:'History',c:'#F2C14E',when:'Thu · 20:00',by:'Hosted by Ruth',left:'2 chairs left'}];
+ /*tc-buginvite: the same tables as the Tables page*/{id:'fw',t:'Small homes, big lives',top:'Home',c:'#5FE0DE',when:'Tomorrow · 19:00',by:'Hosted by Yuki',left:'6 chairs free'},
+ {id:'sc',t:'Can we still disagree without hating each other?',top:'Society',c:'#FFD166',when:'Tomorrow · 20:00',by:'Hosted by Lena',left:'5 chairs free'},
+ {id:'em',t:'Happiness at work, with Camus',top:'Philosophy',c:'#F29BD0',when:'Thu · 19:00',by:'Hosted by Priya',left:'3 chairs free'}];
 /* invite states: s=sent, j=joined, f=first table done, k=came back */
 let INV=[
  {n:'Lena',s:'j',d:'Since 12 Oct'},
@@ -983,8 +983,8 @@ let INV=[
 const ST={s:'Invite sent',j:'Signed in'};
 let TINV=[
  {n:'Mia',s:'f',d:'Is free will an illusion? · 2 Nov'},
- {n:'Kofi',s:'j',d:'The ethics of remembering · Thu 20:00'},
- {n:'Ruth',s:'s',d:'Slow cities, small homes · Tomorrow',rem:0}];
+ {n:'Kofi',s:'j',d:'Happiness at work, with Camus · Thu 19:00'},
+ {n:'Ruth',s:'s',d:'Small homes, big lives · Tomorrow',rem:0}];
 const TST={s:'Chair kept',j:'Chair taken',f:'Sat together'};
 const cur=()=>st.to==='table'?TINV:INV;
 const st={view:'me',to:'any',tb:'fw'};
@@ -1050,7 +1050,7 @@ document.addEventListener('click',e=>{
  if(to){st.to=to.dataset.to;document.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b===to));$('#pick').hidden=st.to!=='table';preview();ring();rows();return}
  const sh=e.target.closest('[data-sh]');
  if(sh){const k=sh.dataset.sh;
-  if(k==='copy'){try{navigator.clipboard.writeText('https://'+$('#url').textContent)}catch(_){}sent('Link copied. Paste it wherever you talk.');return}
+  if(k==='copy'){try{navigator.clipboard.writeText('https://'+$('#url').textContent)}catch(_){}toast('Link copied. Paste it wherever you talk.');return}
   if(k==='wa'){sent('Opening WhatsApp with your invite');return}
   if(k==='mail'){sent('Opening your email with your invite');return}
   if(k==='more'){if(navigator.share){navigator.share({title:'TimeCapsule',url:'https://'+$('#url').textContent}).then(()=>sent('Invite shared')).catch(()=>{})}else sent('Invite shared');return}

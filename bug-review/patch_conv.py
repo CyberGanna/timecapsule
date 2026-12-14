@@ -54,3 +54,16 @@ else:
       'D.byId.g={id:"g",topic:d.topic,sub:d.sub,title:d.title,col:d.col||"#F4A6D7",private:false,host:h,rounds:R}}catch(e){}}\n')
     l = sub(l, 'function fromHash(){var m=location.hash.match(/r=([a-z-]+)/);', gen + 'function fromHash(){tcGen();var m=location.hash.match(/r=([a-z-]+)/);')
     wr(L, l); print('conversation page: builds sample conversations from the link')
+
+# My conversations: each conversation shows the same picture as on the Conversations page
+# (the small built-in pool repeated the mountain and the sunset).
+import json
+M = 'help/live-pages/myconversations.html'
+m = rd(M)
+if 'tc-cvsame' in m: print('my conversations: already patched')
+else:
+    d = rd(C); i = d.index('CVONE='); j = d.index('}', i)
+    one = {k: v for k, v in json.loads(d[i + 6:j + 1]).items() if not v.startswith('data:')}
+    old = 'function cvPic(d){let h=0;'
+    new = ('/*tc-cvsame*/const CVU=' + json.dumps(one) + ';function cvPic(d){if(CVU[d.id])return "https://images.unsplash.com/photo-"+CVU[d.id]+"?w=600&h=520&fit=crop&q=70&auto=format";let h=0;')
+    m = sub(m, old, new); wr(M, m); print('my conversations: pictures match the Conversations page')

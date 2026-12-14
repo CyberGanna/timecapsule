@@ -1684,8 +1684,9 @@ var X=[["Is faith a choice?","Tue 22 Sep · 5 people",["Religion"],29,0],["Slow 
 X.forEach(function(r,k){var li=base[r[4]].cloneNode(true);if(k>=5){li.classList.add("x");li.hidden=true}li.querySelector(".tinfo b").textContent=r[0];li.querySelector(".tinfo small").textContent=r[1];li.querySelector(".ttags").innerHTML="<i>"+r[2][0]+"</i>";li.querySelector(".earn").firstChild.nodeValue="+"+r[3];ul.appendChild(li)});
 mb.setAttribute("aria-expanded","false");mb.onclick=function(){open=!open;ul.querySelectorAll(".x").forEach(function(li){li.hidden=!open});mb.textContent=open?"Show less":"Show more";mb.setAttribute("aria-expanded",open)}})();
 /* Current tables first (live or scheduled), then past. No split when there are no current tables. */
+/*tc-bugdates*/function tcNext(wd,min){var W=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],d=new Date();d.setDate(d.getDate()+(min||2));while(d.getDay()!==wd)d.setDate(d.getDate()+1);return W[wd]+" "+d.getDate()+" "+M[d.getMonth()]}
 (function(){var ul=document.querySelector("#p-tb .list");if(!ul)return;var base=ul.querySelector(".trow");
-var CUR=[["Is free will an illusion?","Live now · 5 of 6 chairs",["Philosophy"],"live",1],["Stoics at the kitchen table","Thu 5 Nov · 19:00 · 3 of 6 chairs",["Philosophy"],"soon",0]];var CURID=[1,4];
+var CUR=[["Is free will an illusion?","Live now · 7 of 8 chairs",["Philosophy"],"live",1],["Stoics at the kitchen table",tcNext(4)+" · 19:00 · 3 of 6 chairs",["Philosophy"],"soon",0]];var CURID=[1,4];
 if(!CUR.length)return;
 function head(t,n){var h=document.createElement("li");h.className="tgrp";h.innerHTML="<h3>"+t+" <span>"+n+"</span></h3>";return h}
 var past=ul.querySelectorAll(".trow").length,first=ul.firstChild;
@@ -2706,4 +2707,4 @@ else return;
 im.replaceWith(d)}
 function run(){document.querySelectorAll("li.trow").forEach(tile)}
 run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
-})();</script></body></html>
+})();</script><script id="tc-bugdates">(function(){function go(){if(typeof tcNext!=="function")return;document.querySelectorAll(".fwnext").forEach(function(e){e.textContent=e.textContent.replace("Thu 5 Nov",tcNext(4)).replace("Sat 7 Nov",tcNext(6))})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script></body></html>
