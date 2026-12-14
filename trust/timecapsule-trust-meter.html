@@ -90,7 +90,7 @@ details[open] summary svg{transform:rotate(90deg)}
     <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#7C5CFF"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#7C5CFF"/><circle cx="75" cy="35" r="30" fill="#17C3C8"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#17C3C8"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#3B2A9E"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#3B2A9E"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
     <span><b>time</b><i>capsule</i></span>
   </a>
-  <div class="lang" role="group" aria-label="Language">
+  <div class="lang" role="group" aria-label="Language" hidden data-tc-lang-dormant style="display:none!important">
     <button type="button" id="l-en" data-l="en">EN</button><button type="button" id="l-it" data-l="it">IT</button><button type="button" id="l-es" data-l="es">ES</button>
   </div>
 </header>
@@ -198,7 +198,7 @@ var EN={"next-new":D["next-new"][0],"next-member":D["next-member"][0],"next-trus
 ["next-new","next-member","next-trusted","next-paused","pause-title","pause-body","keep-trusted"].forEach(function(k){D[k]=D[k].slice(1)});
 var L="en";
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var m=(location.hash||"").match(/lang=(en|it|es)/);if(m)L=m[1];else{var s=ls("tc-lang");if(s==="it"||s==="es")L=s}
+var m=(location.hash||"").match(/lang=(en|it|es)/);if(m)L=m[1];else{var s=ls("tc-lang");if(s==="it"||s==="es")L=s}/*tc-dormant*/L="en";
 function t(k,a,b){var s;if(L==="en")s=EN[k]!==undefined?EN[k]:(ORIG[k]!==undefined?ORIG[k]:k);else s=D[k]?D[k][L==="it"?0:1]:k;
   return s.replace("{a}",a).replace("{b}",b)}
 var ORIG={};document.querySelectorAll("[data-t]").forEach(function(el){ORIG[el.dataset.t]=el.textContent});
