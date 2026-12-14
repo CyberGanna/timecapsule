@@ -75,6 +75,20 @@ R = [
  # 7. every person at the table is shown in the faces row (there is room; no "+3")
  ('lf.innerHTML=T.p.slice(0,5).map(([n])=>`<span class="f" data-n="${n}">${face(n)}</span>`).join("")+(T.p.length>5?`<span class="more">+${T.p.length-5}</span>`:"");',
   'lf.innerHTML=T.p.map(([n])=>`<span class="f" data-n="${n}">${face(n)}</span>`).join("")/*tc-globe-calm: all faces*/;'),
+ # 8. simpler dots: flat discs, no halo on every dot, no ripples, no white flash on tables you are not
+ #    listening to. Left: the host's one slow ring (the invitation to click) and, on the table in
+ #    focus, the white speaker and the white ring on the host. Phones: plain dots, steady ring in focus.
+ ('const mod=i===0, sp=T.speaking===n&&now-T.spT<2600;',
+  'const mod=i===0, sp=hi/*tc-globe-calm: speaker only on the table in focus*/&&T.speaking===n&&now-T.spT<2600;'),
+ ('ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,r*(sp?6:3.5),0,7);ctx.fill();',
+  'if(sp/*tc-globe-calm: no halo on every dot*/){ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,r*6,0,7);ctx.fill()}'),
+ ('const [x,y,z]=proj(r.l,r.p);if(z<=0)continue;ctx.strokeStyle="rgba(255,214,160,1)"',
+  'const [x,y,z]=proj(r.l,r.p);if(z<=0)continue;if(ripples)continue;/*tc-globe-calm: no ripples*/ctx.strokeStyle="rgba(255,214,160,1)"'),
+ ('const on=lk>.15, pu=on?(.5+.5*Math.sin(now/170))*lk:0;',
+  'const on=false/*tc-globe-calm: no pulsing ring on phones*/, pu=0;'),
+ # 9. no breathing ring on the hosts either: the host is just the larger dot
+ ('if(mod){const k=(now/2800+T.ph)%1;ctx.strokeStyle=`rgba(127,240,242,${(1-k)*.6})`',
+  'if(mod&&0/*tc-globe-calm: no host ring*/){const k=(now/2800+T.ph)%1;ctx.strokeStyle=`rgba(127,240,242,${(1-k)*.6})`'),
  ('const dx=mob?0:-170, off=', 'const dx=0/*tc-globe-calm: host in the middle*/, off='),
  ('  // ripples: one slow, faint ring\n',
   '  try{gcHint(now)}catch(e){}\n  // ripples: one slow, faint ring\n'),
@@ -112,10 +126,12 @@ CSS = '''<style id="tc-globe-calm">
 @media (max-width:760px){.lb-faces .f{width:34px;height:34px}}
 /* order while listening: topic and host, the question, "<name> is speaking", the faces, the buttons */
 #lbar:not([hidden]){display:flex!important;flex-direction:column;align-items:flex-start}
-#lbar>.lb-meta{order:1;margin-top:0!important}
-#lbar>.lb-t{order:2;margin-top:10px!important}
-#lbar>.lb-s{order:3;margin-top:16px;max-width:100%}
-#lbar>.lb-faces{order:4;margin-top:12px!important}
+#lbar>.lb-meta{order:1;margin-top:8px!important}
+#lbar>.lb-t{order:2;margin-top:0!important}
+#lbar>.lb-s{order:3;margin-top:1px;max-width:100%}
+#lbar>.lb-faces{order:4;margin-top:13px!important}
+/* one rhythm: the same visible gap topic > question > speaking line > faces (measured on screen) */
+@media (max-width:760px){#lbar>.lb-t{margin-top:7px!important}#lbar>.lb-s{margin-top:11px}#lbar>.lb-faces{margin-top:17px!important}}
 #lbar>.lb-btns{order:5}
 </style>'''
 for rel in FILES:
