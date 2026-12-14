@@ -3,8 +3,10 @@
 chosen from mock-ups in join-card-dynamic/ after "make the big cards more dynamic too. There is space.
 Still making sure that there are seats left. More inviting to join").
 Tablet and desktop only (min-width 641px); phones have their own live cards (live-cards/).
-- Live cards: one line in the empty space under the host: moving sound bars + "<name> is speaking".
+- Live cards: one line just above the faces: moving sound bars + "<name> is speaking".
   Name only, the face is not repeated (his words).
+  The line always sits just above the row of faces, at the same height on every card whatever the
+  length of the title ("keep the location of the soundwave line always like the green technology card").
 - The speaker's face in the row gets the green ring and is 20% larger (his number). It grows in place
   (scale), so the row never jumps. Prototype: the speaker changes at random every few seconds.
 - Free chairs: teal dashed circles, the first one glows softly. NO plus inside ("the + makes it seem
@@ -21,7 +23,7 @@ import os, re
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'help', 'live-pages', 'agenda.html')
 CSS = r""".bc-sp{display:none}
 @media (min-width:641px){
-main .live article.tbl.cc .bc-sp{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;line-height:1.3;color:#C9CFF0;min-width:0}
+main .live article.tbl.cc .bc-sp{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:14px;line-height:1.3;color:#C9CFF0;min-width:0}
 main .live article.tbl.cc .bc-sp b{color:#EEF1FF;font-weight:500}
 main .live article.tbl.cc .bc-sp>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 main .live article.tbl.cc .bc-bars{display:inline-flex;align-items:center;gap:2.5px;height:16px;flex:0 0 auto}
@@ -54,8 +56,8 @@ function deco(){
   var s=c.querySelector(".cc-seats");
   if(s&&!s.classList.contains("bc-left")){var m=/^\s*(\d+)\s+chairs?\s+free\s*$/.exec(s.textContent);if(m){s.textContent=m[1]+(+m[1]===1?" chair":" chairs")+" left";s.classList.add("bc-left")}}
   if(!c.querySelector(".cc-live")||c.querySelector(".bc-sp"))return;
-  var ppl=c.querySelectorAll(".cc-faces>span[data-u]"),h=c.querySelector(".cc-host");if(!ppl.length||!h)return;
-  h.insertAdjacentHTML("afterend",'<div class="bc-sp"><span class="bc-bars" aria-hidden="true">'+BH.map(function(x,i){return '<i style="height:'+x+'px;animation-delay:'+(i*0.14).toFixed(2)+'s"></i>'}).join("")+'</span><span data-noi18n><b></b> '+esc(sayw())+'</span></div>');
+  var ppl=c.querySelectorAll(".cc-faces>span[data-u]"),h=c.querySelector(".cc-foot");if(!ppl.length||!h)return;
+  h.insertAdjacentHTML("afterbegin",'<div class="bc-sp"><span class="bc-bars" aria-hidden="true">'+BH.map(function(x,i){return '<i style="height:'+x+'px;animation-delay:'+(i*0.14).toFixed(2)+'s"></i>'}).join("")+'</span><span data-noi18n><b></b> '+esc(sayw())+'</span></div>');
   put(c,ppl[Math.min(1,ppl.length-1)]);
  });
  setTimeout(function(){busy=false},0);
