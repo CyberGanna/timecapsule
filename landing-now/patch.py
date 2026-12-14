@@ -9,6 +9,7 @@ on the "Find a table" cards: "same here. Update").
      grey (violet is only for hosting).
    - "Wants to speak" tag as on the Live Table (gold on a dark backing so it reads on a photo).
    - Fourth control "Chat & notes", shown pressed because the panel is open.
+   - No Trusted badges on the faces.
 2. "Find a table" cards (.lf-cc) look like today's Tables page cards:
    - no border, one shadow (the card rule); real faces (the globe's face(), drawn avatar as fallback);
    - a dim "<name> is speaking" line above the faces on live cards, the name changes every 3.2 s,
@@ -53,6 +54,8 @@ CSS = """<style id="tc-landnow">
 .lcall .tabs.ln-tabs i{background:rgba(255,255,255,.12);color:var(--soft)}
 .lcall .hand{left:10px;top:10px;font-size:12px;color:#F2C14E;background:linear-gradient(rgba(242,193,78,.2),rgba(242,193,78,.2)),rgba(20,25,54,.82)}
 .lcall .cb.ln-on{background:rgba(255,255,255,.12);border-color:rgba(169,176,214,.75)}
+/* no Trusted badges on the faces (Gabriele: "lose those") */
+.lcall .tile .tbadge{display:none}
 @media (max-width:760px){.lcall .hand{left:4px;top:4px;padding:2px 5px;font-size:10px}}
 /* Find a table cards, as the Tables page cards are today */
 .lf-cc{box-shadow:0 14px 28px rgba(4,6,20,.5)}
@@ -77,7 +80,11 @@ for f in ['body.html', 'timecapsule-landing.html', 'timecapsule-landing-artifact
         if new in s: continue
         assert s.count(old) == 1, (f, old[:60], s.count(old))
         s = s.replace(old, new)
-    if 'id="tc-landnow"' not in s:
+    a = s.find('<style id="tc-landnow">')
+    if a >= 0:
+        b = s.find('</script>', s.find('<script id="tc-landnow-js">', a)) + len('</script>\n')
+        s = s[:a] + CSS + s[b:]
+    else:
         k = s.rfind('</body>')
         s = s[:k] + CSS + s[k:] if k >= 0 else s.rstrip('\n') + '\n' + CSS
     if s != o: p.write_text(s, encoding='utf-8'); print('patched', f)
