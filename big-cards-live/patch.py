@@ -23,7 +23,7 @@ import os, re
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'help', 'live-pages', 'agenda.html')
 CSS = r""".bc-sp{display:none}
 @media (min-width:641px){
-main .live article.tbl.cc .bc-sp{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:14px;line-height:1.3;color:#C9CFF0;min-width:0}
+main .live article.tbl.cc .bc-sp{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;line-height:1.3;color:#C9CFF0;min-width:0}
 main .live article.tbl.cc .bc-sp b{color:#EEF1FF;font-weight:500}
 main .live article.tbl.cc .bc-sp>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 main .live article.tbl.cc .bc-bars{display:inline-flex;align-items:center;gap:2.5px;height:16px;flex:0 0 auto}
