@@ -1,0 +1,13 @@
+/* tc-nut: one-time tips for new members (same look as the swipe tip and the universe tip) */
+.nut{position:relative;display:block;margin:10px 0 16px;padding:11px 16px;border-radius:12px;background:#2A3270;color:#EEF1FF;font-size:14px;line-height:1.4;font-weight:400;text-align:left;cursor:pointer;max-width:460px;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .3s,transform .3s}
+.nut:before{content:"";position:absolute;width:12px;height:12px;background:#2A3270;transform:rotate(45deg)}
+.nut.dn:before{bottom:-6px;left:28px}
+.nut.dnr:before{bottom:-6px;right:34px}
+.nut.up:before{top:-6px;right:16px}
+.nut.out{opacity:0;transform:translateY(-4px)}
+.nut b{color:#5EDAD3;font-weight:500}
+.nut3{position:absolute;z-index:29;margin:0;width:min(286px,calc(100vw - 24px))}
+body.tp2 .tp2-tip.nut1{align-items:flex-start;line-height:1.4;font-size:14px}
+body.tp2 .tp2-tip.nut1 .tp2-bars{margin-top:3px;flex:none}
+body.tp2 .tp2-tip.nut1 em{align-self:center}
+@media (prefers-reduced-motion:reduce){.nut{transition:none}}
