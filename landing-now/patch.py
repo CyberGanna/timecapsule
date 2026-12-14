@@ -14,7 +14,8 @@ on the "Find a table" cards: "same here. Update").
    - no border, one shadow (the card rule); real faces (the globe's face(), drawn avatar as fallback);
    - a dim "<name> is speaking" line above the faces on live cards, the name changes every 3.2 s,
      no wave (the wave only shows while listening);
-   - free chairs teal dashed, the first one glows, no plus; "N chairs left" in teal.
+   - free chairs teal dashed, the first one glows, no plus; "N chairs left" in teal;
+   - cover pictures are photos, one per table (Gabriele: "Update new pictures").
 
 New words: "Chat & notes", "N chair(s) left" get IT/ES lines (Greek is paused).
 Run after landing-cards/ (patch.py, patch_v2.py) and landing-picture/, before lang-dormant/ and fouc/.
@@ -25,6 +26,52 @@ import pathlib
 L = pathlib.Path(__file__).resolve().parent.parent / 'landing'
 X = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 CHAT = '<span class="cb ln-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg><span>Chat &amp; notes</span></span>'
+import json
+# cover pictures, as on the Tables page: hotlinked Unsplash photos per table title (same ids as
+# tables-faces/ and conv-faces/ where the table exists there). The embedded LFPIC stays as fallback.
+PICS = {
+ "Is free will an illusion?": "1545987796-200677ee1011",  # web of threads
+ "What makes a good question?": "1462331940025-496dfbfc7564",  # nebula
+ "Is it ever right to lie?": "1558591710-4b4a1ae0f04d",  # white folds
+ "Organic chemistry: how reactions really work": "1532094349884-543bc11b234d",  # lab glass
+ "Chemistry without tears: a friendly start": "1507413245164-6160d8298b31",  # plasma filaments
+ "Do we really need to go to Mars?": "1614728894747-a83421e2b9c9",  # Mars
+ "Why is the night sky dark?": "1444703686981-a3abbc4d4fe3",  # one person under the Milky Way
+ "Cities without cars: dream or plan?": "1449824913935-59a10b8d2000",  # city street
+ "Is eating less meat enough?": "1542601906990-b4d3fb778b09",  # hands holding a fern
+ "Green chemistry: can industry be clean?": "1448375240586-882707db888b",  # forest in mist
+ "Green technology versus nuclear: what should power our future?": "1532601224476-15c79f2f7a51",  # turbines
+ "Home batteries: are they worth it yet?": "1497435334941-8c899ee9e8e9",  # solar field
+ "Who should own the power grid?": "1473341304170-971dccb5ac1e",  # pylons at dusk
+ "Was the printing press the first internet?": "1455390582262-044cdead277a",  # pen on a letter
+ "Which empire do we still live in?": "1524661135-423995f22d0b",  # old wall map
+ "What should museums give back?": "1566127444979-b3d2b654e3d7",  # museum courtyard
+ "The city that changed your mind": "1488646953014-85cb44e25828",  # map, camera, bag
+ "Will we ever stop flying?": "1446776811953-b23d57bd21aa",  # Earth from orbit
+ "Slow travel: is it worth the time?": "1474487548417-781cb71495f3",  # train in a bend
+ "What do rituals give us?": "1519791883288-dc8bd696e667",  # book full of lights
+ "Can we be good without God?": "1438032005730-c779502df39b",  # stained glass
+ "Does anyone still listen to whole albums?": "1458560871784-56d23406c091",  # needle on a record
+ "The song that raised you": "1510915361894-db8b60106cb1",  # hands on a guitar
+ "Can AI write a good song?": "1507838153414-b4b713384a76",  # sheet music
+ "The book that changed you": "1524995997946-a1c2e315a42f",  # curved library
+ "Is AI art still art?": "1550684848-fac1c5b4e853",  # colour shapes
+ "Should street art be protected?": "1547826039-bfc35e0f1ea8",  # paint strokes
+ "Kitchen chemistry: why does bread rise?": "1509440159596-0249088772ff",  # bread
+ "Repair, don't replace": "1530124566582-a618bc2615dc",  # worn pliers
+ "Learning to knit at 40": "1452860606245-08befc0ff44b",  # tools on a bench
+ "Should AI have a say in hiring?": "1485827404703-89b55fcc595e",  # small robot
+ "Are phones making us lonelier?": "1508672019048-805c876b67e2",  # alone on a dock
+ "Open source: who pays for it?": "1518770660439-4636190af475",  # circuit board
+ "What did your grandmother cook?": "1556910103-1c02745aae4d",  # cooking together
+ "Does slow food still matter?": "1504674900247-0877df9cc836",  # plates on a table
+ "Can you learn to be happy?": "1465146344425-f00d5f5c8f07",  # poppies
+ "Why do we put things off?": "1506439773649-6e0eb8cfb237",  # one chair on grass
+ "What makes a city feel kind?": "1480714378408-67cf0d13bc1b",  # city at sunrise
+ "Less, but better: does it still hold?": "1519710164239-da123dc03ef4",  # white table, one plant
+ "Should sport and politics mix?": "1461896836934-ffe607ba8211",  # runner on the blocks
+ "Why do we love to watch others win?": "1517649763962-0c623066013b",  # cycling race
+}
 R = [
  # picture: LIVE as text
  ('<span class="lpill"><i></i><span data-noi18n>LIVE · 41:12</span></span>',
@@ -42,6 +89,11 @@ R = [
  # cards: speaking line + chairs left
  ("""'<div class="cc-foot"><div><span class="cc-faces">'+faces+'</span><span class="cc-seats">'+free+' '+(free===1?'chair':'chairs')+' free</span></div>""",
   """'<div class="cc-foot">'+(live&&r[4].length>1?'<div class="ln-sp" data-p="'+r[4].join('|')+'"><b data-noi18n>'+r[4][1]+'</b> <span>is speaking</span></div>':'')+'<div><span class="cc-faces">'+faces+'</span><span class="cc-seats ln-left">'+free+' '+(free===1?'chair':'chairs')+' left</span></div>"""),
+ # cards: new cover pictures
+ ("function row(r,ix){var c=C[cur],live=r[0]==='live';",
+  "var LNP=" + json.dumps(PICS, ensure_ascii=False).replace('</', '<\\/') + ";function row(r,ix){var c=C[cur],live=r[0]==='live';"),
+ ("""'<div class="cc-hd"><img src="'+LFPIC[pi]+'" alt="" loading="lazy"></div>'""",
+  """'<div class="cc-hd"><img src="'+(LNP[r[3]]?'https://images.unsplash.com/photo-'+LNP[r[3]]+'?w=760&h=320&fit=crop&q=70&auto=format':LFPIC[pi])+'" alt="" loading="lazy"></div>'"""),
 ]
 CSS = """<style id="tc-landnow">
 /* Live Table picture, as the Live Table is today */
