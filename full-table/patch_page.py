@@ -25,6 +25,12 @@ def step2(t):
     t = t.replace(old, '<a class="btn go tcenter" href').replace(HINT_OLD, HINT).replace(DA, DIC2 + DA)
     b = t.rindex('</body>')
     return t[:b] + CSS2 + t[b:]
+# Gabriele 2026-12-13 ("Vcenter Table full line"): same space above the line and below it, inside the card
+CSS3 = '<style id="tc-fulltbl3">.tdc p.hint.tcfull{margin-top:20px!important;margin-bottom:-8px!important;text-align:center}@media(max-width:640px){.tdc p.hint.tcfull{margin-top:16px!important;margin-bottom:-4px!important}}</style>'
+def step3(t):
+    if 'tc-fulltbl3' in t: return t
+    b = t.rindex('</body>')
+    return t[:b] + CSS3 + t[b:]
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 A = os.path.join(ROOT, 'help', 'live-pages', 'agenda.html')
 T = os.path.join(ROOT, 'table-detail', 'timecapsule-table.html')
@@ -53,7 +59,7 @@ if 'tc-fulltbl' in t:
         assert '.acts2 a.btn.tcenter{' in t and '"Enter as listener":["Entra in ascolto","Entra a escuchar"]});' in t
         open(T, 'w', encoding='utf-8').write(t); print('table page: full table has Enter as listener, no Invite')
     else:
-        n = step2(t)
+        n = step3(step2(t))
         if n != t: open(T, 'w', encoding='utf-8').write(n); print('table page: Enter as listener teal, Table full line')
         else: print('table page: already patched')
 else:
@@ -81,7 +87,7 @@ else:
            '"Enter as listener":["Entra in ascolto","Entra a escuchar"]});</script>')
     css = '<style id="tc-fulltbl">.acts2 a.btn.go.lsn{background:var(--lamp)!important;border-color:var(--lamp)!important;color:var(--lamp-ink)!important}.acts2 a.btn.go.lsn svg{color:inherit}.tdc p.hint.tcfull{display:block!important;margin-top:12px;color:#A9B0D6;font-size:14px}.acts2 a.btn.go.lsn.tclb-cur{background:transparent!important;border-color:rgba(95,224,222,.45)!important;color:#5FE0DE!important}.acts2 a.btn.lsn:has(+ .tcenter),.acts2 a.btn.tcenter{min-width:0;padding:0 8px;white-space:nowrap}@media(max-width:389px){.acts2:has(.tcenter){grid-template-columns:1fr!important}}</style>'
     b = out.rindex('</body>')
-    out = out[:b] + css + CSS2 + out[b:]
+    out = out[:b] + css + CSS2 + CSS3 + out[b:]
     # the dictionary goes before the page's own script, so the first render already finds it
     da = '<script>Object.assign(window.TCI18N_DICT,{"Join TimeCapsule"'
     assert out.count(da) == 1, 'dictionary anchor not found'
