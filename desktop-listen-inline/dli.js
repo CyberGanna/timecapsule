@@ -3,7 +3,7 @@ var MQ=window.matchMedia("(min-width:641px)");if(!MQ.matches)return;
 var main=document.getElementById("main");if(!main)return;
 var G=function(n){try{return(0,eval)(n)}catch(e){return undefined}};
 var L=(window.TCI18N&&TCI18N.lang)||"en",LI={it:0,es:1}[L];
-var D={"Listening":["In ascolto","Escuchando"],"Video":["Video","Vídeo"],"Hide":["Nascondi","Ocultar"],"Stop listening":["Smetti di ascoltare","Dejar de escuchar"]};
+var D={"Listening":["In ascolto","Escuchando"],"Video":["Video","Vídeo"],"Hide":["Nascondi","Ocultar"],"Stop listening":["Smetti di ascoltare","Dejar de escuchar"],"Stop":["Stop","Parar"]};
 function t(s){return LI==null?s:((D[s]||[])[LI]||s)}
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg>';
@@ -36,7 +36,7 @@ function setOn(r,on){var a=link(r);if(a){label(a,on);a.setAttribute("aria-presse
  if(!on){unfix(r);faces(r,false);if(vidId===a.dataset.lid)vidId=null}else if(vidId===a.dataset.lid)faces(r,true)}
 function sync(){if(busy)return;busy=true;try{var any=false;
  rows().forEach(function(r){
-  if(!r.querySelector(":scope>.dli-pan")){r.classList.add("dli");r.insertAdjacentHTML("beforeend",'<div class="dli-pan" aria-hidden="true" data-noi18n><span class="dli-h" role="status">'+BARS+'<span>'+E(t("Listening"))+'</span></span><span class="dli-b"><button type="button" class="dli-vid" aria-pressed="false">'+CAM+'<span>'+E(t("Video"))+'</span></button></span></div>')}
+  if(!r.querySelector(":scope>.dli-pan")){r.classList.add("dli");r.insertAdjacentHTML("beforeend",'<div class="dli-pan" aria-hidden="true" data-noi18n><span class="dli-h" role="status">'+BARS+'<span>'+E(t("Listening"))+'</span></span><span class="dli-b"><button type="button" class="dli-vid" aria-pressed="false">'+CAM+'<span>'+E(t("Video"))+'</span></button><button type="button" class="dli-stop" aria-label="'+E(t("Stop listening"))+'"><i aria-hidden="true"></i><span>'+E(t("Stop"))+'</span></button></span></div>')}
   var on=link(r).classList.contains("tclb-cur");if(on!==r.classList.contains("dli-on"))setOn(r,on);else if(on&&vidId===link(r).dataset.lid&&!r.querySelector(":scope>.dli-faces"))faces(r,true);if(on)any=true});
  document.body.classList.toggle("dli-row",any);
  if(any&&!spT)spT=setInterval(speak,3200);if(!any&&spT){clearInterval(spT);spT=null}
@@ -52,6 +52,8 @@ function stuck(){busy=true;try{var r=main.querySelector(".agenda>.ev.dli-on"),ph
  else{if(ph)ph.remove();if(r.classList.contains("dli-stuck")){unfix(r);hfix(r)}}}finally{busy=false}}
 document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".dli-vid");if(!c)return;e.preventDefault();e.stopPropagation();var r=c.closest(".ev"),a=link(r);
  var on=!c.classList.contains("on");vidId=on?a.dataset.lid:null;faces(r,on)},true);
+/* Stop in the green panel (shown when listening is sound only, see listen-no-video/) */
+document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".dli-stop");if(!c)return;e.preventDefault();e.stopPropagation();var a=link(c.closest(".ev"));if(a&&a.classList.contains("tclb-cur"))a.click()},true);
 var raf=0;function later(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;sync()})}
 new MutationObserver(function(){if(!busy)later()}).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
 window.addEventListener("scroll",stuck,{passive:true});
