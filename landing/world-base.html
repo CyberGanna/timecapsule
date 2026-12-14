@@ -645,6 +645,7 @@ body .fl[aria-pressed=true] .c{color:#0E7F83}
   <h1>The world, talking</h1>
   <p class="tc-tl"><span>Small tables. Real people.</span> <span class="tl2">A world of conversations.</span></p>
   <a class="cta" href="https://claude.ai/artifact/1HRtzD5kj8RFhEngLuAgU5" target="_top">Join <span aria-hidden="true">→</span></a>
+  <p class="gc-hint"><i aria-hidden="true"></i><span class="dk">Click a dot to listen in</span><span class="mb">Tap a dot to listen in</span></p>
 </div>
 <div class="count"><div class="lv"><b id="np">0</b>people talking</div><div><b id="nt">0</b>tables live</div><div><b id="nc">0</b>topics</div></div>
 
@@ -1046,7 +1047,7 @@ function draw(now){
       ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,r*(sp?6:3.5),0,7);ctx.fill();
       ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
       // the host of an open table breathes: a slow ring that grows and fades
-      if(mod){const k=(now/2800+T.ph)%1;ctx.strokeStyle=`rgba(127,240,242,${(1-k)*.6})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,r+2+k*10,0,7);ctx.stroke()}
+      if(mod){const k=(now/2800+T.ph)%1;ctx.strokeStyle=`rgba(127,240,242,${(1-k)*.85})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,r+2+k*14,0,7);ctx.stroke()}
       if(hi&&mod){ctx.strokeStyle="#FFFFFF";ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,r+6,0,7);ctx.stroke()}
     });
   }
@@ -1064,7 +1065,7 @@ function draw(now){
   const maxQ=Math.min(300,W-60), QF='400 14px Sora, system-ui, sans-serif', HF='500 11px "JetBrains Mono", ui-monospace, monospace';
   const FOCT=LIS.T;
   {const qd=Math.min(80,now-QL);QL=now;const qt=now-QT<QUIET?0:1;QA+=(qt-QA)*Math.min(1,qd/(qt?450:160));if(QA<.003)QA=0;if(QA>.997)QA=1}
-  for(const b of (W<760?[]:bubbles)){if(!card.hidden||(FOCT&&b.T!==FOCT))continue;const k=(now-b.t0)/7500;
+  for(const b of (W<760?[]:bubbles)){if(!FOCT/*tc-globe-calm: no bubbles at rest*/||!card.hidden||b.T!==FOCT)continue;const k=(now-b.t0)/7500;
     const [x,y,z]=proj(b.l,b.p);if(z<=.2)continue;
     // cards are fully solid: a quick fade in and out, and an older card vanishes as soon as a new voice starts
     if(b.cut)continue;const age=now-b.t0,a=Math.min(1,age/250,(7500-age)/400);if(a<=0)continue;
@@ -1390,7 +1391,7 @@ body.lis.lis-far #lmini{display:flex}
   <span class="lb-faces" aria-hidden="true"></span>
   <div class="lb-btns"><a class="lb-chair" href="#" target="_top">Join on video</a><button class="lb-x" type="button">Stop listening</button><button class="ic pp" type="button" aria-label="Pause"></button></div>
 </div>
-<div id="lmini" role="region" aria-label="Listening to a live table"><span class="lb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="t" type="button"></button><button class="x" type="button" aria-label="Stop listening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="lmini" role="region" aria-label="Listening to a live table"><span class="lb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="t" type="button"></button><button class="x" type="button" aria-label="Stop listening"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg></button></div>
 <script id="tc-globe-direct-js">(function(){
   var mini=document.getElementById("lmini");
   function far(){document.body.classList.toggle("lis-far",window.scrollY>window.innerHeight*.55)}
@@ -1552,4 +1553,14 @@ if(/[#&]out\b/.test(location.hash))proto.querySelector('[data-so="1"]').click();
 
 </body></html>
 <style id="tc-std">/* same header and page edges on every page */html,body{margin:0}@media (min-width:701px){.hud{left:max(40px,calc((100vw - 1180px)/2 + 20px));top:100px}.hud h1{font-size:48px;font-weight:400;letter-spacing:-.04em;line-height:1.05}}</style>
-<style id="tc-popbtn">.tcp .tcpa button,.tcp .tcpa a.ic{height:34px!important;min-height:34px;border-radius:10px!important;border:1px solid var(--line,#3A4175)!important;background:rgba(255,255,255,.05)!important;color:#EEF1FF!important;padding:0 11px!important;width:auto!important;font-size:13px;font-weight:500;gap:6px}.tcp .tcpa{gap:6px!important}.tcp .tcpa a.pf{white-space:nowrap}.tcp .tcpa svg{width:15px!important;height:15px!important;stroke-width:1.9!important}.tcp .tcpa a.ic svg{color:#A48DFF}.tcp .tcpa a.ic:hover{border-color:#7C5CFF!important;background:rgba(124,92,255,.14)!important}.tcp .tcpa button.tcpf svg{color:#7FF0F2}.tcp .tcpa button.tcpf:hover{border-color:#17C3C8!important;background:rgba(23,195,200,.14)!important}.tcp .tcpa button.tcpf.on{border-color:rgba(23,195,200,.55)!important;background:rgba(23,195,200,.12)!important;color:#EEF1FF!important}</style><style id="tc-tl-break">@media (max-width:700px){.tc-tl .tl2{display:block}}</style></body></html>
+<style id="tc-popbtn">.tcp .tcpa button,.tcp .tcpa a.ic{height:34px!important;min-height:34px;border-radius:10px!important;border:1px solid var(--line,#3A4175)!important;background:rgba(255,255,255,.05)!important;color:#EEF1FF!important;padding:0 11px!important;width:auto!important;font-size:13px;font-weight:500;gap:6px}.tcp .tcpa{gap:6px!important}.tcp .tcpa a.pf{white-space:nowrap}.tcp .tcpa svg{width:15px!important;height:15px!important;stroke-width:1.9!important}.tcp .tcpa a.ic svg{color:#A48DFF}.tcp .tcpa a.ic:hover{border-color:#7C5CFF!important;background:rgba(124,92,255,.14)!important}.tcp .tcpa button.tcpf svg{color:#7FF0F2}.tcp .tcpa button.tcpf:hover{border-color:#17C3C8!important;background:rgba(23,195,200,.14)!important}.tcp .tcpa button.tcpf.on{border-color:rgba(23,195,200,.55)!important;background:rgba(23,195,200,.12)!important;color:#EEF1FF!important}</style><style id="tc-tl-break">@media (max-width:700px){.tc-tl .tl2{display:block}}</style><style id="tc-globe-calm">
+.hud p.gc-hint{display:flex;align-items:center;gap:12px;margin:22px 0 0;font-size:15px;line-height:1.3;color:#EEF1FF;max-width:none}
+.gc-hint i{position:relative;flex:none;width:9px;height:9px;margin-left:5px;border-radius:50%;background:#17C3C8;box-shadow:0 0 8px rgba(23,195,200,.7)}
+.gc-hint i:after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #7FF0F2;animation:gcring 2.4s ease-out infinite}
+@keyframes gcring{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+#glg .glg-h{display:none!important}
+#lbar .lb-x{display:inline-flex;align-items:center;gap:9px}
+#lbar .lb-x:before{content:"";flex:none;width:10px;height:10px;border-radius:2px;background:currentColor}
+@media (max-width:759px){.hud p.gc-hint{margin-top:14px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.gc-hint i:after{animation:none;transform:scale(1.9);opacity:.5}}
+</style></body></html>
