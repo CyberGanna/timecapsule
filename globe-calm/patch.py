@@ -86,6 +86,9 @@ R = [
   'const [x,y,z]=proj(r.l,r.p);if(z<=0)continue;if(ripples)continue;/*tc-globe-calm: no ripples*/ctx.strokeStyle="rgba(255,214,160,1)"'),
  ('const on=lk>.15, pu=on?(.5+.5*Math.sin(now/170))*lk:0;',
   'const on=false/*tc-globe-calm: no pulsing ring on phones*/, pu=0;'),
+ # 9. no breathing ring on the hosts either: the host is just the larger dot
+ ('if(mod){const k=(now/2800+T.ph)%1;ctx.strokeStyle=`rgba(127,240,242,${(1-k)*.6})`',
+  'if(mod&&0/*tc-globe-calm: no host ring*/){const k=(now/2800+T.ph)%1;ctx.strokeStyle=`rgba(127,240,242,${(1-k)*.6})`'),
  ('const dx=mob?0:-170, off=', 'const dx=0/*tc-globe-calm: host in the middle*/, off='),
  ('  // ripples: one slow, faint ring\n',
   '  try{gcHint(now)}catch(e){}\n  // ripples: one slow, faint ring\n'),
