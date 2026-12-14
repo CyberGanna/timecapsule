@@ -1,0 +1,56 @@
+/* tc-host-steps: Host a table as three steps on phones (640px and below). Desktop untouched. */
+.hs-top,.hs-prog,.hs-title,.hs-sub,.hs-foot,.hs-times,.hs-need{display:none}
+html.tcsteps #tch,html.tcsteps #tcbn,html.tcsteps #tcf{display:none!important}
+html.tcsteps body{padding-top:0!important;padding-bottom:0!important}
+html.tcsteps #cpage{padding:0 20px 132px!important;margin-top:0!important;min-height:100vh;min-height:100dvh;box-sizing:border-box}
+html.tcsteps #cpage .cwrap>.back,html.tcsteps #cpage .cwrap>h1{display:none!important}
+html.tcsteps #cpage .hs-top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 0;font-size:13.5px;color:#A9B0D6}
+html.tcsteps #cpage .hs-close{background:none;border:0;padding:8px 8px 8px 0;margin:-8px 0;font:inherit;font-size:14.5px;color:#17C3C8;cursor:pointer}
+html.tcsteps #cpage .hs-prog{display:flex;gap:6px;padding:14px 0 0}
+html.tcsteps #cpage .hs-prog i{flex:1;height:4px;border-radius:4px;background:#333B6E;transition:background .2s}
+html.tcsteps #cpage .hs-prog i.on{background:#EEF1FF}
+html.tcsteps #cpage .hs-title{display:block;font-family:Literata,Georgia,serif;font-weight:400;font-size:27px;line-height:1.18;letter-spacing:-.005em;margin:26px 0 0;color:#EEF1FF;outline:0}
+html.tcsteps #cpage .hs-sub{display:block;font-size:14.5px;line-height:1.45;color:#A9B0D6;margin:8px 0 0}
+html.tcsteps #cpage .hs-sub:empty{display:none}
+html.tcsteps #cpage .cgrid{display:flex!important;flex-direction:column;gap:0!important;margin-top:20px!important}
+html.tcsteps #cpage .cform{display:flex;flex-direction:column;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+html.tcsteps #cpage .cform .ntgrid{display:contents!important;border:0!important;margin:0!important;padding:0!important}
+html.tcsteps #cpage .cform>.opt,html.tcsteps #cpage .cform .ntgrid>.opt{margin-top:20px;border-top:0;padding-top:0}
+html.tcsteps #cpage .cform hr,html.tcsteps #cpage .cform .opt::before{display:none}
+/* one step at a time */
+html.tcsteps #cpage [data-hs="0"]{display:none!important}
+html.tcsteps[data-hs="1"] #cpage [data-hs]:not([data-hs="1"]),
+html.tcsteps[data-hs="2"] #cpage [data-hs]:not([data-hs="2"]),
+html.tcsteps[data-hs="3"] #cpage [data-hs]:not([data-hs="3"]){display:none!important}
+/* step 1: the question first, the topic after */
+html.tcsteps #cpage .hs-q{order:1;margin-top:0!important}
+html.tcsteps #cpage .hs-q>label.l{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.tcsteps #cpage .hs-q textarea{min-height:104px;font-size:16px}
+html.tcsteps #cpage .hs-topic{order:2;margin-top:22px!important}
+html.tcsteps #cpage .hs-need{display:block;order:1;margin:10px 0 0;font-size:13.5px;color:#17C3C8}
+html.tcsteps #cpage .hs-need[hidden]{display:none}
+/* step 2 */
+html.tcsteps #cpage .hs-when{margin-top:2px!important}
+html.tcsteps #cpage .hs-times{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+html.tcsteps #cpage .hs-times[hidden]{display:none}
+html.tcsteps #cpage .hs-times button{border:1px solid #4A5390;background:none;color:#EEF1FF;border-radius:99px;padding:8px 12px;font:inherit;font-size:13.5px;white-space:nowrap;cursor:pointer;min-height:38px}
+html.tcsteps #cpage .hs-times button[aria-pressed="true"]{background:#EEF1FF;border-color:#EEF1FF;color:#1B2144;font-weight:500}
+html.tcsteps #cpage .hs-when:not(.hs-other) #nttime label.ntf:has(#ntt){display:none}
+html.tcsteps #cpage .hs-when:not(.hs-other) #nttime{grid-template-columns:1fr}
+/* step 3: the table card, then the quiet picture line */
+html.tcsteps #cpage .cprev{order:0;margin:0}
+html.tcsteps #cpage .cform{order:1}
+html.tcsteps #cpage .hs-pic:has(.cvdrop){display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px!important;padding:6px 0!important;border-top:1px solid #2C3466!important;border-bottom:1px solid #2C3466}
+html.tcsteps #cpage .hs-pic:has(.cvdrop)>label.l{margin:0!important;padding:0!important;font-weight:400;font-size:15px;line-height:1.3}
+html.tcsteps #cpage .hs-pic:has(.cvdrop) .optl{display:none}
+html.tcsteps #cpage .hs-pic:has(.cvdrop) .cover{width:auto;border:0!important;background:none!important;padding:0;margin:0;min-height:0;height:auto;aspect-ratio:auto;border-radius:0}
+html.tcsteps #cpage .hs-pic .cvdrop{width:auto;flex-direction:row;border:0!important;background:none!important;padding:10px 0 10px 10px;min-height:0;height:auto;color:#17C3C8!important;font-size:14.5px;font-weight:400}
+html.tcsteps #cpage .hs-pic .cvdrop svg{display:none}
+/* the bar at the bottom */
+html.tcsteps #cpage .hs-foot{display:flex;align-items:center;gap:10px;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:12px 20px calc(18px + env(safe-area-inset-bottom,0px));background:rgba(27,33,68,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html.tcsteps #cpage .hs-back{flex:none;background:none;border:0;font:inherit;font-size:15.5px;color:#17C3C8;padding:14px 14px 14px 2px;cursor:pointer}
+html.tcsteps #cpage .hs-back[hidden]{display:none}
+html.tcsteps #cpage .hs-next{flex:1;border:0;border-radius:14px;padding:15px 10px;font:inherit;font-size:16px;font-weight:500;background:#17C3C8;color:#0B1030;cursor:pointer;min-height:52px}
+html.tcsteps #cpage .hs-next[aria-disabled="true"]{opacity:.45}
+html.tcsteps #cpage .hs-foot #create{flex:1;margin:0;border-radius:14px;padding:15px 10px;font-size:16px;font-weight:500;min-height:52px;width:auto}
+html.tcsteps:not([data-hs="3"]) #cpage .hs-foot #create,html.tcsteps[data-hs="3"] #cpage .hs-next{display:none!important}
