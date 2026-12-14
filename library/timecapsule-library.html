@@ -2260,4 +2260,76 @@ var k=location.hash;if(done===k)return;
 if(f.classList.contains("nxfold")&&f.querySelectorAll("#reqs li").length){done=k;b.click()}else done=k}
 function later(){setTimeout(go,300);setTimeout(go,1200)}
 later();addEventListener("hashchange",later);addEventListener("load",later);
-})();</script></body></html>
+})();</script><style id="tc-appear-sheet-css">/* tc-appear-sheet: on phones "Change" opens the appear choice as a sheet from the bottom */
+.mescrim{position:fixed;inset:0;background:rgba(6,8,20,.62);z-index:200}
+.mescrim[hidden],.mesh-hd{display:none}
+@media (max-width:640px){
+html.mesheet-on,html.mesheet-on body{overflow:hidden}
+#mePanel.mesheet{position:fixed;left:0;right:0;bottom:0;z-index:201;margin:0;max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:22px 22px 0 0;background:#20264A;padding:10px 20px 0;box-shadow:0 -12px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;animation:meshup .22s ease-out}
+#mePanel.mesheet[hidden]{display:none}
+@keyframes meshup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+#mePanel.mesheet::before{content:"";flex:none;width:40px;height:4px;border-radius:2px;background:#4A5288;margin:0 auto 16px}
+#mePanel.mesheet #mineBox>p{margin:0 0 16px;font-size:19px;font-weight:600;line-height:1.3;color:#EEF1FF}
+#mePanel.mesheet #mineBox>p::after{content:attr(data-sub);display:block;margin-top:4px;font-size:14.5px;font-weight:400;line-height:1.45;color:#B4BAE0}
+#mePanel.mesheet #mineHint{display:none}
+#mePanel.mesheet .seg2{display:flex;flex-direction:column;gap:10px;width:100%;padding:0;border:0;border-radius:0;background:none}
+#mePanel.mesheet .seg2 button{position:relative;display:block;width:100%;height:auto;min-height:0;padding:14px 14px 14px 48px;border:1px solid #3A4175;border-radius:14px;background:none;color:#EEF1FF;font-size:16px;font-weight:600;line-height:1.3;text-align:left;white-space:normal;box-shadow:none}
+#mePanel.mesheet .seg2 button::before{content:"";position:absolute;left:14px;top:15px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:2px solid #5A63A0}
+#mePanel.mesheet .seg2 button::after{content:attr(data-desc);display:block;margin-top:3px;font-size:14px;font-weight:400;line-height:1.4;color:#B4BAE0}
+#mePanel.mesheet .seg2 button[aria-pressed=true]{border-color:#17C3C8;background:rgba(23,195,200,.10)}
+#mePanel.mesheet .seg2 button[aria-pressed=true]::before{border:6px solid #17C3C8}
+#mePanel.mesheet #rmRec{margin:16px 0 0}
+#mePanel.mesheet #rmRec>.rmq{font-size:15px;color:#5EDAD3}
+#mePanel.mesheet .mefoot{position:sticky;bottom:0;z-index:2;margin:18px -20px 0;padding:12px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:0;background:#20264A}
+#mePanel.mesheet .mefoot .mlsaved{position:absolute;right:22px;top:-10px}
+#mePanel.mesheet #meDone{flex:1;width:100%;height:52px;border:0;border-radius:14px;background:#17C3C8;color:#0B1030;font-size:17px;font-weight:600}
+/* second step: the leave-out list takes the sheet */
+#mePanel.mesheet.step2{min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px)}
+#mePanel.mesheet.step2 #mineBox,#mePanel.mesheet.step2 #rmRec>.rmq{display:none}
+#mePanel.mesheet.step2 .mesh-hd{display:flex;align-items:center;gap:8px;margin:0 0 8px -6px}
+.mesh-hd button{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:none;color:#EEF1FF;padding:6px}
+.mesh-hd svg{width:24px;height:24px;display:block}
+.mesh-hd b{font-size:19px;font-weight:600;color:#EEF1FF}
+#mePanel.mesheet.step2 #rmRec{margin:0;flex:1}
+#mePanel.mesheet.step2 .rmbox{margin:0;padding:0;border:0}
+#mePanel.mesheet.step2 .rmbox>p:first-of-type{font-size:14.5px;line-height:1.45;color:#B4BAE0}
+#mePanel.mesheet.step2 .rmbox .rmlist li{padding:14px 0;gap:14px}
+#mePanel.mesheet.step2 .rmbox .rmlist q{font-size:16px}
+#mePanel.mesheet.step2 .rmbox .rmlist button{font-size:15px}
+#mePanel.mesheet.step2 .rmfoot .rmallq,#mePanel.mesheet.step2 .rmfoot .rmsum{font-size:15px}
+#mePanel.mesheet.step2 .mefoot{margin-top:auto}
+}
+@media (prefers-reduced-motion:reduce){#mePanel.mesheet{animation:none}}
+</style><script id="tc-appear-sheet-js">/* tc-appear-sheet: on phones, "Change" on a saved conversation opens the appear choice as a bottom sheet.
+   The same panel as on desktop, restyled: nothing about what is saved changes. */
+(function(){
+var panel=document.getElementById("mePanel"),chg=document.getElementById("mlChg"),done=document.getElementById("meDone");
+if(!panel||!chg||!done)return;
+var mq=window.matchMedia("(max-width:640px)"),via=false;
+var L=(window.TCI18N&&TCI18N.lang)||"en",I={it:0,es:1}[L];
+function t(en,o){return I==null?en:(o[I]||en)}
+var scrim=document.createElement("div");scrim.className="mescrim";scrim.hidden=true;document.body.appendChild(scrim);
+var hd=document.createElement("div");hd.className="mesh-hd";hd.setAttribute("data-noi18n","");
+hd.innerHTML='<button type="button" aria-label="'+t("Back",["Indietro","Atrás"])+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>'+t("Leave something out",["Lascia fuori qualcosa","Dejar algo fuera"])+'</b>';
+panel.insertBefore(hd,panel.firstChild);
+var p=panel.querySelector("#mineBox>p");if(p)p.setAttribute("data-sub",t("Only this Conversation changes. You can change it again anytime.",["Cambia solo questa Conversazione. Puoi cambiarlo di nuovo quando vuoi.","Solo cambia esta Conversación. Puedes volver a cambiarlo cuando quieras."]));
+var DESC={"in":t("Your name is on your words, and you are in the video.",["Il tuo nome è sulle tue parole e sei nel video.","Tu nombre aparece en tus palabras y sales en el vídeo."]),
+ anon:t("Your words stay, without your name. Your face and voice are left out of the video.",["Le tue parole restano, senza il tuo nome. Il tuo volto e la tua voce restano fuori dal video.","Tus palabras se quedan, sin tu nombre. Tu cara y tu voz quedan fuera del vídeo."])};
+panel.querySelectorAll("[data-mine]").forEach(function(b){var d=DESC[b.getAttribute("data-mine")];if(d)b.setAttribute("data-desc",d)});
+function rb(){return panel.querySelector(".rmbox")}
+function sync(){
+  if(panel.hidden)via=false;
+  var on=mq.matches&&via&&!panel.hidden,was=panel.classList.contains("mesheet"),r=rb();
+  panel.classList.toggle("mesheet",on);scrim.hidden=!on;document.documentElement.classList.toggle("mesheet-on",on);
+  var s2=!!(on&&r&&!r.hidden);if(s2!==panel.classList.contains("step2")){panel.classList.toggle("step2",s2);panel.scrollTop=0}
+  if(on&&!was)panel.scrollTop=0;
+}
+chg.addEventListener("click",function(){via=true},true);
+chg.addEventListener("click",function(){setTimeout(sync,0)});
+new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:["hidden"],subtree:true});
+if(mq.addEventListener)mq.addEventListener("change",sync);
+scrim.addEventListener("click",function(){done.click()});
+hd.querySelector("button").addEventListener("click",function(){var r=rb();if(r)r.hidden=true;sync()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("mesheet"))done.click()});
+})();
+</script></body></html>
