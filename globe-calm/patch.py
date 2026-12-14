@@ -60,7 +60,7 @@ function gcHint(now){
 '''
 R = [
  ('for(const b of (W<760?[]:bubbles)){if(!card.hidden||(FOCT&&b.T!==FOCT))continue;',
-  'for(const b of (W<760?[]:bubbles)){if(!FOCT/*tc-globe-calm: no bubbles at rest*/||!card.hidden||b.T!==FOCT)continue;'),
+  'for(const b of (W<760?[]:bubbles)){continue;/*tc-globe-calm: no speech bubbles, at rest or while listening*/if(!FOCT||!card.hidden||b.T!==FOCT)continue;'),
  ('<path d="M6 6l12 12M18 6L6 18"/></svg></button></div>',
   '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg></button></div>'),
  # 5. connections always start from the HOST (not from whoever speaks), and stay while you listen

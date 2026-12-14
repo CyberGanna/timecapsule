@@ -1065,7 +1065,7 @@ function draw(now){
   const maxQ=Math.min(300,W-60), QF='400 14px Sora, system-ui, sans-serif', HF='500 11px "JetBrains Mono", ui-monospace, monospace';
   const FOCT=typeof LIS!=="undefined"?LIS.T:null;
   {const qd=Math.min(80,now-QL);QL=now;const qt=now-QT<QUIET?0:1;QA+=(qt-QA)*Math.min(1,qd/(qt?450:160));if(QA<.003)QA=0;if(QA>.997)QA=1}
-  for(const b of (W<760?[]:bubbles)){if(!FOCT/*tc-globe-calm: no bubbles at rest*/||!card.hidden||b.T!==FOCT)continue;const k=(now-b.t0)/7500;
+  for(const b of (W<760?[]:bubbles)){continue;/*tc-globe-calm: no speech bubbles, at rest or while listening*/if(!FOCT||!card.hidden||b.T!==FOCT)continue;const k=(now-b.t0)/7500;
     const [x,y,z]=proj(b.l,b.p);if(z<=.2)continue;
     // cards are fully solid: a quick fade in and out, and an older card vanishes as soon as a new voice starts
     if(b.cut)continue;const age=now-b.t0,a=Math.min(1,age/250,(7500-age)/400);if(a<=0)continue;
