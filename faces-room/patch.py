@@ -5,7 +5,7 @@ Gabriele 2026-12-14: "Expand the avatars. They are too cramped. Also make the sq
 stop of the players bit bigger".
 
 1. Globe (World + home hero), listening headline: the faces no longer overlap. They sit side by
-   side with a 10px gap and wrap to a second line if a table is too large for the screen.
+   side, almost touching (4px gap; "Bit closer together almost touching") and wrap to a second line if a table is too large for the screen.
 2. The stop square is 13px (was 9 to 10px, and under 6px in the line under the header of the
    globe) on: the globe's "Stop listening" and "Stop", the Tables page cards and list rows while
    listening, the line under the header, and the Table page.
@@ -17,7 +17,7 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GLOBE = '''
 /* faces side by side, none hidden behind another */
-#lbar .lb-faces{flex-wrap:wrap;gap:10px}
+#lbar .lb-faces{flex-wrap:wrap;gap:4px}
 #lbar .lb-faces .f,#lbar .lb-faces .f:first-child{flex:none;margin-left:0!important}
 #lbar .lb-x:before{width:13px!important;height:13px!important;border-radius:3px!important}
 #lmini .x svg{width:31px!important;height:31px!important;margin:-9px -7px!important}
