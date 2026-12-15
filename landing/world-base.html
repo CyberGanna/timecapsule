@@ -1619,4 +1619,10 @@ if(/[#&]out\b/.test(location.hash))proto.querySelector('[data-so="1"]').click();
 /* one rhythm: the same visible gap topic > question > speaking line > faces (measured on screen) */
 @media (max-width:760px){#lbar>.lb-t{margin-top:7px!important}#lbar>.lb-s{margin-top:11px}#lbar>.lb-faces{margin-top:17px!important}}
 #lbar>.lb-btns{order:5}
+</style><style id="tc-faces-room">
+/* faces side by side, none hidden behind another */
+#lbar .lb-faces{flex-wrap:wrap;gap:10px}
+#lbar .lb-faces .f,#lbar .lb-faces .f:first-child{flex:none;margin-left:0!important}
+#lbar .lb-x:before{width:13px!important;height:13px!important;border-radius:3px!important}
+#lmini .x svg{width:31px!important;height:31px!important;margin:-9px -7px!important}
 </style></body></html>
