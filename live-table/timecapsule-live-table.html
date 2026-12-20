@@ -1668,5 +1668,16 @@ wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-al
    setTimeout(function(){if(hid.length)return;tipEl=document.createElement("div");tipEl.className="tc-htip";tipEl.setAttribute("role","status");tipEl.textContent=T("Swipe a picture away to hide it from your screen");wrap.appendChild(tipEl);tipEl.addEventListener("click",untip);setTimeout(untip,9000)},2500)}}catch(e){}
  new MutationObserver(function(){if(sw&&sw.on)move(sw.dx);paint()}).observe(stage,{childList:true});
  setInterval(paint,600);paint();
+}catch(e){}})();</script><style id="tc-sendquiet">.send{transition:background .15s,color .15s}
+.send.tc-idle{background:rgba(255,255,255,.07);color:var(--mute,#9AA3C7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:default}
+@media (max-width:640px){.qban{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);max-width:420px;z-index:35;padding:16px 18px;text-align:center;animation:tcqb .3s ease-out}
+.qban p{font-size:17px}}
+@keyframes tcqb{from{opacity:0;transform:translate(-50%,calc(-50% + 6px))}}
+.qban:not([hidden])~.tc-htip{display:none}</style>
+<script>(function(){try{
+ function sync(){document.querySelectorAll(".inrow").forEach(function(r){var i=r.querySelector("input,textarea"),b=r.querySelector(".send");if(!i||!b)return;
+  var idle=!String(i.value||"").trim();if(b.classList.contains("tc-idle")!==idle){b.classList.toggle("tc-idle",idle);b.setAttribute("aria-disabled",idle?"true":"false")}})}
+ document.addEventListener("input",sync,true);document.addEventListener("click",function(){setTimeout(sync,0)},true);document.addEventListener("submit",function(){setTimeout(sync,0)},true);
+ setInterval(sync,400);sync();
 }catch(e){}})();</script></body>
 </html>
