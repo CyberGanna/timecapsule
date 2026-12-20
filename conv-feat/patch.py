@@ -4,7 +4,8 @@ that look like pages to scroll" and "In the big conversation card show all
 avatars"):
 - no round dots (they read as page dots); the rounds are plain words in the
   line under the faces: "Host Mia · 6 people · 3 rounds";
-- every person at the table is shown as a face (36px), host first; people
+- every person at the table is shown as a face (40px), host first, side by
+  side and almost touching (4px gap, no overlap, as on the World globe); people
   without a name in the data show as a grey silhouette, as Anonymous does on
   the conversation page (the small cards show no faces at all).
 Uses words already in the dictionaries. Idempotent, marker tc-convfeat.
@@ -20,13 +21,12 @@ NEW = ("""+'<div class="cf fcf" style="border:0;padding:0">'+""" + MARK +
        """+'<span class="who"><span>Host</span> <b data-noi18n>'+esc(d.host)+'</b> · '+Math.max(d.people||0,d.names.length)+' <span>people</span>'"""
        """+(d.rounds>1?' · '+d.rounds+' <span>rounds</span>':'')+'</span></div>""")
 CSS = """<style id="tc-convfeat">
-html .feat .cf.fcf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:18px}
-html .feat .cf.fcf .fc{display:flex!important;flex:none}
+html .feat .cf.fcf{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0}
+html .feat .cf.fcf .fc{display:flex!important;flex-wrap:wrap;gap:4px;flex:0 0 100%}
 html .feat .cf.fcf .who{flex:0 0 100%;margin:0;order:-1}
-html .feat .cf.fcf .fc>span{display:block!important;width:36px;height:36px;border:2px solid #20264A;margin-left:-7px;flex:none}
-html .feat .cf.fcf .fc>span:first-child{margin-left:0}
+html .feat .cf.fcf .fc>span,html .feat .cf.fcf .fc>span:first-child{display:block!important;width:40px;height:40px;border:0;margin-left:0!important;flex:none;box-sizing:border-box}
 html .feat .cf.fcf .fc>span svg{width:100%;height:100%;display:block}
-@media(max-width:640px){html .feat .cf.fcf .fc>span{width:32px;height:32px}}
+@media(max-width:640px){html .feat .cf.fcf .fc>span,html .feat .cf.fcf .fc>span:first-child{width:36px;height:36px}}
 </style>
 """
 p = os.path.join(ROOT, REL)
