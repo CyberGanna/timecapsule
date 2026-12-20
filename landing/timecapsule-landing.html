@@ -2553,5 +2553,35 @@ setInterval(function(){if(document.hidden)return;[].forEach.call(document.queryS
 #lbar .lb-faces .f,#lbar .lb-faces .f:first-child{flex:none;margin-left:0!important}
 #lbar .lb-x:before{width:13px!important;height:13px!important;border-radius:3px!important}
 #lmini .x svg{width:31px!important;height:31px!important;margin:-9px -7px!important}
-</style></body>
+</style><script id="tc-globe-lower">/* phones: the planet starts below the words, never under them */
+(function(){
+  if(typeof cv==="undefined"||typeof resize!=="function")return;
+  var GAP=30,off=0,raf=0,last=0;
+  var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function base(){return H*.36+R}
+  function block(){
+    var b=document.body.classList.contains("lis")?document.getElementById("lbar"):null;
+    if(!b||b.hidden||!b.offsetHeight)b=document.querySelector(".hud");
+    return b?b.offsetTop+b.offsetHeight:0;
+  }
+  function want(){return W<760?Math.max(0,block()+GAP-H*.36):0}
+  function put(){if(W<760)CY=base()+off}
+  function step(now){
+    raf=0;var w=want(),d=w-off,dt=Math.min(50,now-last||16);last=now;
+    if(calm||Math.abs(d)<.5)off=w;else{off+=d*(1-Math.pow(.86,dt/16));raf=requestAnimationFrame(step)}
+    put();
+  }
+  function kick(){if(!raf){last=0;raf=requestAnimationFrame(step)}}
+  function snap(){off=want();put()}
+  addEventListener("resize",snap);snap();
+  addEventListener("load",snap);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+  new MutationObserver(kick).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  var lb=document.getElementById("lbar");
+  if(lb)new MutationObserver(kick).observe(lb,{attributes:true,childList:true,subtree:true,characterData:true});
+  /* a click brings the host to the same spot on the planet as before, wherever the planet sits */
+  if(typeof flyTo==="function"){var fly=flyTo;flyTo=function(T){if(W<760){var c=CY;CY=base();try{fly(T)}finally{CY=c}}else fly(T)}}
+})();
+</script>
+</body>
 </html>
