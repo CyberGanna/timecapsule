@@ -20,8 +20,9 @@ NEW = ("""+'<div class="cf fcf" style="border:0;padding:0">'+""" + MARK +
        """+'<span class="who"><span>Host</span> <b data-noi18n>'+esc(d.host)+'</b> · '+Math.max(d.people||0,d.names.length)+' <span>people</span>'"""
        """+(d.rounds>1?' · '+d.rounds+' <span>rounds</span>':'')+'</span></div>""")
 CSS = """<style id="tc-convfeat">
-html .feat .cf.fcf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+html .feat .cf.fcf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:18px}
 html .feat .cf.fcf .fc{display:flex!important;flex:none}
+html .feat .cf.fcf .who{flex:0 0 100%;margin:0}
 html .feat .cf.fcf .fc>span{display:block!important;width:36px;height:36px;border:2px solid #20264A;margin-left:-7px;flex:none}
 html .feat .cf.fcf .fc>span:first-child{margin-left:0}
 html .feat .cf.fcf .fc>span svg{width:100%;height:100%;display:block}
