@@ -740,7 +740,7 @@ function renderStage(){
   document.getElementById("stage").innerHTML=here().map(p=>{
     const me=p.n===ME, muted=me?!S.myMic:p.muted;
     return `<div class="tile${p.n===MOD?" mod":""}${S.speaking===p.n&&!muted?" speaking":""}${muted?" muted":""}" style="--wall:${ROOM[p.n][0]};--lamp2:${ROOM[p.n][1]};--d:${(S.people.indexOf(p)*0.7)%4}s" data-n="${p.n}" tabindex="0">
-      <div class="face${me&&!S.myCam?" camoff":""}">${me&&!S.myCam?`<div class="offav">${av(p.n)}</div>`:cam(p.n)}</div>
+      <div class="face${(me?!S.myCam:p.cam===false)?" camoff":""}">${(me?!S.myCam:p.cam===false)?`<div class="offav">${av(p.n)}</div>`:cam(p.n)}</div>
       ${!me&&TRUSTED.has(p.n)?`<div class="tbadge">${trust(p.n)}</div>`:""}
       ${p.hand?`<span class="hand">✋<b> Wants to speak</b></span>`:""}
       <div class="nm">${muted?I.micOff:I.mic}<span>${me?"You":p.n}</span>${p.n===MOD?"<small>Host</small>":""}<span class="bars"><i></i><i></i><i></i></span></div>
@@ -769,7 +769,8 @@ function renderPeople(){
     const me=p.n===ME, muted=me?!S.myMic:p.muted;
     const st=p.n===MOD?'<small>Host</small>':p.hand?'<small style="color:var(--gold)">Wants to speak</small>':muted?'<small class="mu">'+(S.role==="mod"?"Muted by you":"Muted")+'</small>':S.speaking===p.n?'<small class="sp">Speaking</small>':'<small>Listening</small>';
     return `<div class="pp"><div class="a">${av(p.n)}</div><div class="i"><div>${me?"You":p.n} ${trust(p.n)}</div>${st}</div>
-      <span class="ppmc">${me||S.role==="guest"?`<span class="ppm${muted?" off":""}" role="img" title="${muted?"Microphone off":"Microphone on"}" aria-label="${muted?"Microphone off":"Microphone on"}">${muted?I.micOff:I.mic}</span>`:`<button class="act${p.muted?" on":""}" data-a="mute" data-n="${p.n}" aria-label="${p.muted?"Unmute":"Mute"} ${p.n}">${p.muted?I.micOff:I.mic}</button>`}<span class="ppm${(me?S.myCam:p.cam!==false)?"":" off"}" role="img" title="${(me?S.myCam:p.cam!==false)?"Camera on":"Camera off"}" aria-label="${(me?S.myCam:p.cam!==false)?"Camera on":"Camera off"}">${(me?S.myCam:p.cam!==false)?I.cam:I.camOff}</span></span>
+      ${S.role==="guest"?"":`<span class="ppmc">${me?`<span class="ppm${muted?" off":""}" role="img" title="${muted?"Microphone off":"Microphone on"}" aria-label="${muted?"Microphone off":"Microphone on"}">${muted?I.micOff:I.mic}</span>`:`<button class="act${p.muted?" on":""}" data-a="mute" data-n="${p.n}" aria-label="${p.muted?"Unmute":"Mute"} ${p.n}">${p.muted?I.micOff:I.mic}</button>`}${me?`<span class="ppm${S.myCam?"":" off"}" role="img" aria-label="${S.myCam?"Camera on":"Camera off"}">${S.myCam?I.cam:I.camOff}</span>`:`<button class="act camb${p.cam===false?" off":""}" data-a="cam" data-n="${p.n}" aria-label="${p.cam===false?p.n+"'s camera is off":"Turn off "+p.n+"'s camera"}">${p.cam===false?I.camOff:I.cam}</button>`}</span>`/*tc-ppcamoff*/}
+      ${/*tc-ppchat*/!me&&S.role==="guest"?`<button class="act" data-a="msg" data-n="${p.n}" aria-label="Chat with ${p.n}">${I.msg}</button>`:""}
       ${me||S.role==="guest"?"":`
       <button class="act" data-a="msg" data-n="${p.n}" aria-label="Chat with ${p.n}">${I.msg}</button>
       <button class="act danger" data-a="out" data-n="${p.n}" aria-label="Remove ${p.n}">${I.out}</button>`}</div>`}).join("")
@@ -853,6 +854,7 @@ let pending=null;
 function act(a,n){
   const p=who(n);
   if(a==="mute"){p.muted=!p.muted; if(p.muted&&S.speaking===n)S.speaking=null; toast(p.muted?`You muted ${n}`:`${n} can speak again`); sys(p.muted?`${n} was muted by the host`:`${n} was unmuted`); renderStage(); renderPeople();}
+  if(a==="cam"){if(p.cam===false){toast(`Only ${n} can turn their camera back on`)}else{p.cam=false; toast(`You turned off ${n}'s camera`); sys(`${n}'s camera was turned off by the host`); renderStage(); renderPeople();}}
   if(a==="msg"){S.to=n; setTab("msg"); document.getElementById("txt").focus();}
   if(a==="out"){pending=n; document.getElementById("dlga").innerHTML=av(n); document.getElementById("dlgt").textContent=`Remove ${n} from the table?`; document.getElementById("why").value=""; document.getElementById("scrim").hidden=false;}
 }
@@ -1427,5 +1429,59 @@ wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-al
 .pp .ppmc .act{margin:0 -5px}
 .pp .ppmc+.act{margin-left:4px}</style>
 <script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Microphone on":["Microfono acceso","Micrófono encendido"],"Microphone off":["Microfono spento","Micrófono apagado"],"Camera on":["Videocamera accesa","Cámara encendida"],"Camera off":["Videocamera spenta","Cámara apagada"]});
-(function(){try{var rs=renderStage;renderStage=function(){var r=rs.apply(this,arguments);try{renderPeople()}catch(e){}return r}}catch(e){}})();</script></body>
+(function(){try{var rs=renderStage;renderStage=function(){var r=rs.apply(this,arguments);try{renderPeople()}catch(e){}return r}}catch(e){}})();</script><style id="tc-pptip">.pptip{position:fixed;z-index:200;left:0;top:0;max-width:220px;padding:7px 10px;border-radius:9px;background:#0E1430;color:#fff;font:500 12.5px/1.35 Sora,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity .12s}
+.pptip.on{opacity:1}</style>
+<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Your microphone is on":["Il tuo microfono è acceso","Tu micrófono está encendido"],"Your microphone is off":["Il tuo microfono è spento","Tu micrófono está apagado"],"Your camera is on":["La tua videocamera è accesa","Tu cámara está encendida"],"Your camera is off":["La tua videocamera è spenta","Tu cámara está apagada"]});
+(function(){
+ if(!window.matchMedia||!matchMedia("(hover:hover)").matches)return;
+ var tip=document.createElement("div");tip.className="pptip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);var cur=null;
+ function text(el){var row=el.closest(".pp"),nm=row?row.querySelector(".i div"):null,me=false,n=el.dataset.n||"";
+  if(!n&&nm){n=(nm.firstChild&&nm.firstChild.textContent||"").trim();me=(n==="You")}
+  var a=el.dataset.a;
+  if(a==="mute")return el.classList.contains("on")?"Unmute "+n:"Mute "+n;
+  if(a==="cam")return el.classList.contains("off")?n+"'s camera is off. Only "+n+" can turn it back on.":"Turn "+n+"'s camera off. Only "+n+" can turn it back on.";
+  if(a==="msg")return "Send chat to "+n;
+  if(a==="out")return "Remove "+n+" from the table";
+  var l=el.getAttribute("aria-label")||el.getAttribute("title")||"",off=/off$/.test(l),mic=/^Micro/.test(l);
+  if(me)return "Your "+(mic?"microphone":"camera")+" is "+(off?"off":"on");
+  return n+"'s "+(mic?"microphone":"camera")+" is "+(off?"off":"on")}
+ function show(el){cur=el;if(el.hasAttribute("title")){el.removeAttribute("title")}
+  var t=text(el);try{if(typeof window.tr==="function")t=window.tr(t)}catch(e){}
+  tip.textContent=t;var r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  var x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.top-h-8;if(y<8)y=r.bottom+8;
+  tip.style.transform="translate("+Math.round(x)+"px,"+Math.round(y)+"px)";tip.classList.add("on")}
+ function hide(){cur=null;tip.classList.remove("on")}
+ function pick(e){return e.target&&e.target.closest?e.target.closest(".pp .act,.pp .ppm"):null}
+ document.addEventListener("mouseover",function(e){var el=pick(e);if(el){if(el!==cur)show(el)}else if(cur)hide()});
+ document.addEventListener("focusin",function(e){var el=pick(e);if(el)show(el)});
+ document.addEventListener("focusout",hide);document.addEventListener("click",hide,true);document.addEventListener("scroll",hide,true);
+})();</script><style id="tc-ppcamoff">.pp .ppmc{gap:6px}.pp .ppmc .act{margin:0}.pp .act.camb.off{color:var(--mute);cursor:default}.pp .act.camb.off:hover{background:var(--raise)}</style><style id="tc-pvchat">.pvbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.pvbar[hidden]{display:none}
+.pvbar .pva{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none}.pvbar .pva svg{width:100%;height:100%}
+.pvbar .pvi{flex:1;min-width:0;font-size:14px;font-weight:500;line-height:1.3}.pvbar .pvi small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.pvbar .pvback{flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--teal,#2EC4C6);font:inherit;font-size:13px;cursor:pointer}
+.pvbar .pvback svg{width:14px;height:14px}
+#p-msg.pv>.phead,#p-msg.pv #qin,#p-msg.pv .compose .to,#p-msg.pv #msgs>.empty{display:none}
+#p-msg.pv #msgs{margin-top:0!important}
+.pvempty{color:var(--mute);font-size:13px;line-height:1.5;text-align:center;padding:24px 10px}</style>
+<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Table chat":["Chat del tavolo","Chat de la mesa"]});
+(function(){try{
+ var pane=document.getElementById("p-msg"),txt=document.getElementById("txt"),msgs=document.getElementById("msgs");if(!pane||!txt||!msgs)return;
+ var ph0=txt.getAttribute("placeholder")||"";
+ var bar=document.createElement("div");bar.className="pvbar";bar.id="pvbar";bar.hidden=true;pane.insertBefore(bar,pane.firstChild);
+ var T=function(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}};
+ function who1(){return S.to&&S.to!=="all"&&here().some(function(p){return p.n===S.to})?S.to:null}
+ function sync(){var n=who1();pane.classList.toggle("pv",!!n);bar.hidden=!n;
+  var old=msgs.querySelector(".pvempty");if(old)old.remove();
+  var bubs=[].filter.call(msgs.children,function(c){return c.classList.contains("bub")});
+  if(!n){bubs.forEach(function(b){b.hidden=false});txt.setAttribute("placeholder",ph0);return}
+  bar.innerHTML='<div class="pva">'+av(n)+'</div><div class="pvi" data-noi18n>Private chat with '+n+'<small>Only '+n+' sees this</small></div><button type="button" class="pvback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>'+T("Table chat")+'</span></button>';
+  var shown=0;bubs.forEach(function(b,i){var m=S.msgs[i],ok=!!m&&!m.q&&m.to===n;b.hidden=!ok;if(ok)shown++});
+  if(!shown){var e=document.createElement("div");e.className="pvempty";e.setAttribute("data-noi18n","");e.textContent="Nothing here yet. Only "+n+" will see what you write.";msgs.appendChild(e)}
+  txt.setAttribute("placeholder","Write to "+n+"\u2026")}
+ bar.addEventListener("click",function(e){if(e.target.closest(".pvback")){S.to="all";renderTo();sync()}});
+ var rm=renderMsgs;renderMsgs=function(){var r=rm.apply(this,arguments);try{sync()}catch(e){}return r};
+ var rt=renderTo;renderTo=function(){var r=rt.apply(this,arguments);try{sync()}catch(e){}return r};
+ document.getElementById("to").addEventListener("change",function(){try{sync()}catch(e){}});
+}catch(e){}})();</script></body>
 </html>
