@@ -16,7 +16,7 @@ ACT_OLD = '''  if(a==="msg"){S.to=n; setTab("msg"); document.getElementById("txt
 ACT_NEW = '''  if(a==="cam"){if(p.cam===false){toast(`Only ${n} can turn their camera back on`)}else{p.cam=false; toast(`You turned off ${n}'s camera`); sys(`${n}'s camera was turned off by the host`); renderStage(); renderPeople();}}
 ''' + ACT_OLD
 TIP_OLD = '''if(a==="msg")return "Chat with "'''
-TIP_NEW = '''if(a==="cam")return el.classList.contains("off")?n+"'s camera is off. Only "+n+" can turn it back on.":"Turn off "+n+"'s camera";
+TIP_NEW = '''if(a==="cam")return el.classList.contains("off")?n+"'s camera is off. Only "+n+" can turn it back on.":"Turn "+n+"'s camera off. Only "+n+" can turn it back on.";
   ''' + TIP_OLD
 CSS = '''<style id="tc-ppcamoff">.pp .ppmc{gap:6px}.pp .ppmc .act{margin:0}.pp .act.camb.off{color:var(--mute);cursor:default}.pp .act.camb.off:hover{background:var(--raise)}</style>'''
 for name in ('timecapsule-live-table.html', 'timecapsule-live-table-real.html'):

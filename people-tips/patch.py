@@ -15,8 +15,8 @@ TAIL = '''<style id="tc-pptip">.pptip{position:fixed;z-index:200;left:0;top:0;ma
  function text(el){var row=el.closest(".pp"),nm=row?row.querySelector(".i div"):null,me=false,n=el.dataset.n||"";
   if(!n&&nm){n=(nm.firstChild&&nm.firstChild.textContent||"").trim();me=(n==="You")}
   var a=el.dataset.a;
-  if(a==="mute")return el.classList.contains("on")?n+" is muted. Click to let them speak again.":"Mute "+n+"'s microphone";
-  if(a==="msg")return "Chat with "+n+" privately";
+  if(a==="mute")return el.classList.contains("on")?"Unmute "+n:"Mute "+n;
+  if(a==="msg")return "Send chat to "+n;
   if(a==="out")return "Remove "+n+" from the table";
   var l=el.getAttribute("aria-label")||el.getAttribute("title")||"",off=/off$/.test(l),mic=/^Micro/.test(l);
   if(me)return "Your "+(mic?"microphone":"camera")+" is "+(off?"off":"on");
