@@ -20,7 +20,20 @@ class PrependBase {
   }
 }
 
+// The one page that opens without the password: a copy of the signed-out home
+// page, made to send to a friend (landing-share/build.py). Every other page,
+// including the ones it links to, still asks for the password.
+const OPEN_PAGES = ["/landing/timecapsule-home", "/landing/timecapsule-home.html"];
+
 export async function onRequest({ request, env, next }) {
+  if (OPEN_PAGES.includes(new URL(request.url).pathname)) {
+    const page = await next();
+    const res = new Response(page.body, page);
+    res.headers.set("X-Robots-Tag", "noindex");
+    const type = res.headers.get("Content-Type") || "";
+    if (!type.includes("text/html")) return res;
+    return new HTMLRewriter().on("head", new PrependBase()).transform(res);
+  }
   const password = env.SITE_PASSWORD || DEFAULT_PASSWORD;
   const auth = request.headers.get("Authorization") || "";
   // After the password is typed once, a cookie remembers it for 30 days, so the
