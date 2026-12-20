@@ -11,7 +11,7 @@ TAIL = '''<script id="tc-hostline">(function(D,N){if(!D)return;for(var k in N)if
  var sp=document.querySelector("#p-msg>.phead>span");if(!sp)return;var G=sp.textContent;
  var T=function(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}};
  function sync(){var t=S.role==="mod"?"Only you see these questions until you ask the table.":G;sp.textContent=T(t)}
- var rq=renderQin;renderQin=function(){var r=rq.apply(this,arguments);try{sync()}catch(e){}return r};sync();
+ window.__tcHostLine=sync;var rq=renderQin;renderQin=function(){var r=rq.apply(this,arguments);try{sync()}catch(e){}return r};sync();
 }catch(e){}})();</script>'''
 for name in ('timecapsule-live-table.html', 'timecapsule-live-table-real.html'):
     P = os.path.join(R, name); t = open(P, encoding='utf-8').read()
