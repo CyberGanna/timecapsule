@@ -31,9 +31,9 @@ def uri(name):
 WORDS = [
     ("Conversations", "Conversazioni", "Conversaciones"),
     ("What a table leaves behind", "Quello che un tavolo lascia", "Lo que deja una mesa"),
-    ("When a table ends, the conversation stays. Revisit what was said, then ask the host for a chair at the next round and help write what comes next.",
-     "Quando un tavolo finisce, la conversazione resta. Rileggi quello che è stato detto, poi chiedi all'host una sedia per il prossimo round e aiuta a scrivere quello che viene dopo.",
-     "Cuando una mesa termina, la conversación sigue ahí. Vuelve a lo que se dijo, pide al anfitrión una silla en la próxima ronda y ayuda a escribir lo que viene después."),
+    ("When a table ends, the conversation stays. Revisit what was said, discover how ideas evolve, and continue the conversation with the people who helped shape it.",
+     "Quando un tavolo finisce, la conversazione resta. Rileggi quello che è stato detto, scopri come evolvono le idee e continua la conversazione con le persone che l'hanno fatta nascere.",
+     "Cuando una mesa termina, la conversación sigue ahí. Vuelve a lo que se dijo, descubre cómo evolucionan las ideas y continúa la conversación con las personas que le dieron forma."),
     ("See the conversations", "Vedi le conversazioni", "Ver las conversaciones"),
     ("The big card on the Conversations page: a quote, the topic, a short summary and the people who took part.",
      "La scheda grande della pagina Conversazioni: una citazione, l'argomento, un breve riassunto e le persone che hanno partecipato.",

@@ -53,7 +53,6 @@ We believe|Noi crediamo|Creemos
 The manifesto, in ten statements.|Il manifesto, in dieci affermazioni.|El manifiesto, en diez afirmaciones.
 The next table is about to start. Joining is free and takes a minute.|Il prossimo tavolo sta per iniziare. Entrare è gratis e richiede un minuto.|La próxima mesa está a punto de empezar. Unirse es gratis y lleva un minuto.
 See today's tables|Vedi i tavoli di oggi|Ver las mesas de hoy
-The long read|Per approfondire|Para profundizar
 Chapters|Capitoli|Capítulos
 Next|Avanti|Siguiente
 What|Cosa|Qué
@@ -122,7 +121,6 @@ Join table|Entra al tavolo|Unirse a la mesa
 Starts in 30 min|Inizia tra 30 min|Empieza en 30 min
 3 chairs free|3 posti liberi|3 sitios libres
 Save a chair|Tieni un posto|Reservar sitio
-Find a table|Trova un tavolo|Encuentra una mesa
 Whatever you're curious about, there's a table|Qualunque cosa ti incuriosisca, c'è un tavolo|Te interese lo que te interese, hay una mesa
 Search a topic, a question or a host. See who is talking right now, or save a chair for later.|Cerca un tema, una domanda o un host. Guarda chi sta parlando ora, o tieni un posto per dopo.|Busca un tema, una pregunta o un anfitrión. Mira quién está hablando ahora o reserva un sitio para más tarde.
 Try|Prova|Prueba
@@ -135,8 +133,6 @@ chemistry|chimica|química
 philosophy|filosofia|filosofía
 climate|clima|clima
 Live · 24 min|Live · 24 min|Live · 24 min
-3 chairs free|3 posti liberi|3 sitios libres
-2 chairs free|2 posti liberi|2 sitios libres
 4 chairs free|4 posti liberi|4 sitios libres
 5 chairs free|5 posti liberi|5 sitios libres
 Brazil|Brasile|Brasil
@@ -179,9 +175,7 @@ from|da|de
 Next to the usual things in your profile, you can have fun adding the books and films you love. They orbit around your name and help you find people on your wavelength.|Accanto alle solite informazioni del tuo profilo, puoi divertirti ad aggiungere i libri e i film che ami. Orbitano attorno al tuo nome e ti aiutano a trovare persone sulla tua lunghezza d'onda.|Junto a lo habitual de tu perfil, puedes divertirte añadiendo los libros y películas que te encantan. Orbitan alrededor de tu nombre y te ayudan a encontrar gente en tu misma onda.
 Grouped by theme|Raggruppati per tema|Agrupados por tema
 Your topics become coloured clouds, so anyone can see at a glance what you love.|I tuoi temi diventano nuvole colorate, così chiunque vede a colpo d'occhio cosa ami.|Tus temas se convierten en nubes de colores, para que cualquiera vea de un vistazo lo que te gusta.
-It grows at the table|Cresce al tavolo|Crece en la mesa
 A book or film mentioned at a table can join your orbits with one tap.|Un libro o un film citato a un tavolo può entrare nelle tue orbite con un tocco.|Un libro o una película mencionados en una mesa pueden unirse a tus órbitas con un toque.
-
 Next to the usual things in your profile, you can have fun adding the books and films you love. We use them to connect you with people who love the same ones.|Accanto alle solite informazioni del tuo profilo, puoi divertirti ad aggiungere i libri e i film che ami. Li usiamo per metterti in contatto con chi ama gli stessi.|Junto a lo habitual de tu perfil, puedes divertirte añadiendo los libros y películas que te encantan. Los usamos para conectarte con gente a la que le gustan los mismos.
 On your profile you can have fun adding your favourite books or films and connect with people on your same wavelength.|Sul tuo profilo puoi divertirti ad aggiungere i tuoi libri o film preferiti e trovare persone sulla tua stessa lunghezza d'onda.|En tu perfil puedes divertirte añadiendo tus libros o películas favoritos y conectar con gente en tu misma onda.
 Where your orbits cross someone else's, it's an opportunity for an exchange.|Dove le tue orbite incrociano quelle di qualcun altro, nasce l'occasione per uno scambio.|Donde tus órbitas se cruzan con las de otra persona, surge la oportunidad de un intercambio.
@@ -280,6 +274,9 @@ Each table is a small group of people talking face to face on video about one to
 Sit at a table, face to face on video. One click can open a world of ideas, encounters and possibilities.|Siediti a un tavolo, faccia a faccia, in video. Un clic può aprire un mondo di idee, incontri e possibilità.|Siéntate a una mesa, cara a cara, por vídeo. Un clic puede abrir un mundo de ideas, encuentros y posibilidades.
 Each table is a small group of people having a live, face-to-face video conversation about one topic. Pick a topic, see who's talking right now, or save a chair for later.|Ogni tavolo è un piccolo gruppo di persone in una conversazione video dal vivo, faccia a faccia, su un solo tema. Scegli un tema, guarda chi sta parlando ora, o tieni un posto per dopo.|Cada mesa es un grupo pequeño de personas en una conversación por vídeo en directo, cara a cara, sobre un solo tema. Elige un tema, mira quién está hablando ahora, o reserva un sitio para luego.
 What a table leaves behind|Quello che un tavolo lascia|Lo que deja una mesa
-When a table ends, the conversation stays. Revisit what was said, then ask the host for a chair at the next round and help write what comes next.|Quando un tavolo finisce, la conversazione resta. Rileggi quello che è stato detto, poi chiedi all'host una sedia per il prossimo round e aiuta a scrivere quello che viene dopo.|Cuando una mesa termina, la conversación sigue ahí. Vuelve a lo que se dijo, pide al anfitrión una silla en la próxima ronda y ayuda a escribir lo que viene después.
 See the conversations|Vedi le conversazioni|Ver las conversaciones
 Conversations|Conversazioni|Conversaciones
+When a table ends, the conversation stays. Revisit what was said, discover how ideas evolve, and continue the conversation with the people who helped shape it.|Quando un tavolo finisce, la conversazione resta. Rileggi quello che è stato detto, scopri come evolvono le idee e continua la conversazione con le persone che l'hanno fatta nascere.|Cuando una mesa termina, la conversación sigue ahí. Vuelve a lo que se dijo, descubre cómo evolucionan las ideas y continúa la conversación con las personas que le dieron forma.
+A place where humans meet through technology, not a place where technology simulates the presence of humans.|Un luogo dove le persone si incontrano attraverso la tecnologia, non un luogo dove la tecnologia simula la presenza delle persone.|Un lugar donde las personas se encuentran a través de la tecnología, no un lugar donde la tecnología simula la presencia de las personas.
+This place needs your voice|Questo posto ha bisogno della tua voce|Este lugar necesita tu voz
+Meet someone you've never met. Discover an idea you hadn't considered. Find people who make you see the world differently.|Incontra qualcuno che non hai mai incontrato. Scopri un'idea a cui non avevi pensato. Trova persone che ti fanno vedere il mondo in modo diverso.|Conoce a alguien que nunca has conocido. Descubre una idea que no habías considerado. Encuentra personas que te hagan ver el mundo de otra manera.
