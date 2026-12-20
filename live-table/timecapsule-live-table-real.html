@@ -1483,5 +1483,11 @@ wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-al
  var rm=renderMsgs;renderMsgs=function(){var r=rm.apply(this,arguments);try{sync()}catch(e){}return r};
  var rt=renderTo;renderTo=function(){var r=rt.apply(this,arguments);try{sync()}catch(e){}return r};
  document.getElementById("to").addEventListener("change",function(){try{sync()}catch(e){}});
+}catch(e){}})();</script><script id="tc-hostline">(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Only you see these questions until you ask the table.":["Solo tu vedi queste domande finché non le poni al tavolo.","Solo tú ves estas preguntas hasta que las planteas a la mesa."]});
+(function(){try{
+ var sp=document.querySelector("#p-msg>.phead>span");if(!sp)return;var G=sp.textContent;
+ var T=function(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}};
+ function sync(){var t=S.role==="mod"?"Only you see these questions until you ask the table.":G;sp.textContent=T(t)}
+ var rq=renderQin;renderQin=function(){var r=rq.apply(this,arguments);try{sync()}catch(e){}return r};sync();
 }catch(e){}})();</script></body>
 </html>
