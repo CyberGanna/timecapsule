@@ -20,11 +20,11 @@ DICT = {
  "Ask the host": ["Chiedi a chi ospita", "Pregunta a quien organiza", "Ρώτα τον οικοδεσπότη"],
  "Stop listening": ["Smetti di ascoltare", "Dejar de escuchar", "Σταμάτα να ακούς"],
  "Your question to the host": ["La tua domanda per chi ospita", "Tu pregunta para quien organiza", "Η ερώτησή σου στον οικοδεσπότη"],
- "The host decides if it reaches the table. One question every 10 minutes.": ["Chi ospita decide se portarla al tavolo. Una domanda ogni 10 minuti.", "Quien organiza decide si llega a la mesa. Una pregunta cada 10 minutos.", "Ο οικοδεσπότης αποφασίζει αν θα φτάσει στο τραπέζι. Μία ερώτηση κάθε 10 λεπτά."],
+ "Only the host sees it. One message every 10 minutes.": ["Chi ospita decide se portarla al tavolo. Una domanda ogni 10 minuti.", "Quien organiza decide si llega a la mesa. Una pregunta cada 10 minutos.", "Ο οικοδεσπότης αποφασίζει αν θα φτάσει στο τραπέζι. Μία ερώτηση κάθε 10 λεπτά."],
  "Send": ["Invia", "Enviar", "Αποστολή"],
  "Cancel": ["Annulla", "Cancelar", "Ακύρωση"],
- "Question sent to the host.": ["Domanda inviata a chi ospita.", "Pregunta enviada a quien organiza.", "Η ερώτηση στάλθηκε στον οικοδεσπότη."],
- "You can ask again in 10 minutes.": ["Puoi chiedere di nuovo tra 10 minuti.", "Puedes preguntar de nuevo en 10 minutos.", "Μπορείς να ρωτήσεις ξανά σε 10 λεπτά."],
+ "Message sent to the host.": ["Domanda inviata a chi ospita.", "Pregunta enviada a quien organiza.", "Η ερώτηση στάλθηκε στον οικοδεσπότη."],
+ "You can send another in 10 minutes.": ["Puoi chiedere di nuovo tra 10 minuti.", "Puedes preguntar de nuevo en 10 minutos.", "Μπορείς να ρωτήσεις ξανά σε 10 λεπτά."],
  "Now listening, as a listener": ["Ora ascolti, come ascoltatore", "Ahora escuchas, como oyente", "Τώρα ακούς, ως ακροατής"],
 }
 if '"Your question to the host":' not in s:
@@ -74,9 +74,9 @@ function seed(){if(seeded||typeof S==="undefined")return;seeded=true;
 function mount(){
   var mic=document.getElementById("mymic");if(!mic||document.getElementById("lbar"))return;
   var ctl=mic.parentElement;ctl.classList.add("lctl");
-  ctl.insertAdjacentHTML("afterend",'<div class="lbar" id="lbar"><div class="lrow"><span class="lon">'+HP+'<span>You\'re listening</span> <small>about 15 seconds behind live</small></span><button type="button" class="lask" id="lask">Ask the host</button></div>'
-   +'<form id="lform" hidden><label for="lq"><small>Your question to the host</small></label><textarea id="lq" maxlength="280"></textarea><small>The host decides if it reaches the table. One question every 10 minutes.</small><div class="lact"><button type="button" class="lno" id="lno">Cancel</button><button type="submit" class="lgo">Send</button></div></form>'
-   +'<div class="lsent" id="lsent" hidden><span>Question sent to the host.</span> <span>You can ask again in 10 minutes.</span></div></div>');
+  ctl.insertAdjacentHTML("afterend",'<div class="lbar" id="lbar"><div class="lrow"><span class="lon">'+HP+'<span>You\'re listening</span> <small>about 15 seconds behind live</small></span><button type="button" class="lask" id="lask">Send message to host</button></div>'
+   +'<form id="lform" hidden><label for="lq"><small>Your message to the host</small></label><textarea id="lq" maxlength="280"></textarea><small>Only the host sees it. One message every 10 minutes.</small><div class="lact"><button type="button" class="lno" id="lno">Cancel</button><button type="submit" class="lgo">Send</button></div></form>'
+   +'<div class="lsent" id="lsent" hidden><span>Message sent to the host.</span> <span>You can send another in 10 minutes.</span></div></div>');
 }
 function setLis(on){
   document.body.classList.toggle("lis",on);
@@ -101,7 +101,7 @@ document.addEventListener("submit",function(e){if(e.target.id!=="lform")return;e
   seed();S.questions.push({from:"Gabriele",lis:true,at:typeof stamp==="function"?stamp():"",t:t});
   q.value="";e.target.hidden=true;sentAt=Date.now();
   var b=document.getElementById("lask");b.hidden=false;b.disabled=true;document.getElementById("lsent").hidden=false;
-  if(typeof toast==="function")toast("Question sent to the host.");
+  if(typeof toast==="function")toast("Message sent to the host.");
 },true);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
 if(/#listen/.test(location.hash))window.addEventListener("load",function(){setTimeout(function(){var b=document.querySelector('#roleSeg [data-role="lis"]');if(b)b.click()},300)});
