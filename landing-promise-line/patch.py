@@ -8,6 +8,10 @@ It replaces "A place where humans meet through technology, not a place where
 technology simulates the presence of humans.", which stays in the long read
 (chapter Why TimeCapsule).
 
+The line is a reason, not a promise (Gabriele, 2026-12-20: "Maybe this is
+not a promise though?"), so it stands ABOVE the heading "What we promise" and
+leads into it, instead of sitting under it.
+
 Text is replaced only where it is shown, so the patch is idempotent. Run
 after landing-voice/patch.py, before lang-dormant/ and fouc/, then re-run
 landing-share/build.py.
@@ -33,13 +37,17 @@ for rel in FILES:
     p = os.path.join(ROOT, rel)
     s = o = open(p, encoding="utf8").read()
     new = '<p class="lp-prq">' + T[0] + "</p>"
-    if new not in s:
+    if new not in s and 'lp-prq-top' not in s:
         old = '<p class="lp-prq">' + OLD + "</p>"
         assert s.count(old) == 1, rel
         s = s.replace(old, new)
         j = s.find(DICTAT)
         if j >= 0 and (js(T[0]) + ":[") not in s:
             s = s[:j] + "%s:[%s,%s,%s]," % (js(T[0]), js(T[1]), js(T[2]), js(T[0])) + s[j:]
+    under = "<h2>What we promise</h2>" + new
+    if under in s:
+        s = s.replace(under, '<p class="lp-prq lp-prq-top">' + T[0] + "</p><h2>What we promise</h2>")
+        s = s.replace('<style id="tc-landvoice">', '<style id="tc-landvoice">.lp-prq.lp-prq-top{margin:0 0 30px}@media(max-width:640px){.lp-prq.lp-prq-top{margin-bottom:22px}}', 1)
     if s != o:
         open(p, "w", encoding="utf8").write(s)
     print(rel, "changed" if s != o else "already done")
