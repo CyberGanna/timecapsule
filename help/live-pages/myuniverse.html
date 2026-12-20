@@ -925,10 +925,10 @@ on("addForm","submit",e=>{e.preventDefault();const t=$("fT").value.trim();if(!t)
   const el=document.querySelector(".mu .item.new");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
   toast((kind==="film"?"Film":"Book")+" added",null)});
 let undoFn=null,undoTimer=0;
-function toast(msg,fn){$("undoT").textContent=msg;$("undoB").hidden=!fn;undoFn=fn;$("undo").hidden=false;clearTimeout(undoTimer);undoTimer=setTimeout(()=>{$("undo").hidden=true;undoFn=null},5000)}
+function toast(msg,fn){$("undoT").textContent=msg;$("undoB").hidden=!fn;undoFn=fn;$("undo").hidden=false;clearTimeout(undoTimer);undoTimer=setTimeout(()=>{$("undo").hidden=true;undoFn=null},fn?10000:5000)}/*tc-undoclear*/
 $("undoB").addEventListener("click",()=>{if(undoFn)undoFn();$("undo").hidden=true;undoFn=null});
 on("rlist","click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const[ti,bi]=b.dataset.rm.split(":").map(Number);const it=R[ti].b.splice(bi,1)[0];save();renderRead();
-  toast("Removed",()=>{R[ti].b.splice(bi,0,it);save();renderRead()})});
+  toast("Removed",()=>{R[ti].b.splice(bi,0,it);save();renderRead()});window.tcUndoName(it.t)});
 
 /* ---------- Conversations ---------- */
 const S={role:"all",t:"",q:"",none:/(^#|&)new\b/.test(location.hash)};
@@ -1103,4 +1103,27 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 .mu #p-read .sec>*{grid-column:1/-1}
 .mu #p-read .sec>.item{grid-column:auto}
 }
-</style></body></html>
+</style><style id="tc-undoclear-css">
+.mu .undo{font-size:16px;padding:14px 14px 14px 22px;gap:18px;border-radius:16px;border:0;background:#2B3260;box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:calc(100vw - 32px);box-sizing:border-box}
+.mu .undo #undoT{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mu .undo #undoT b{font-weight:600;margin-left:6px}
+.mu .undo button{flex:none;font-size:16px;padding:9px 18px;border-radius:11px;border:1.5px solid var(--teal)}
+.mu .undo button:hover{background:rgba(23,195,200,.14)}
+.mu .undo button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mu .undo:not([hidden]){animation:tcundoin .22s ease}
+@keyframes tcundoin{from{opacity:0;transform:translate(-50%,12px)}}
+@media (prefers-reduced-motion:reduce){.mu .undo:not([hidden]){animation:none}}
+</style>
+<script id="tc-undoclear-js">
+(function(){
+var u=document.getElementById("undo"),t=document.getElementById("undoT"),hold=0;if(!u||!t)return;
+window.tcUndoName=function(name){var b=document.createElement("b");b.setAttribute("data-noi18n","");b.textContent=name;t.appendChild(b)};
+/* keep the note while the pointer or focus is on it */
+function stay(){clearTimeout(hold);hold=0;u.dataset.stay="1"}
+function go(){delete u.dataset.stay}
+u.addEventListener("pointerenter",stay);u.addEventListener("pointerleave",go);
+u.addEventListener("focusin",stay);u.addEventListener("focusout",go);
+new MutationObserver(function(){if(u.hidden&&u.dataset.stay&&t.querySelector("b")){u.hidden=false}}).observe(u,{attributes:true,attributeFilter:["hidden"]});
+document.getElementById("undoB").addEventListener("click",function(){go()},true);
+})();
+</script></body></html>
