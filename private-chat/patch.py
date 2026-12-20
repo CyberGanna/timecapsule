@@ -24,7 +24,7 @@ TAIL = '''<style id="tc-pvchat">.pvbar{display:flex;align-items:center;gap:10px;
  var ph0=txt.getAttribute("placeholder")||"";
  var bar=document.createElement("div");bar.className="pvbar";bar.id="pvbar";bar.hidden=true;pane.insertBefore(bar,pane.firstChild);
  var T=function(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}};
- function who1(){return S.to&&S.to!=="all"&&here().some(function(p){return p.n===S.to})?S.to:null}
+ function who1(){return S.to&&S.to!=="all"&&S.to!==ME&&here().some(function(p){return p.n===S.to})?S.to:null}
  function sync(){var n=who1();pane.classList.toggle("pv",!!n);bar.hidden=!n;
   var old=msgs.querySelector(".pvempty");if(old)old.remove();
   var bubs=[].filter.call(msgs.children,function(c){return c.classList.contains("bub")});
