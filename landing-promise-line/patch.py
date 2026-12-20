@@ -48,6 +48,9 @@ for rel in FILES:
     if under in s:
         s = s.replace(under, '<p class="lp-prq lp-prq-top">' + T[0] + "</p><h2>What we promise</h2>")
         s = s.replace('<style id="tc-landvoice">', '<style id="tc-landvoice">.lp-prq.lp-prq-top{margin:0 0 30px}@media(max-width:640px){.lp-prq.lp-prq-top{margin-bottom:22px}}', 1)
+    # a step larger (Gabriele, 2026-12-20: "Increase the font a bit of the italic")
+    if "tc-prq-big" not in s:
+        s = s.replace('<style id="tc-landvoice">', '<style id="tc-prq-big">.lp-prq.lp-prq-top{font-size:29px;line-height:1.38;max-width:860px}@media(max-width:640px){.lp-prq.lp-prq-top{font-size:23.5px}}</style><style id="tc-landvoice">', 1)
     if s != o:
         open(p, "w", encoding="utf8").write(s)
     print(rel, "changed" if s != o else "already done")
