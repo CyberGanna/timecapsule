@@ -1526,5 +1526,59 @@ wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-al
   if(k==="x"){S.questions.splice(i,1);undoToast(x,i)}
   renderQin()},true);
  try{renderQin()}catch(e){}
+}catch(e){}})();</script><style id="tc-notesimple">#nfilter,#nquote{display:none!important}
+.note.ns{display:flex;align-items:flex-start;gap:8px}
+.note.ns .nb{flex:1;min-width:0}
+.note.ns .nb p{margin:0}
+.note.ns .fl.del{margin:-4px -4px 0 0;opacity:.55}
+.note.ns:hover .fl.del,.note.ns .fl.del:focus-visible{opacity:1}
+.toast .tundo{margin-left:12px;border:0;background:none;color:#0B7F82;font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}</style>
+<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Export notes":["Esporta le note","Exportar notas"],"Undo":["Annulla","Deshacer"],"Notes copied to your clipboard":["Note copiate negli appunti","Notas copiadas al portapapeles"],"My notes":["Le mie note","Mis notas"],"Nobody else at the table can see what you write here. Each note keeps the moment you wrote it, so after the table it opens the video right there.":["Nessun altro al tavolo vede quello che scrivi qui. Ogni nota conserva il momento in cui l'hai scritta, così dopo il tavolo apre il video proprio lì.","Nadie más en la mesa ve lo que escribes aquí. Cada nota guarda el momento en que la escribiste, así que después de la mesa abre el vídeo justo ahí."]});
+(function(){try{
+ if(typeof renderNotes!=="function"||typeof NOTES==="undefined")return;
+ var T=function(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}};
+ var E=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
+ Object.keys(NOTES).forEach(function(k){NOTES[k].forEach(function(n){n.q=null;n.ask=null})});
+ var box=document.getElementById("notes"),ex0=document.getElementById("nexp");if(!box||!ex0)return;
+ var ex=ex0.cloneNode(false);ex0.parentNode.replaceChild(ex,ex0);
+ renderNotes=function(){var L=myNotes().filter(function(n){return n.t});
+  ex.hidden=!L.length;ex.textContent=T("Export notes");
+  if(!L.length){box.innerHTML='<div class="nempty"><h3>Your private notebook</h3>'+T("Nobody else at the table can see what you write here. Each note keeps the moment you wrote it, so after the table it opens the video right there.")+'</div>';return}
+  box.innerHTML=L.map(function(n){return '<div class="note ns" data-id="'+n.id+'"><div class="nb"><div class="nt" title="Opens the video at this moment after the table">'+E(n.at)+'</div><p>'+E(n.t)+'</p></div><button type="button" class="fl del" data-nsdel title="Delete note" aria-label="Delete note">'+IC.del+'</button></div>'}).join("")};
+ var ut=null;
+ box.addEventListener("click",function(e){var b=e.target.closest("[data-nsdel]");if(!b)return;e.stopPropagation();e.preventDefault();
+  var L=myNotes(),id=+b.closest(".note").dataset.id,i=L.findIndex(function(x){return x.id===id});if(i<0)return;var n=L.splice(i,1)[0];renderNotes();
+  var el=document.getElementById("toast");if(!el)return;el.innerHTML='<span>Note deleted</span><button type="button" class="tundo">'+T("Undo")+'</button>';el.hidden=false;el.style.pointerEvents="auto";
+  clearTimeout(ut);try{clearTimeout(tt)}catch(x){}
+  el.querySelector(".tundo").onclick=function(){L.splice(Math.min(i,L.length),0,n);el.hidden=true;clearTimeout(ut);renderNotes()};
+  ut=setTimeout(function(){el.hidden=true},10000)},true);
+ ex.addEventListener("click",async function(){var k=myNotes().filter(function(n){return n.t});
+  var title=(typeof TBD!=="undefined"&&TBD)?TBD.title:"Is free will an illusion?";
+  var txt=title+"\n"+T("My notes")+"\n\n"+k.map(function(n){return "["+n.at+"]\n  "+n.t}).join("\n\n")+"\n";
+  var dl=window.claude&&claude.use?await claude.use("downloads"):null;
+  if(dl){try{await dl.save({filename:"my-notes.txt",data:txt});toast("Exported "+k.length+" note"+(k.length>1?"s":""))}catch(err){if(err&&err.code!=="declined")toast("Export isn't available here")}}
+  else{try{await navigator.clipboard.writeText(txt);toast(T("Notes copied to your clipboard"))}catch(e){toast("Export isn't available here")}}});
+ try{renderNotes()}catch(e){}
+}catch(e){}})();</script><style id="tc-guestq">.bub.gq{border:1px solid rgba(242,193,78,.45)}.bub.gq small{color:var(--gold)}.bub.gq .gqs{display:block;margin-top:5px;font-size:12px;color:var(--mute)}</style>
+<script>(function(){try{
+ if(typeof renderTo!=="function"||typeof send!=="function"||typeof renderMsgs!=="function")return;
+ var Q="__q",sel=document.getElementById("to"),txt=document.getElementById("txt"),msgs=document.getElementById("msgs");if(!sel||!txt||!msgs)return;
+ var ph=null;
+ function mark(){var ok=S.role==="guest";
+  if(ok&&!sel.querySelector('option[value="'+Q+'"]')){var o=document.createElement("option");o.value=Q;o.textContent="A question for "+MOD+" (host)";o.setAttribute("data-noi18n","");sel.insertBefore(o,sel.options[1]||null)}
+  if(!ok&&S.to===Q)S.to="all";
+  if(ok&&S.to===Q)sel.value=Q;
+  if(ph===null)ph=txt.getAttribute("placeholder")||"";
+  if(sel.value===Q)txt.setAttribute("placeholder","Write your question\u2026");else if(/^Write your question/.test(txt.getAttribute("placeholder")||""))txt.setAttribute("placeholder",ph)}
+ function deco(){var bubs=[].filter.call(msgs.children,function(c){return c.classList.contains("bub")});
+  bubs.forEach(function(b,i){var m=S.msgs[i];if(!m||!m.gq)return;b.classList.add("gq");if(S.role!=="guest")b.hidden=true;var s=b.querySelector("small");if(s){s.textContent="Question for "+MOD+" \u00b7 "+m.at;s.setAttribute("data-noi18n","")}
+   if(!b.querySelector(".gqs")){var st=document.createElement("span");st.className="gqs";st.setAttribute("data-noi18n","");st.textContent=m.read?MOD+" put it to the table.":"Only "+MOD+" sees it.";b.appendChild(st)}})}
+ var rt=renderTo;renderTo=function(){var r=rt.apply(this,arguments);try{mark();deco()}catch(e){}return r};
+ var rm=renderMsgs;renderMsgs=function(){var r=rm.apply(this,arguments);try{deco()}catch(e){}return r};
+ sel.addEventListener("change",function(){try{mark();deco()}catch(e){}});
+ var s0=send;send=function(t){if(sel.value!==Q||S.role!=="guest")return s0.apply(this,arguments);
+  t=String(t||"").trim();if(!t)return;var m={to:MOD,t:t,at:stamp(),gq:true};S.msgs.push(m);var e=document.querySelector("#msgs .empty");if(e)e.remove();renderMsgs();toast("Sent to "+MOD);
+  setTimeout(function(){m.read=true;try{showBanner(ME,t,MOD);sys(MOD+" asked a question from "+ME)}catch(x){}renderMsgs()},7000)};
+ try{mark()}catch(e){}
 }catch(e){}})();</script></body>
 </html>
