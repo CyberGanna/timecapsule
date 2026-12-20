@@ -1577,5 +1577,89 @@ wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-al
   el.textContent="";el.appendChild(document.createElement("i"));el.appendChild(document.createTextNode(txt));
  }
  setInterval(line,700);line();
+}catch(e){}})();</script><style id="tc-hands">.hand .hn{display:inline-block;min-width:16px;margin-left:5px;padding:0 4px;border-radius:8px;background:var(--gold,#F2C14E);color:#1B2144;font-style:normal;font-weight:700;font-size:11px;line-height:16px;text-align:center}
+.pp .i small .hn{font-style:normal;font-weight:700;margin-right:5px}</style>
+<script>(function(){try{
+ var order=[],at={},lastSp=null,spAt=0;
+ function sync(){
+  var now=Date.now(),changed=false;
+  if(S.speaking!==lastSp){lastSp=S.speaking;spAt=now}
+  S.people.forEach(function(p){
+   var i=order.indexOf(p.n);
+   if(p.hand&&!p.out){
+    if(i<0){order.push(p.n);at[p.n]=now}
+    else if(S.speaking===p.n&&spAt>at[p.n]+800&&!(p.n===ME?!S.myMic:p.muted)){p.hand=false;order.splice(i,1);changed=true}
+   }else if(i>=0){order.splice(i,1)}
+  });
+  if(changed){try{renderStage();renderPeople()}catch(e){}}
+  mark();
+ }
+ function mark(){
+  var show=order.length>=2;
+  document.querySelectorAll("#stage .tile").forEach(function(t){
+   var h=t.querySelector(".hand");if(!h)return;var k=order.indexOf(t.dataset.n),n=h.querySelector(".hn");
+   if(!show||k<0){if(n)n.remove();return}
+   if(!n){n=document.createElement("i");n.className="hn";h.insertBefore(n,h.querySelector("b"))}
+   if(n.textContent!==String(k+1))n.textContent=k+1;
+  });
+  document.querySelectorAll("#pp .pp").forEach(function(r){
+   var s=r.querySelector(".i small"),nm=r.querySelector(".i div");if(!s||!nm)return;
+   var name=(nm.firstChild&&nm.firstChild.textContent||"").trim();if(name==="You")name=ME;
+   var k=order.indexOf(name),n=s.querySelector(".hn");
+   if(!show||k<0||!who(name)||!who(name).hand){if(n)n.remove();return}
+   if(!n){n=document.createElement("i");n.className="hn";s.insertBefore(n,s.firstChild)}
+   if(n.textContent!==(k+1)+" \u00b7")n.textContent=(k+1)+" \u00b7";
+  });
+ }
+ setInterval(sync,400);
+ var mo=new MutationObserver(function(){mo.disconnect();try{mark()}catch(e){}obs()});
+ function obs(){["stage","pp"].forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true})})}
+ obs();sync();
+}catch(e){}})();</script><style id="tc-mutedhint">.tile .mhint{z-index:4;position:absolute;left:50%;bottom:44px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(14,20,48,.92);color:#fff;font:600 13px/1.2 Sora,system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;animation:tcmh .18s ease-out}
+@keyframes tcmh{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.tile .mhint{animation:none}}</style>
+<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"You're muted":["Hai il microfono spento","Tienes el micrófono apagado"]});
+(function(){try{
+ var until=0,quiet=0,stream=null,ctx=null,an=null,buf=null,loud=0,busy=false;
+ function T(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}}
+ function mine(){var t=null;document.querySelectorAll("#stage .tile").forEach(function(x){if(x.dataset.n===ME)t=x});return t}
+ function paint(){var t=mine();if(!t)return;var h=t.querySelector(".mhint"),on=Date.now()<until&&!S.myMic;
+  if(on&&!h){h=document.createElement("span");h.className="mhint";h.setAttribute("role","status");h.textContent=T("You're muted");t.appendChild(h)}
+  if(!on&&h)h.remove()}
+ function fire(){var now=Date.now();if(now<quiet||S.myMic)return;until=now+4000;quiet=now+20000;paint();setTimeout(paint,4100)}
+ window.tcMutedHint=fire;
+ function stop(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}if(ctx){try{ctx.close()}catch(e){}ctx=null}an=null;loud=0}
+ function start(){
+  if(busy||stream||!navigator.permissions||!navigator.mediaDevices)return;busy=true;
+  navigator.permissions.query({name:"microphone"}).then(function(p){
+   if(p.state!=="granted"||S.myMic){busy=false;return}
+   return navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    busy=false;if(S.myMic){s.getTracks().forEach(function(t){t.stop()});return}
+    stream=s;ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=512;buf=new Uint8Array(an.fftSize);ctx.createMediaStreamSource(s).connect(an)})
+  }).catch(function(){busy=false});
+ }
+ function level(){if(!an)return 0;an.getByteTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;s+=v*v}return Math.sqrt(s/buf.length)}
+ setInterval(function(){
+  if(S.myMic){if(stream)stop();if(until){until=0;paint()}return}
+  start();
+  if(an){if(level()>0.06){loud++;if(loud>=3)fire()}else loud=0}
+ },200);
+ var demo=/[#&]mutedhint\b/.test(location.hash),was=S.myMic;
+ if(demo)setInterval(function(){if(was&&!S.myMic)setTimeout(fire,1500);was=S.myMic},300);
+ var st=document.getElementById("stage");if(st)new MutationObserver(paint).observe(st,{childList:true});
+}catch(e){}})();</script><script id="tc-closing">(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Closing round":["Giro di chiusura","Ronda de cierre"],"10 minutes left. A last word from each of you? Passing is fine.":["Mancano 10 minuti. Un'ultima parola da ciascuno? Si può anche passare.","Quedan 10 minutos. ¿Una última palabra de cada uno? También se puede pasar."]});
+(function(){try{
+ var CHIP="Closing round",MSG="10 minutes left. A last word from each of you? Passing is fine.";
+ function T(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}}
+ var i=QUICK.indexOf("10 minutes left");if(i<0)return;QUICK[i]=CHIP;
+ var q=document.getElementById("quick");if(!q)return;
+ try{renderTo()}catch(e){}
+ q.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var t=b.textContent.trim();if(t!==CHIP&&t!==T(CHIP))return;
+  e.stopPropagation();
+  var box=document.getElementById("txt"),sel=document.getElementById("to");
+  if(S.role==="mod"&&sel&&sel.querySelector('option[value="__screen"]')){sel.value="__screen";sel.dispatchEvent(new Event("change",{bubbles:true}))}
+  if(box){box.value=T(MSG);box.focus()}
+ },true);
 }catch(e){}})();</script></body>
 </html>
