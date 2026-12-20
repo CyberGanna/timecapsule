@@ -7,6 +7,8 @@
    (the record for future generations stays in What, Purpose and We believe;
    "judgement stays with people" stays in Why and We believe).
 2. Pillar "Trust that grows" gains one sentence about making things together.
+3. Pillar "Conversations that continue": the body is Gabriele's wording of
+   2026-12-20 ("Conversations don't have to disappear when the table ends...").
 
 Text is replaced only where it is shown (between tags), so the patch is
 idempotent. New IT/ES go into the page dictionary and landing/dict-landing.txt.
@@ -42,6 +44,10 @@ EDITS = [
      "Meet people, discover shared interests and build relationships over time. What starts at a table can become something you make together.",
      "Incontra persone, scopri interessi comuni e costruisci relazioni nel tempo. Quello che nasce a un tavolo può diventare qualcosa da realizzare insieme.",
      "Conoce a personas, descubre intereses comunes y construye relaciones con el tiempo. Lo que empieza en una mesa puede convertirse en algo que hacéis juntos."),
+    ("A conversation doesn't end when the table does. Revisit it, explore the ideas further and build on what others have shared.",
+     "Conversations don't have to disappear when the table ends. Revisit them, discover connections and build on what others have shared.",
+     "Le conversazioni non devono sparire quando il tavolo finisce. Ritrovale, scopri i collegamenti e costruisci su quello che gli altri hanno condiviso.",
+     "Las conversaciones no tienen por qué desaparecer cuando la mesa termina. Vuelve a ellas, descubre conexiones y construye sobre lo que otros han compartido."),
 ]
 # chapter heading -> its central question (EN, IT, ES)
 QUESTIONS = [
