@@ -1351,7 +1351,7 @@ function tdSection(){
   /* two sections (Gabriele 2026-11-23): the card on the left, people and details on the right */
   return `<section class="td tdc2${isLive()?" live":""}" style="--c:${c}">
     <article class="tdc">
-     <div class="tdhd">${tdHdImg()}${isLive()?`<div class="cc-hour tdhour"><i style="width:${Math.min(100,m/60*100)}%"></i></div>`:""}</div>
+     <div class="tdhd">${tdHdImg()}${/*tc-fulltag*/st.kind!=="host"&&t.seats-people().length<=0?`<span class="tcfulltag">Table full</span>`:""}${isLive()?`<div class="cc-hour tdhour"><i style="width:${Math.min(100,m/60*100)}%"></i></div>`:""}</div>
      <div class="tdm">${tdTop()}<h1>${t.title}</h1>${tdHost()}
       <div class="tda">${isLive()?"":cdHTML()}${actionsHTML()}</div></div>
     </article>
@@ -2242,13 +2242,13 @@ const v3host=`<div class="cc-host"><span>with</span> <b>Gregory</b> · <span>Swi
 const v3facts=w=>{let f=typeof factsHTML==="function"?factsHTML():"";return f.replace(/(<dt>When<\/dt>)<dd>[\s\S]*?<\/dd>/,`$1<dd>${w}</dd>`)};
 const v3who=(h,ppl,n)=>`<div class="tds-who"><h2>${h} <small>${ppl.length} / ${n}</small></h2><ul class="who2">${ppl.map((p,i)=>`<li><span class="pa">${av(p)}</span><div><b>${p}</b><small>${i===0?'<i class="mt">Host</i> · ':''}${V3C[p]||''}</small></div></li>`).join('')}</ul></div>`;
 const v3=(o)=>`<div class="wrap e-v3"><a class="back" href="${U.agenda}" target="_top">← Back to tables</a><section class="td tdc2${o.off?' v3-off':''}" style="--c:${T.Philosophy}">
- <article class="tdc"><div class="tdhd"><img src="${v3img()}" alt=""></div><div class="tdm">
+ <article class="tdc"><div class="tdhd"><img src="${v3img()}" alt="">${o.full?`<span class="tcfulltag">Table full</span>`:""}</div><div class="tdm">
   <div class="cc-top"><span class="cc-topic"><i></i>Philosophy</span>${o.when}</div>
   <h1>Is free will an illusion?</h1>${v3host}
   <div class="tda"><div class="e-note v3-note">${o.note}</div></div></div></article>
  <aside class="tdside">${o.side}</aside></section>${simRows()}</div>`;
 const S={
- full(){return v3({when:`<span class="cc-when">Tomorrow · 19:00</span><span class="v3-tag">Full</span>`,
+ full(){return v3({full:1,when:`<span class="cc-when">Tomorrow · 19:00</span>`,
   note:`<h2><span class="e-ni e-t">${I.seat}</span>This table is full</h2><p>All 8 chairs are taken. People sometimes give their chair back before it starts, so one may still open up.</p>
   <div class="e-acts" id="e-wl"><button class="e-btn e-pri" type="button" data-wl>${I.bell}Join the waitlist</button>${A(U.agenda,'See other tables','e-lnk')}</div>
   <p class="e-hint" id="e-wlh">${I.bell}If a chair opens, we ring your bell.</p>`,
@@ -2807,4 +2807,4 @@ html body .pvc h3{font-size:19px!important;line-height:1.32!important}
 /* page headings */
 html body.tp2 .wrap>.hero h1{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:400!important;font-size:32px!important;line-height:1.12!important;letter-spacing:-.03em!important}
 html.tcsteps body #cpage .hs-title{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:400!important;font-size:24px!important;line-height:1.2!important;letter-spacing:-.025em!important}
-</style></body></html>
+</style><style id="tc-fulltag">.tdhd .tcfulltag{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:14px;background:rgba(18,23,50,.82);color:#EEF1FF;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;position:absolute;right:14px;top:14px;z-index:3;pointer-events:none}</style></body></html>
