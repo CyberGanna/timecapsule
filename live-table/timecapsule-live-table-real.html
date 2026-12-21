@@ -1752,17 +1752,31 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
   var mine="Gabriele",rank=function(p){return p.n===MOD?0:p.n===mine?2:1};
   S.people=S.people.map(function(p,i){return{p:p,i:i}}).sort(function(a,b){return rank(a.p)-rank(b.p)||a.i-b.i}).map(function(x){return x.p});
   renderStage();try{renderPeople()}catch(e){}}}catch(e){}
+ /* preview only: add #grow to the link and the table fills from 1 to 12 people, one every two seconds, then starts again.
+    The title shows the count; tap the title to pause. (Tables hold 8 today; 12 is to see how the grid behaves.) */
+ try{if(/[#&]grow(&|$)/.test(location.hash)&&!document.documentElement.classList.contains("real")&&typeof S!=="undefined"){
+  var extra=["Lena","Marco","Aiko","Sam"],keys=Object.keys(ROOM),seq;
+  extra.forEach(function(n,i){if(!who(n)){ROOM[n]=ROOM[keys[(i*2+1)%keys.length]];try{P[n]=P[keys[(i*2+1)%keys.length]]}catch(e){}S.people.splice(S.people.length-1,0,{n:n,muted:false,hand:false,out:false})}});
+  seq=["Gabriele",MOD].concat(S.people.map(function(p){return p.n}).filter(function(n){return n!=="Gabriele"&&n!==MOD}));
+  var cnt=0,paused=false,h1=document.querySelector(".ttl h1");
+  var step=function(){if(paused)return;cnt=cnt>=seq.length?1:cnt+1;
+   S.people.forEach(function(p){p.out=seq.indexOf(p.n)>=cnt});if(S.speaking&&who(S.speaking)&&who(S.speaking).out)S.speaking=null;
+   if(h1){h1.setAttribute("data-noi18n","");h1.textContent=cnt+(cnt===1?" person":" people")}
+   renderStage();try{renderPeople()}catch(e){}};
+  if(h1)h1.addEventListener("click",function(){paused=!paused});
+  step();setInterval(step,2000)}}catch(e){}
  var MINA=2/3,last="";
  function fit(){
   var n=0;stage.querySelectorAll(".tile").forEach(function(t){if(!t.classList.contains("tc-hid")&&getComputedStyle(t).display!=="none")n++});
   if(!n||!wrap.clientWidth)return;
   stage.classList.add("tc-tr");
   var gap=parseFloat(getComputedStyle(stage).columnGap)||12,W=wrap.clientWidth,H,ctrl=wrap.querySelector(".ctrl");
-  if(ctrl&&getComputedStyle(ctrl).position==="fixed"){
+  var fixedCtrl=0,vh=window.innerHeight;
+  if(ctrl&&getComputedStyle(ctrl).position==="fixed"){fixedCtrl=ctrl.offsetHeight;
    var tabs=wrap.querySelector(".tc-tabs.tc-fix"),top=stage.getBoundingClientRect().top+(window.scrollY||0);
    /* measure down to where the buttons really are: on iPhone the browser's own bars make the window height unreliable */
-   var vv=window.visualViewport,vh=Math.min(window.innerHeight,document.documentElement.clientHeight||1e9,vv?vv.height:1e9),cr=ctrl.getBoundingClientRect(),
-    floor=ctrl.offsetHeight&&cr.top>0?cr.top:vh;
+   var vv=window.visualViewport;vh=Math.min(window.innerHeight,document.documentElement.clientHeight||1e9,vv?vv.height:1e9),cr=ctrl.getBoundingClientRect();
+   var floor=ctrl.offsetHeight&&cr.top>0?cr.top:vh;if(ctrl.offsetHeight&&cr.top>0)vh=cr.bottom;
    /* phones: size the pictures for the real page, without the prototype strip; a small scroll hides the strip (Gabriele 2026-12-20) */
    var pr=document.getElementById("proto");if(W<=640&&pr&&pr.offsetHeight)top-=pr.offsetHeight;
    H=floor-top-(tabs?tabs.offsetHeight:0)-8;
@@ -1772,14 +1786,19 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
    Array.prototype.forEach.call(wrap.children,function(c){if(c!==stage&&c.offsetParent!==null&&getComputedStyle(c).position!=="absolute"&&getComputedStyle(c).position!=="fixed")used+=c.offsetHeight+g});
    H=wrap.clientHeight-used}
   var best=null,PH=W<=640,MAXA=PH?1.45:16/9;
-  if(H>=150)for(var c=1;c<=n;c++){var r=Math.ceil(n/c),w=(W-(c-1)*gap)/c,h=(H-(r-1)*gap)/r;
+  if(H>=150)for(var c=(W<=640&&n>8?3:1);c<=n;c++){var r=Math.ceil(n/c),w=(W-(c-1)*gap)/c,h=(H-(r-1)*gap)/r;
    if(w/h>MAXA)w=h*MAXA;else if(w/h<MINA)h=w/MINA;
-   if(!best||w*h>best.w*best.h+1)best={w:w,h:h}}
+   if(!best||w*h>best.w*best.h+1)best={w:w,h:h,c:c}}
   /* a very short screen (a phone held sideways): two or four a row, and the page scrolls */
   if(!best||best.w<96||best.h<84){var c2=Math.min(n,W>=600?4:2),w2=(W-(c2-1)*gap)/c2;best={w:w2,h:w2*.75}}
   /* phones: a picture is never much flatter than 4:3 (Gabriele 2026-12-20: "I want these dimensions fixing just the bottom");
      two a row at 4:3, and if eight do not quite fit the page scrolls a little */
-  if(PH&&n>2&&best.w<(W-gap)/2*.98){var w3=(W-gap)/2;best={w:w3,h:w3*.75}}
+  var fits=true;
+  if(PH&&n>2&&best.c===2&&best.w<(W-gap)/2*.98){var w3=(W-gap)/2;best={w:w3,h:w3*.75};fits=false}
+  /* phones: when everything fits, the page scrolls by the prototype strip and no further (no wiggle) */
+  var rm=wrap.closest(".room");if(rm){var on=PH&&fixedCtrl&&best.c,pr2=document.getElementById("proto");
+   rm.style.paddingBottom=on&&fits?(fixedCtrl+8)+"px":"";rm.style.boxSizing=on?"border-box":"";
+   rm.style.minHeight=on?Math.round(vh+(pr2?pr2.offsetHeight:0)-(rm.getBoundingClientRect().top+(window.scrollY||0)))+"px":""}
   var k=Math.floor(best.w)+"x"+Math.floor(best.h);if(k===last)return;last=k;
   stage.style.setProperty("--tc-tw",Math.floor(best.w)+"px");stage.style.setProperty("--tc-th",Math.floor(best.h)+"px");
  }
