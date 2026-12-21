@@ -1683,9 +1683,9 @@ wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-al
 html #stage.tc-tr .tile{flex:0 0 auto;width:var(--tc-tw)!important;height:var(--tc-th)!important;aspect-ratio:auto!important}
 html #stage.tc-tr .tile.tc-hid{display:none!important}
 /* phones: the bars give their spare height to the pictures (Gabriele 2026-12-20: "loose some of the space between safari address and buttons") */
-@media (max-width:640px){.stagewrap .ctrl{padding:6px 12px max(6px,calc(env(safe-area-inset-bottom) - 14px))!important}
+@media (max-width:640px){.stagewrap .ctrl{padding:4px 12px max(4px,calc(env(safe-area-inset-bottom) - 14px))!important}.stagewrap .ctrl .cb{height:40px}
 .top{padding-top:8px!important;padding-bottom:8px!important;row-gap:4px!important}
-.room{padding-top:8px!important}
+.room{padding-top:6px!important}
 /* the prototype's own bar is one line on a phone, not three */
 #proto{flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;padding:4px 12px!important;min-height:0!important;white-space:nowrap}
 #proto>b{display:none}#proto label{font-size:0}#proto label .seg{font-size:12px}#proto .pskip{margin-left:auto!important;flex:0 0 auto}}</style>
@@ -1696,7 +1696,7 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
   var mine="Gabriele",rank=function(p){return p.n===MOD?0:p.n===mine?2:1};
   S.people=S.people.map(function(p,i){return{p:p,i:i}}).sort(function(a,b){return rank(a.p)-rank(b.p)||a.i-b.i}).map(function(x){return x.p});
   renderStage();try{renderPeople()}catch(e){}}}catch(e){}
- var MINA=2/3,MAXA=16/9,last="";
+ var MINA=2/3,last="";
  function fit(){
   var n=0;stage.querySelectorAll(".tile").forEach(function(t){if(!t.classList.contains("tc-hid")&&getComputedStyle(t).display!=="none")n++});
   if(!n||!wrap.clientWidth)return;
@@ -1713,12 +1713,15 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
   else{var used=0,g=parseFloat(getComputedStyle(wrap).rowGap)||16;
    Array.prototype.forEach.call(wrap.children,function(c){if(c!==stage&&c.offsetParent!==null&&getComputedStyle(c).position!=="absolute"&&getComputedStyle(c).position!=="fixed")used+=c.offsetHeight+g});
    H=wrap.clientHeight-used}
-  var best=null;
+  var best=null,PH=W<=640,MAXA=PH?1.45:16/9;
   if(H>=150)for(var c=1;c<=n;c++){var r=Math.ceil(n/c),w=(W-(c-1)*gap)/c,h=(H-(r-1)*gap)/r;
    if(w/h>MAXA)w=h*MAXA;else if(w/h<MINA)h=w/MINA;
    if(!best||w*h>best.w*best.h+1)best={w:w,h:h}}
   /* a very short screen (a phone held sideways): two or four a row, and the page scrolls */
   if(!best||best.w<96||best.h<84){var c2=Math.min(n,W>=600?4:2),w2=(W-(c2-1)*gap)/c2;best={w:w2,h:w2*.75}}
+  /* phones: a picture is never much flatter than 4:3 (Gabriele 2026-12-20: "I want these dimensions fixing just the bottom");
+     two a row at 4:3, and if eight do not quite fit the page scrolls a little */
+  if(PH&&n>2&&best.w<(W-gap)/2*.98){var w3=(W-gap)/2;best={w:w3,h:w3*.75}}
   var k=Math.floor(best.w)+"x"+Math.floor(best.h);if(k===last)return;last=k;
   stage.style.setProperty("--tc-tw",Math.floor(best.w)+"px");stage.style.setProperty("--tc-th",Math.floor(best.h)+"px");
  }
