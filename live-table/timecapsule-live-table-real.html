@@ -767,7 +767,7 @@ function renderPeople(){
   const out=S.people.filter(p=>p.out);
   document.getElementById("pp").innerHTML=h.map(p=>{
     const me=p.n===ME, muted=me?!S.myMic:p.muted;
-    const st=p.n===MOD?'<small>Host</small>':p.hand?'<small style="color:var(--gold)">Wants to speak</small>':muted?'<small class="mu">'+(S.role==="mod"?"Muted by you":"Muted")+'</small>':S.speaking===p.n?'<small class="sp">Speaking</small>':'<small>Listening</small>';
+    const st=p.n===MOD?'<small>Host</small>':p.hand?'<small style="color:var(--gold)">Wants to speak</small>':muted?'<small class="mu">'+(S.role==="mod"?"Muted by you":"Muted")+'</small>':S.speaking===p.n?'<small class="sp">Speaking</small>':'';
     return `<div class="pp"><div class="a">${av(p.n)}</div><div class="i"><div>${me?"You":p.n} ${trust(p.n)}</div>${st}</div>
       ${S.role==="guest"?"":`<span class="ppmc">${me?`<span class="ppm${muted?" off":""}" role="img" title="${muted?"Microphone off":"Microphone on"}" aria-label="${muted?"Microphone off":"Microphone on"}">${muted?I.micOff:I.mic}</span>`:`<button class="act${p.muted?" on":""}" data-a="mute" data-n="${p.n}" aria-label="${p.muted?"Unmute":"Mute"} ${p.n}">${p.muted?I.micOff:I.mic}</button>`}${me?`<span class="ppm${S.myCam?"":" off"}" role="img" aria-label="${S.myCam?"Camera on":"Camera off"}">${S.myCam?I.cam:I.camOff}</span>`:`<button class="act camb${p.cam===false?" off":""}" data-a="cam" data-n="${p.n}" aria-label="${p.cam===false?p.n+"'s camera is off":"Turn off "+p.n+"'s camera"}">${p.cam===false?I.camOff:I.cam}</button>`}</span>`/*tc-ppcamoff*/}
       ${/*tc-ppchat*/!me&&S.role==="guest"?`<button class="act" data-a="msg" data-n="${p.n}" aria-label="Chat with ${p.n}">${I.msg}</button>`:""}
@@ -1834,5 +1834,13 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
  /* a host message replaces ours: it rewrites the box, so drop our look */
  new MutationObserver(function(){if(b.classList.contains("tc-fr")&&!/Welcome|Benvenuto|Bienvenido/.test((b.querySelector("small")||{}).textContent||""))b.classList.remove("tc-fr")}).observe(b,{childList:true});
  var n=0,iv=setInterval(function(){show();if(done||++n>40)clearInterval(iv)},1500);
-}catch(e){}})();</script></body>
+}catch(e){}})();</script><style id="tc-ppread">.pp{gap:12px;padding:11px 0}
+.pp .a{width:40px;height:40px}
+.pp .i div{font-size:16px;line-height:1.3}
+.pp .i small{font-size:14px;line-height:1.3}
+.phead,#pphead{font-size:14px}
+.pp .tchip{padding:2px 3px;margin-left:6px;margin-right:0;vertical-align:-3px;box-shadow:none}
+.pp .tchip em{display:none}
+.pp .tchip svg{width:14px;height:14px}
+@media (max-width:640px){.pp .i div{font-size:17px}.pp .i small{font-size:15px}.phead,#pphead{font-size:15px}}</style></body>
 </html>
