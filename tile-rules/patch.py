@@ -19,7 +19,10 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
 /* phones: the bars give their spare height to the pictures (Gabriele 2026-12-20: "loose some of the space between safari address and buttons") */
 @media (max-width:640px){.stagewrap .ctrl{padding:6px 12px max(6px,calc(env(safe-area-inset-bottom) - 14px))!important}
 .top{padding-top:8px!important;padding-bottom:8px!important;row-gap:4px!important}
-.room{padding-top:8px!important}}</style>
+.room{padding-top:8px!important}
+/* the prototype's own bar is one line on a phone, not three */
+#proto{flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;padding:4px 12px!important;min-height:0!important;white-space:nowrap}
+#proto>b{display:none}#proto label{font-size:0}#proto label .seg{font-size:12px}#proto .pskip{margin-left:auto!important;flex:0 0 auto}}</style>
 <script>(function(){try{
  var stage=document.getElementById("stage"),wrap=stage&&stage.closest(".stagewrap");if(!stage||!wrap)return;
  /* sample table: host first, then the others as they sat down, the viewer's own chair last */
@@ -37,7 +40,7 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
    var tabs=wrap.querySelector(".tc-tabs.tc-fix"),top=stage.getBoundingClientRect().top+(window.scrollY||0);
    /* measure down to where the buttons really are: on iPhone the browser's own bars make the window height unreliable */
    var vv=window.visualViewport,vh=Math.min(window.innerHeight,document.documentElement.clientHeight||1e9,vv?vv.height:1e9),cr=ctrl.getBoundingClientRect(),
-    floor=ctrl.offsetHeight?Math.min(cr.top,vh-ctrl.offsetHeight):vh;
+    floor=ctrl.offsetHeight&&cr.top>0?cr.top:vh;
    H=floor-top-(tabs?tabs.offsetHeight:0)-8;
    /* what sits under the pictures in the page itself (the listener's bar) keeps its room too */
    for(var x=stage.nextElementSibling;x;x=x.nextElementSibling){var ps=getComputedStyle(x).position;if(x.offsetParent!==null&&ps!=="absolute"&&ps!=="fixed")H-=x.offsetHeight+(parseFloat(getComputedStyle(wrap).rowGap)||16)}}
