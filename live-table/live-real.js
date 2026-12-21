@@ -455,9 +455,11 @@
     if (t.closest("#raudioon")) { e.stopImmediatePropagation(); if (room) room.startAudio(); return; }
     if (!room && !t.closest("#goback")) return;
     if (t.closest("#endbtn")) {
+      /* leave-sure/patch.py asks "are you sure?" first, then clicks again with tcLeaveOk set */
+      if (window.tcLeaveAsk && !window.tcLeaveOk && myRole !== "listen") return;
       e.preventDefault(); e.stopImmediatePropagation();
       if (myRole === "host") {
-        if (Date.now() - ending > 5000) { ending = Date.now(); $("endbtn").textContent = T("Tap again to end for everyone"); setTimeout(function () { if (room && Date.now() - ending >= 5000) $("endbtn").textContent = T("End table"); }, 5100); return; }
+        if (!window.tcLeaveAsk && Date.now() - ending > 5000) { ending = Date.now(); $("endbtn").textContent = T("Tap again to end for everyone"); setTimeout(function () { if (room && Date.now() - ending >= 5000) $("endbtn").textContent = T("End table"); }, 5100); return; }
         hostCall("end").then(function (ok) { if (!ok && room) room.disconnect(); });
         return;
       }
