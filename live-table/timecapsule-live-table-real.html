@@ -1753,7 +1753,10 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}</style>
   var gap=parseFloat(getComputedStyle(stage).columnGap)||12,W=wrap.clientWidth,H,ctrl=wrap.querySelector(".ctrl");
   if(ctrl&&getComputedStyle(ctrl).position==="fixed"){
    var tabs=wrap.querySelector(".tc-tabs.tc-fix"),top=stage.getBoundingClientRect().top+(window.scrollY||0);
-   H=window.innerHeight-top-ctrl.offsetHeight-(tabs?tabs.offsetHeight:0)-12;
+   /* measure down to where the buttons really are: on iPhone the browser's own bars make the window height unreliable */
+   var vv=window.visualViewport,vh=Math.min(window.innerHeight,document.documentElement.clientHeight||1e9,vv?vv.height:1e9),cr=ctrl.getBoundingClientRect(),
+    floor=ctrl.offsetHeight?Math.min(cr.top,vh-ctrl.offsetHeight):vh;
+   H=floor-top-(tabs?tabs.offsetHeight:0)-14;
    /* what sits under the pictures in the page itself (the listener's bar) keeps its room too */
    for(var x=stage.nextElementSibling;x;x=x.nextElementSibling){var ps=getComputedStyle(x).position;if(x.offsetParent!==null&&ps!=="absolute"&&ps!=="fixed")H-=x.offsetHeight+(parseFloat(getComputedStyle(wrap).rowGap)||16)}}
   else{var used=0,g=parseFloat(getComputedStyle(wrap).rowGap)||16;
@@ -1764,7 +1767,7 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}</style>
    if(w/h>MAXA)w=h*MAXA;else if(w/h<MINA)h=w/MINA;
    if(!best||w*h>best.w*best.h+1)best={w:w,h:h}}
   /* a very short screen (a phone held sideways): two or four a row, and the page scrolls */
-  if(!best||best.w<96||best.h<110){var c2=Math.min(n,W>=600?4:2),w2=(W-(c2-1)*gap)/c2;best={w:w2,h:w2*.75}}
+  if(!best||best.w<96||best.h<84){var c2=Math.min(n,W>=600?4:2),w2=(W-(c2-1)*gap)/c2;best={w:w2,h:w2*.75}}
   var k=Math.floor(best.w)+"x"+Math.floor(best.h);if(k===last)return;last=k;
   stage.style.setProperty("--tc-tw",Math.floor(best.w)+"px");stage.style.setProperty("--tc-th",Math.floor(best.h)+"px");
  }
@@ -1773,8 +1776,8 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}</style>
  new MutationObserver(soon).observe(document.body,{attributes:true,attributeFilter:["class"]});
  new MutationObserver(soon).observe(wrap,{childList:true});
  if(window.ResizeObserver)new ResizeObserver(soon).observe(wrap);
- window.addEventListener("resize",soon);window.addEventListener("orientationchange",soon);
+ window.addEventListener("resize",soon);if(window.visualViewport)window.visualViewport.addEventListener("resize",soon);window.addEventListener("pageshow",soon);window.addEventListener("orientationchange",soon);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
- setTimeout(soon,300);setTimeout(soon,1200);fit();
+ setTimeout(soon,300);setTimeout(soon,1200);setTimeout(soon,3000);fit();
 }catch(e){}})();</script></body>
 </html>
