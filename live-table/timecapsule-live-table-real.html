@@ -1735,5 +1735,46 @@ wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-al
   var idle=!String(i.value||"").trim();if(b.classList.contains("tc-idle")!==idle){b.classList.toggle("tc-idle",idle);b.setAttribute("aria-disabled",idle?"true":"false")}})}
  document.addEventListener("input",sync,true);document.addEventListener("click",function(){setTimeout(sync,0)},true);document.addEventListener("submit",function(){setTimeout(sync,0)},true);
  setInterval(sync,400);sync();
+}catch(e){}})();</script><style id="tc-tilerules">html #stage.tc-tr{display:flex!important;flex-wrap:wrap;justify-content:center;align-content:center;width:100%!important;max-width:none!important;margin:0!important;min-height:0}
+html #stage.tc-tr .tile{flex:0 0 auto;width:var(--tc-tw)!important;height:var(--tc-th)!important;aspect-ratio:auto!important}
+html #stage.tc-tr .tile.tc-hid{display:none!important}</style>
+<script>(function(){try{
+ var stage=document.getElementById("stage"),wrap=stage&&stage.closest(".stagewrap");if(!stage||!wrap)return;
+ /* sample table: host first, then the others as they sat down, the viewer's own chair last */
+ try{if(!document.documentElement.classList.contains("real")&&typeof S!=="undefined"&&S.people){
+  var mine="Gabriele",rank=function(p){return p.n===MOD?0:p.n===mine?2:1};
+  S.people=S.people.map(function(p,i){return{p:p,i:i}}).sort(function(a,b){return rank(a.p)-rank(b.p)||a.i-b.i}).map(function(x){return x.p});
+  renderStage();try{renderPeople()}catch(e){}}}catch(e){}
+ var MINA=2/3,MAXA=16/9,last="";
+ function fit(){
+  var n=0;stage.querySelectorAll(".tile").forEach(function(t){if(!t.classList.contains("tc-hid")&&getComputedStyle(t).display!=="none")n++});
+  if(!n||!wrap.clientWidth)return;
+  stage.classList.add("tc-tr");
+  var gap=parseFloat(getComputedStyle(stage).columnGap)||12,W=wrap.clientWidth,H,ctrl=wrap.querySelector(".ctrl");
+  if(ctrl&&getComputedStyle(ctrl).position==="fixed"){
+   var tabs=wrap.querySelector(".tc-tabs.tc-fix"),top=stage.getBoundingClientRect().top+(window.scrollY||0);
+   H=window.innerHeight-top-ctrl.offsetHeight-(tabs?tabs.offsetHeight:0)-12;
+   /* what sits under the pictures in the page itself (the listener's bar) keeps its room too */
+   for(var x=stage.nextElementSibling;x;x=x.nextElementSibling){var ps=getComputedStyle(x).position;if(x.offsetParent!==null&&ps!=="absolute"&&ps!=="fixed")H-=x.offsetHeight+(parseFloat(getComputedStyle(wrap).rowGap)||16)}}
+  else{var used=0,g=parseFloat(getComputedStyle(wrap).rowGap)||16;
+   Array.prototype.forEach.call(wrap.children,function(c){if(c!==stage&&c.offsetParent!==null&&getComputedStyle(c).position!=="absolute"&&getComputedStyle(c).position!=="fixed")used+=c.offsetHeight+g});
+   H=wrap.clientHeight-used}
+  var best=null;
+  if(H>=150)for(var c=1;c<=n;c++){var r=Math.ceil(n/c),w=(W-(c-1)*gap)/c,h=(H-(r-1)*gap)/r;
+   if(w/h>MAXA)w=h*MAXA;else if(w/h<MINA)h=w/MINA;
+   if(!best||w*h>best.w*best.h+1)best={w:w,h:h}}
+  /* a very short screen (a phone held sideways): two or four a row, and the page scrolls */
+  if(!best||best.w<96||best.h<110){var c2=Math.min(n,W>=600?4:2),w2=(W-(c2-1)*gap)/c2;best={w:w2,h:w2*.75}}
+  var k=Math.floor(best.w)+"x"+Math.floor(best.h);if(k===last)return;last=k;
+  stage.style.setProperty("--tc-tw",Math.floor(best.w)+"px");stage.style.setProperty("--tc-th",Math.floor(best.h)+"px");
+ }
+ var q=0;function soon(){if(q)return;q=requestAnimationFrame(function(){q=0;fit()})}
+ new MutationObserver(soon).observe(stage,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+ new MutationObserver(soon).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ new MutationObserver(soon).observe(wrap,{childList:true});
+ if(window.ResizeObserver)new ResizeObserver(soon).observe(wrap);
+ window.addEventListener("resize",soon);window.addEventListener("orientationchange",soon);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
+ setTimeout(soon,300);setTimeout(soon,1200);fit();
 }catch(e){}})();</script></body>
 </html>
