@@ -1737,7 +1737,11 @@ wrap();setTimeout(wrap,500);})();</script><style id="tc-no-alias">[data-tc-no-al
  setInterval(sync,400);sync();
 }catch(e){}})();</script><style id="tc-tilerules">html #stage.tc-tr{display:flex!important;flex-wrap:wrap;justify-content:center;align-content:center;width:100%!important;max-width:none!important;margin:0!important;min-height:0}
 html #stage.tc-tr .tile{flex:0 0 auto;width:var(--tc-tw)!important;height:var(--tc-th)!important;aspect-ratio:auto!important}
-html #stage.tc-tr .tile.tc-hid{display:none!important}</style>
+html #stage.tc-tr .tile.tc-hid{display:none!important}
+/* phones: the bars give their spare height to the pictures (Gabriele 2026-12-20: "loose some of the space between safari address and buttons") */
+@media (max-width:640px){.stagewrap .ctrl{padding:6px 12px max(6px,calc(env(safe-area-inset-bottom) - 14px))!important}
+.top{padding-top:8px!important;padding-bottom:8px!important;row-gap:4px!important}
+.room{padding-top:8px!important}}</style>
 <script>(function(){try{
  var stage=document.getElementById("stage"),wrap=stage&&stage.closest(".stagewrap");if(!stage||!wrap)return;
  /* sample table: host first, then the others as they sat down, the viewer's own chair last */
@@ -1756,7 +1760,7 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}</style>
    /* measure down to where the buttons really are: on iPhone the browser's own bars make the window height unreliable */
    var vv=window.visualViewport,vh=Math.min(window.innerHeight,document.documentElement.clientHeight||1e9,vv?vv.height:1e9),cr=ctrl.getBoundingClientRect(),
     floor=ctrl.offsetHeight?Math.min(cr.top,vh-ctrl.offsetHeight):vh;
-   H=floor-top-(tabs?tabs.offsetHeight:0)-14;
+   H=floor-top-(tabs?tabs.offsetHeight:0)-8;
    /* what sits under the pictures in the page itself (the listener's bar) keeps its room too */
    for(var x=stage.nextElementSibling;x;x=x.nextElementSibling){var ps=getComputedStyle(x).position;if(x.offsetParent!==null&&ps!=="absolute"&&ps!=="fixed")H-=x.offsetHeight+(parseFloat(getComputedStyle(wrap).rowGap)||16)}}
   else{var used=0,g=parseFloat(getComputedStyle(wrap).rowGap)||16;
