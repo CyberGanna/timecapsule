@@ -8,8 +8,12 @@ const DEFAULT_PASSWORD = "tavola-9154";
 // their own display rule (for example the report dialog on Chats) show open on
 // load. We add the same base styles first in <head>, so each page's own CSS
 // still wins everywhere else and the site matches the artifacts.
+// One more rule for phones: tapping a button twice quickly (for example the
+// − and + on the tip screen, .ctr) must not zoom the page. touch-action:
+// manipulation switches off double-tap zoom on anything tappable and keeps
+// scrolling and pinch zoom.
 const BASE_STYLE =
-  '<style id="tc-artifact-base">:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>';
+  '<style id="tc-artifact-base">:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}button,a,label,select,summary,[role=button],.ctr{touch-action:manipulation}</style>';
 
 class PrependBase {
   constructor() { this.done = false; }
