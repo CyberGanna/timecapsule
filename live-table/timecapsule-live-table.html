@@ -1707,6 +1707,8 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
    /* measure down to where the buttons really are: on iPhone the browser's own bars make the window height unreliable */
    var vv=window.visualViewport,vh=Math.min(window.innerHeight,document.documentElement.clientHeight||1e9,vv?vv.height:1e9),cr=ctrl.getBoundingClientRect(),
     floor=ctrl.offsetHeight&&cr.top>0?cr.top:vh;
+   /* phones: size the pictures for the real page, without the prototype strip; a small scroll hides the strip (Gabriele 2026-12-20) */
+   var pr=document.getElementById("proto");if(W<=640&&pr&&pr.offsetHeight)top-=pr.offsetHeight;
    H=floor-top-(tabs?tabs.offsetHeight:0)-8;
    /* what sits under the pictures in the page itself (the listener's bar) keeps its room too */
    for(var x=stage.nextElementSibling;x;x=x.nextElementSibling){var ps=getComputedStyle(x).position;if(x.offsetParent!==null&&ps!=="absolute"&&ps!=="fixed")H-=x.offsetHeight+(parseFloat(getComputedStyle(wrap).rowGap)||16)}}
