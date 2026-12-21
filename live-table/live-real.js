@@ -177,7 +177,7 @@
     var box = $("pp"); if (!box) return;
     box.innerHTML = h.map(function (p) {
       var me = p.n === ME, host = ROLES[p.n] === "host";
-      var st = host ? "<small>" + esc(T("Host")) + "</small>" : p.hand ? '<small style="color:var(--gold)">' + esc(T("Wants to speak")) + "</small>" : p.muted ? '<small class="mu">' + esc(T("Muted")) + "</small>" : S.speaking === p.n ? '<small class="sp">' + esc(T("Speaking")) + "</small>" : ""; /* no "Listening" for people at the table: that word is for listeners */
+      var st = host ? "<small>" + esc(T("Host")) + "</small>" : p.hand ? '<small style="color:#2CC5C9">' + esc(T("Wants to speak")) + "</small>" : p.muted ? '<small class="mu">' + esc(T("Muted")) + "</small>" : S.speaking === p.n ? '<small class="sp">' + esc(T("Speaking")) + "</small>" : ""; /* no "Listening" for people at the table: that word is for listeners */
       return '<div class="pp"><div class="a">' + window.av(p.n) + '</div><div class="i"><div>' + esc(nm(p.n)) + "</div>" + st + "</div>" +
         (me || myRole !== "host" ? "" : '<button class="act" data-a="mute" data-n="' + esc(p.n) + '" aria-label="' + esc(T("Mute")) + '">' + I.micOff + '</button><button class="act" data-a="msg" data-n="' + esc(p.n) + '" aria-label="' + esc(T("Chat")) + '">' + I.msg + '</button><button class="act danger" data-a="out" data-n="' + esc(p.n) + '" aria-label="' + esc(T("Remove")) + '">' + I.out + "</button>") + "</div>";
     }).join("");
