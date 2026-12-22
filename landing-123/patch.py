@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Home page (signed out): "How it works" as three animated steps, right after Find a table,
+"""Home page (signed out): "How it works" as three animated steps, second on the page, right under the globe,
 and a much shorter page (Gabriele, 2026-12-22: people had to read a lot before understanding
 what it is; "we need a 1, 2, 3"; mostly animation, very little text).
 
-- New section #how, after Find a table (Gabriele, 2026-12-22: "put how it works after the
-  Whatever you're curious section"; it was first under the globe for an hour): 01 Talk (four faces, the speaker changes), 02 Preserve (the table
+- New section #how, second on the page, before Find a table (Gabriele, 2026-12-22, from a
+  review: hero, How it works, live tables, promises, go deeper; for twenty minutes it stood
+  after Find a table). The arrow under the globe says "How it works". The pictures are large
+  and grow with their column (drawn on a 334 x 272 grid, see style.css): 01 Talk (four faces, the speaker changes), 02 Preserve (the table
   ends, "Is this conversation worth preserving?", Yes / No, "Preserved", then the REAL big
   Conversations card), 03 Return (the REAL small Conversations cards, one is opened, then a
   chair is saved for the next round). One Join button under it (the page keeps exactly three).
@@ -16,6 +18,8 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
   Conversations, My universe. Their thinking stays in the long read.
 - Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
 - Header: How it works, Manifesto, Tables.
+- Hero subtitle on this page only: "Small tables. Real people. Live video conversations about
+  things that matter." (the review: say what people are joining).
 The pictures stand still when out of sight and for people who ask for reduced motion.
 
 Can be run again: it replaces its own section. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt
@@ -44,17 +48,20 @@ PRESS_HTML = (PMARK + '<div class="lp-press"><p>TimeRepublik in the press</p><ul
 # new text: (EN, IT, ES)
 STR = [
  ("Talk", "Parla", "Habla"),
- ("Join a small table for a live, face-to-face video conversation.",
-  "Siediti a un piccolo tavolo per una conversazione in video, dal vivo e faccia a faccia.",
-  "Siéntate a una mesa pequeña para una conversación por vídeo, en directo y cara a cara."),
+ ("Join a small group for a live video conversation.",
+  "Unisciti a un piccolo gruppo per una conversazione in video, dal vivo.",
+  "Únete a un grupo pequeño para una conversación por vídeo, en directo."),
  ("Preserve", "Conserva", "Conserva"),
- ("When the table ends, choose whether the conversation is worth preserving.",
-  "Quando il tavolo finisce, scegli se vale la pena conservare la conversazione.",
-  "Cuando la mesa termina, elige si vale la pena conservar la conversación."),
+ ("Decide together whether the conversation is worth preserving.",
+  "Decidete insieme se vale la pena conservare la conversazione.",
+  "Decidid juntos si vale la pena conservar la conversación."),
  ("Return", "Ritorna", "Vuelve"),
- ("Revisit the conversation, pick it up again, and join another table.",
-  "Rivedi la conversazione, riprendila e siediti a un altro tavolo.",
-  "Vuelve a la conversación, retómala y siéntate a otra mesa."),
+ ("Revisit what you discussed. Discover new ideas. Meet again.",
+  "Rivedi ciò di cui avete parlato. Scopri nuove idee. Ritrovatevi.",
+  "Vuelve a lo que hablasteis. Descubre nuevas ideas. Volved a encontraros."),
+ ("Live video conversations about things that matter.",
+  "Conversazioni in video, dal vivo, sulle cose che contano.",
+  "Conversaciones por vídeo, en directo, sobre lo que importa."),
  ("The table just ended", "Il tavolo è appena finito", "La mesa acaba de terminar"),
  ("Is this conversation worth preserving?", "Vale la pena conservare questa conversazione?",
   "¿Vale la pena conservar esta conversación?"),
@@ -74,6 +81,8 @@ STR = [
  ("Start reading", "Inizia a leggere", "Empieza a leer"),
 ]
 SWAP = [
+ ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#how"><span>How it works</span>'),
+ ('<span class="tl2">A world of conversations.</span>', '<span class="tl2">Live video conversations about things that matter.</span>'),
  (" around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.</p>",
   " around a simple belief: everyone's time has equal value.</p>"),
  ('<p class="sub">The thinking behind TimeCapsule, in five short chapters. Start anywhere.</p>',
@@ -99,16 +108,13 @@ for rel in FILES:
         old, s = s[a:b], s[:a] + s[b:]
     f = s.find('<section class="lp-find"')
     assert f >= 0, rel
-    f = s.index("</section>", f) + len("</section>")
-    while s[f:f + 1] == "\n":
-        f += 1
     # this file's own Join link (the artifact copy points elsewhere)
     j = re.search(r'<div class="lp-w lp-joinrow">.*?</div>', old, flags=re.S)
     sec = SECTION
     if j:
         sec = re.sub(r'<div class="lp-w lp-joinrow">.*?</div>', lambda m: j.group(0), sec, flags=re.S)
     keep = "".join(re.findall(r'<style id="tc-tellorum">.*?</style>', old, flags=re.S))
-    s = (s[:f].rstrip("\n") + "\n\n" + MARK + keep + '<style id="tc-land123">\n' + CSS + "\n</style>\n" + sec +
+    s = (s[:f] + MARK + keep + '<style id="tc-land123">\n' + CSS + "\n</style>\n" + sec +
          "\n<script>" + JS + "</script>" + END + "\n\n" + s[f:])
     # press logos under the Our roots sentence
     s = re.sub(re.escape(PMARK) + r'<div class="lp-press">.*?</ul></div>', "", s, flags=re.S)

@@ -7,8 +7,10 @@ the footer and the long-read reader.
 The wordmark is the one agreed on the SitDownSociety mock-ups: "sitdown" in Sora 600, and
 "society" in Sora 300 at .413 of its size, letter-spaced so that the INK of both lines is
 equally wide (lined up by ink, not by text box). The two-bubble mark and its colours stay.
-"society" sits close under "sitdown" (Gabriele: "raise society a bit closer"). The page copy
-still says TimeCapsule. The same logo goes on page A of the A/B test, landing/timecapsule-home.html
+"society" sits close under "sitdown" (Gabriele: "raise society a bit closer"). The page TEXT
+says "SitDown Society" wherever it said "TimeCapsule" (title, sections, long read, and the
+dormant Italian and Spanish; Gabriele, 2026-12-22, from a review: the deeper reading still
+said TimeCapsule under the new logo). The same logo and name go on page A of the A/B test, landing/timecapsule-home.html
 (Gabriele: "update logo on both A and B"); no other page is touched.
 
 Idempotent. Run after landing-wordmark/patch.py (and after landing-123/), before
@@ -56,6 +58,7 @@ for rel in FILES:
     s = o = open(p, encoding="utf8").read()
     for old in OLD:
         s = s.replace(old, NEW)
+    s = s.replace("Time" + "Capsule", "SitDown Society")
     if rel == PAGE_A:
         s = LOGO.sub(recolour, s)
     s = OLDSTYLE.sub("", s)
