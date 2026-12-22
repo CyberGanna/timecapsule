@@ -2815,9 +2815,7 @@ html.tcsteps body #cpage .hs-title{font-family:'Sora',ui-sans-serif,system-ui,sa
  function add(){var jc=document.querySelector("#sheet.join .jc");if(!jc||jc.querySelector(".jc-pr"))return;
   var p=document.createElement("p");p.className="jc-pr";p.textContent=T(S0);jc.appendChild(p)}
  new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add();
-}catch(e){}})();</script><style id="tc-tll-css">/*tc-tll: Table page: slim listening line under the header instead of the floating player*/
-#tclb{display:none!important}
-body.tclb-on{padding-bottom:0!important}
+}catch(e){}})();</script><style id="tc-tll-css">#tclb{display:none!important}body.tclb-on{padding-bottom:0!important}/*tc-tll: slim listening line under the header instead of the floating player*/
 #tll{display:none}
 body.tll-on #tll{display:flex;align-items:center;gap:14px;position:fixed;left:0;right:0;top:calc(var(--tll-top,64px) - 1px);z-index:19;box-sizing:border-box;padding:8px max(24px,env(safe-area-inset-right,0px)) 8px max(24px,env(safe-area-inset-left,0px));background:rgba(20,25,54,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 24px -14px rgba(5,7,20,.75);animation:tllin .2s ease-out}
 #tll .tl-live{flex:none;color:#3DDC84;font-size:12px;font-weight:600;letter-spacing:.14em}
@@ -2825,10 +2823,15 @@ body.tll-on #tll{display:flex;align-items:center;gap:14px;position:fixed;left:0;
 #tll .tl-bars i{display:block;width:3px;border-radius:2px;background:#3DDC84;transform-origin:center;animation:tspeq 1s ease-in-out infinite}
 #tll .tl-t{flex:1 1 0;min-width:0;border:0;background:none;padding:0;margin:0;text-align:left;color:var(--mute,#A9B0D6);font:inherit;font-size:15px;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 #tll .tl-t b{font-weight:600;color:#EEF1FF}
+/* Tables page: the line names the table, not the speaker */
+#tll.tl-title .tl-t span{display:none}
+/* it takes the place of the filter row that is locked under the header there, as #cli-bar does on wider screens */
+body.tll-on #tll.tl-title{min-height:var(--tll-h,50px);background:#1B2144;-webkit-backdrop-filter:none;backdrop-filter:none}
+body:has(#scrim.on) #tll,body:has(.sheet.on) #tll,body:has(dialog[open]) #tll,body.tp2-cp #tll{display:none!important}
 #tll .tl-go,#tll .tl-stop{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:10px;border:1px solid #5FE0DE;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 #tll .tl-go{background:#5FE0DE;color:#0B1030}
 #tll .tl-stop{background:none;color:#5FE0DE}
-#tll .tl-stop:before{content:"";width:10px;height:10px;border-radius:2px;background:currentColor}
+#tll .tl-stop:before{content:"";width:13px;height:13px;border-radius:3px;background:currentColor}
 #tll button:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
 @keyframes tllin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (max-width:640px){
@@ -2837,12 +2840,13 @@ body.tll-on #tll{display:flex;align-items:center;gap:14px;position:fixed;left:0;
  #tll .tl-t span{display:none}
  #tll .tl-go,#tll .tl-stop{padding:0 12px}
  /* a full table: the longer "Enter as listener" takes the place of LIVE, the green wave still says it */
- #tll.tl-long .tl-live{display:none}
+ #tll.tl-long .tl-live,#tll.tl-title .tl-live{display:none}
 }
 @media (max-width:359px){#tll .tl-live{display:none}}
 @media (prefers-reduced-motion:reduce){#tll,#tll .tl-bars i{animation:none!important}}
 #tll .tl-go[hidden]{display:none}
-</style><script id="tc-tll">/*tc-tll: Table page: slim listening line under the header instead of the floating player*/(function(){
+</style><script id="tc-tll">/*tc-tll: slim listening line under the header instead of the floating player*/(function(){
+var TP=window.TLL_PAGE==="tables",MQ=window.matchMedia?matchMedia("(max-width:640px)"):{matches:true};
 var L=(window.TCI18N&&TCI18N.lang)||"en",LI={it:0,es:1}[L];
 var D={"is speaking":["sta parlando","está hablando"],"Stop":["Stop","Parar"],"Listening":["In ascolto","Escuchando"]};
 function t(s){return LI==null?s:((D[s]||[])[LI]||s)}
@@ -2853,8 +2857,9 @@ function el(){var b=document.getElementById("tll");if(!b){document.body.insertAd
   b=document.getElementById("tll");b.setAttribute("aria-label",t("Listening"));b.querySelector(".tl-t span").textContent=t("is speaking");b.querySelector(".tl-stop").textContent=t("Stop")}return b}
 function set(n,v){if(n.textContent!==v)n.textContent=v}
 function sync(){if(busy)return;busy=true;try{
- var B=document.body,on=B.classList.contains("tclb-on")&&!B.classList.contains("tsp-see");
+ var B=document.body,C=B.classList,on=C.contains("tclb-on")&&(TP?MQ.matches&&(!C.contains("tp2-swplay")||C.contains("tp2-away")):!C.contains("tsp-see"));
  if(on){var b=el(),f=document.getElementById("tclb"),w=document.querySelector(".tsp b")||(f&&f.querySelector(".lbs b")),g=f&&f.querySelector(".lbgo span"),go=b.querySelector(".tl-go");
+  if(TP){w=f&&f.querySelector(".lbtt");b.classList.add("tl-title");var nv=document.querySelector("#main .nav,.nav"),nh=nv&&getComputedStyle(nv).position==="sticky"?Math.round(nv.getBoundingClientRect().height):0;b.style.setProperty("--tll-h",Math.max(50,nh)+"px")}
   set(b.querySelector(".tl-t b"),w?w.textContent:"");
   if(g){set(go,g.textContent);go.hidden=false;b.classList.toggle("tl-long",g.textContent.length>12)}else go.hidden=true;
   b.style.setProperty("--tll-top",hdr()+"px")}
@@ -2863,8 +2868,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  var f=document.getElementById("tclb"),x;
  if(b.classList.contains("tl-stop")){x=f&&f.querySelector('[data-lb="x"]');if(x)x.click()}
  else if(b.classList.contains("tl-go")){x=f&&f.querySelector(".lbgo");if(x)x.click()}
- else{x=document.querySelector(".tsp")||document.querySelector(".acts2");if(x)x.scrollIntoView({block:"center",behavior:"smooth"})}});
+ else{x=TP?(x=document.querySelector("a.lsn.tclb-cur"))&&(x.closest(".ev,article")||x):document.querySelector(".tsp")||document.querySelector(".acts2");if(x)x.scrollIntoView({block:"center",behavior:"smooth"})}});
 var raf=0;new MutationObserver(function(){if(busy||raf)return;raf=requestAnimationFrame(function(){raf=0;sync()})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class"]});
+if(MQ.addEventListener)MQ.addEventListener("change",sync);
 sync();
 })();
 </script></body></html>
