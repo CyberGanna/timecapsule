@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Home page (signed out): "How it works" as three animated steps, first thing under the globe,
+"""Home page (signed out): "How it works" as three animated steps, right after Find a table,
 and a much shorter page (Gabriele, 2026-12-22: people had to read a lot before understanding
 what it is; "we need a 1, 2, 3"; mostly animation, very little text).
 
-- New first section #how: 01 Talk (four faces, the speaker changes), 02 Preserve (the table
+- New section #how, after Find a table (Gabriele, 2026-12-22: "put how it works after the
+  Whatever you're curious section"; it was first under the globe for an hour): 01 Talk (four faces, the speaker changes), 02 Preserve (the table
   ends, "Is this conversation worth preserving?", Yes / No, "Preserved", then the REAL big
   Conversations card), 03 Return (the REAL small Conversations cards, one is opened, then a
   chair is saved for the next round). One Join button under it (the page keeps exactly three).
@@ -14,7 +15,7 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
 - Taken off the page: What it is, the old How it works (four steps and the Live Table picture),
   Conversations, My universe. Their thinking stays in the long read.
 - Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
-- Header: How it works, Manifesto, Tables. The arrow under the globe says "How it works".
+- Header: How it works, Manifesto, Tables.
 The pictures stand still when out of sight and for people who ask for reduced motion.
 
 Can be run again: it replaces its own section. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt
@@ -79,7 +80,7 @@ SWAP = [
   '<p class="sub">The thinking behind TimeCapsule, in five short chapters.</p>'),
  ('<a href="#about">About</a>', ""),
  ('<a href="#conversations" data-tc-landconv>Conversations</a>', ""),
- ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#how"><span>How it works</span>'),
+
 ]
 DICTAT = '"See today\'s tables":['
 js = lambda s: '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
@@ -98,13 +99,16 @@ for rel in FILES:
         old, s = s[a:b], s[:a] + s[b:]
     f = s.find('<section class="lp-find"')
     assert f >= 0, rel
+    f = s.index("</section>", f) + len("</section>")
+    while s[f:f + 1] == "\n":
+        f += 1
     # this file's own Join link (the artifact copy points elsewhere)
     j = re.search(r'<div class="lp-w lp-joinrow">.*?</div>', old, flags=re.S)
     sec = SECTION
     if j:
         sec = re.sub(r'<div class="lp-w lp-joinrow">.*?</div>', lambda m: j.group(0), sec, flags=re.S)
     keep = "".join(re.findall(r'<style id="tc-tellorum">.*?</style>', old, flags=re.S))
-    s = (s[:f] + MARK + keep + '<style id="tc-land123">\n' + CSS + "\n</style>\n" + sec +
+    s = (s[:f].rstrip("\n") + "\n\n" + MARK + keep + '<style id="tc-land123">\n' + CSS + "\n</style>\n" + sec +
          "\n<script>" + JS + "</script>" + END + "\n\n" + s[f:])
     # press logos under the Our roots sentence
     s = re.sub(re.escape(PMARK) + r'<div class="lp-press">.*?</ul></div>', "", s, flags=re.S)
