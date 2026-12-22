@@ -18,8 +18,8 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
   Conversations, My universe. Their thinking stays in the long read.
 - Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
 - Header: How it works, Manifesto, Tables.
-- Hero subtitle on this page only: "Small tables. Real people. Live video conversations about
-  things that matter." (the review: say what people are joining).
+- Hero subtitle on this page only: "Small tables. Real people. A world of live video
+  conversations." (Gabriele's wording; a review asked to say what people are joining).
 The pictures stand still when out of sight and for people who ask for reduced motion.
 
 Can be run again: it replaces its own section. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt
@@ -59,9 +59,9 @@ STR = [
  ("Revisit what you discussed. Discover new ideas. Meet again.",
   "Rivedi ciò di cui avete parlato. Scopri nuove idee. Ritrovatevi.",
   "Vuelve a lo que hablasteis. Descubre nuevas ideas. Volved a encontraros."),
- ("Live video conversations about things that matter.",
-  "Conversazioni in video, dal vivo, sulle cose che contano.",
-  "Conversaciones por vídeo, en directo, sobre lo que importa."),
+ ("A world of live video conversations.",
+  "Un mondo di conversazioni in video, dal vivo.",
+  "Un mundo de conversaciones por vídeo, en directo."),
  ("The table just ended", "Il tavolo è appena finito", "La mesa acaba de terminar"),
  ("Is this conversation worth preserving?", "Vale la pena conservare questa conversazione?",
   "¿Vale la pena conservar esta conversación?"),
@@ -82,7 +82,7 @@ STR = [
 ]
 SWAP = [
  ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#how"><span>How it works</span>'),
- ('<span class="tl2">A world of conversations.</span>', '<span class="tl2">Live video conversations about things that matter.</span>'),
+ ('<span class="tl2">A world of conversations.</span>', '<span class="tl2">A world of live video conversations.</span>'),
  (" around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.</p>",
   " around a simple belief: everyone's time has equal value.</p>"),
  ('<p class="sub">The thinking behind TimeCapsule, in five short chapters. Start anywhere.</p>',

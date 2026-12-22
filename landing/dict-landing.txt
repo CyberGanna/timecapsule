@@ -301,7 +301,7 @@ Preserve|Conserva|Conserva
 Decide together whether the conversation is worth preserving.|Decidete insieme se vale la pena conservare la conversazione.|Decidid juntos si vale la pena conservar la conversación.
 Return|Ritorna|Vuelve
 Revisit what you discussed. Discover new ideas. Meet again.|Rivedi ciò di cui avete parlato. Scopri nuove idee. Ritrovatevi.|Vuelve a lo que hablasteis. Descubre nuevas ideas. Volved a encontraros.
-Live video conversations about things that matter.|Conversazioni in video, dal vivo, sulle cose che contano.|Conversaciones por vídeo, en directo, sobre lo que importa.
+A world of live video conversations.|Un mondo di conversazioni in video, dal vivo.|Un mundo de conversaciones por vídeo, en directo.
 The table just ended|Il tavolo è appena finito|La mesa acaba de terminar
 Is this conversation worth preserving?|Vale la pena conservare questa conversazione?|¿Vale la pena conservar esta conversación?
 Yes, preserve it|Sì, conservala|Sí, consérvala
