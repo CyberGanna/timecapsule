@@ -43,7 +43,7 @@ SECTION = SECTION.replace("{{BIG}}", b64("big-card.jpg", "jpeg")).replace("{{CAR
 PRESS = [("time", "TIME", 20), ("wired", "WIRED", 19), ("fast-company", "Fast Company", 19),
          ("vanity-fair", "Vanity Fair", 18), ("al-jazeera-america", "Al Jazeera America", 27),
          ("daily-news", "Daily News", 12), ("huffpost", "HuffPost", 14)]
-PRESS_HTML = (PMARK + '<div class="lp-press"><p>TimeRepublik in the press</p><ul>' + "".join(
+PRESS_HTML = (PMARK + '<div class="lp-press"><ul aria-label="TimeRepublik in the press">' + "".join(
     '<li><img src="%s" alt="%s" style="--h:%d"></li>' % (b64("press/%s.png" % f, "png"), n, h)
     for f, n, h in PRESS) + "</ul></div>")
 
@@ -74,7 +74,6 @@ STR = [
  ("Join with just your first name. We never sell your personal data or use your conversations to train AI.",
   "Entra con il solo nome. Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per addestrare l'IA.",
   "Únete solo con tu nombre. Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar IA."),
- ("TimeRepublik in the press", "TimeRepublik sulla stampa", "TimeRepublik en la prensa"),
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),

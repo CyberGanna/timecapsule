@@ -309,7 +309,6 @@ No, let it go|No, lasciala andare|No, déjala ir
 Preserved|Conservata|Conservada
 Next round|Prossimo round|Próxima ronda
 Join with just your first name. We never sell your personal data or use your conversations to train AI.|Entra con il solo nome. Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per addestrare l'IA.|Únete solo con tu nombre. Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar IA.
-TimeRepublik in the press|TimeRepublik sulla stampa|TimeRepublik en la prensa
 Thursday|Giovedì|Jueves
 Chair saved|Sedia prenotata|Silla reservada
 TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.|TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.|TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo.

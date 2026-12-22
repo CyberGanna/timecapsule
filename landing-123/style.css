@@ -89,12 +89,11 @@
 .lp-prs .lp-prom span{font-size:15px}
 
 /* Our roots: where TimeRepublik was written about */
-.lp-press{margin-top:38px}
-.lp-press p{margin:0 0 18px;font-size:13.5px;color:var(--mut)}
+.lp-press{margin-top:22px}
 .lp-press ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px}
 .lp-press li{display:flex}
 .lp-press img{display:block;height:calc(var(--h)*1px);width:auto;opacity:.78}
-@media (max-width:640px){.lp-press{margin-top:30px}.lp-press ul{gap:20px 28px}.lp-press img{height:calc(var(--h)*.86px)}}
+@media (max-width:640px){.lp-press{margin-top:20px}.lp-press ul{gap:20px 28px}.lp-press img{height:calc(var(--h)*.86px)}}
 
 /* out of sight: the pictures stand still */
 .lp-123.l3-js .l3-st:not(.l3-run),.lp-123.l3-js .l3-st:not(.l3-run) *,.lp-123.l3-js .l3-st:not(.l3-run) *::after{animation-play-state:paused}
