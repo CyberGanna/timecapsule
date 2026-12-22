@@ -24,10 +24,15 @@ class PrependBase {
   }
 }
 
-// The one page that opens without the password: a copy of the signed-out home
-// page, made to send to a friend (landing-share/build.py). Every other page,
-// including the ones it links to, still asks for the password.
-const OPEN_PAGES = ["/landing/timecapsule-home", "/landing/timecapsule-home.html"];
+// The two pages that open without the password: copies of the signed-out home
+// page, made to send to friends and compare (landing-share/build.py). A is the
+// long page with the TimeCapsule logo, B the short page with the sitdown society
+// wordmark. Every other page, including the ones they link to, still asks for
+// the password.
+const OPEN_PAGES = [
+  "/landing/timecapsule-home", "/landing/timecapsule-home.html",
+  "/landing/sitdown-home", "/landing/sitdown-home.html",
+];
 
 export async function onRequest({ request, env, next }) {
   if (OPEN_PAGES.includes(new URL(request.url).pathname)) {
