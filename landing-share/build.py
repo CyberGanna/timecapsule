@@ -3,7 +3,8 @@
 friends and compare (Gabriele, 2026-12-22: "let's use these two pages for A, B testing").
 
   A  landing/timecapsule-home.html  the home page as it was until 2026-12-22: the long page,
-     TimeCapsule logo. FROZEN: this script no longer rebuilds it. (It was made by an earlier
+     sitdown society wordmark since 2026-12-22 (landing-sitdown/patch.py puts it there).
+     FROZEN: this script no longer rebuilds it. (It was made by an earlier
      version of this script, which undid landing-wordmark/ on a copy of the home page; see
      the git history.)
   B  landing/sitdown-home.html      today's home page as it is: the short page with
