@@ -71,6 +71,11 @@ STR = [
  ("No, let it go", "No, lasciala andare", "No, déjala ir"),
  ("Preserved", "Conservata", "Conservada"),
  ("Next round", "Prossimo round", "Próxima ronda"),
+ ("People first. AI as support", "Prima le persone. L'IA come supporto", "Primero las personas. La IA como apoyo"),
+ ("Your privacy comes first", "La tua privacy viene prima", "Tu privacidad es lo primero"),
+ ("Participants decide together whether to preserve a conversation. You choose whether your contributions appear under your name or anonymously, and can change that choice at any time.",
+  "I partecipanti decidono insieme se conservare una conversazione. Tu scegli se i tuoi contributi appaiono con il tuo nome o in forma anonima, e puoi cambiare questa scelta in qualsiasi momento.",
+  "Los participantes deciden juntos si conservar una conversación. Tú eliges si tus aportaciones aparecen con tu nombre o de forma anónima, y puedes cambiar esa elección cuando quieras."),
  ("Join with just your first name. We never sell your personal data or use your conversations to train AI.",
   "Entra con il solo nome. Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per addestrare l'IA.",
   "Únete solo con tu nombre. Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar IA."),
@@ -130,6 +135,11 @@ for rel in FILES:
     s = re.sub(r'\s*<li>(?:(?!</li>).)*<b>A first name is enough</b>(?:(?!</li>).)*</li>', "", s, flags=re.S)
     s = s.replace("<span>We never sell your personal data or use your conversations to train AI.</span>",
                   "<span>Join with just your first name. We never sell your personal data or use your conversations to train AI.</span>")
+    # What we promise: wording from the review Gabriele pasted on 2026-12-22
+    s = s.replace("<b>People first, AI as support</b>", "<b>People first. AI as support</b>")
+    s = s.replace("<b>Your conversations are yours</b>", "<b>Your privacy comes first</b>")
+    s = s.replace("<span>Each table decides whether to preserve its conversation. You decide whether to appear under your name or anonymously, and can change that at any time.</span>",
+                  "<span>Participants decide together whether to preserve a conversation. You choose whether your contributions appear under your name or anonymously, and can change that choice at any time.</span>")
     for x, y in SWAP:
         s = s.replace(x, y)
     m = re.search(r'<ol class="lp-chl">.*?</ol>', s, flags=re.S)

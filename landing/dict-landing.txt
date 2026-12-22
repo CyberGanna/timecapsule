@@ -308,6 +308,9 @@ Yes, preserve it|Sì, conservala|Sí, consérvala
 No, let it go|No, lasciala andare|No, déjala ir
 Preserved|Conservata|Conservada
 Next round|Prossimo round|Próxima ronda
+People first. AI as support|Prima le persone. L'IA come supporto|Primero las personas. La IA como apoyo
+Your privacy comes first|La tua privacy viene prima|Tu privacidad es lo primero
+Participants decide together whether to preserve a conversation. You choose whether your contributions appear under your name or anonymously, and can change that choice at any time.|I partecipanti decidono insieme se conservare una conversazione. Tu scegli se i tuoi contributi appaiono con il tuo nome o in forma anonima, e puoi cambiare questa scelta in qualsiasi momento.|Los participantes deciden juntos si conservar una conversación. Tú eliges si tus aportaciones aparecen con tu nombre o de forma anónima, y puedes cambiar esa elección cuando quieras.
 Join with just your first name. We never sell your personal data or use your conversations to train AI.|Entra con il solo nome. Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per addestrare l'IA.|Únete solo con tu nombre. Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar IA.
 Thursday|Giovedì|Jueves
 Chair saved|Sedia prenotata|Silla reservada
