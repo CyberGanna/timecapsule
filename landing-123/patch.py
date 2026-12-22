@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Home page (signed out): "How it works" as three animated steps, first thing under the globe,
+and a much shorter page (Gabriele, 2026-12-22: people had to read a lot before understanding
+what it is; "we need a 1, 2, 3"; mostly animation, very little text).
+
+- New first section #how: 01 Talk (four faces, the speaker changes), 02 Preserve (the table
+  ends, "Is this conversation worth preserving?", Yes / No, then "Preserved"), 03 Return (a
+  preserved conversation is opened, then a chair is saved for the next round). One Join button
+  under it (the page keeps exactly three).
+- Taken off the page: What it is, the old How it works (four steps and the Live Table picture),
+  Conversations, My universe. Their thinking stays in the long read.
+- Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
+- Header: How it works, Manifesto, Tables. The arrow under the globe says "How it works".
+The pictures stand still when out of sight and for people who ask for reduced motion.
+
+Idempotent. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt
+page, then landing-share/build.py.
+  python3 landing-123/patch.py
+"""
+import os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+FILES = sys.argv[1:] or ["landing/body.html", "landing/timecapsule-landing.html",
+                         "landing/timecapsule-landing-artifact.html"]
+MARK = "<!--tc-land123-->"
+rd = lambda n: open(os.path.join(HERE, n), encoding="utf8").read().strip()
+SECTION, CSS, JS = rd("section.html"), rd("style.css"), rd("script.js")
+
+# new text: (EN, IT, ES)
+STR = [
+ ("Talk", "Parla", "Habla"),
+ ("Join a small table for a live, face-to-face video conversation.",
+  "Siediti a un piccolo tavolo per una conversazione in video, dal vivo e faccia a faccia.",
+  "Siéntate a una mesa pequeña para una conversación por vídeo, en directo y cara a cara."),
+ ("Preserve", "Conserva", "Conserva"),
+ ("When the table ends, choose whether the conversation is worth preserving.",
+  "Quando il tavolo finisce, scegli se vale la pena conservare la conversazione.",
+  "Cuando la mesa termina, elige si vale la pena conservar la conversación."),
+ ("Return", "Ritorna", "Vuelve"),
+ ("Revisit the conversation, pick it up again, and join another table.",
+  "Rivedi la conversazione, riprendila e siediti a un altro tavolo.",
+  "Vuelve a la conversación, retómala y siéntate a otra mesa."),
+ ("The table just ended", "Il tavolo è appena finito", "La mesa acaba de terminar"),
+ ("Is this conversation worth preserving?", "Vale la pena conservare questa conversazione?",
+  "¿Vale la pena conservar esta conversación?"),
+ ("Yes, preserve it", "Sì, conservala", "Sí, consérvala"),
+ ("No, let it go", "No, lasciala andare", "No, déjala ir"),
+ ("Preserved", "Conservata", "Conservada"),
+ ("Round 2", "Round 2", "Ronda 2"),
+ ("Thursday", "Giovedì", "Jueves"),
+ ("Save chair", "Prenota la sedia", "Reserva la silla"),
+ ("Chair saved", "Sedia prenotata", "Silla reservada"),
+ ("TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.",
+  "TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.",
+  "TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo."),
+ ("The thinking behind TimeCapsule, in five short chapters.", "Il pensiero dietro TimeCapsule, in cinque brevi capitoli.",
+  "El pensamiento detrás de TimeCapsule, en cinco capítulos breves."),
+ ("Start reading", "Inizia a leggere", "Empieza a leer"),
+]
+SWAP = [
+ (" around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.</p>",
+  " around a simple belief: everyone's time has equal value.</p>"),
+ ('<p class="sub">The thinking behind TimeCapsule, in five short chapters. Start anywhere.</p>',
+  '<p class="sub">The thinking behind TimeCapsule, in five short chapters.</p>'),
+ ('<a href="#about">About</a>', ""),
+ ('<a href="#conversations" data-tc-landconv>Conversations</a>', ""),
+ ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#how"><span>How it works</span>'),
+]
+DICTAT = '"See today\'s tables":['
+js = lambda s: '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+for rel in FILES:
+    p = os.path.join(ROOT, rel)
+    s = o = open(p, encoding="utf8").read()
+    if MARK not in s:
+        a, b = s.find('<section class="lp-about"'), s.find('<section class="lp-how lp-prs"')
+        f = s.find('<section class="lp-find"')
+        assert 0 <= f < a < b, rel
+        old = s[a:b]
+        # this file's own Join link (the artifact copy points elsewhere)
+        j = re.search(r'<div class="lp-w lp-joinrow">.*?</div>', old, flags=re.S)
+        sec = SECTION
+        if j:
+            sec = re.sub(r'<div class="lp-w lp-joinrow">.*?</div>', lambda m: j.group(0), sec, flags=re.S)
+        keep = "".join(re.findall(r'<style id="tc-tellorum">.*?</style>', old, flags=re.S))
+        new = (MARK + keep + '<style id="tc-land123">\n' + CSS + "\n</style>\n" + sec +
+               "\n<script>" + JS + "</script>\n\n")
+        s = s[:f] + new + s[f:a] + s[b:]
+    for x, y in SWAP:
+        s = s.replace(x, y)
+    m = re.search(r'<ol class="lp-chl">.*?</ol>', s, flags=re.S)
+    if m:
+        ar = re.search(r'<a class="lp-more"[^>]*>[^<]*(<svg.*?</svg>)</a>', s, flags=re.S)
+        s = (s[:m.start()] + '<a class="lp-more lp-deep-go" href="#read=what" data-go="what">Start reading' +
+             (ar.group(1) if ar else "") + "</a>" + s[m.end():])
+    k = s.find(DICTAT)
+    if k >= 0:
+        s = s[:k] + "".join("%s:[%s,%s,%s]," % (js(e), js(i), js(x), js(e)) for e, i, x in STR
+                             if (js(e) + ":[") not in s) + s[k:]
+    if s != o:
+        open(p, "w", encoding="utf8").write(s)
+    print(rel, "changed" if s != o else "already done")
+
+d = os.path.join(ROOT, "landing/dict-landing.txt")
+t = open(d, encoding="utf8").read()
+add = "".join("|".join(x) + "\n" for x in STR if ("\n" + x[0] + "|") not in "\n" + t)
+if add:
+    open(d, "w", encoding="utf8").write(t.rstrip("\n") + "\n" + add)

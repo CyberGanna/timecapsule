@@ -295,3 +295,20 @@ This place needs your voice.|Questo posto ha bisogno della tua voce.|Este lugar 
 Appreciate valuable contributions. TimeCoins recognize them, and trust grows through participation over time.|Apprezza i contributi di valore. I TimeCoins li riconoscono, e la fiducia cresce con la partecipazione nel tempo.|Valora las aportaciones valiosas. Los TimeCoins las reconocen, y la confianza crece con la participación a lo largo del tiempo.
 Each table decides whether to preserve its conversation. You decide whether to appear under your name or anonymously, and can change that at any time.|Ogni tavolo decide se conservare la propria conversazione. Tu decidi se apparire con il tuo nome o in forma anonima, e puoi cambiare idea in qualsiasi momento.|Cada mesa decide si conserva su conversación. Tú decides si apareces con tu nombre o de forma anónima, y puedes cambiarlo cuando quieras.
 When machines can do almost everything, being human together becomes even more important.|Quando le macchine sanno fare quasi tutto, essere umani insieme diventa ancora più importante.|Cuando las máquinas pueden hacer casi todo, ser humanos juntos se vuelve aún más importante.
+Talk|Parla|Habla
+Join a small table for a live, face-to-face video conversation.|Siediti a un piccolo tavolo per una conversazione in video, dal vivo e faccia a faccia.|Siéntate a una mesa pequeña para una conversación por vídeo, en directo y cara a cara.
+Preserve|Conserva|Conserva
+When the table ends, choose whether the conversation is worth preserving.|Quando il tavolo finisce, scegli se vale la pena conservare la conversazione.|Cuando la mesa termina, elige si vale la pena conservar la conversación.
+Return|Ritorna|Vuelve
+Revisit the conversation, pick it up again, and join another table.|Rivedi la conversazione, riprendila e siediti a un altro tavolo.|Vuelve a la conversación, retómala y siéntate a otra mesa.
+The table just ended|Il tavolo è appena finito|La mesa acaba de terminar
+Is this conversation worth preserving?|Vale la pena conservare questa conversazione?|¿Vale la pena conservar esta conversación?
+Yes, preserve it|Sì, conservala|Sí, consérvala
+No, let it go|No, lasciala andare|No, déjala ir
+Preserved|Conservata|Conservada
+Round 2|Round 2|Ronda 2
+Thursday|Giovedì|Jueves
+Chair saved|Sedia prenotata|Silla reservada
+TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.|TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.|TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo.
+The thinking behind TimeCapsule, in five short chapters.|Il pensiero dietro TimeCapsule, in cinque brevi capitoli.|El pensamiento detrás de TimeCapsule, en cinco capítulos breves.
+Start reading|Inizia a leggere|Empieza a leer

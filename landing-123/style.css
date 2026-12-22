@@ -1,0 +1,112 @@
+/* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
+.lp-123{background:var(--pg);scroll-margin-top:64px;padding:96px 0 88px}
+.lp-123 h2{text-align:center}
+.l3{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.l3-s{min-width:0;position:relative}
+.l3-st{position:relative;height:272px;border-radius:18px;background:#20264A;box-shadow:0 14px 28px rgba(4,6,20,.5);overflow:hidden;font-family:Sora,system-ui,sans-serif;color:#EEF1FF}
+.l3-n{margin:26px 0 0;font-size:15px;font-weight:500;letter-spacing:.04em;color:var(--tea)}
+.l3-s h3{margin:6px 0 0;font-size:30px;font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--head)}
+.l3-p{margin:10px 0 0;font-size:16.5px;line-height:1.55;color:var(--mut);max-width:330px;text-wrap:pretty}
+/* an arrow leads from one step to the next */
+.l3-s+.l3-s::before{content:"";position:absolute;left:-25px;top:129px;width:10px;height:10px;border-top:1.6px solid #5A6299;border-right:1.6px solid #5A6299;transform:rotate(45deg)}
+.lp-123 .lp-joinrow{margin-top:56px;text-align:center}
+.l3-st .fb{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;color:rgba(255,255,255,.7)}
+.l3-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* 1 Talk: four faces, the speaker changes */
+.s1{padding:14px 14px 14px;display:flex;flex-direction:column;gap:11px}
+.s1-top{display:flex;align-items:center;gap:10px;font-size:13.5px;min-width:0}
+.s1-top b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s1-live{display:inline-flex;align-items:center;gap:6px;color:#4ADE80;font-size:11.5px;font-weight:600;letter-spacing:.08em;flex:none}
+.s1-live i{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:l3pulse 1.8s ease-in-out infinite}
+.s1-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;min-height:0}
+.s1-t{position:relative;border-radius:11px;overflow:hidden;background:var(--bg);font-size:26px}
+.s1-t::after{content:"";position:absolute;inset:0;border-radius:11px;box-shadow:inset 0 0 0 2.5px #17C3C8;opacity:0;animation:l3spk 10s linear infinite}
+.s1-t em{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:2.5px;height:20px;padding:0 7px;border-radius:10px;background:rgba(14,18,42,.72);opacity:0;animation:l3spk 10s linear infinite}
+.s1-t em i{width:2.5px;height:11px;border-radius:2px;background:#17C3C8;transform-origin:50% 50%;animation:l3bar .7s ease-in-out infinite}
+.s1-t em i:nth-child(2){animation-delay:-.25s}.s1-t em i:nth-child(3){animation-delay:-.5s}
+.s1-t:nth-child(1)::after,.s1-t:nth-child(1) em{opacity:1}
+.s1-t:nth-child(2)::after,.s1-t:nth-child(2) em{animation-delay:-5s}
+.s1-t:nth-child(3)::after,.s1-t:nth-child(3) em{animation-delay:-2.5s}
+.s1-t:nth-child(4)::after,.s1-t:nth-child(4) em{animation-delay:-7.5s}
+@keyframes l3spk{0%,2%{opacity:0}5%,23%{opacity:1}26%,100%{opacity:0}}
+@keyframes l3bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes l3pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* 2 Preserve: the table ends, one question, then it is preserved */
+.s2-q,.s2-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 20px}
+.s2-q{animation:l3q 12s linear infinite}
+.s2-fc{display:flex}
+.s2-fc>span{position:relative;width:38px;height:38px;border-radius:50%;overflow:hidden;background:var(--bg);box-shadow:0 0 0 2.5px #20264A;font-size:14px}
+.s2-fc>span+span{margin-left:-9px}
+.s2-fc>span:nth-child(1){z-index:4}.s2-fc>span:nth-child(2){z-index:3}.s2-fc>span:nth-child(3){z-index:2}
+.s2-end{margin:12px 0 0;font-size:12.5px;color:#A9B0D6}
+.s2-ask{margin:14px 0 0;font-size:19px;line-height:1.3;font-weight:400;letter-spacing:-.01em;max-width:250px;text-wrap:balance;animation:l3ask 12s linear infinite}
+.s2-bt{display:flex;gap:8px;margin-top:18px;animation:l3ask 12s linear infinite;animation-delay:.35s}
+.s2-bt span{position:relative;display:inline-flex;align-items:center;height:36px;padding:0 15px;border-radius:18px;font-size:13px;font-weight:600;white-space:nowrap}
+.s2-yes{background:#17C3C8;color:#0B1030;animation:l3press 12s linear infinite}
+.s2-no{color:#C9CFF0;box-shadow:inset 0 0 0 1.2px #4A5288}
+.s2-yes::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;opacity:0;transform:scale(.2);animation:l3tap 12s linear infinite}
+.s2-done{gap:4px;opacity:0;animation:l3done 12s linear infinite}
+.s2-done svg{width:58px;height:58px;color:#17C3C8;margin-bottom:10px}
+.s2-ck{stroke-dasharray:28;stroke-dashoffset:0;animation:l3ck 12s linear infinite}
+.s2-done b{font-size:21px;font-weight:500;letter-spacing:-.01em}
+.s2-done>span{font-size:13.5px;color:#A9B0D6}
+@keyframes l3q{0%,50%{opacity:1;transform:none}55%,95%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}
+@keyframes l3ask{0%,9%{opacity:0;transform:translateY(8px)}15%,90%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(8px)}}
+@keyframes l3press{0%,39%{transform:none}42%{transform:scale(.94)}46%,100%{transform:none}}
+@keyframes l3tap{0%,38%{opacity:0;transform:scale(.2)}40%{opacity:.5;transform:scale(.3)}48%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes l3done{0%,54%{opacity:0;transform:scale(.94)}60%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes l3ck{0%,58%{stroke-dashoffset:28}66%,100%{stroke-dashoffset:0}}
+
+/* 3 Return: a preserved conversation is opened, then a chair is saved for the next round */
+.s3-sh,.s3-op{position:absolute;inset:0}
+.s3-sh{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;opacity:0;animation:l3sh 12s linear infinite}
+.s3-c{position:relative;flex:1;min-width:0;height:150px;border-radius:11px;background:#2A3160;overflow:hidden;display:flex;flex-direction:column;gap:7px;padding:0 9px}
+.s3-c i{display:block;height:74px;margin:0 -9px 4px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.s3-c u{display:block;height:6px;border-radius:3px;background:#4A5288;width:90%}
+.s3-c u+u{width:55%}
+.s3-c b{font-size:11px;line-height:1.3;font-weight:500}
+.s3-me{flex:1.25;height:172px;animation:l3lift 12s linear infinite}
+.s3-me i{height:86px}
+.s3-me::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;opacity:0;animation:l3tap2 12s linear infinite}
+.s3-op{padding:16px 18px 0;display:flex;flex-direction:column;animation:l3op 12s linear infinite}
+.s3-tt{font-size:15.5px;font-weight:500;letter-spacing:-.01em}
+.s3-pl{display:flex;align-items:center;gap:9px;margin:11px 0 13px;color:#17C3C8}
+.s3-pl svg{width:15px;height:15px;flex:none}
+.s3-pl span{flex:1;height:4px;border-radius:2px;background:#3A4175;overflow:hidden}
+.s3-pl span i{display:block;height:100%;width:62%;border-radius:2px;background:#17C3C8;transform-origin:0 50%;animation:l3play 12s linear infinite}
+.s3-l{margin:0 0 9px;display:grid;grid-template-columns:52px 1fr;column-gap:8px;row-gap:5px;align-items:center;animation:l3ln 12s linear infinite}
+.s3-l:nth-of-type(2){animation-delay:.9s}.s3-l:nth-of-type(3){animation-delay:1.8s}
+.s3-l b{font-size:11.5px;font-weight:500;color:#C9CFF0;grid-row:span 2;align-self:start}
+.s3-l u{display:block;height:6px;border-radius:3px;background:#4A5288;grid-column:2}
+.s3-nx{position:absolute;left:12px;right:12px;bottom:12px;height:50px;padding:0 8px 0 14px;border-radius:13px;background:#2D3466;display:flex;align-items:center;justify-content:space-between;gap:8px;animation:l3nx 12s linear infinite}
+.s3-nx>span:first-child{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.s3-nx b{font-size:13px;font-weight:500}
+.s3-nx em{font-style:normal;font-size:11.5px;color:#A9B0D6}
+.s3-sv{position:relative;display:grid;place-items:center;height:34px;padding:0 14px;border-radius:17px;background:#17C3C8;color:#0B1030;font-size:12.5px;font-weight:600;white-space:nowrap;animation:l3sv 12s linear infinite}
+.s3-sv span{grid-area:1/1}
+.s3-sv span:first-child{animation:l3a 12s linear infinite}
+.s3-sv span+span{opacity:0;animation:l3b 12s linear infinite}
+@keyframes l3sh{0%,15%{opacity:1}20%,96%{opacity:0}100%{opacity:1}}
+@keyframes l3lift{0%,7%{transform:none}11%{transform:scale(.96)}15%,90%{transform:scale(1.04)}95%,100%{transform:none}}
+@keyframes l3tap2{0%,7%{opacity:0;transform:scale(.2)}9%{opacity:.45;transform:scale(.3)}16%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes l3op{0%,18%{opacity:0;transform:scale(.97)}24%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes l3play{0%,24%{transform:scaleX(0)}90%,100%{transform:scaleX(1)}}
+@keyframes l3ln{0%,26%{opacity:0;transform:translateY(6px)}31%,100%{opacity:1;transform:none}}
+@keyframes l3nx{0%,56%{opacity:0;transform:translateY(14px)}62%,100%{opacity:1;transform:none}}
+@keyframes l3sv{0%,71%{transform:none;background:#17C3C8;color:#0B1030}74%{transform:scale(.93);background:#17C3C8;color:#0B1030}78%,100%{transform:none;background:rgba(23,195,200,.18);color:#5FE0E3}}
+@keyframes l3a{0%,75%{opacity:1}77%,100%{opacity:0}}
+@keyframes l3b{0%,75%{opacity:0}77%,100%{opacity:1}}
+
+/* out of sight: the pictures stand still */
+.lp-123.l3-js .l3-st:not(.l3-run),.lp-123.l3-js .l3-st:not(.l3-run) *,.lp-123.l3-js .l3-st:not(.l3-run) *::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.lp-123 .l3-st,.lp-123 .l3-st *,.lp-123 .l3-st *::after{animation:none!important}}
+@media (max-width:900px){
+  .lp-123{padding:64px 0 60px}
+  .l3{grid-template-columns:minmax(0,440px);justify-content:center;gap:48px;margin-top:36px}
+  .l3-s+.l3-s::before{display:none}
+  .l3-n{margin-top:20px}
+  .l3-s h3{font-size:27px}
+  .lp-123 .lp-joinrow{margin-top:44px}
+}
