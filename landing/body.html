@@ -621,8 +621,12 @@ html.lp-has-lang{scroll-padding-top:108px}
   .lp-123{padding:64px 0 60px}
   .l3{grid-template-columns:minmax(0,440px);justify-content:center;gap:48px;margin-top:36px}
   .l3-s+.l3-s::before{display:none}
-  .l3-n{margin-top:20px}
-  .l3-s h3{font-size:27px}
+  /* single column: the number and title come first, then the picture, then the line */
+  .l3-s{display:flex;flex-direction:column}
+  .l3-n{order:1;margin-top:0}
+  .l3-s h3{order:2;font-size:27px;margin:4px 0 16px}
+  .l3-st{order:3}
+  .l3-p{order:4;margin-top:16px;max-width:none}
   .lp-123 .lp-joinrow{margin-top:44px}
 }
 </style>
