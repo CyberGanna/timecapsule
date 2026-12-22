@@ -18,18 +18,15 @@
 .l3-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* 1 Talk: four faces, the speaker changes */
-.s1{padding:calc(14*var(--u)) calc(14*var(--u)) calc(14*var(--u));display:flex;flex-direction:column;gap:calc(11*var(--u))}
-.s1-top{display:flex;align-items:center;gap:calc(10*var(--u));font-size:calc(13.5*var(--u));min-width:0}
-.s1-top b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s1-live{display:inline-flex;align-items:center;gap:calc(6*var(--u));color:#4ADE80;font-size:calc(11.5*var(--u));font-weight:600;letter-spacing:.08em;flex:none}
-.s1-live i{width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:#4ADE80;animation:l3pulse 1.8s ease-in-out infinite}
-.s1-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(8*var(--u));min-height:0}
-.s1-t{position:relative;border-radius:calc(11*var(--u));overflow:hidden;background:var(--bg);font-size:calc(26*var(--u))}
-.s1-t::after{content:"";position:absolute;inset:0;border-radius:calc(11*var(--u));box-shadow:inset 0 0 0 calc(2.5*var(--u)) #17C3C8;opacity:0;animation:l3spk 10s linear infinite}
+.s1{padding:0;display:flex;flex-direction:column}
+.s1-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(2*var(--u));min-height:0}
+.s1-t{position:relative;overflow:hidden;background:var(--bg);font-size:calc(26*var(--u))}
+.s1-t::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 calc(2.5*var(--u)) #17C3C8;opacity:0;animation:l3spk 10s linear infinite}
 .s1-t em{position:absolute;left:calc(8*var(--u));bottom:calc(8*var(--u));display:flex;align-items:center;gap:calc(2.5*var(--u));height:calc(20*var(--u));padding:0 calc(7*var(--u));border-radius:calc(10*var(--u));background:rgba(14,18,42,.72);opacity:0;animation:l3spk 10s linear infinite}
 .s1-t em i{width:calc(2.5*var(--u));height:calc(11*var(--u));border-radius:calc(2*var(--u));background:#17C3C8;transform-origin:50% 50%;animation:l3bar .7s ease-in-out infinite}
 .s1-t em i:nth-child(2){animation-delay:-.25s}.s1-t em i:nth-child(3){animation-delay:-.5s}
 .s1-t:nth-child(1)::after,.s1-t:nth-child(1) em{opacity:1}
+.s1-t:nth-child(1)::after{border-top-left-radius:calc(18*var(--u))}.s1-t:nth-child(2)::after{border-top-right-radius:calc(18*var(--u))}.s1-t:nth-child(3)::after{border-bottom-left-radius:calc(18*var(--u))}.s1-t:nth-child(4)::after{border-bottom-right-radius:calc(18*var(--u))}
 .s1-t:nth-child(2)::after,.s1-t:nth-child(2) em{animation-delay:-5s}
 .s1-t:nth-child(3)::after,.s1-t:nth-child(3) em{animation-delay:-2.5s}
 .s1-t:nth-child(4)::after,.s1-t:nth-child(4) em{animation-delay:-7.5s}
