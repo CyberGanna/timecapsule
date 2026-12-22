@@ -33,7 +33,7 @@
 @keyframes l3bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @keyframes l3pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-/* 2 Preserve: the table ends, one question, then it is preserved */
+/* 2 Preserve: the table ends, one question, then the real big Conversations card */
 .s2-q,.s2-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 20px}
 .s2-q{animation:l3q 12s linear infinite}
 .s2-fc{display:flex}
@@ -42,7 +42,7 @@
 .s2-fc>span:nth-child(1){z-index:4}.s2-fc>span:nth-child(2){z-index:3}.s2-fc>span:nth-child(3){z-index:2}
 .s2-end{margin:12px 0 0;font-size:12.5px;color:#A9B0D6}
 .s2-ask{margin:14px 0 0;font-size:19px;line-height:1.3;font-weight:400;letter-spacing:-.01em;max-width:250px;text-wrap:balance;animation:l3ask 12s linear infinite}
-.s2-bt{display:flex;gap:8px;margin-top:18px;animation:l3ask 12s linear infinite;animation-delay:.35s}
+.s2-bt{display:flex;gap:8px;margin-top:18px;animation:l3ask 12s linear infinite;animation-delay:.3s}
 .s2-bt span{position:relative;display:inline-flex;align-items:center;height:36px;padding:0 15px;border-radius:18px;font-size:13px;font-weight:600;white-space:nowrap}
 .s2-yes{background:#17C3C8;color:#0B1030;animation:l3press 12s linear infinite}
 .s2-no{color:#C9CFF0;box-shadow:inset 0 0 0 1.2px #4A5288}
@@ -51,53 +51,40 @@
 .s2-done svg{width:58px;height:58px;color:#17C3C8;margin-bottom:10px}
 .s2-ck{stroke-dasharray:28;stroke-dashoffset:0;animation:l3ck 12s linear infinite}
 .s2-done b{font-size:21px;font-weight:500;letter-spacing:-.01em}
-.s2-done>span{font-size:13.5px;color:#A9B0D6}
-@keyframes l3q{0%,50%{opacity:1;transform:none}55%,95%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}
-@keyframes l3ask{0%,9%{opacity:0;transform:translateY(8px)}15%,90%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(8px)}}
-@keyframes l3press{0%,39%{transform:none}42%{transform:scale(.94)}46%,100%{transform:none}}
-@keyframes l3tap{0%,38%{opacity:0;transform:scale(.2)}40%{opacity:.5;transform:scale(.3)}48%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
-@keyframes l3done{0%,54%{opacity:0;transform:scale(.94)}60%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
-@keyframes l3ck{0%,58%{stroke-dashoffset:28}66%,100%{stroke-dashoffset:0}}
+.l3-st img.s2-card{object-position:0 0;transform-origin:0 0;opacity:0;animation:l3card 12s linear infinite}
+@keyframes l3q{0%,33%{opacity:1;transform:none}37%,96%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}
+@keyframes l3ask{0%,5%{opacity:0;transform:translateY(8px)}9%,90%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(8px)}}
+@keyframes l3press{0%,26%{transform:none}29%{transform:scale(.94)}32%,100%{transform:none}}
+@keyframes l3tap{0%,25%{opacity:0;transform:scale(.2)}27%{opacity:.5;transform:scale(.3)}34%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes l3done{0%,37%{opacity:0;transform:scale(.94)}41%,52%{opacity:1;transform:none}56%,100%{opacity:0;transform:none}}
+@keyframes l3ck{0%,40%{stroke-dashoffset:28}47%,100%{stroke-dashoffset:0}}
+@keyframes l3card{0%,54%{opacity:0;transform:scale(1.32)}59%{opacity:1;transform:scale(1.32)}66%{opacity:1;transform:scale(1.32);animation-timing-function:ease-in-out}80%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
 
-/* 3 Return: a preserved conversation is opened, then a chair is saved for the next round */
-.s3-sh,.s3-op{position:absolute;inset:0}
-.s3-sh{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;opacity:0;animation:l3sh 12s linear infinite}
-.s3-c{position:relative;flex:1;min-width:0;height:150px;border-radius:11px;background:#2A3160;overflow:hidden;display:flex;flex-direction:column;gap:7px;padding:0 9px}
-.s3-c i{display:block;height:74px;margin:0 -9px 4px;background:linear-gradient(135deg,var(--c1),var(--c2))}
-.s3-c u{display:block;height:6px;border-radius:3px;background:#4A5288;width:90%}
-.s3-c u+u{width:55%}
-.s3-c b{font-size:11px;line-height:1.3;font-weight:500}
-.s3-me{flex:1.25;height:172px;animation:l3lift 12s linear infinite}
-.s3-me i{height:86px}
-.s3-me::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;opacity:0;animation:l3tap2 12s linear infinite}
-.s3-op{padding:16px 18px 0;display:flex;flex-direction:column;animation:l3op 12s linear infinite}
-.s3-tt{font-size:15.5px;font-weight:500;letter-spacing:-.01em}
-.s3-pl{display:flex;align-items:center;gap:9px;margin:11px 0 13px;color:#17C3C8}
-.s3-pl svg{width:15px;height:15px;flex:none}
-.s3-pl span{flex:1;height:4px;border-radius:2px;background:#3A4175;overflow:hidden}
-.s3-pl span i{display:block;height:100%;width:62%;border-radius:2px;background:#17C3C8;transform-origin:0 50%;animation:l3play 12s linear infinite}
-.s3-l{margin:0 0 9px;display:grid;grid-template-columns:52px 1fr;column-gap:8px;row-gap:5px;align-items:center;animation:l3ln 12s linear infinite}
-.s3-l:nth-of-type(2){animation-delay:.9s}.s3-l:nth-of-type(3){animation-delay:1.8s}
-.s3-l b{font-size:11.5px;font-weight:500;color:#C9CFF0;grid-row:span 2;align-self:start}
-.s3-l u{display:block;height:6px;border-radius:3px;background:#4A5288;grid-column:2}
-.s3-nx{position:absolute;left:12px;right:12px;bottom:12px;height:50px;padding:0 8px 0 14px;border-radius:13px;background:#2D3466;display:flex;align-items:center;justify-content:space-between;gap:8px;animation:l3nx 12s linear infinite}
+/* 3 Return: the real Conversations cards, one is opened, then a chair is saved for the next round */
+.l3-st img.s3-pg{object-position:50% 0;transform-origin:50% 26%;animation:l3zoom 12s linear infinite}
+.s3-tap{position:absolute;left:50%;top:30%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;opacity:0;animation:l3tap2 12s linear infinite}
+.s3-nx{position:absolute;left:12px;right:12px;bottom:12px;height:52px;padding:0 9px 0 15px;border-radius:14px;background:#2D3466;box-shadow:0 10px 24px rgba(4,6,20,.55);display:flex;align-items:center;justify-content:space-between;gap:8px;opacity:0;animation:l3nx 12s linear infinite}
 .s3-nx>span:first-child{display:flex;flex-direction:column;line-height:1.3;min-width:0}
-.s3-nx b{font-size:13px;font-weight:500}
-.s3-nx em{font-style:normal;font-size:11.5px;color:#A9B0D6}
+.s3-nx b{font-size:13.5px;font-weight:500}
+.s3-nx em{font-style:normal;font-size:12px;color:#A9B0D6}
 .s3-sv{position:relative;display:grid;place-items:center;height:34px;padding:0 14px;border-radius:17px;background:#17C3C8;color:#0B1030;font-size:12.5px;font-weight:600;white-space:nowrap;animation:l3sv 12s linear infinite}
 .s3-sv span{grid-area:1/1}
 .s3-sv span:first-child{animation:l3a 12s linear infinite}
 .s3-sv span+span{opacity:0;animation:l3b 12s linear infinite}
-@keyframes l3sh{0%,15%{opacity:1}20%,96%{opacity:0}100%{opacity:1}}
-@keyframes l3lift{0%,7%{transform:none}11%{transform:scale(.96)}15%,90%{transform:scale(1.04)}95%,100%{transform:none}}
-@keyframes l3tap2{0%,7%{opacity:0;transform:scale(.2)}9%{opacity:.45;transform:scale(.3)}16%,100%{opacity:0;transform:scale(1.5)}}
-@keyframes l3op{0%,18%{opacity:0;transform:scale(.97)}24%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
-@keyframes l3play{0%,24%{transform:scaleX(0)}90%,100%{transform:scaleX(1)}}
-@keyframes l3ln{0%,26%{opacity:0;transform:translateY(6px)}31%,100%{opacity:1;transform:none}}
-@keyframes l3nx{0%,56%{opacity:0;transform:translateY(14px)}62%,100%{opacity:1;transform:none}}
-@keyframes l3sv{0%,71%{transform:none;background:#17C3C8;color:#0B1030}74%{transform:scale(.93);background:#17C3C8;color:#0B1030}78%,100%{transform:none;background:rgba(23,195,200,.18);color:#5FE0E3}}
-@keyframes l3a{0%,75%{opacity:1}77%,100%{opacity:0}}
-@keyframes l3b{0%,75%{opacity:0}77%,100%{opacity:1}}
+@keyframes l3zoom{0%,24%{transform:none;opacity:1;animation-timing-function:ease-in-out}38%,93%{transform:scale(1.9);opacity:1}97%{transform:scale(1.9);opacity:0}98%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+@keyframes l3tap2{0%,16%{opacity:0;transform:scale(.2)}18%{opacity:.5;transform:scale(.3)}25%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes l3nx{0%,50%{opacity:0;transform:translateY(14px)}56%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes l3sv{0%,67%{transform:none;background:#17C3C8;color:#0B1030}70%{transform:scale(.93);background:#17C3C8;color:#0B1030}74%,100%{transform:none;background:rgba(23,195,200,.2);color:#5FE0E3}}
+@keyframes l3a{0%,71%{opacity:1}73%,100%{opacity:0}}
+@keyframes l3b{0%,71%{opacity:0}73%,100%{opacity:1}}
+
+/* Our roots: where TimeRepublik was written about */
+.lp-press{margin-top:38px}
+.lp-press p{margin:0 0 18px;font-size:13.5px;color:var(--mut)}
+.lp-press ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px}
+.lp-press li{display:flex}
+.lp-press img{display:block;height:calc(var(--h)*1px);width:auto;opacity:.78}
+@media (max-width:640px){.lp-press{margin-top:30px}.lp-press ul{gap:20px 28px}.lp-press img{height:calc(var(--h)*.86px)}}
 
 /* out of sight: the pictures stand still */
 .lp-123.l3-js .l3-st:not(.l3-run),.lp-123.l3-js .l3-st:not(.l3-run) *,.lp-123.l3-js .l3-st:not(.l3-run) *::after{animation-play-state:paused}

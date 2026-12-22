@@ -306,7 +306,8 @@ Is this conversation worth preserving?|Vale la pena conservare questa conversazi
 Yes, preserve it|Sì, conservala|Sí, consérvala
 No, let it go|No, lasciala andare|No, déjala ir
 Preserved|Conservata|Conservada
-Round 2|Round 2|Ronda 2
+Next round|Prossimo round|Próxima ronda
+TimeRepublik in the press|TimeRepublik sulla stampa|TimeRepublik en la prensa
 Thursday|Giovedì|Jueves
 Chair saved|Sedia prenotata|Silla reservada
 TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.|TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.|TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo.

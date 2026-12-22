@@ -4,27 +4,41 @@ and a much shorter page (Gabriele, 2026-12-22: people had to read a lot before u
 what it is; "we need a 1, 2, 3"; mostly animation, very little text).
 
 - New first section #how: 01 Talk (four faces, the speaker changes), 02 Preserve (the table
-  ends, "Is this conversation worth preserving?", Yes / No, then "Preserved"), 03 Return (a
-  preserved conversation is opened, then a chair is saved for the next round). One Join button
-  under it (the page keeps exactly three).
+  ends, "Is this conversation worth preserving?", Yes / No, "Preserved", then the REAL big
+  Conversations card), 03 Return (the REAL small Conversations cards, one is opened, then a
+  chair is saved for the next round). One Join button under it (the page keeps exactly three).
+  The two card pictures are big-card.jpg and small-cards.jpg: retake them with
+  `node landing-123/shoot.js` whenever the Conversations cards change, then run this again.
+- Our roots also shows, in white, where TimeRepublik was written about (press/*.png, cut out
+  of the logos Gabriele sent). The line above them says the press was about TimeRepublik.
 - Taken off the page: What it is, the old How it works (four steps and the Live Table picture),
   Conversations, My universe. Their thinking stays in the long read.
 - Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
 - Header: How it works, Manifesto, Tables. The arrow under the globe says "How it works".
 The pictures stand still when out of sight and for people who ask for reduced motion.
 
-Idempotent. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt
+Can be run again: it replaces its own section. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt
 page, then landing-share/build.py.
   python3 landing-123/patch.py
 """
-import os, re, sys
+import base64, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FILES = sys.argv[1:] or ["landing/body.html", "landing/timecapsule-landing.html",
                          "landing/timecapsule-landing-artifact.html"]
-MARK = "<!--tc-land123-->"
+MARK, END = "<!--tc-land123-->", "<!--/tc-land123-->"
+PMARK = "<!--tc-landpress-->"
 rd = lambda n: open(os.path.join(HERE, n), encoding="utf8").read().strip()
+b64 = lambda n, t: "data:image/%s;base64,%s" % (t, base64.b64encode(open(os.path.join(HERE, n), "rb").read()).decode())
 SECTION, CSS, JS = rd("section.html"), rd("style.css"), rd("script.js")
+SECTION = SECTION.replace("{{BIG}}", b64("big-card.jpg", "jpeg")).replace("{{CARDS}}", b64("small-cards.jpg", "jpeg"))
+# press logos: (file, name, height in px)
+PRESS = [("time", "TIME", 20), ("wired", "WIRED", 19), ("fast-company", "Fast Company", 19),
+         ("vanity-fair", "Vanity Fair", 18), ("al-jazeera-america", "Al Jazeera America", 27),
+         ("daily-news", "Daily News", 12), ("huffpost", "HuffPost", 14)]
+PRESS_HTML = (PMARK + '<div class="lp-press"><p>TimeRepublik in the press</p><ul>' + "".join(
+    '<li><img src="%s" alt="%s" style="--h:%d"></li>' % (b64("press/%s.png" % f, "png"), n, h)
+    for f, n, h in PRESS) + "</ul></div>")
 
 # new text: (EN, IT, ES)
 STR = [
@@ -46,7 +60,8 @@ STR = [
  ("Yes, preserve it", "Sì, conservala", "Sí, consérvala"),
  ("No, let it go", "No, lasciala andare", "No, déjala ir"),
  ("Preserved", "Conservata", "Conservada"),
- ("Round 2", "Round 2", "Ronda 2"),
+ ("Next round", "Prossimo round", "Próxima ronda"),
+ ("TimeRepublik in the press", "TimeRepublik sulla stampa", "TimeRepublik en la prensa"),
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),
@@ -72,20 +87,31 @@ js = lambda s: '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 for rel in FILES:
     p = os.path.join(ROOT, rel)
     s = o = open(p, encoding="utf8").read()
-    if MARK not in s:
+    if END in s:        # already there: take the old section out, keep this file's Join link
+        a, b = s.find(MARK), s.find(END) + len(END)
+        while s[b:b + 1] == "\n":
+            b += 1
+        old, s = s[a:b], s[:a] + s[b:]
+    else:
         a, b = s.find('<section class="lp-about"'), s.find('<section class="lp-how lp-prs"')
-        f = s.find('<section class="lp-find"')
-        assert 0 <= f < a < b, rel
-        old = s[a:b]
-        # this file's own Join link (the artifact copy points elsewhere)
-        j = re.search(r'<div class="lp-w lp-joinrow">.*?</div>', old, flags=re.S)
-        sec = SECTION
-        if j:
-            sec = re.sub(r'<div class="lp-w lp-joinrow">.*?</div>', lambda m: j.group(0), sec, flags=re.S)
-        keep = "".join(re.findall(r'<style id="tc-tellorum">.*?</style>', old, flags=re.S))
-        new = (MARK + keep + '<style id="tc-land123">\n' + CSS + "\n</style>\n" + sec +
-               "\n<script>" + JS + "</script>\n\n")
-        s = s[:f] + new + s[f:a] + s[b:]
+        assert 0 <= a < b, rel
+        old, s = s[a:b], s[:a] + s[b:]
+    f = s.find('<section class="lp-find"')
+    assert f >= 0, rel
+    # this file's own Join link (the artifact copy points elsewhere)
+    j = re.search(r'<div class="lp-w lp-joinrow">.*?</div>', old, flags=re.S)
+    sec = SECTION
+    if j:
+        sec = re.sub(r'<div class="lp-w lp-joinrow">.*?</div>', lambda m: j.group(0), sec, flags=re.S)
+    keep = "".join(re.findall(r'<style id="tc-tellorum">.*?</style>', old, flags=re.S))
+    s = (s[:f] + MARK + keep + '<style id="tc-land123">\n' + CSS + "\n</style>\n" + sec +
+         "\n<script>" + JS + "</script>" + END + "\n\n" + s[f:])
+    # press logos under the Our roots sentence
+    s = re.sub(re.escape(PMARK) + r'<div class="lp-press">.*?</ul></div>', "", s, flags=re.S)
+    r = s.find('<section class="lp-roots"')
+    e = s.find("</div>\n</div>\n</section>", r)
+    assert 0 <= r < e, rel
+    s = s[:e + 6] + PRESS_HTML + s[e + 6:]
     for x, y in SWAP:
         s = s.replace(x, y)
     m = re.search(r'<ol class="lp-chl">.*?</ol>', s, flags=re.S)
