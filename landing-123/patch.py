@@ -18,6 +18,8 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
   Conversations, My universe. Their thinking stays in the long read.
 - Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
 - Header: How it works, Manifesto, Tables.
+- What we promise: three boxes instead of four (Gabriele, 2026-12-22: "shall we reduce this
+  into 3 boxes?"). "A first name is enough" is folded into "Your conversations are yours".
 - Hero subtitle on this page only: "Small tables. Real people. A world of live video
   conversations." (Gabriele's wording; a review asked to say what people are joining).
 The pictures stand still when out of sight and for people who ask for reduced motion.
@@ -69,6 +71,9 @@ STR = [
  ("No, let it go", "No, lasciala andare", "No, déjala ir"),
  ("Preserved", "Conservata", "Conservada"),
  ("Next round", "Prossimo round", "Próxima ronda"),
+ ("Join with just your first name. We never sell your personal data or use your conversations to train AI.",
+  "Entra con il solo nome. Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per addestrare l'IA.",
+  "Únete solo con tu nombre. Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar IA."),
  ("TimeRepublik in the press", "TimeRepublik sulla stampa", "TimeRepublik en la prensa"),
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
@@ -122,6 +127,10 @@ for rel in FILES:
     e = s.find("</div>\n</div>\n</section>", r)
     assert 0 <= r < e, rel
     s = s[:e + 6] + PRESS_HTML + s[e + 6:]
+    # What we promise: four boxes become three
+    s = re.sub(r'\s*<li>(?:(?!</li>).)*<b>A first name is enough</b>(?:(?!</li>).)*</li>', "", s, flags=re.S)
+    s = s.replace("<span>We never sell your personal data or use your conversations to train AI.</span>",
+                  "<span>Join with just your first name. We never sell your personal data or use your conversations to train AI.</span>")
     for x, y in SWAP:
         s = s.replace(x, y)
     m = re.search(r'<ol class="lp-chl">.*?</ol>', s, flags=re.S)

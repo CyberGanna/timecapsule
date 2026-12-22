@@ -594,6 +594,12 @@ html.lp-has-lang{scroll-padding-top:108px}
 @keyframes l3a{0%,71%{opacity:1}73%,100%{opacity:0}}
 @keyframes l3b{0%,71%{opacity:0}73%,100%{opacity:1}}
 
+/* What we promise: three boxes */
+@media (min-width:761px){.lp-prs .lp-prom{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.lp-prs .lp-prom{grid-template-columns:1fr}}
+.lp-prs .lp-prom b{font-size:16.5px}
+.lp-prs .lp-prom span{font-size:15px}
+
 /* Our roots: where TimeRepublik was written about */
 .lp-press{margin-top:38px}
 .lp-press p{margin:0 0 18px;font-size:13.5px;color:var(--mut)}
@@ -697,8 +703,7 @@ s.classList.add("l3-js");[].forEach.call(s.querySelectorAll(".l3-st"),function(x
   <style id="tc-prq-big">.lp-prq.lp-prq-top{font-size:29px;line-height:1.38;max-width:860px}@media(max-width:640px){.lp-prq.lp-prq-top{font-size:23.5px}}</style><style id="tc-landvoice">.lp-prq.lp-prq-top{margin:0 0 30px}@media(max-width:640px){.lp-prq.lp-prq-top{margin-bottom:22px}}.lp-prq{margin:14px 0 36px;max-width:780px;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:24px;line-height:1.42;color:#C9CFF0;text-wrap:balance}.lp-end .lp-evo{margin:0 0 14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#A995FF}.lp-end .lp-enx{margin:26px 0 0;font-size:14.5px;color:#A9B0D6}@media(max-width:640px){.lp-prq{font-size:20px;margin-bottom:28px}}</style><p class="lp-prq lp-prq-top">When machines can do almost everything, being human together becomes even more important.</p><h2>What we promise</h2>
   <ul class="lp-prom">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg><b>People first, AI as support</b><span>AI can help you follow, translate and understand conversations. The ideas and voices always come from people.</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg><b>A first name is enough</b><span>Join with your first name or an alias. No other personal details needed.</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 3v5.5c0 4.3-3 7.6-7 8.5-4-.9-7-4.2-7-8.5V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><b>Your conversations are yours</b><span>We never sell your personal data or use your conversations to train AI.</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 3v5.5c0 4.3-3 7.6-7 8.5-4-.9-7-4.2-7-8.5V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><b>Your conversations are yours</b><span>Join with just your first name. We never sell your personal data or use your conversations to train AI.</span></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.6-3 2.6-4.6 5-4.6s4.4 1.6 5 4.6M11 19c.6-3 2.6-4.6 5-4.6s4.4 1.6 5 4.6"/></svg><b>Your words, your choice</b><span>Each table decides whether to preserve its conversation. You decide whether to appear under your name or anonymously, and can change that at any time.</span></li>
   </ul>
   <a class="lp-more" href="#read=exists" data-go="exists">Why safety and trust come first<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>

@@ -82,6 +82,12 @@
 @keyframes l3a{0%,71%{opacity:1}73%,100%{opacity:0}}
 @keyframes l3b{0%,71%{opacity:0}73%,100%{opacity:1}}
 
+/* What we promise: three boxes */
+@media (min-width:761px){.lp-prs .lp-prom{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.lp-prs .lp-prom{grid-template-columns:1fr}}
+.lp-prs .lp-prom b{font-size:16.5px}
+.lp-prs .lp-prom span{font-size:15px}
+
 /* Our roots: where TimeRepublik was written about */
 .lp-press{margin-top:38px}
 .lp-press p{margin:0 0 18px;font-size:13.5px;color:var(--mut)}
