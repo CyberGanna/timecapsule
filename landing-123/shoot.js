@@ -5,15 +5,17 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const root = path.dirname(__dirname);
+const BIGW = +process.env.BIGW || 570;
 (async () => {
   const b = await chromium.launch();
   const url = 'file://' + path.join(root, 'help/live-pages/discussions.html');
-  // the big card, in its stacked layout, with a two-line summary so it fits the step picture
-  let p = await b.newPage({ viewport: { width: 700, height: 1000 }, deviceScaleFactor: 2 });
+  // the big card, in its stacked layout, with a two-line summary so it fits the step picture,
+  // and without its quote (Gabriele, 2026-12-22)
+  let p = await b.newPage({ viewport: { width: BIGW, height: 1000 }, deviceScaleFactor: 2 });
   await p.goto(url);
   await p.waitForSelector('a.feat');
   await p.waitForTimeout(3000);
-  await p.addStyleTag({ content: '[hidden]{display:none!important}a.feat{box-shadow:none!important;border-radius:0!important}a.feat .sum{-webkit-line-clamp:2!important}' });
+  await p.addStyleTag({ content: '[hidden]{display:none!important}a.feat{box-shadow:none!important;border-radius:0!important}a.feat .sum{-webkit-line-clamp:2!important}a.feat blockquote,a.feat cite{display:none!important}' });
   let e = await p.$('a.feat');
   await e.screenshot({ path: path.join(__dirname, 'big-card.jpg'), type: 'jpeg', quality: 80 });
   console.log('big-card', await e.boundingBox());
@@ -35,3 +37,5 @@ const root = path.dirname(__dirname);
   console.log('small-cards', r, w, h);
   await b.close();
 })();
+// The patch embeds both pictures as they are; to keep the page light, scale big-card.jpg to
+// 1000 px wide and small-cards.jpg to 1240 px wide before running it.
