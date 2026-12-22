@@ -39,6 +39,8 @@ rd = lambda n: open(os.path.join(HERE, n), encoding="utf8").read().strip()
 b64 = lambda n, t: "data:image/%s;base64,%s" % (t, base64.b64encode(open(os.path.join(HERE, n), "rb").read()).decode())
 SECTION, CSS, JS = rd("section.html"), rd("style.css"), rd("script.js")
 SECTION = SECTION.replace("{{BIG}}", b64("big-card.jpg", "jpeg")).replace("{{CARDS}}", b64("small-cards.jpg", "jpeg"))
+for _k in "1234":
+    SECTION = SECTION.replace("{{F%s}}" % _k, b64("faces/f%s.jpg" % _k, "jpeg"))
 # press logos: (file, name, height in px)
 PRESS = [("time", "TIME", 20), ("wired", "WIRED", 19), ("fast-company", "Fast Company", 19),
          ("vanity-fair", "Vanity Fair", 18), ("al-jazeera-america", "Al Jazeera America", 27),
