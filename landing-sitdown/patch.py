@@ -43,6 +43,10 @@ def recolour(m):
 NEW = '<span class="sds"><b>sitdown</b><i>society</i></span>'
 STYLE = (
     '<style id="tc-sitdown">'
+    # The wheel and trackpad must scroll the page: the body is a scroll box of its own on the home
+    # page, and with "no bounce" set on it too the scroll never reached the page (only the scroll
+    # bar worked). The no-bounce rule stays on the page itself (html).
+    "html body{overscroll-behavior-y:auto!important}"
     ".sds{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;"
     "font-family:Sora,ui-sans-serif,system-ui,sans-serif;font-size:1.2em;vertical-align:middle}"
     "html body .sds b{font:inherit!important;font-weight:600!important;letter-spacing:-.024em!important;line-height:1!important}"
