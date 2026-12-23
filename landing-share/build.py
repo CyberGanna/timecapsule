@@ -1,44 +1,35 @@
 #!/usr/bin/env python3
-"""A copy of the signed-out home page to send to a friend, with the
-TimeCapsule logo (wordmark "timecapsule", original bubble colours).
+"""Two copies of the signed-out home page that open WITHOUT the site password, to send to
+friends and compare (Gabriele, 2026-12-22: "let's use these two pages for A, B testing").
 
-  landing/timecapsule-landing.html  ->  landing/timecapsule-home.html
+  A  landing/timecapsule-home.html  the home page as it was until 2026-12-22: the long page,
+     sitdown society wordmark since 2026-12-22 (landing-sitdown/patch.py puts it there).
+     FROZEN: this script no longer rebuilds it. (It was made by an earlier
+     version of this script, which undid landing-wordmark/ on a copy of the home page; see
+     the git history.)
+  B  landing/sitdown-home.html      today's home page as it is: the short page with
+     "How it works" in three steps and the sitdown society wordmark.
 
-The copy is the home page as it is today with landing-wordmark/patch.py
-undone. functions/_middleware.js lets this one page through without the site
-password; every other page still asks for it.
+  landing/timecapsule-landing.html  ->  landing/sitdown-home.html
 
-Re-run after any change to the home page, as the very last step (after
-landing-wordmark/, lang-dormant/ and fouc/):
+functions/_middleware.js lets these two pages through without the password; every other
+page, including the ones they link to, still asks for it. There is no visitor counting:
+the test is done by sending A to some people and B to others and listening to them.
+
+Re-run after any change to the home page, as the very last step (after landing-123/,
+landing-sitdown/, lang-dormant/ and fouc/):
 
   python3 landing-share/build.py
 """
 import os
-import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "landing/timecapsule-landing.html")
-OUT = os.path.join(ROOT, "landing/timecapsule-home.html")
-COLOURS = (("#534BFC", "#7C5CFF"), ("#00B0CB", "#17C3C8"), ("#0046AE", "#3B2A9E"))
-LOGO = re.compile(r"<svg[^>]*viewBox=\"0 -6 110 82\"(?:(?!</svg>).)*</svg>(?=<span[^>]*><b>tellorum</b>)", re.S)
-STYLE = re.compile(r'<style id="tc-tellorum">.*?</style>', re.S)
-
-
-def recolour(m):
-    svg = m.group(0)
-    for new, old in COLOURS:
-        svg = svg.replace(new, old)
-    return svg
-
+OUT = os.path.join(ROOT, "landing/sitdown-home.html")
 
 with open(SRC, encoding="utf-8") as f:
     s = f.read()
-s, logos = LOGO.subn(recolour, s)
-s, styles = STYLE.subn("", s)
-# the long-read reader's wordmark had no italic part; header and footer did
-s = s.replace('<span class="lwm"><b>tellorum</b>', '<span class="lwm"><b>time</b>capsule')
-s, marks = re.subn(r"<b>tellorum</b>", "<b>time</b><i>capsule</i>", s)
-assert logos == 3 and styles == 1 and marks == 2 and "tellorum" not in s.lower(), (logos, styles, marks)
+assert "lp-123" in s and 'class="sds"' in s, "run landing-123/ and landing-sitdown/ first"
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(s)
-print("landing/timecapsule-home.html written: %d logos, %d wordmarks" % (logos, marks + 1))
+print("landing/sitdown-home.html written (B). landing/timecapsule-home.html (A) is left as it is.")

@@ -24,10 +24,15 @@ class PrependBase {
   }
 }
 
-// The one page that opens without the password: a copy of the signed-out home
-// page, made to send to a friend (landing-share/build.py). Every other page,
-// including the ones it links to, still asks for the password.
-const OPEN_PAGES = ["/landing/timecapsule-home", "/landing/timecapsule-home.html"];
+// The two pages that open without the password: copies of the signed-out home
+// page, made to send to friends and compare (landing-share/build.py). A is the
+// long page with the TimeCapsule logo, B the short page with the sitdown society
+// wordmark. Every other page, including the ones they link to, still asks for
+// the password.
+const OPEN_PAGES = [
+  "/landing/timecapsule-home", "/landing/timecapsule-home.html",
+  "/landing/sitdown-home", "/landing/sitdown-home.html",
+];
 
 export async function onRequest({ request, env, next }) {
   if (OPEN_PAGES.includes(new URL(request.url).pathname)) {
@@ -62,6 +67,11 @@ export async function onRequest({ request, env, next }) {
     if (!type.includes("text/html")) return res;
     return new HTMLRewriter().on("head", new PrependBase()).transform(res);
   }
+  // Only a page the visitor opens themselves asks for the password. Anything a
+  // page loads in the background (the browser's own /favicon.ico request, for
+  // example) is refused quietly, so the open pages never show the password box.
+  const mode = request.headers.get("Sec-Fetch-Mode");
+  if (mode && mode !== "navigate") return new Response("Password required", { status: 401 });
   return new Response("Password required", {
     status: 401,
     headers: { "WWW-Authenticate": 'Basic realm="TimeCapsule", charset="UTF-8"' },

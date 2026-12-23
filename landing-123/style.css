@@ -1,0 +1,110 @@
+/* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
+.lp-123{background:var(--pg);scroll-margin-top:64px;padding:96px 0 88px}
+.lp-123 h2{text-align:center}
+.lp-123 .lp-w{max-width:1360px}
+.l3{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+/* the pictures are drawn on a 334 x 272 grid; --u is one grid unit, so they grow with their column */
+.l3-s{min-width:0;position:relative;container-type:inline-size}
+.l3-st{--u:1px}
+@supports (width:1cqw){.l3-st{--u:calc(100cqw/334)}}
+.l3-st{position:relative;height:calc(272*var(--u));border-radius:calc(18*var(--u));background:#20264A;box-shadow:0 calc(14*var(--u)) calc(28*var(--u)) rgba(4,6,20,.5);overflow:hidden;font-family:Sora,system-ui,sans-serif;color:#EEF1FF}
+.l3-n{margin:26px 0 0;font-size:15px;font-weight:500;letter-spacing:.04em;color:var(--tea)}
+.l3-s h3{margin:6px 0 0;font-size:30px;font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--head)}
+.l3-p{margin:10px 0 0;font-size:17px;line-height:1.55;color:var(--mut);max-width:360px;text-wrap:pretty}
+/* an arrow leads from one step to the next */
+.l3-s+.l3-s::before{content:"";position:absolute;left:-21px;top:calc(40.7cqw - 6px);width:10px;height:10px;border-top:1.6px solid #5A6299;border-right:1.6px solid #5A6299;transform:rotate(45deg)}
+.lp-123 .lp-joinrow{margin-top:56px;text-align:center}
+.l3-st .fb{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;color:rgba(255,255,255,.7)}
+.l3-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* 1 Talk: four faces, the speaker changes */
+.s1{padding:0;display:flex;flex-direction:column}
+.s1-grid{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(2*var(--u));min-height:0}
+.s1-t{position:relative;overflow:hidden;background:var(--bg);font-size:calc(26*var(--u))}
+.s1-t::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 calc(2.5*var(--u)) #17C3C8;opacity:0;animation:l3spk 10s linear infinite}
+.s1-t em{position:absolute;left:calc(8*var(--u));bottom:calc(8*var(--u));display:flex;align-items:center;gap:calc(2.5*var(--u));height:calc(20*var(--u));padding:0 calc(7*var(--u));border-radius:calc(10*var(--u));background:rgba(14,18,42,.72);opacity:0;animation:l3spk 10s linear infinite}
+.s1-t em i{width:calc(2.5*var(--u));height:calc(11*var(--u));border-radius:calc(2*var(--u));background:#17C3C8;transform-origin:50% 50%;animation:l3bar .7s ease-in-out infinite}
+.s1-t em i:nth-child(2){animation-delay:-.25s}.s1-t em i:nth-child(3){animation-delay:-.5s}
+.s1-t:nth-child(1)::after,.s1-t:nth-child(1) em{opacity:1}
+.s1-t:nth-child(1)::after{border-top-left-radius:calc(18*var(--u))}.s1-t:nth-child(3)::after{border-top-right-radius:calc(18*var(--u))}.s1-t:nth-child(4)::after{border-bottom-left-radius:calc(18*var(--u))}.s1-t:nth-child(6)::after{border-bottom-right-radius:calc(18*var(--u))}
+.s1-t:nth-child(5)::after,.s1-t:nth-child(5) em{animation-delay:-7.5s}
+.s1-t:nth-child(3)::after,.s1-t:nth-child(3) em{animation-delay:-5s}
+.s1-t:nth-child(4)::after,.s1-t:nth-child(4) em{animation-delay:-2.5s}
+.s1-t:nth-child(2)::after,.s1-t:nth-child(2) em,.s1-t:nth-child(6)::after,.s1-t:nth-child(6) em{animation:none}
+@keyframes l3spk{0%,2%{opacity:0}5%,23%{opacity:1}26%,100%{opacity:0}}
+@keyframes l3bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes l3pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* 2 Preserve: the table ends, one question, then the real big Conversations card */
+.s2-q,.s2-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(18*var(--u)) calc(20*var(--u))}
+.s2-q{animation:l3q 12s linear infinite}
+.s2-fc{display:flex}
+.s2-fc>span{position:relative;width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;overflow:hidden;background:var(--bg);box-shadow:0 0 0 calc(2.5*var(--u)) #20264A;font-size:calc(14*var(--u))}
+.s2-fc>span+span{margin-left:calc(-9*var(--u))}
+.s2-fc>span:nth-child(1){z-index:6}.s2-fc>span:nth-child(2){z-index:5}.s2-fc>span:nth-child(3){z-index:4}.s2-fc>span:nth-child(4){z-index:3}.s2-fc>span:nth-child(5){z-index:2}
+.s2-end{margin:calc(12*var(--u)) 0 0;font-size:calc(12.5*var(--u));color:#A9B0D6}
+.s2-ask{margin:calc(14*var(--u)) 0 0;font-size:calc(19*var(--u));line-height:1.3;font-weight:400;letter-spacing:-.01em;max-width:calc(250*var(--u));text-wrap:balance;animation:l3ask 12s linear infinite}
+.s2-bt{display:flex;gap:calc(8*var(--u));margin-top:calc(18*var(--u));animation:l3ask 12s linear infinite;animation-delay:.3s}
+.s2-bt span{position:relative;display:inline-flex;align-items:center;height:calc(36*var(--u));padding:0 calc(15*var(--u));border-radius:calc(18*var(--u));font-size:calc(13*var(--u));font-weight:600;white-space:nowrap}
+.s2-yes{background:#17C3C8;color:#0B1030;animation:l3press 12s linear infinite}
+.s2-no{color:#C9CFF0;box-shadow:inset 0 0 0 calc(1.2*var(--u)) #4A5288}
+.s2-yes::after{content:"";position:absolute;left:50%;top:50%;width:calc(44*var(--u));height:calc(44*var(--u));margin:calc(-22*var(--u)) 0 0 calc(-22*var(--u));border-radius:50%;background:#fff;opacity:0;transform:scale(.2);animation:l3tap 12s linear infinite}
+.s2-done{gap:calc(4*var(--u));opacity:0;animation:l3done 12s linear infinite}
+.s2-done svg{width:calc(58*var(--u));height:calc(58*var(--u));color:#17C3C8;margin-bottom:calc(10*var(--u))}
+.s2-ck{stroke-dasharray:28;stroke-dashoffset:0;animation:l3ck 12s linear infinite}
+.s2-done b{font-size:calc(21*var(--u));font-weight:500;letter-spacing:-.01em}
+.l3-st img.s2-card{object-position:0 0;transform-origin:0 0;opacity:0;animation:l3card 12s linear infinite}
+@keyframes l3q{0%,33%{opacity:1;transform:none}37%,96%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}
+@keyframes l3ask{0%,5%{opacity:0;transform:translateY(8px)}9%,90%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(8px)}}
+@keyframes l3press{0%,26%{transform:none}29%{transform:scale(.94)}32%,100%{transform:none}}
+@keyframes l3tap{0%,25%{opacity:0;transform:scale(.2)}27%{opacity:.5;transform:scale(.3)}34%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes l3done{0%,37%{opacity:0;transform:scale(.94)}41%,52%{opacity:1;transform:none}56%,100%{opacity:0;transform:none}}
+@keyframes l3ck{0%,40%{stroke-dashoffset:28}47%,100%{stroke-dashoffset:0}}
+@keyframes l3card{0%,54%{opacity:0;transform:scale(1.32)}59%{opacity:1;transform:scale(1.32)}66%{opacity:1;transform:scale(1.32);animation-timing-function:ease-in-out}80%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+
+/* 3 Return: the real Conversations cards, one is opened, then a chair is saved for the next round */
+.l3-st img.s3-pg{object-position:50% 0;transform-origin:50% 26%;animation:l3zoom 12s linear infinite}
+.s3-tap{position:absolute;left:50%;top:30%;width:calc(54*var(--u));height:calc(54*var(--u));margin:calc(-27*var(--u)) 0 0 calc(-27*var(--u));border-radius:50%;background:#fff;opacity:0;animation:l3tap2 12s linear infinite}
+.s3-nx{position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));bottom:calc(12*var(--u));height:calc(52*var(--u));padding:0 calc(9*var(--u)) 0 calc(15*var(--u));border-radius:calc(14*var(--u));background:#2D3466;box-shadow:0 calc(10*var(--u)) calc(24*var(--u)) rgba(4,6,20,.55);display:flex;align-items:center;justify-content:space-between;gap:calc(8*var(--u));opacity:0;animation:l3nx 12s linear infinite}
+.s3-nx>span:first-child{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.s3-nx b{font-size:calc(13.5*var(--u));font-weight:500}
+.s3-nx em{font-style:normal;font-size:calc(12*var(--u));color:#A9B0D6}
+.s3-sv{position:relative;display:grid;place-items:center;height:calc(34*var(--u));padding:0 calc(14*var(--u));border-radius:calc(17*var(--u));background:#17C3C8;color:#0B1030;font-size:calc(12.5*var(--u));font-weight:600;white-space:nowrap;animation:l3sv 12s linear infinite}
+.s3-sv span{grid-area:1/1}
+.s3-sv span:first-child{animation:l3a 12s linear infinite}
+.s3-sv span+span{opacity:0;animation:l3b 12s linear infinite}
+@keyframes l3zoom{0%,24%{transform:none;opacity:1;animation-timing-function:ease-in-out}38%,93%{transform:scale(1.9);opacity:1}97%{transform:scale(1.9);opacity:0}98%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+@keyframes l3tap2{0%,16%{opacity:0;transform:scale(.2)}18%{opacity:.5;transform:scale(.3)}25%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes l3nx{0%,50%{opacity:0;transform:translateY(14px)}56%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes l3sv{0%,67%{transform:none;background:#17C3C8;color:#0B1030}70%{transform:scale(.93);background:#17C3C8;color:#0B1030}74%,100%{transform:none;background:rgba(23,195,200,.2);color:#5FE0E3}}
+@keyframes l3a{0%,71%{opacity:1}73%,100%{opacity:0}}
+@keyframes l3b{0%,71%{opacity:0}73%,100%{opacity:1}}
+
+/* What we promise: three boxes */
+@media (min-width:761px){.lp-prs .lp-prom{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.lp-prs .lp-prom{grid-template-columns:1fr}}
+.lp-prs .lp-prom b{font-size:16.5px}
+.lp-prs .lp-prom span{font-size:15px}
+
+/* Our roots: where TimeRepublik was written about */
+.lp-press{margin-top:22px}
+.lp-press ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px}
+.lp-press li{display:flex}
+.lp-press img{display:block;height:calc(var(--h)*1px);width:auto;opacity:.78}
+@media (max-width:640px){.lp-press{margin-top:20px}.lp-press ul{gap:20px 28px}.lp-press img{height:calc(var(--h)*.86px)}}
+
+/* out of sight: the pictures stand still */
+.lp-123.l3-js .l3-st:not(.l3-run),.lp-123.l3-js .l3-st:not(.l3-run) *,.lp-123.l3-js .l3-st:not(.l3-run) *::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.lp-123 .l3-st,.lp-123 .l3-st *,.lp-123 .l3-st *::after{animation:none!important}}
+@media (max-width:900px){
+  .lp-123{padding:64px 0 60px}
+  .l3{grid-template-columns:minmax(0,440px);justify-content:center;gap:48px;margin-top:36px}
+  .l3-s+.l3-s::before{display:none}
+  /* single column: the number and title come first, then the picture, then the line */
+  .l3-s{display:flex;flex-direction:column}
+  .l3-n{order:1;margin-top:0}
+  .l3-s h3{order:2;font-size:27px;margin:4px 0 16px}
+  .l3-st{order:3}
+  .l3-p{order:4;margin-top:16px;max-width:none}
+  .lp-123 .lp-joinrow{margin-top:44px}
+}
