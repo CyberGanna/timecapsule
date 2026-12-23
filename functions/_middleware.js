@@ -67,6 +67,11 @@ export async function onRequest({ request, env, next }) {
     if (!type.includes("text/html")) return res;
     return new HTMLRewriter().on("head", new PrependBase()).transform(res);
   }
+  // Only a page the visitor opens themselves asks for the password. Anything a
+  // page loads in the background (the browser's own /favicon.ico request, for
+  // example) is refused quietly, so the open pages never show the password box.
+  const mode = request.headers.get("Sec-Fetch-Mode");
+  if (mode && mode !== "navigate") return new Response("Password required", { status: 401 });
   return new Response("Password required", {
     status: 401,
     headers: { "WWW-Authenticate": 'Basic realm="TimeCapsule", charset="UTF-8"' },
