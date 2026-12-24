@@ -1,0 +1,4 @@
+.tc-wait{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 16px 0;padding:10px 16px;border-radius:16px;background:#252C58;color:#C9CFEE;font-size:14px;line-height:1.4}
+.tc-wait p{margin:0}
+.tc-wait b{color:#fff;font-weight:600}
+.tc-wait button{flex:none;border:1px solid #17C3C8;background:none;color:#17C3C8;font:inherit;font-weight:600;font-size:14px;min-height:36px;padding:0 16px;border-radius:999px;cursor:pointer;touch-action:manipulation}

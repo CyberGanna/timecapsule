@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CREATE = ['help/live-pages/create.html', 'invite/pages/create.html', 'help/live-pages/agenda.html', 'invite/pages/agenda.html']
 A = 'try{history.replaceState({c:1},"",location.pathname+location.search+"#created")}catch(e){}'
 B = ('/* tc-made: straight to the new table (Gabriele 2026-11-30) */'
-     'try{sessionStorage.removeItem("tc-created")}catch(e){}'
+     '/* tc-keeppic: the saved record carries the picture to the table page */'
      'top.location.replace((window.TCI18N?TCI18N.u:(x=>x))((/\\/(help\\/live-pages|invite\\/pages)\\//.test(location.pathname)?"../../":"../")'
      '+"table-detail/timecapsule-table.html#"+window.tcNewTable+"&made=1"));return;')
 # v2 (Gabriele 2026-11-30): hide the form while the table page loads, so the old page doesn't flash
