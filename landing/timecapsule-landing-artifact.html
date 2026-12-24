@@ -2050,13 +2050,12 @@ html.lp-has-lang{scroll-padding-top:108px}
   .p-fast-company,.p-huffpost{order:3}.lp-press ul::after{order:4}
   .p-al-jazeera-america,.p-daily-news{order:5}
 }
-/* backgrounds alternate, one dark, one lighter, from the globe to the footer, with no lines between
-   them (Gabriele, 2026-12-24). Dark: What it is, tables, Our roots, closing. Lighter: How it works,
-   What we promise, Go deeper, footer */
-.lp{--bgd:#0B0F26;--bgl:#171D42;background:var(--bgd)!important}
-.lp section.lp-what{background:linear-gradient(#010208,var(--bgd) 78%)!important}
-.lp section.lp-find,.lp section.lp-roots,.lp section.lp-end{background:var(--bgd)!important;border-top:0!important}
-.lp section.lp-123,.lp section.lp-prs,.lp section.lp-deep,.lp footer.tcf{background:var(--bgl)!important;border-top:0!important}
+/* backgrounds alternate, one dark, one lighter, in the two blues of the site (Gabriele, 2026-12-24).
+   Dark: What it is, tables, Our roots, closing. Lighter: How it works, What we promise, Go deeper, footer */
+.lp section.lp-what{background:linear-gradient(#010208,var(--pg) 78%)!important}
+.lp section.lp-find,.lp section.lp-roots,.lp section.lp-end{background:var(--pg)!important}
+.lp section.lp-123,.lp section.lp-prs,.lp section.lp-deep{background:var(--pg2)!important}
+.lp section.lp-end{border-top:1px solid #3A4175!important}
 /* Go deeper: the question each chapter answers, in one row under a thin line; a list on phones */
 .lp-chq{list-style:none;margin:38px 0 0;padding:30px 0 0;border-top:1px solid var(--line,#2A3060);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
 .lp-chq a{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;color:var(--head);font-size:17px;line-height:1.45;text-decoration:none}
