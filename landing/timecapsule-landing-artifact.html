@@ -890,6 +890,15 @@ const PJ=d3.geoOrthographic().precision(0);
 // make every outline wind the way d3 expects (outer rings small, holes large), whatever the source did
 const fixRing=(r,hole)=>{const big=d3.geoArea({type:"Polygon",coordinates:[r]})>2*Math.PI;return big!==hole?r.slice().reverse():r};
 const LANDD3={type:"GeometryCollection",geometries:LANDGEO.geometries.map(g=>({type:g.type,coordinates:g.coordinates.map(poly=>poly.map((r,k)=>fixRing(r,k>0)))}))};
+/*tc-land-flip*/const LANDP=[];LANDD3.geometries.forEach(g=>(g.type==="Polygon"?[g.coordinates]:g.coordinates).forEach(poly=>{
+  const v=poly[0].map(([lo,la])=>{const l=lo*rad,p=la*rad;return [Math.cos(p)*Math.cos(l),Math.cos(p)*Math.sin(l),Math.sin(p)]});
+  const c=[0,1,2].map(k=>v.reduce((s,q)=>s+q[k],0)),m=Math.hypot(...c)||1;c.forEach((q,k)=>c[k]=q/m);
+  const far=Math.acos(Math.max(-1,Math.min(1,Math.min(...v.map(q=>q[0]*c[0]+q[1]*c[1]+q[2]*c[2])))));
+  LANDP.push({c,far,g:{type:"Polygon",coordinates:poly}})}));
+/* the land to draw now: nothing that is wholly behind, and no speck of an island lying on the edge */
+function landNow(){const l=-(rot.lon+.0013)*rad,p=(rot.lat-.0007)*rad,x=Math.cos(p)*Math.cos(l),y=Math.cos(p)*Math.sin(l),z=Math.sin(p);
+  return {type:"GeometryCollection",geometries:LANDP.filter(q=>{const up=Math.asin(Math.max(-1,Math.min(1,q.c[0]*x+q.c[1]*y+q.c[2]*z)));
+    return up>(q.far<2*rad?q.far+.002:-q.far-.002)}).map(q=>q.g)}}
 function GEOPATH(c){PJ.rotate([rot.lon+.0013,-rot.lat+.0007]).scale(R).translate([CX,CY]);return d3.geoPath(PJ,c)}
 let LC=null,LL=null;const DAYSTEPS=[100,98,96,94,92,90,88,86,84];const RINGS=[];LANDGEO.geometries.forEach(g=>g.coordinates.forEach(poly=>poly.forEach(r=>{const a=new Float32Array(r.length*3);r.forEach(([lo,la],i)=>{a[i*3]=lo*rad;a[i*3+1]=Math.sin(la*rad);a[i*3+2]=Math.cos(la*rad)});
   let cx=0,cy=0,cz=0;for(let i=0;i<a.length;i+=3){cx+=a[i+2]*Math.cos(a[i]);cy+=a[i+2]*Math.sin(a[i]);cz+=a[i+1]}
@@ -970,7 +979,7 @@ function draw(now){
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,CY,R*1.09,0,7);ctx.fill();
   // the planet, drawn fresh every frame so it turns smoothly
   ctx.save();ctx.beginPath();ctx.arc(CX,CY,R,0,7);ctx.fillStyle="#03061A";ctx.fill();ctx.clip();
-  ctx.beginPath();GEOPATH(ctx)(LANDD3);ctx.fillStyle="#1A2552";ctx.fill();ctx.strokeStyle="rgba(150,185,255,.22)";ctx.lineWidth=.6;ctx.stroke();
+  ctx.beginPath();GEOPATH(ctx)(landNow());ctx.fillStyle="#1A2552";ctx.fill();ctx.strokeStyle="rgba(150,185,255,.22)";ctx.lineWidth=.6;ctx.stroke();
   const rim=ctx.createRadialGradient(CX,CY,R*.82,CX,CY,R);rim.addColorStop(0,"rgba(0,0,0,0)");rim.addColorStop(.8,"rgba(60,120,255,.06)");rim.addColorStop(1,"rgba(120,190,255,.3)");
   ctx.fillStyle=rim;ctx.beginPath();ctx.arc(CX,CY,R,0,7);ctx.fill();
   ctx.restore();
