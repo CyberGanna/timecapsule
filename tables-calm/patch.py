@@ -7,9 +7,11 @@ Phones only (640px and below); desktop is untouched.
 - Tabs: plain words with a white line under the chosen one; counts are plain grey numbers.
 - "Happening now · N open tables" heading hidden (the cards already say LIVE).
 - Live cards: only the dot is green; "41 min" (no "in"), no sound bars; question takes the full
-  width; bottom row = three faces of one size (+N), "N chairs free" in grey, the button.
+  width; bottom row = three faces of one size, side by side, 36px (+N) and the button; "N chairs free"
+  in grey sits at the right of the LIVE line.
   A thin green ring marks who is talking. "Go back in" is a teal outline (no yellow). The card
-  shadow stays but softer (Gabriele 2026-12-24: "You can make it more discrete. But add it.").
+  shadow stays but much softer (Gabriele 2026-12-24: "You can make it more discrete. But add it.",
+  then "Soften the shadow").
 - Swipe tip: keeps its bubble (Gabriele 2026-12-24: "The swipe to listen should be more visible").
 Carries no new strings. Idempotent. ORDER after a rebuild of agenda.html: after tables-phone-v2/,
 live-cards/, full-table/, hero-links/ and the new-user tips; before lang-dormant/ and fouc/.
@@ -41,10 +43,10 @@ html body.tp2 .navrow .sels select{border:0!important;padding-left:0!important;c
 html body.tp2 main#main{padding-top:16px!important}
 html body.tp2 main#main>.sec:first-child{margin-top:0!important;padding-top:0!important}
 html body.tp2 main#main .sec>.sh:has(>.lv){display:none!important}
-CARD,CARD.tp2-open,CARD.tp2-drag{box-shadow:0 8px 18px rgba(4,6,20,.28)!important}
+CARD,CARD.tp2-open,CARD.tp2-drag{box-shadow:0 6px 14px rgba(4,6,20,.16)!important}
 CARD:has(+.tp2-faces){box-shadow:none!important}
-html body.tp2 main#main .agenda .ev.lc+.tp2-faces{box-shadow:0 8px 18px rgba(4,6,20,.28)!important}
-CARD{padding:16px 16px 14px!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"tm tm tm" "ei ei ei" "fc cf bt"!important;gap:0!important}
+html body.tp2 main#main .agenda .ev.lc+.tp2-faces{box-shadow:0 6px 14px rgba(4,6,20,.16)!important}
+CARD{padding:16px 16px 14px!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"tm tm" "ei ei" "fc bt"!important;gap:0!important}
 CARD>.tm .lc-bars{display:none!important}
 CARD>.tm.lv b{color:#C9CEEA!important;font-weight:600!important}
 CARD>.tm.lv b i{background:#3DDC84!important}
@@ -53,14 +55,14 @@ CARD .meta{margin-top:5px!important}
 CARD .meta,CARD .meta *{color:#9AA1C9!important;font-weight:400!important}
 CARD .meta .topic{color:#C9CEEA!important}
 CARD>.lc-faces{grid-area:fc!important;display:flex!important;align-items:center;align-self:center!important;height:auto!important;width:auto!important;margin:14px 8px 0 0!important}
-CARD .lc-faces .f{position:relative!important;left:auto!important;top:auto!important;width:28px!important;height:28px!important;margin-left:-7px!important;box-shadow:0 0 0 2px #20264A!important;flex:0 0 auto}
-CARD .lc-faces .f:nth-child(1){margin-left:0!important;z-index:5!important}
+CARD .lc-faces .f{position:relative!important;left:auto!important;top:auto!important;width:36px!important;height:36px!important;margin-left:5px!important;box-shadow:none!important;flex:0 0 auto}
+CARD .lc-faces .f:nth-child(1){margin-left:0!important}
 CARD .lc-faces .f:nth-child(n+4){display:none!important}
-CARD .lc-faces .f.sp{box-shadow:0 0 0 2px #20264A,0 0 0 3.5px #3DDC84!important;z-index:6!important}
-CARD .lc-faces .more{position:static!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;color:#9AA1C9!important;font-weight:400!important;font-size:14px!important;margin-left:7px}
-CARD>.chairs>.cfr{grid-area:cf!important;margin:14px 0 0!important;min-width:0}
+CARD .lc-faces .f.sp{box-shadow:0 0 0 1.5px #20264A,0 0 0 3px #3DDC84!important}
+CARD .lc-faces .more{position:static!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;color:#9AA1C9!important;font-weight:400!important;font-size:14px!important;margin-left:9px}
+CARD>.chairs>.cfr{grid-area:tm!important;justify-self:end!important;align-self:center!important;margin:0!important;min-width:0}
+CARD>.chairs>.cfr .cfn,CARD>.chairs>.cfr .cfn *{font-size:12.5px!important}
 CARD>.chairs>.cfr .cfn,CARD>.chairs>.cfr .cfn *{color:#9AA1C9!important;font-weight:400!important}
-CARD>.lc-faces:has(.more)~.chairs>.cfr:has(.cfn):before{content:"\\00B7";color:#9AA1C9}
 CARD>.jbtn,CARD>.lsw{grid-area:bt!important;margin-top:14px!important}
 CARD>.jbtn,CARD>.lsw .jbtn{height:36px!important;min-height:36px!important;min-width:92px!important;padding:0 18px!important}
 CARD>.jbtn.on{color:#5FE0DE!important;border:1px solid rgba(95,224,222,.55)!important;background:none!important;box-shadow:none!important}
