@@ -163,10 +163,10 @@
 }
 /* one title size for every section of the page */
 .lp .lp-find h2,.lp .lp-prs h2,.lp .lp-roots h2,.lp .lp-deep h2,.lp .lp-end h2{font-size:36px}
-/* Our roots: the title sits higher, with the same space above and below it as How it works */
-.lp .lp-roots{padding-top:80px}
-.lp .lp-roots h2{margin-bottom:46px}
-@media (max-width:900px){.lp .lp-roots{padding-top:56px}.lp .lp-roots h2{margin-bottom:36px}}
+/* Our roots and Go deeper: the title sits higher, with the same space above and below it as How it works */
+.lp .lp-roots,.lp .lp-deep{padding-top:80px}
+.lp .lp-roots h2,.lp .lp-deep h2{margin-bottom:46px}
+@media (max-width:900px){.lp .lp-roots,.lp .lp-deep{padding-top:56px}.lp .lp-roots h2,.lp .lp-deep h2{margin-bottom:36px}}
 @media (max-width:900px){.lp .lp-find h2,.lp .lp-prs h2,.lp .lp-roots h2,.lp .lp-deep h2,.lp .lp-end h2{font-size:29px}}
 /* press logos: one row from edge to edge; two rows on tablets; three full rows on phones */
 .lp-press{margin-top:38px;padding-top:34px;border-top:1px solid var(--line,#2A3060)}
@@ -182,6 +182,19 @@
   .p-time,.p-wired,.p-vanity-fair{order:1}.lp-press ul::before{order:2}
   .p-fast-company,.p-huffpost{order:3}.lp-press ul::after{order:4}
   .p-al-jazeera-america,.p-daily-news{order:5}
+}
+/* Go deeper: the question each chapter answers, in one row under a thin line; a list on phones */
+.lp-chq{list-style:none;margin:38px 0 0;padding:30px 0 0;border-top:1px solid var(--line,#2A3060);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.lp-chq a{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;color:var(--head);font-size:17px;line-height:1.45;text-decoration:none}
+.lp-chq span{max-width:9.5em;transition:color .2s}
+.lp-chq svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--tea);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.lp-chq a:hover span{color:var(--tea)}
+.lp-chq a:hover svg{transform:translateX(5px)}
+@media (max-width:900px){.lp-chq{gap:20px}.lp-chq a{font-size:16px}}
+@media (max-width:640px){
+  .lp-chq{grid-template-columns:1fr;gap:0;margin-top:30px;padding-top:0}
+  .lp-chq a{flex-direction:row;align-items:center;min-height:56px;border-bottom:1px solid var(--line,#2A3060)}
+  .lp-chq span{max-width:none}
 }
 /* header: Join next to Sign in, once the Join under the globe is out of sight */
 body.out #tch.hj .tch-auth a.j{display:inline-flex!important;gap:7px;animation:hjin .25s ease}
