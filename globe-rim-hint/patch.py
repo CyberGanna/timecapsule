@@ -28,11 +28,11 @@ PLACE = """  const tw=ctx.measureText(tx).width,m=ph?20:40;
   if(!GC.box||GC.box.W!==W||GC.box.H!==H||now-GC.box.t>1000){const c=cv.getBoundingClientRect(),q=k=>{const e=document.querySelector(k);return e&&e.getBoundingClientRect()};
     /* narrow screens have the numbers at the bottom: there the words sit beside Join */
     let r=q(".count");const low=!r||r.top-c.top>H/2;if(low)r=q(".hud .lp-acts .cta");GC.box={W,H,low,t:now,b:r?r.bottom-c.top:H*.3,l:r?r.left:W}}
-  const low=GC.box.low,d=low?28:46,Q=R+10+d,far=low?W-m-tw/2:GC.box.l-28-tw/2;
+  const low=GC.box.low,d=low?18:46,Q=R+10+d,far=low?W-m-tw/2:GC.box.l-28-tw/2;
   /* one angle from the top of the globe places everything: 35 degrees, less where the screen is narrow.
      Q is the bend of the arrow, out along the radius from the landing point, with the words above the bend */
   const th=Math.min(35*rad,Math.asin(Math.max(0,Math.min(1,(far-CX)/Q)))),cx=CX+Q*Math.sin(th),ky=CY-Q*Math.cos(th);
-  const ly=low?Math.min(GC.box.b-14,ky-24):ky-39;
+  const ly=ky-(low?28:39);
 """
 # 3. the arrow: down from the words, then straight at the centre of the globe, so it meets the rim at a
 #    right angle (Gabriele: "adjust the radius so the arrow points perpendicularly to the globe")
