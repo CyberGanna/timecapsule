@@ -26,8 +26,7 @@
 .l3-st{--u:1px}
 @supports (width:1cqw){.l3-st{--u:calc(100cqw/334)}}
 .l3-st{position:relative;height:calc(272*var(--u));border-radius:calc(18*var(--u));background:#20264A;box-shadow:0 calc(14*var(--u)) calc(28*var(--u)) rgba(4,6,20,.5);overflow:hidden;font-family:Sora,system-ui,sans-serif;color:#EEF1FF}
-.l3-n{margin:26px 0 0;font-size:15px;font-weight:500;letter-spacing:.04em;color:var(--tea)}
-.l3-s h3{margin:6px 0 0;font-size:24px;font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--head)}
+.l3-s h3{margin:26px 0 0;font-size:24px;font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--head)}
 .l3-p{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--mut);max-width:360px;text-wrap:pretty}
 /* an arrow leads from one step to the next */
 .l3-s+.l3-s::before{content:"";position:absolute;left:-21px;top:calc(40.7cqw - 6px);width:10px;height:10px;border-top:1.6px solid #5A6299;border-right:1.6px solid #5A6299;transform:rotate(45deg)}
@@ -120,8 +119,7 @@
   .l3-s+.l3-s::before{display:none}
   /* single column: the number and title come first, then the picture, then the line */
   .l3-s{display:flex;flex-direction:column}
-  .l3-n{order:1;margin-top:0}
-  .l3-s h3{order:2;font-size:24px;margin:4px 0 16px}
+  .l3-s h3{order:2;font-size:24px;margin:0 0 16px}
   .l3-st{order:3}
   .l3-p{order:4;margin-top:16px;max-width:none}
   .lp-123 .lp-joinrow{margin-top:44px}
