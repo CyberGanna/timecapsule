@@ -2232,17 +2232,18 @@ html.tcsteps body #cpage .hs-title{font-family:'Sora',ui-sans-serif,system-ui,sa
  function add(){var jc=document.querySelector("#sheet.join .jc");if(!jc||jc.querySelector(".jc-pr"))return;
   var p=document.createElement("p");p.className="jc-pr";p.textContent=T(S0);jc.appendChild(p)}
  new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add();
-}catch(e){}})();</script><style id="tc-host-steps-css">/* tc-host-steps v2: Host a table on phones (640px and below) = one screen, one block per section,
-   one button at the bottom. Desktop untouched. */
+}catch(e){}})();</script><style id="tc-host-steps-css">/* tc-host-steps v3: Host a table = one block per section. html.tchost = the blocks (every width);
+   html.tcph = phones (640px and below): full screen, own top bar, Host button fixed at the bottom, no preview. */
 .hb-top,.hb-row,.hb-foot,.hs-times,.hs-need{display:none}
-html.tchost #tch,html.tchost #tcbn,html.tchost #tcf,html.tchost #tclb{display:none!important}
-html.tchost body{padding-top:0!important;padding-bottom:0!important}
-html.tchost #cpage{padding:0 16px 112px!important;margin-top:0!important;min-height:100vh;min-height:100dvh;box-sizing:border-box}
-html.tchost #cpage .cwrap>.back,html.tchost #cpage .cwrap>h1,html.tchost #cpage .tp2-cph,html.tchost #cpage .hb-off{display:none!important}
-html.tchost #cpage .hb-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 4px 4px}
-html.tchost #cpage .hb-close{justify-self:start;background:none;border:0;padding:10px 10px 10px 0;font:inherit;font-size:14.5px;color:#17C3C8;cursor:pointer}
-html.tchost #cpage .hb-h{margin:0;font-family:Sora,system-ui,sans-serif;font-size:17px;font-weight:600;letter-spacing:0;color:#EEF1FF;text-align:center}
-html.tchost #cpage .cgrid{display:block!important;margin-top:14px!important}
+html.tcph #tch,html.tcph #tcbn,html.tcph #tcf,html.tcph #tclb{display:none!important}
+html.tcph body{padding-top:0!important;padding-bottom:0!important}
+html.tcph #cpage{padding:0 16px 112px!important;margin-top:0!important;min-height:100vh;min-height:100dvh;box-sizing:border-box}
+html.tcph #cpage .cwrap>.back,html.tcph #cpage .cwrap>h1,html.tcph #cpage .tp2-cph,html.tcph #cpage .hb-offp{display:none!important}
+html.tchost #cpage .hb-off{display:none!important}
+html.tcph #cpage .hb-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 4px 4px}
+html.tcph #cpage .hb-close{justify-self:start;background:none;border:0;padding:10px 10px 10px 0;font:inherit;font-size:14.5px;color:#17C3C8;cursor:pointer}
+html.tcph #cpage .hb-h{margin:0;font-family:Sora,system-ui,sans-serif;font-size:17px;font-weight:600;letter-spacing:0;color:#EEF1FF;text-align:center}
+html.tcph #cpage .cgrid{display:block!important;margin-top:14px!important}
 html.tchost #cpage .cform{display:flex;flex-direction:column;gap:8px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 html.tchost #cpage .cform .ntgrid{display:contents!important;border:0!important;margin:0!important;padding:0!important}
 /* a block */
@@ -2253,8 +2254,8 @@ html.tchost #cpage .hb-q{order:1}
 html.tchost #cpage .hb-q .qwrap{border:0!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
 html.tchost #cpage .hb-q textarea{min-height:50px;font-size:16px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;outline:0}
 html.tchost #cpage .hb-q .sparks{margin-top:8px}
-html.tchost #cpage .hs-need{display:block;order:1;margin:-2px 6px 2px;font-size:13.5px;color:#17C3C8}
-html.tchost #cpage .hs-need[hidden]{display:none}
+html.tcph #cpage .hs-need{display:block;order:1;margin:-2px 6px 2px;font-size:13.5px;color:#17C3C8}
+html.tcph #cpage .hs-need[hidden]{display:none}
 /* blocks that open in place */
 html.tchost #cpage .hb-fold{padding:0!important}
 html.tchost #cpage .hb-fold>label.l{display:none!important}
@@ -2284,7 +2285,7 @@ html.tchost #cpage .hb-chairs>label.l{margin:0!important}
 html.tchost #cpage .hb-chairs .step{height:42px}
 html.tchost #cpage .hb-chairs .step{width:150px!important;min-width:0!important;max-width:150px;flex:none;margin:0!important}
 html.tchost #cpage .hb-chairs .step b{min-width:0;flex:1;text-align:center}
-html.tchost,html.tchost body{overflow-x:hidden}
+html.tcph,html.tcph body{overflow-x:hidden}
 /* picture: one line until there is a picture */
 html.tchost #cpage .hb-pic{order:6}
 html.tchost #cpage .hb-pic:has(.cvdrop){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px!important;min-height:54px}
@@ -2296,10 +2297,33 @@ html.tchost #cpage .hb-pic .cvdrop{width:auto;flex-direction:row;border:0!import
 html.tchost #cpage .hb-pic .cvdrop svg{display:none}
 html.tchost #cpage #tcasked.hb-b{order:7}
 /* the one button */
-html.tchost #cpage .hb-foot{display:block;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(27,33,68,0),#1B2144 22%)}
-html.tchost #cpage .hb-foot #create{display:block;width:100%;margin:0;border-radius:99px;padding:16px 10px;font-size:16.5px;font-weight:600;min-height:56px;background:#7C5CFF!important;border-color:#7C5CFF!important;color:#fff!important}
-html.tchost #cpage .hb-foot #create:disabled{pointer-events:none}
-</style><script id="tc-host-steps-js">/* tc-host-steps v2: Host a table on phones as one screen with a block per section. The form, its fields
+html.tcph #cpage .hb-foot{display:block;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(27,33,68,0),#1B2144 22%)}
+html.tcph #cpage .hb-foot #create{display:block;width:100%;margin:0;border-radius:99px;padding:16px 10px;font-size:16.5px;font-weight:600;min-height:56px;background:#7C5CFF!important;border-color:#7C5CFF!important;color:#fff!important}
+html.tcph #cpage .hb-foot #create:disabled{pointer-events:none}
+
+/* wider screens: blocks on the left, the preview card stays on the right, buttons under the blocks */
+html.tchost:not(.tcph) #cpage .cform{gap:10px}
+html.tchost:not(.tcph) #cpage .hb-b{padding:18px 22px!important}
+html.tchost:not(.tcph) #cpage .hb-fold{padding:0!important}
+html.tchost:not(.tcph) #cpage .hb-fold.open{padding-bottom:20px!important}
+html.tchost:not(.tcph) #cpage .hb-row{min-height:60px;padding:8px 18px 8px 22px;font-size:15.5px}
+html.tchost:not(.tcph) #cpage .hb-fold.open>*:not(.hb-row){margin-left:22px;margin-right:22px}
+html.tchost:not(.tcph) #cpage .hb-chairs{padding:8px 14px 8px 22px!important;min-height:60px}
+html.tchost:not(.tcph) #cpage .hb-pic:has(.cvdrop){padding:0 22px!important;min-height:60px}
+html.tchost:not(.tcph) #cpage .hb-q textarea{min-height:60px;font-size:17px}
+html.tchost:not(.tcph) #cpage .hs-times button{font-size:14px;padding:8px 14px}
+html.tchost:not(.tcph) #cpage .cform>.acts{order:9;position:static!important;background:none!important;margin:14px 0 0!important;padding:0!important}
+html.tchost:not(.tcph) #cpage .cform>#nthint{order:10}
+html.tchost:not(.tcph) #cpage .hb-lang{order:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px 8px 22px!important;min-height:60px}
+html.tchost:not(.tcph) #cpage .hb-lang>label.l{margin:0!important}
+html.tchost:not(.tcph) #cpage .hb-lang select{width:auto;min-width:150px}
+html.tchost:not(.tcph) #cpage .hb-pic{order:7}
+html.tchost:not(.tcph) #cpage #tcasked.hb-b{order:8}
+html.tchost:not(.tcph) #cpage .hb-row:hover .hb-v{color:#EEF1FF}
+html.tchost:not(.tcph) #cpage .hb-row:focus-visible{outline:2px solid #17C3C8;outline-offset:-2px}
+/* the Host button is violet wherever this form shows (the Tables page copy was teal) */
+html.tchost #cpage #create.cta.go{background:#7C5CFF!important;border-color:#7C5CFF!important;color:#fff!important}
+</style><script id="tc-host-steps-js">/* tc-host-steps v3: Host a table as blocks, one per section, on every screen width. The form, its fields
    and its Host button are the same ones as on desktop; this only lays them out and folds three of them. */
 (function(){
 var mq=window.matchMedia("(max-width:640px)"),H=document.documentElement,otherOpen=false;
@@ -2321,8 +2345,8 @@ function build(){
   var c=opt(p,"#nts");if(c)c.classList.add("hb-b","hb-chairs");
   var pc=opt(p,"#ntcover");if(pc)pc.classList.add("hb-b","hb-pic");
   var as=p.querySelector("#tcasked");if(as)as.classList.add("hb-b");
-  ["#ntl"].forEach(function(s){var n=opt(p,s);if(n)n.classList.add("hb-off")});
-  [".cform>.acts","#nthint",".cprev"].forEach(function(s){var n=p.querySelector(s);if(n)n.classList.add("hb-off")});
+  var lg=opt(p,"#ntl");if(lg)lg.classList.add("hb-b","hb-lang","hb-offp");
+  [".cform>.acts","#nthint",".cprev"].forEach(function(s){var n=p.querySelector(s);if(n)n.classList.add("hb-offp")});
   var top=el("div","hb-top"),x=el("button","hb-close","✕ "+T("Close"));x.type="button";x.setAttribute("data-close","");
   top.appendChild(x);top.appendChild(el("h2","hb-h",T("Host a table")));top.appendChild(el("span"));
   grid.parentNode.insertBefore(top,grid);
@@ -2381,19 +2405,19 @@ function refresh(){
   times(p);
 }
 function apply(){
-  var p=pg(),phone=!!(p&&!p.hidden&&mq.matches&&build()),was=H.classList.contains("tchost");
-  H.classList.toggle("tchost",phone);
+  var p=pg(),show=!!(p&&!p.hidden&&build()),phone=show&&mq.matches,was=H.classList.contains("tchost");
+  H.classList.toggle("tchost",show);H.classList.toggle("tcph",phone);
   if(!p)return;var cr=p.querySelector("#create"),foot=p.querySelector(".hb-foot"),acts=p.querySelector(".cform>.acts"),moved=false;
   if(phone){if(cr&&foot&&cr.parentNode!==foot){foot.appendChild(cr);moved=true}}
   else if(cr&&acts&&cr.parentNode!==acts)acts.appendChild(cr);
-  if(phone&&(!was||moved)){refresh();setTimeout(refresh,400)}
+  if(show&&(!was||moved)){refresh();setTimeout(refresh,400)}
 }
 function start(){
   apply();
   if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);
   var p=pg();
   if(p&&window.MutationObserver)new MutationObserver(function(){
-    var want=!p.hidden&&mq.matches;
+    var want=!p.hidden;
     if(want!==H.classList.contains("tchost")||(want&&!p.querySelector(".hb-top")))apply();
   }).observe(p,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   window.addEventListener("pageshow",function(e){if(e.persisted)apply()});

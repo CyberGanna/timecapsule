@@ -1,4 +1,4 @@
-/* tc-host-steps v2: Host a table on phones as one screen with a block per section. The form, its fields
+/* tc-host-steps v3: Host a table as blocks, one per section, on every screen width. The form, its fields
    and its Host button are the same ones as on desktop; this only lays them out and folds three of them. */
 (function(){
 var mq=window.matchMedia("(max-width:640px)"),H=document.documentElement,otherOpen=false;
@@ -20,8 +20,8 @@ function build(){
   var c=opt(p,"#nts");if(c)c.classList.add("hb-b","hb-chairs");
   var pc=opt(p,"#ntcover");if(pc)pc.classList.add("hb-b","hb-pic");
   var as=p.querySelector("#tcasked");if(as)as.classList.add("hb-b");
-  ["#ntl"].forEach(function(s){var n=opt(p,s);if(n)n.classList.add("hb-off")});
-  [".cform>.acts","#nthint",".cprev"].forEach(function(s){var n=p.querySelector(s);if(n)n.classList.add("hb-off")});
+  var lg=opt(p,"#ntl");if(lg)lg.classList.add("hb-b","hb-lang","hb-offp");
+  [".cform>.acts","#nthint",".cprev"].forEach(function(s){var n=p.querySelector(s);if(n)n.classList.add("hb-offp")});
   var top=el("div","hb-top"),x=el("button","hb-close","✕ "+T("Close"));x.type="button";x.setAttribute("data-close","");
   top.appendChild(x);top.appendChild(el("h2","hb-h",T("Host a table")));top.appendChild(el("span"));
   grid.parentNode.insertBefore(top,grid);
@@ -80,19 +80,19 @@ function refresh(){
   times(p);
 }
 function apply(){
-  var p=pg(),phone=!!(p&&!p.hidden&&mq.matches&&build()),was=H.classList.contains("tchost");
-  H.classList.toggle("tchost",phone);
+  var p=pg(),show=!!(p&&!p.hidden&&build()),phone=show&&mq.matches,was=H.classList.contains("tchost");
+  H.classList.toggle("tchost",show);H.classList.toggle("tcph",phone);
   if(!p)return;var cr=p.querySelector("#create"),foot=p.querySelector(".hb-foot"),acts=p.querySelector(".cform>.acts"),moved=false;
   if(phone){if(cr&&foot&&cr.parentNode!==foot){foot.appendChild(cr);moved=true}}
   else if(cr&&acts&&cr.parentNode!==acts)acts.appendChild(cr);
-  if(phone&&(!was||moved)){refresh();setTimeout(refresh,400)}
+  if(show&&(!was||moved)){refresh();setTimeout(refresh,400)}
 }
 function start(){
   apply();
   if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);
   var p=pg();
   if(p&&window.MutationObserver)new MutationObserver(function(){
-    var want=!p.hidden&&mq.matches;
+    var want=!p.hidden;
     if(want!==H.classList.contains("tchost")||(want&&!p.querySelector(".hb-top")))apply();
   }).observe(p,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   window.addEventListener("pageshow",function(e){if(e.persisted)apply()});
