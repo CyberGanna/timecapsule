@@ -1,0 +1,10 @@
+.tc-qc{flex:1 0 100%;margin:12px 0 0;padding:12px 0 0;border-top:1px solid #3A4278;color:#EEF1FF;font-size:14.5px;line-height:1.45}
+.tc-qc p{margin:0}
+.tc-qcb{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:4px}
+.tc-qc button,.tc-practice button{border:0;background:none;padding:10px 0;color:#17C3C8;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
+.tc-practice{order:99;margin:0;text-align:center;font-size:14px;line-height:1.5;color:#A9B0D6}
+.tc-qc button:hover,.tc-practice button:hover{text-decoration:underline}
+/* a table where the host is alone: nobody is speaking and there is nothing to listen to yet */
+.tc-waitg .bc-sp,.tc-waitg .lsn{display:none!important}
+body.tp2 main#main .agenda.agenda .tc-waitg .ev.lc>.tm .lc-bars,body.tp2 main#main .tc-waitg .ev.lc.lc>.tm.tm .lc-bars,.tc-waitg .tp2-pan{display:none!important}
+.tc-waitg .lc-faces .f.sp,.tc-waitg .lc-faces .f.sp *{box-shadow:none!important;animation:none!important}

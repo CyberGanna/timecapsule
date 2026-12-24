@@ -32,6 +32,7 @@ function build(){
   var foot=document.createElement("div");foot.className="hb-foot";p.appendChild(foot);
   foot.addEventListener("click",function(){var b=p.querySelector("#create");if(b&&b.disabled){need.hidden=false;q.focus()}});
   q.addEventListener("input",function(){if(ok())need.hidden=true});
+  if(window.tcFormExtra)tcFormExtra(p);   /* real-tables/check.js */
   /* the page element outlives the form inside it: wire it once, or a redrawn form would answer every tap twice */
   if(p.__hbWired)return true;p.__hbWired=true;
   p.addEventListener("click",function(e){
@@ -125,13 +126,15 @@ function apply(){
 }
 /* A table hosted with Now goes straight into the live table (no table page, no Start table step).
    A planned table still opens its table page. */
+window.tcLiveDest=function(q){var u=new URLSearchParams(q),
+  d={id:0,title:u.get("q")||"",theme:u.get("th")||"Philosophy",host:"Gabriele",country:"",seats:+u.get("seats")||6,people:[],talk:null,live:1,at:0,pic:null,"in":1};
+  return "live-table/timecapsule-live-table.html#as=host&fresh=1&tbd="+btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 window.tcHostDest=function(){
-  var q=window.tcNewTable||"",x=window.tcNewExtra||"",later="table-detail/timecapsule-table.html#"+q+x+"&made=1";
-  try{var u=new URLSearchParams(q);if(u.get("now")!=="1")return later;
-    try{sessionStorage.setItem("tc-mylive",JSON.stringify({q:q+x}))}catch(e){}   /* read by host-alone/alone.js */
-    var d={id:0,title:u.get("q")||"",theme:u.get("th")||"Philosophy",host:"Gabriele",country:"",seats:+u.get("seats")||6,people:[],talk:null,live:1,at:0,pic:null,"in":1};
-    var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-    return "live-table/timecapsule-live-table.html#as=host&fresh=1&tbd="+b}catch(e){return later}
+  var q=(window.tcNewTable||"")+(window.tcNewExtra||""),later="table-detail/timecapsule-table.html#"+q+"&made=1";
+  try{if(new URLSearchParams(q).get("now")!=="1")return later;
+    var d=tcLiveDest(q);
+    try{sessionStorage.setItem("tc-mylive",JSON.stringify({q:q}))}catch(e){}   /* read by host-alone/alone.js */
+    return d}catch(e){return later}
 };
 function start(){
   apply();
