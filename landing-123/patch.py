@@ -23,7 +23,7 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
 - Hero subtitle on this page only: "Small tables. Real people. A world of live video
   conversations." (Gabriele's wording; a review asked to say what people are joining).
 - The steps carry no numbers (Gabriele, 2026-12-24: it is clear that they are three steps).
-- Every section has one white title in the same size (34px, 27px on phones) and no small
+- Every section has one white title in the same size (35px, 28px on phones) and no small
   violet label above it (Gabriele, 2026-12-24: the names of sections were inconsistent).
 The pictures stand still when out of sight and for people who ask for reduced motion.
 
