@@ -104,11 +104,6 @@
 .lp-prs .lp-prom span{font-size:15px}
 
 /* Our roots: where TimeRepublik was written about */
-.lp-press{margin-top:22px}
-.lp-press ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px}
-.lp-press li{display:flex}
-.lp-press img{display:block;height:calc(var(--h)*1px);width:auto;opacity:.78}
-@media (max-width:640px){.lp-press{margin-top:20px}.lp-press ul{gap:20px 28px}.lp-press img{height:calc(var(--h)*.86px)}}
 
 /* out of sight: the pictures stand still */
 .lp-123.l3-js .l3-st:not(.l3-run),.lp-123.l3-js .l3-st:not(.l3-run) *,.lp-123.l3-js .l3-st:not(.l3-run) *::after{animation-play-state:paused}
@@ -128,3 +123,22 @@
 .lp .lp-find h2,.lp .lp-prs h2,.lp .lp-roots h2,.lp .lp-deep h2,.lp .lp-end h2{font-size:35px}
 .lp .lp-roots h2{margin-bottom:22px}
 @media (max-width:900px){.lp .lp-find h2,.lp .lp-prs h2,.lp .lp-roots h2,.lp .lp-deep h2,.lp .lp-end h2{font-size:28px}}
+/* press logos: one row from edge to edge; two rows on tablets; three full rows on phones */
+.lp-press{margin-top:38px;padding-top:34px;border-top:1px solid var(--line,#2A3060)}
+.lp-press ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.lp-press li{display:flex;flex:none}
+.lp-press img{display:block;height:calc(var(--h)*1px);width:auto;opacity:.82}
+@media (max-width:1080px){.lp-press ul{flex-wrap:wrap;justify-content:flex-start;gap:30px 48px}}
+@media (max-width:640px){
+  .lp-press{margin-top:30px;padding-top:30px}
+  .lp-press ul{justify-content:space-between;gap:26px 12px}
+  .lp-press img{height:calc(var(--m)*1px)}
+  .lp-press ul::before,.lp-press ul::after{content:"";flex:0 0 100%;height:0;margin-top:-26px}
+  .p-time,.p-wired,.p-vanity-fair{order:1}.lp-press ul::before{order:2}
+  .p-fast-company,.p-huffpost{order:3}.lp-press ul::after{order:4}
+  .p-al-jazeera-america,.p-daily-news{order:5}
+}
+/* header: Join next to Sign in, once the Join under the globe is out of sight */
+body.out #tch.hj .tch-auth a.j{display:inline-flex!important;animation:hjin .25s ease}
+@keyframes hjin{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){body.out #tch.hj .tch-auth a.j{animation:none}}
