@@ -3307,7 +3307,7 @@ function run(){
   busy=false;
 }
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
-function start(){run();if(onTable){var m=(location.hash||"").match(/[#&]bg=(review|spam)\b/);if(m&&(hostBacked()||(st.room&&st.room.title===SAMPLE)))setState(m[1])}}
+function start(){run();if(onTable){if(/[#&]bgreport=1\b/.test(location.hash||"")&&backerHere()&&!rep){open=true;backerRun(true);var bl=$("[data-bg-line]");if(bl)bl.scrollIntoView({block:"center"})}var m=(location.hash||"").match(/[#&]bg=(review|spam)\b/);if(m&&(hostBacked()||(st.room&&st.room.title===SAMPLE)))setState(m[1])}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script><!--/tc-backed-guard-->
