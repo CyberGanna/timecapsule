@@ -38,6 +38,8 @@ function build(){
     var t=e.target.closest&&e.target.closest(".hb-row");
     if(t){var o=t.parentNode,was=o.classList.contains("open");
       [].forEach.call(p.querySelectorAll(".hb-fold.open"),function(n){n.classList.remove("open");n.firstChild.setAttribute("aria-expanded","false")});
+      /* "Plan it for later" is one tap: it opens the row with Today already chosen */
+      if(!was&&e.target.closest(".hb-plan")){var td=o.querySelector('[data-nw="today"]');if(td)td.click()}
       if(!was){o.classList.add("open");t.setAttribute("aria-expanded","true");o.scrollIntoView({block:"nearest"})}
       return}
     t=e.target.closest&&e.target.closest(".hs-times button");
@@ -98,7 +100,11 @@ function refresh(){
       if(f){var d=document.createElement("i");d.style.background=f.style.getPropertyValue("--c")||"#A9B0D6";v.appendChild(d);v.appendChild(document.createTextNode(txt(f)))}}
     else if(o.classList.contains("hb-when")){var w=o.querySelector('[data-nw][aria-pressed="true"]'),k=w?w.getAttribute("data-nw"):"",s=o.querySelector("#ntt"),
       tt=s&&s.selectedOptions[0]?txt(s.selectedOptions[0]):"";
-      v.textContent=k==="now"?txt(w):(k==="date"?txt(o.querySelector("#ntdb")):txt(w))+(tt?", "+tt:"")}
+      v.textContent=k==="now"?txt(w):(k==="date"?txt(o.querySelector("#ntdb")):txt(w))+(tt?", "+tt:"");
+      /* Now is the quick way in; the day and time stay behind one quiet line */
+      var row=o.querySelector(".hb-row"),pl=row.querySelector(".hb-plan");
+      if(!pl){pl=el("span","hb-plan",T("Plan it for later"));row.insertBefore(pl,row.querySelector("svg"))}
+      o.classList.toggle("hb-now",k==="now")}
     else if(o.classList.contains("hb-who"))v.textContent=txt(o.querySelector('[data-nv][aria-pressed="true"]'));
   });
   /* at the most chairs this form allows (8), say where more can be added */
@@ -112,8 +118,20 @@ function apply(){
   if(!p)return;var cr=p.querySelector("#create"),foot=p.querySelector(".hb-foot"),acts=p.querySelector(".cform>.acts"),moved=false;
   if(phone){if(cr&&foot&&cr.parentNode!==foot){foot.appendChild(cr);moved=true}}
   else if(cr&&acts&&cr.parentNode!==acts)acts.appendChild(cr);
+  if(show&&!window.__hbNow){window.__hbNow=1;
+    var pre=/[#&](asked|again|rd|ppl|at|when)=/.test(location.hash||""),nb=p.querySelector('[data-nw="now"]');
+    if(!pre&&nb&&nb.getAttribute("aria-pressed")!=="true")nb.click()}
   if(show&&(!was||moved||fresh)){refresh();setTimeout(refresh,400)}
 }
+/* A table hosted with Now goes straight into the live table (no table page, no Start table step).
+   A planned table still opens its table page. */
+window.tcHostDest=function(){
+  var q=window.tcNewTable||"",x=window.tcNewExtra||"",later="table-detail/timecapsule-table.html#"+q+x+"&made=1";
+  try{var u=new URLSearchParams(q);if(u.get("now")!=="1")return later;
+    var d={id:0,title:u.get("q")||"",theme:u.get("th")||"Philosophy",host:"Gabriele",country:"",seats:+u.get("seats")||6,people:[],talk:null,live:1,at:0,pic:null,"in":1};
+    var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    return "live-table/timecapsule-live-table.html#as=host&fresh=1&tbd="+b}catch(e){return later}
+};
 function start(){
   apply();
   if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);

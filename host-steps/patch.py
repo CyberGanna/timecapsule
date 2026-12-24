@@ -26,6 +26,7 @@ BLOCK = '<style id="tc-host-steps-css">' + rd("steps.css") + '</style><script id
 # EN: [IT, ES, EL]. Greek is paused for new strings, so it stays English there.
 DICT = {
  "Other": ["Altro", "Otra"],
+ "Plan it for later": ["Programmalo per dopo", "Planéala para más tarde"],
  "Need more? You can add chairs from your table page.": ["Ne servono di più? Puoi aggiungere posti dalla pagina del tuo tavolo.", "¿Necesitas más? Puedes añadir sitios desde la página de tu mesa."],
 }
 for rel in ["help/live-pages/create.html", "invite/pages/create.html", "help/live-pages/agenda.html", "invite/pages/agenda.html"]:
@@ -39,6 +40,20 @@ for rel in ["help/live-pages/create.html", "invite/pages/create.html", "help/liv
     # the Tables page copy of the form said "Seats"; the wording everywhere else is "Chairs"
     if s.count(">Seats</label>") == 1:
         s = s.replace(">Seats</label>", "><!--tc-chairslbl-->Chairs</label>")
+    # hosting leads where steps.js says: straight into the live table for Now, the table page for a planned table
+    if "tcHostDest?" not in s:
+        s, n = re.subn(r'"table-detail/timecapsule-table\.html#"\+window\.tcNewTable(\+\(window\.tcNewExtra\|\|""\))?\+"&made=1"',
+                       lambda m: "(window.tcHostDest?tcHostDest():" + m.group(0) + ")", s)
+        assert n == 1, (rel, n)
     i = s.rfind("</body>")
     s = s[:i] + BLOCK + s[i:] if i >= 0 else s + BLOCK
     open(p, "w", encoding="utf8").write(s); print("patched", rel)
+
+# the live table: one quiet line for a host who has just opened a table with Now
+LW = ('<style id="tc-live-wait-css">' + open(os.path.join(HERE, "live-wait.css"), encoding="utf8").read() + '</style><script id="tc-live-wait-js">'
+      + open(os.path.join(HERE, "live-wait.js"), encoding="utf8").read().replace("</", "<\\/") + "</script>")
+p = os.path.join(ROOT, "live-table/timecapsule-live-table.html"); s = open(p, encoding="utf8").read()
+s = re.sub(r'<style id="tc-live-wait-css">.*?</style><script id="tc-live-wait-js">.*?</script>', "", s, flags=re.S)
+i = s.rfind("</body>")
+s = s[:i] + LW + s[i:] if i >= 0 else s + LW
+open(p, "w", encoding="utf8").write(s); print("patched live table")

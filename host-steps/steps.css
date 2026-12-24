@@ -102,3 +102,8 @@ html.tcph #cpage .hb-q .sgl [data-spark]>small{grid-column:2;white-space:normal}
 html.tchost #cpage .hb-chairs{flex-wrap:wrap}
 html.tchost #cpage .hb-more{display:block;flex:1 0 100%;margin:2px 0 6px;font-size:13.5px;line-height:1.4;color:#A9B0D6}
 html.tchost #cpage .hb-more[hidden]{display:none}
+/* When: with Now chosen the row offers the calendar as one quiet line */
+.hb-plan{display:none}
+html.tchost #cpage .hb-when.hb-now:not(.open) .hb-plan{display:inline;margin-left:4px;padding-left:12px;border-left:1px solid #3A4278;color:#17C3C8;font-size:14px;font-weight:500;white-space:nowrap}
+html.tchost #cpage .hb-when.hb-now:not(.open) .hb-row svg{display:none}
+html.tchost #cpage .hb-when.hb-now:not(.open) .hb-row{padding-right:18px}
