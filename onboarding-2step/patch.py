@@ -3,7 +3,7 @@
 
 1. Sign-up is two steps: name (+ photo and city, both optional), then topics, whose names
    are written along their orbits. It ends on three tables about those topics.
-2. Everyone starts with 5 TimeCoins to use. Nothing to do for them.
+2. Everyone starts with 5 TimeCoins to use. Sign-up does not mention them; "Back it" does.
 3. After the first table, a card at the top of the Tables page (new-user-tips/) opens
    #fill: a book (+2), a film (+2) and a photo (+1), each paid once. The city gives none.
    None of these coins count as reputation.
@@ -54,7 +54,7 @@ for P in ("help/live-pages/agenda.html", "invite/pages/agenda.html"):
     s = load(P)
     if "tc-ideas-js" not in s: continue  # the invite copy has no "Tables people are asking for"
     s = rep(s, "function step(){return", "/*tc-2step: only what the person has*/const bal=()=>window.tcCoinsGet?tcCoinsGet():42,amt0=()=>bal()<10?5:10,move=n=>{if(window.tcCoinsSet)tcCoinsSet(bal()+n)};\nfunction step(){return")
-    s = rep(s, 'aria-pressed="${v===amt}">${COIN}<span>${v}</span></button>`).join("")}</div>`}', 'aria-pressed="${v===amt}"${v>bal()?" disabled":""}>${COIN}<span>${v}</span></button>`).join("")}</div>${bal()<5?`<span class="tci-sm">You need at least 5 TimeCoins to use.</span>`:""}`}')
+    s = rep(s, 'aria-pressed="${v===amt}">${COIN}<span>${v}</span></button>`).join("")}</div>`}', 'aria-pressed="${v===amt}"${v>bal()?" disabled":""}>${COIN}<span>${v}</span></button>`).join("")}</div>${bal()<5?`<span class="tci-sm">You need at least 5 TimeCoins to use.</span>`:`<span class="tci-sm"><span>You have</span> <b>${bal()}</b> <span>TimeCoins to use</span></span>`}`}')
     s = rep(s, 'data-tci-hold>${asking', 'data-tci-hold${bal()<5?" disabled":""}>${asking')
     s = rep(s, "asking=false;amt=10;", "asking=false;amt=amt0();")
     s = rep(s, "open=-1;amt=10;", "open=-1;amt=amt0();")
@@ -62,7 +62,7 @@ for P in ("help/live-pages/agenda.html", "invite/pages/agenda.html"):
     s = rep(s, "if(x){x.backed=amt;", "if(x){move(-amt);x.backed=amt;")
     s = rep(s, "const x=IDEAS[+d.tciBack];if(x){if(x.mine)", "const x=IDEAS[+d.tciBack];if(x){move(x.backed);if(x.mine)")
     s = rep(s, ".tci-step{", ".tci-amts button:disabled,.tci-b:disabled{opacity:.4;cursor:default}\n.tci-step{")
-    s = add_dict(s, {"You need at least 5 TimeCoins to use.": ["Ti servono almeno 5 TimeCoins da usare.", "Necesitas al menos 5 TimeCoins para usar."]})
+    s = add_dict(s, {"You have": ["Hai", "Tienes"], "TimeCoins to use": ["TimeCoins da usare", "TimeCoins para usar"], "You need at least 5 TimeCoins to use.": ["Ti servono almeno 5 TimeCoins da usare.", "Necesitas al menos 5 TimeCoins para usar."]})
     put(P, s)
 
 # ---------------- My universe: the same screen stays available ----------------
@@ -125,9 +125,9 @@ def before_step(s, h, block):
     i = s.index("<h2>" + h + "</h2>"); j = s.rindex("  <li", 0, i); return s[:j] + block + s[j:]
 s = before_step(s, "Find a table", li(
     ("Say hello in two steps", "Presentati in due passi", "Preséntate en dos pasos"),
-    ("Sign up with your first name, and add a photo and your city if you like. Then pick up to five topics you love to talk about. We show you tables about them, and you start with 5 TimeCoins to use.",
-     "Iscriviti con il tuo nome e, se vuoi, aggiungi una foto e la tua città. Poi scegli fino a cinque temi di cui ami parlare. Ti mostriamo i tavoli che ne parlano, e inizi con 5 TimeCoins da usare.",
-     "Regístrate con tu nombre y, si quieres, añade una foto y tu ciudad. Luego elige hasta cinco temas de los que te encanta hablar. Te mostramos mesas sobre ellos, y empiezas con 5 TimeCoins para usar."),
+    ("Sign up with your first name, and add a photo and your city if you like. Then pick up to five topics you love to talk about. We show you tables about them.",
+     "Iscriviti con il tuo nome e, se vuoi, aggiungi una foto e la tua città. Poi scegli fino a cinque temi di cui ami parlare. Ti mostriamo i tavoli che ne parlano.",
+     "Regístrate con tu nombre y, si quieres, añade una foto y tu ciudad. Luego elige hasta cinco temas de los que te encanta hablar. Te mostramos mesas sobre ellos."),
     '<span class="pill on">Philosophy</span><span class="pill on">History</span><span class="pill">Music</span>'))
 i = s.index("<h2>Rate and award</h2>"); j = s.index(" </ol>", i)
 s = s[:j] + li(

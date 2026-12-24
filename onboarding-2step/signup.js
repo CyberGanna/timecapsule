@@ -44,7 +44,8 @@ let shrinking=false;
 function shrink(){if(shrinking||!S.photo||S.photo.length<9e4)return;shrinking=true;const im=new Image();
  im.onload=()=>{const c=document.createElement("canvas"),k=Math.max(256/im.width,256/im.height);c.width=c.height=256;c.getContext("2d").drawImage(im,(256-im.width*k)/2,(256-im.height*k)/2,im.width*k,im.height*k);S.photo=c.toDataURL("image/jpeg",.85);shrinking=false;render(false)};
  im.onerror=()=>{shrinking=false};im.src=S.photo}
-/* reaching "These tables are for you" makes this browser a new member, once, with 5 TimeCoins to use */
+/* reaching "These tables are for you" makes this browser a new member, once, with 5 TimeCoins to use.
+   The screen does not mention them (Gabriele 2026-12-23: too much new information); "Back it" on the Tables page does */
 function welcome(){if(OB.member)return;OB.member=1;LSS("tc-new","1");LSS("tc-new-name",S.name.trim().split(/\s+/)[0]||"");LSS("tc-coins","5");
  ["tc-nut1","tc-nut1-n","tc-nut2","tc-first-table","tc-nut3","tc-nut3-n"].forEach(LSD)}
 /* a book, a film and a photo each give TimeCoins to use, once */
@@ -78,7 +79,6 @@ vTopics=()=>{const full=S.topics.length>=5;
 vDone=()=>`<section class="step">
  <h1>Welcome, ${esc(S.name.trim()||"friend")}. ${S.topics.length?"These tables are for you.":"Here is what's coming up."}</h1>
  <ul class="tb">${forYou().map(t=>`<li><a href="${linkOf(t)}" target="_top" style="--c:${TOPICS[t.theme]}"><span class="m"><i></i>${esc(t.theme)} · ${whenOf(t)}</span><b>${esc(t.title)}</b><small>${t.seats-t.people.length} chairs left</small><span class="b${t.live?"":" q"}">${t.live?"Join table":"Save chair"}</span></a></li>`).join("")}</ul>
- <p class="gift"><b>You have 5 TimeCoins.</b> Use them to <a href="${TABLES_URL}#ideas" target="_top">back a table you'd love to see</a>.</p>
  ${bar(`<a class="primary" href="${TABLES_URL}" target="_top">See all tables</a>`)}
 </section>`;
 function vFill(){

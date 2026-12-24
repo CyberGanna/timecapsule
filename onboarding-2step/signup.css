@@ -12,7 +12,7 @@
 .tb b{font-size:17px;font-weight:500;line-height:1.3;text-wrap:balance}.tb small{font-size:13px;color:var(--mute)}
 .tb .b{grid-column:2;grid-row:1/4;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:14px;background:var(--teal);color:#0E1430}
 .tb .b.q{background:rgba(238,241,255,.1);color:var(--text)}
-.gift{margin:0;font-size:15px;font-weight:300;line-height:1.55;color:var(--soft)}.gift b{color:var(--gold);font-weight:600}.gift a,.fine a{color:var(--teal);text-decoration:none}.gift a:hover,.fine a:hover{text-decoration:underline;text-underline-offset:3px}
+.fine a{color:var(--teal);text-decoration:none}.fine a:hover{text-decoration:underline;text-underline-offset:3px}
 a.primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .fill{display:grid;margin:0;padding:0;list-style:none;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
 .fill li+li{border-top:1px solid var(--line)}
