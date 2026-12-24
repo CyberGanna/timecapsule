@@ -17,7 +17,7 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
 - Taken off the page: What it is, the old How it works (four steps and the Live Table picture),
   Conversations, My universe. Their thinking stays in the long read.
 - Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
-- Header: How it works, Manifesto, Tables.
+- Header: How it works, Go deeper, Tables.
 - What we promise: three boxes instead of four (Gabriele, 2026-12-22: "shall we reduce this
   into 3 boxes?"). "A first name is enough" is folded into "Your conversations are yours".
 - Hero subtitle on this page only: "Small tables. Real people. A world of live video
@@ -115,6 +115,8 @@ SWAP = [
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
  ('  <p class="ey">The long read</p>\n  <h2 id="h-deep">', '  <h2 id="h-deep">'),
+ # "Manifesto" sounded too political in the menu (Gabriele, 2026-12-24)
+ ('<a href="#deeper">Manifesto</a>', '<a href="#deeper">Go deeper</a>'),
  ('<a href="#about">About</a>', ""),
  ('<a href="#conversations" data-tc-landconv>Conversations</a>', ""),
 
