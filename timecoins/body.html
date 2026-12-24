@@ -187,7 +187,7 @@ body:not(.newbie) .only-new{display:none!important}
       <span class="lb">To use</span>
       <div class="num"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg><span id="useN">640</span></div>
       <p>Spend them on extras for your tables. They never expire.</p>
-      <small>Later you may also buy coins for extras. Bought coins never count as reputation.</small>
+      <small>TimeCoins can't be bought. You earn them at tables.</small>
     </div>
   </div>
 
@@ -199,6 +199,18 @@ body:not(.newbie) .only-new{display:none!important}
   <div class="start only-new">
     <p>Sit at a table, and when it ends you get one TimeCoin per person at the table to award to the people who made it worth it. They award you too.</p>
     <a class="btn teal" href="https://claude.ai/artifact/1HRtzD5kj8RFhEngLuAgU5" target="_top">Find a table</a>
+  </div>
+
+<!--tc-rewards--><style id="tc-rewards">.tcrw .wk{letter-spacing:0;text-transform:none;font-size:13px;color:var(--mute);white-space:nowrap}.tcrw .rw{list-style:none;margin:6px 0 0;padding:0}.tcrw .rw li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 2px;border-bottom:1px solid rgba(58,65,117,.6)}.tcrw .rw b{font-weight:500;font-size:15px}.tcrw .rw .ds{grid-column:1;color:var(--mute);font-size:13.5px;line-height:1.45}.tcrw .rw .price{grid-column:2;grid-row:1;color:#F2C558}.tcrw .cap{margin:12px 0 0;color:var(--mute);font-size:13px}</style>
+  <div class="sec tcrw" id="thanks">
+    <h2><span>Thank-yous for good tables</span><span class="wk only-old">9 of 15 this week</span></h2>
+    <p class="freenote">When a table you host goes well, you get a few TimeCoins to use. They don't count as reputation, and nobody is ranked.</p>
+    <ul class="rw">
+      <li><b>A good table</b><span class="price"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg><span>5</span></span><span class="ds">It ran for 30 minutes, at least 3 guests stayed and most of them rated it well.</span></li>
+      <li><b>A guest comes back</b><span class="price"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg><span>2</span></span><span class="ds">Someone who sat at one of your tables takes a chair at another one. Counted once for each guest.</span></li>
+      <li><b>Someone's first table</b><span class="price"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg><span>2</span></span><span class="ds">A new member sits at a table for the first time, and it's yours.</span></li>
+    </ul>
+    <p class="cap">At most 15 TimeCoins a week.</p>
   </div>
 
   <div class="sec">
@@ -243,8 +255,9 @@ body:not(.newbie) .only-new{display:none!important}
   <ul class="pl">
     <li><b>Awards after a table.</b> The only source of reputation. Counted in Received and in To use.</li>
     <li><b>Inviting friends.</b> 2 when a friend signs in, 5 when you sit at a table together. These go to To use only, marked Welcome, and never count as reputation.</li>
+    <li><b>Thank-yous for good tables.</b> 5 when a table you host runs for 30 minutes, at least 3 guests stay and most of them rate it well. 2 when a guest comes back to another of your tables, counted once for each guest, and 2 when a new member's first table is yours. At most 15 a week. To use only, never reputation.</li>
     <li><b>Backed table ideas.</b> When you host a table people asked for, you receive the coins of each person who sat or listened for 10 minutes. To use only.</li>
-    <li>No daily gifts and no login streaks. In the future you may be able to buy coins for extras: they go to To use only and never count as reputation.</li>
+    <li>No daily gifts, no login streaks and no buying. TimeCoins can't be bought with money.</li>
   </ul>
 
   <h2>What coins can buy</h2>
@@ -260,10 +273,10 @@ body:not(.newbie) .only-new{display:none!important}
 
   <h2>What coins never do</h2>
   <ul class="pl">
-    <li>They never turn bought coins into reputation. Received counts only awards from people at your tables, so reputation can never be bought.</li>
+    <li>They can't be bought with money. Received counts only awards from people at your tables, so reputation can never be bought.</li>
     <li>They can't be sent to a person outside awards, or used to award more than 8 per table.</li>
     <li>They can't buy a place in line, a better spot on the Tables page, or the Trusted badge.</li>
-    <li>No leaderboards and no ranking by coins.</li>
+    <li>No leaderboards, no ranking by coins and no list of the most active people.</li>
   </ul>
 
   <h2>Keeping it balanced</h2>
@@ -329,6 +342,8 @@ const X=[
 const FREE=["Sitting at any table","Hosting a table with up to 8 chairs","The live transcript and your copy of it","Private notes, Keep and Ask","Rating and awarding coins","Reading the public library","Block and report","Exporting or deleting your data","Becoming Trusted: earned, never bought"];
 const check='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
 let H=[
+ ['in','Today',"Thank you: “Road trips that changed us” was a good table","To use · Not counted as reputation",5],
+ ['in','Today',"Thank you: Noor came back to your table","To use · Not counted as reputation",2],
  ['in','Today','Awards after “Road trips that changed us”','From 6 people',31],
  ['out','Sat 7 Nov','Two more chairs','“What do we owe strangers?”',10],
  ['in','Thu 5 Nov','Welcome: Lena signed in','Not counted as reputation',2],
