@@ -136,7 +136,7 @@ s = s[:j] + li(
     ("Back on the Tables page, add a book, a film or a photo. The people you just met can see them, and they help others on your wavelength find you. The first time, you receive up to 5 TimeCoins to use.",
      "Tornando alla pagina Tavoli, aggiungi un libro, un film o una foto. Le persone che hai appena incontrato possono vederli, e aiutano chi è sulla tua lunghezza d'onda a trovarti. La prima volta ricevi fino a 5 TimeCoins da usare.",
      "De vuelta en la página Mesas, añade un libro, una película o una foto. Las personas que acabas de conocer pueden verlos, y ayudan a que te encuentren quienes están en tu onda. La primera vez recibes hasta 5 TimeCoins para usar."),
-    '<span class="ub teal">' + t("Add to my universe", "Aggiungi al mio universo", "Añadir a mi universo") + "</span>") + s[j:]
+    '<span class="ub teal">' + t("Add to my profile", "Aggiungi al mio profilo", "Añadir a mi perfil") + "</span>") + s[j:]
 OLD, NEW = "TimeCoins are how people say thank you after a table. You earn them only from other people, never with money.", t(
     "TimeCoins are how people say thank you after a table. Apart from a few to get you started, they come only from other people, and money can't buy them.",
     "I TimeCoins sono il modo in cui le persone ringraziano dopo un tavolo. A parte qualcuno per iniziare, arrivano solo dagli altri, e non si comprano con il denaro.",

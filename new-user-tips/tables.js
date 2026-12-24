@@ -11,9 +11,10 @@ var L=(window.TCI18N&&TCI18N.lang)||"en",I={it:0,es:1}[L];
 var D={"Welcome, {n}. ":["Ciao, {n}. ","Hola, {n}. "],"Welcome. ":["Ciao. ","Hola. "],
 "Swipe a live table left to listen in. Join when you feel like talking.":["Scorri a sinistra un tavolo live per ascoltare. Entra quando hai voglia di parlare.","Desliza a la izquierda una mesa en directo para escuchar. Únete cuando te apetezca hablar."],
 "Listen in to a live table. Join when you feel like talking.":["Ascolta un tavolo live. Entra quando hai voglia di parlare.","Escucha una mesa en directo. Únete cuando te apetezca hablar."],
-"The people you just met can see your universe. Add a book or a film you love.":["Le persone che hai appena incontrato possono vedere il tuo universo. Aggiungi un libro o un film che ami.","Las personas que acabas de conocer pueden ver tu universo. Añade un libro o una película que te guste."],
-"{n} TimeCoins to use":["{n} TimeCoins da usare","{n} TimeCoins para usar"],"1 TimeCoin to use":["1 TimeCoin da usare","1 TimeCoin para usar"],
-"Add to my universe":["Aggiungi al mio universo","Añadir a mi universo"],"Not now":["Non ora","Ahora no"],
+"Find people on your wavelength":["Trova persone sulla tua lunghezza d'onda","Encuentra a personas en tu misma onda"],
+"Add a book or a film you love to your profile. It helps the right people find you.":["Aggiungi al tuo profilo un libro o un film che ami. Aiuta le persone giuste a trovarti.","Añade a tu perfil un libro o una película que te encante. Ayuda a que te encuentren las personas adecuadas."],
+"You'll receive up to {n} TimeCoins.":["Riceverai fino a {n} TimeCoins.","Recibirás hasta {n} TimeCoins."],"You'll receive 1 TimeCoin.":["Riceverai 1 TimeCoin.","Recibirás 1 TimeCoin."],
+"Add to my profile":["Aggiungi al mio profilo","Añadir a mi perfil"],"Not now":["Non ora","Ahora no"],
 "My universe":["Il mio universo","Mi universo"]};
 function t(s){return I==null?s:((D[s]||[])[I]||s)}
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -51,7 +52,7 @@ var ob={};try{ob=JSON.parse(LS.get("tc-ob")||"{}")||{}}catch(e){}
 var paid=ob.paid||{},left=(paid.book?0:2)+(paid.film?0:2)+(paid.photo?0:1);
 if(!show1&&main&&left&&LS.get("tc-first-table")&&!LS.get("tc-nut3")&&bump("tc-nut3-n")<3){
   var cd=document.createElement("section");cd.className="ucd";cd.setAttribute("data-noi18n","");cd.setAttribute("aria-label",t("My universe"));
-  cd.innerHTML="<p>"+E(t("The people you just met can see your universe. Add a book or a film you love."))+' <span class="ucoin">'+E(t(left===1?"1 TimeCoin to use":"{n} TimeCoins to use").replace("{n}",left))+'</span></p><a href="../../onboarding/timecapsule-onboarding.html#fill" target="_top">'+E(t("Add to my universe"))+'</a><button type="button" aria-label="'+E(t("Not now"))+'" title="'+E(t("Not now"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  cd.innerHTML="<p><b>"+E(t("Find people on your wavelength"))+"</b>"+E(t("Add a book or a film you love to your profile. It helps the right people find you."))+' <span class="ucoin">'+E(t(left===1?"You'll receive 1 TimeCoin.":"You'll receive up to {n} TimeCoins.").replace("{n}",left))+'</span></p><a href="../../onboarding/timecapsule-onboarding.html#fill" target="_top">'+E(t("Add to my profile"))+'</a><button type="button" aria-label="'+E(t("Not now"))+'" title="'+E(t("Not now"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   var on3=true,put=function(){if(on3&&main.firstChild!==cd)main.insertBefore(cd,main.firstChild)};
   put();new MutationObserver(put).observe(main,{childList:true});
   cd.querySelector("button").addEventListener("click",function(){on3=false;LS.set("tc-nut3","1");cd.classList.add("out");setTimeout(function(){cd.remove()},300)});

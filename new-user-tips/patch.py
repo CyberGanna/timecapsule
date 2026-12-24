@@ -9,8 +9,8 @@ bubbles in the look of the swipe tip, each shown at one moment and gone after a 
 2. Award step after a table, the first time: "Tap + to thank someone who made
    you think." Finishing the award flow marks the first table as done.
 3. Back on the Tables page after that first table: one card at the top of the
-   page, "The people you just met can see your universe. Add a book or a film
-   you love. 5 TimeCoins to use" (2026-12-23, replaces the bubble under the
+   page, "Find people on your wavelength. Add a book or a film you love to your
+   profile. It helps the right people find you." (2026-12-23, replaces the bubble under the
    avatar). It opens onboarding/#fill, see onboarding-2step/.
 
 State is kept per browser (localStorage tc-new, tc-new-name, tc-nut1, tc-nut2,

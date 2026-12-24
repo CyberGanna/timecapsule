@@ -646,7 +646,7 @@ function vFill(){
  const row=(k,ic,t,sub,has)=>`<li><button type="button" class="r" data-fill="${k}">${ic}<span class="t"><b>${t}</b><small>${has||sub}</small></span>${has?'<span class="ok">Added</span>':PAY[k]?`<span class="coin" aria-label="${PAY[k]} TimeCoins">+${PAY[k]}</span>`:'<span class="go">Add</span>'}</button></li>`;
  const left=Object.keys(PAY).reduce((n,k)=>n+(OB.paid[k]?0:PAY[k]),0);
  return `<section class="step"><h1>${LSG("tc-first-table")?"That was your first table. ":""}Who else is on your wavelength?</h1>
- <p class="lead">Add what moves you. It becomes part of your universe and helps the right people find you.</p>
+ <p class="lead">Add what moves you to your profile. It helps the right people find you.</p>
  <ul class="fill">
  ${row("book",ICON.book,"A book that stayed with you","Becomes a star on one of your orbits",S.book&&esc(S.book.t))}
  ${row("film",ICON.film,"A film you could watch again","Joins your book as a star",S.film&&esc(S.film.t))}
