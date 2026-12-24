@@ -656,9 +656,11 @@ html.lp-has-lang{scroll-padding-top:108px}
 
 /* only the picture whose turn it is moves (script.js); the others stand still at their first frame */
 .lp-123.l3-js .l3-st:not(.l3-run),.lp-123.l3-js .l3-st:not(.l3-run) *,.lp-123.l3-js .l3-st:not(.l3-run) *::after{animation-play-state:paused}
-/* the mouse arrives on a step: its picture wiggles once */
-@media (hover:hover){.lp-123 .l3-s:hover .l3-st{animation:l3wig .55s ease-in-out;animation-play-state:running!important}}
-@keyframes l3wig{0%,100%{transform:none}18%{transform:rotate(-1.3deg) scale(1.012)}40%{transform:rotate(1.1deg) scale(1.015)}62%{transform:rotate(-.7deg) scale(1.01)}82%{transform:rotate(.35deg)}}
+/* the mouse is on a step: its picture rises softly and stays up, to show that this is the one playing */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.lp-123 .l3-st{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+.lp-123 .l3-s h3,.lp-123 .l3-p{position:relative;z-index:1}
+.lp-123 .l3-s:hover .l3-st{transform:translateY(-8px) scale(1.025);box-shadow:0 calc(24*var(--u)) calc(44*var(--u)) rgba(4,6,20,.7)}}
 @media (prefers-reduced-motion:reduce){.lp-123 .l3-st,.lp-123 .l3-st *,.lp-123 .l3-st *::after{animation:none!important}}
 @media (max-width:900px){
   .lp-123{padding:64px 0 60px}
