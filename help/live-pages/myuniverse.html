@@ -847,7 +847,7 @@ body .fl[aria-pressed=true] .c{color:#0E7F83}
         <button type="button" data-k="book" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><span>Book</span></button>
         <button type="button" data-k="film" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg><span>Film</span></button>
       </div></div>
-      <label class="full"><span>Title</span><input id="fT" required maxlength="120"></label>
+      <label class="full"><span>Title</span><input id="fT" required maxlength="120"></label><ul class="tctl full" id="fTl"></ul>
       <label><span id="fAl">Author</span><input id="fA" maxlength="80"></label>
       <label><span id="fTopL">Topic</span><select id="fTop"></select></label>
       <label class="full" id="fNewL" hidden><span>New topic</span><input id="fNew" maxlength="40"></label>
@@ -1130,4 +1130,19 @@ document.getElementById("undoB").addEventListener("click",function(){go()},true)
 (function(){try{var L=localStorage;if(!L.getItem("tc-new")||!L.getItem("tc-first-table"))return;var p=(JSON.parse(L.getItem("tc-ob")||"{}")||{}).paid||{},n=(p.book?0:2)+(p.film?0:2)+(p.photo?0:1);if(!n)return;
 var h=document.getElementById("addForm");if(!h)return;var I={it:0,es:1}[(window.TCI18N&&TCI18N.lang)||"en"],a=document.createElement("a");
 a.href="../../onboarding/timecapsule-onboarding.html#fill";a.target="_top";a.setAttribute("data-noi18n","");a.style.cssText="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:44px;margin:4px 0 12px;color:#17C3C8;font-size:15px;text-decoration:none";
-a.innerHTML=(["Completa il tuo universo","Completa tu universo"][I]||"Complete your universe")+' <span style="color:#F0C858;font-weight:500">+'+n+" TimeCoin"+(n===1?"":"s")+"</span>";h.parentNode.insertBefore(a,h)}catch(e){}})();</script></body></html>
+a.innerHTML=(["Completa il tuo universo","Completa tu universo"][I]||"Complete your universe")+' <span style="color:#F0C858;font-weight:500">+'+n+" TimeCoin"+(n===1?"":"s")+"</span>";h.parentNode.insertBefore(a,h)}catch(e){}})();</script><style id="tc-titles-css">
+.tctl{list-style:none;margin:-6px 0 0;padding:0;display:grid;gap:2px}.tctl:empty{display:none}
+.tctl button{all:unset;box-sizing:border-box;width:100%;display:block;padding:8px 12px;border-radius:10px;cursor:pointer}
+.tctl button:hover{background:rgba(238,241,255,.06)}.tctl button:focus-visible{box-shadow:0 0 0 2px #17C3C8}
+.tctl span{display:grid;gap:2px;min-width:0}.tctl b{font-weight:500;font-size:15px;color:var(--fg)}.tctl small{font-size:13px;color:var(--mute)}
+</style><script src="../../titles/titles.js"></script><script id="tc-titles">(function(){
+/* tc-titles: the Title field suggests well-known books and films; picking one fills the author or director, and a film's genre */
+var $=function(i){return document.getElementById(i)},T=function(x){return window.TCI18N&&TCI18N.t?TCI18N.t(x):x};
+var field=TCTitles.attach($("fT"),{list:$("fTl"),
+ kind:function(){var b=document.querySelector('.mu .seg button[aria-pressed="true"]');return b?b.dataset.k:"book"},
+ pick:function(w){$("fA").value=w.a;if(w.g)[].some.call($("fTop").options,function(o){if(o.textContent===w.g||o.textContent===T(w.g)){$("fTop").value=o.value;return true}});
+  var b=document.querySelector("#fImp button");if(b)b.focus()}});
+["addBtn","fCancel"].forEach(function(i){$(i).addEventListener("click",field.reset)});
+document.querySelectorAll(".mu .seg button").forEach(function(b){b.addEventListener("click",field.reset)});
+$("addForm").addEventListener("submit",field.reset);
+})();</script></body></html>
