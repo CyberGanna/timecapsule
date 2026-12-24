@@ -1046,4 +1046,82 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 })();</script><style id="tc-colour-rule">#tch .tch-auth a.j{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}
 .tcp .tcpa a.ic svg{color:#17C3C8!important}
 .tcp .tcpa a.ic:hover{border-color:#17C3C8!important;background:rgba(23,195,200,.14)!important}
-.toast button{color:#17C3C8!important}</style></body></html>
+.toast button{color:#17C3C8!important}</style><style id="tc-mail-css">.tcmail{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin:12px 0 0;padding:12px 16px 6px;border-radius:12px;background:#2A3270;color:#EEF1FF;font-size:14px;line-height:1.45;text-align:left;animation:tcmin .2s ease-out}
+@keyframes tcmin{from{opacity:0;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.tcmail{animation:none}}
+.tcmail p{margin:0!important;color:#EEF1FF!important;font-size:14px!important;overflow-wrap:anywhere;flex:1 1 100%}.tcmail b{font-weight:600;font-size:inherit!important}
+.tcmail .lk{display:inline-flex;flex-wrap:wrap;gap:0 18px}
+.tcmail .lk button{all:unset;box-sizing:border-box;min-height:40px;display:inline-flex;align-items:center;color:#4FD9DD;font-size:14px;font-weight:500;cursor:pointer}.tcmail .lk button+button,.tcmail .sent+button{color:#C3C9EC;font-weight:400}
+.tcmail .lk button:hover,.tcmail .pr:hover{text-decoration:underline;text-underline-offset:3px}.tcmail :is(button,a):focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:6px}
+.tcmail .sent{min-height:40px;display:inline-flex;align-items:center;color:#C3C9EC}
+.tcmail .pr{color:#A9B0D6;font-size:12.5px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;margin-left:auto}
+.tcmail .ok{color:#4FD9DD!important;font-weight:500}
+.hb-foot .tcmail{margin:0 0 12px}@media(max-width:480px){.tcmail .pr{margin:0;min-height:30px}}
+.tcmail .ok{margin-bottom:6px!important}.tcmail form{padding-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;margin:0}.tcmail input{flex:1 1 180px;min-width:0;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(238,241,255,.28);background:#1B2144;color:#EEF1FF;font:400 16px/1.2 inherit;font-family:inherit}
+.tcmail input:focus{outline:none;border-color:#17C3C8}.tcmail form button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#17C3C8;color:#0E1430;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.tcmail .er{flex:1 1 100%;color:#FFC9B8;font-size:13px}.tcmail .er[hidden]{display:none}
+.tcmail.strip{position:fixed;z-index:400;left:50%;transform:translateX(-50%);bottom:24px;width:min(480px,calc(100vw - 32px));margin:0;box-shadow:0 14px 34px rgba(5,7,20,.5);animation:none}
+@media(max-width:900px){.tcmail.strip{bottom:calc(84px + env(safe-area-inset-bottom))}}</style><script id="tc-mail">/* tc-mail: confirm the account with the link in an email (Gabriele 2026-12-24).
+   Only for people who signed up with email: Apple and Google addresses are already confirmed.
+   localStorage "tc-mail" = {a: address, ok: 0|1}. Nothing there = nothing to confirm.
+   Sign-up never waits for it. The first time they join a table, save a chair or host one, a line under the
+   button asks for it; looking around and listening in stay open. Opening the link (another tab) clears it. */
+window.tcMail=(function(){
+ var K="tc-mail";
+ function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+ function put(o){try{o?localStorage.setItem(K,JSON.stringify(o)):localStorage.removeItem(K)}catch(e){}}
+ var M={get:get,
+  send:function(a){put({a:a,ok:0})},
+  clear:function(){put(null)},
+  confirm:function(){var m=get();if(m){m.ok=1;put(m)}},
+  pending:function(){var m=get();return m&&m.a&&!m.ok?m.a:""},
+  valid:function(a){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)}};
+ var D={"Open the link we sent to":["Apri il link che abbiamo mandato a","Abre el enlace que enviamos a"],"Send it again":["Mandalo di nuovo","Enviarlo otra vez"],
+  "Sent. Look in your spam folder too.":["Inviato. Guarda anche nello spam.","Enviado. Mira también en el correo no deseado."],"Wrong address?":["Indirizzo sbagliato?","¿Dirección equivocada?"],
+  "Your email":["La tua email","Tu correo"],"Send the link":["Manda il link","Enviar el enlace"],"This doesn't look like an email address.":["Non sembra un indirizzo email.","No parece una dirección de correo."],
+  "Your email is confirmed. Go ahead.":["La tua email è confermata. Puoi continuare.","Tu correo está confirmado. Puedes continuar."]};
+ function t(s){var i={it:0,es:1}[(window.TCI18N&&TCI18N.lang)||"en"];return i==null||!D[s]?s:D[s][i]}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+ /* what needs a confirmed address: join, save a chair, accept an invite, host */
+ var ASK='.jbtn[data-id]:not(.on),[data-save]:not(.done):not(.e-ok),.nsave,#create,[data-act="join"],.acts2 [data-act="save"],[data-act="accept"],[data-chair="1"],a[href*="ask=join"],button.join,.card .btns .join,#ljoin,#tclb [data-lb="join"],a[href*="timecapsule-live-table.html"]:not([href*="listen"]):not([href*="as=host"])';
+ var WAIT="[data-wait]";
+ /* where the line goes: inside the card or block of the button; anything else gets a strip at the bottom */
+ function place(b){
+  var x=b.closest(".tb .do")||b.closest(".acts2");if(x)return [x,"afterend"];
+  if(b.id==="ljoin")return [b.closest(".lrow")||b.closest(".lbtns"),"afterend"];
+  if(b.id==="create")return b.closest(".hb-foot")?[b,"beforebegin"]:[b.closest(".acts")||b,"afterend"];
+  return null}
+ function draw(el){var a=M.pending();
+  el.innerHTML=a?'<p>'+t("Open the link we sent to")+' <b data-noi18n>'+esc(a)+'</b>.</p><span class="lk"><button type="button" data-tcm="again">'+t("Send it again")+'</button><button type="button" data-tcm="edit">'+t("Wrong address?")+'</button></span><a class="pr" href="'+AUTH+'#mail" target="_blank" rel="opener">Prototype: see the email</a>'
+   :'<p class="ok">'+t("Your email is confirmed. Go ahead.")+'</p>'}
+ var AUTH="../auth/timecapsule-signin.html";if(/\/(help\/live-pages|invite\/pages)\//.test(location.pathname))AUTH="../"+AUTH;
+ function show(b){
+  document.querySelectorAll(".tcmail").forEach(function(e){e.remove()});
+  var el=document.createElement("div"),p=place(b);el.className="tcmail"+(p?"":" strip");el.setAttribute("role","status");
+  if(p){p[0].insertAdjacentElement(p[1],el);var o=getComputedStyle(p[0]).order;if(o!=="0")el.style.order=o}else document.body.appendChild(el);
+  draw(el);
+  if(p){var r=el.getBoundingClientRect(),low=innerHeight-(innerWidth<901?110:20);if(r.bottom>low)window.scrollBy({top:r.bottom-low,behavior:"smooth"})}}
+ M.show=show;
+ addEventListener("click",function(e){if(!e.target.closest)return;
+  var k=e.target.closest("[data-tcm]");
+  if(k){e.preventDefault();e.stopPropagation();var el=k.closest(".tcmail"),w=k.dataset.tcm;
+   if(w==="again"){k.outerHTML='<span class="sent">'+t("Sent. Look in your spam folder too.")+'</span>'}
+   if(w==="edit"){el.innerHTML='<form novalidate><input type="email" inputmode="email" autocomplete="email" aria-label="'+t("Your email")+'" value="'+esc(M.pending())+'"><button type="submit">'+t("Send the link")+'</button><small class="er" hidden>'+t("This doesn't look like an email address.")+'</small></form>';
+    var f=el.querySelector("form"),i=f.querySelector("input");i.focus();
+    f.addEventListener("submit",function(ev){ev.preventDefault();ev.stopPropagation();var v=i.value.trim();if(!M.valid(v)){f.querySelector(".er").hidden=false;i.focus();return}M.send(v);draw(el)})}
+   return}
+  /* the strip at the bottom goes away with the next tap anywhere else */
+  if(!e.target.closest(".tcmail"))document.querySelectorAll(".tcmail.strip").forEach(function(x){x.remove()});
+  if(!M.pending())return;
+  var b=e.target.closest(ASK);if(!b||b.disabled||b.matches(WAIT))return;
+  if(/wait/i.test(b.textContent))return; /* the waitlist takes no chair */
+  e.preventDefault();e.stopImmediatePropagation();show(b)},true);
+ function again(){document.querySelectorAll(".tcmail").forEach(function(el){if(!M.pending())draw(el)})}
+ addEventListener("storage",function(e){if(e.key===K)again()});addEventListener("pageshow",again);
+ document.addEventListener("visibilitychange",again);
+ /* arriving from sign-up at the table picked on the home page: the line is already there */
+ addEventListener("load",function(){if(!/[#&]ask=mail\b/.test(location.hash))return;
+  try{history.replaceState(null,"",location.hash.replace(/&?ask=mail\b/,""))}catch(e){}
+  var b=document.querySelector('.acts2 [data-act="join"],.acts2 [data-act="save"]');if(b&&M.pending())show(b)});
+ return M})();</script>
+</body></html>

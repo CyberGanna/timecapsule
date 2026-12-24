@@ -6,6 +6,9 @@
 #ctres svg{width:22px;height:22px;flex:none;color:var(--teal)}#ctres span{display:grid;gap:2px;min-width:0}
 .cmsg{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--text)}
 .near{margin-top:-12px}
+.auth .mail{display:grid;gap:10px;animation:tbin .22s ease-out}.auth .mail label{font-size:14px;color:var(--soft)}.auth .mail .cmsg{margin:0}.auth .mail .primary{width:100%;justify-content:center}
+.fine.sent{margin-top:-8px}.fine.sent b{font-weight:500;color:var(--text);overflow-wrap:anywhere}
+.tb .more .tcmail{margin:0}
 .tb{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .tb li{border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
 .tb .h{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 18px;border-radius:16px;color:var(--text);cursor:pointer;transition:background .15s}
