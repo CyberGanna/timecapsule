@@ -514,9 +514,16 @@ html.lp-has-lang{scroll-padding-top:108px}
 .lp .lp-what{background:var(--pg);scroll-margin-top:64px;padding:88px 0 0;text-align:center}
 .lp-what .lp-w{max-width:940px}
 .lp-what .lw-1{margin:20px 0 0;font-size:21px;line-height:1.45;color:var(--head)}
-.lp-what .lw-2{margin:16px auto 0;max-width:600px;font-size:16.5px;line-height:1.6;color:var(--mut);text-wrap:pretty}
+.lp-what .lw-2{margin:44px auto 0;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:56px;font-size:16.5px;line-height:1.6;color:var(--mut)}
+.lp-what .lw-2 p{margin:16px 0 0;text-wrap:balance}
+.lp-what .lw-2 svg{display:block;margin:0 auto;width:76px;height:76px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lw-sad svg{stroke:#7F88B8}
+.lw-sad .bb{stroke-dasharray:1.5 5.5}
+.lw-joy svg{stroke:var(--tea)}
+.lw-joy .bb{fill:rgba(23,195,200,.1)}
+.lp-what .lw-joy p{color:var(--head)}
 .lp .lp-what+.lp-123{padding-top:64px;border-top:0}
-@media (max-width:900px){.lp .lp-what{padding-top:60px}.lp-what .lw-1{font-size:18.5px;text-wrap:balance}.lp-what .lw-2{font-size:15.5px;text-wrap:balance}.lp .lp-what+.lp-123{padding-top:48px}}
+@media (max-width:900px){.lp .lp-what{padding-top:60px}.lp-what .lw-1{font-size:18.5px;text-wrap:balance}.lp-what .lw-2{font-size:15.5px;grid-template-columns:minmax(0,320px);justify-content:center;gap:32px;margin-top:36px}.lp-what .lw-2 p{margin-top:12px}.lp .lp-what+.lp-123{padding-top:48px}}
 /* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
 .lp-123{background:var(--pg);scroll-margin-top:64px;padding:96px 0 88px}
 .lp-123 h2{text-align:center}
@@ -632,7 +639,10 @@ html.lp-has-lang{scroll-padding-top:108px}
 <div class="lp-w">
   <h2 id="h-what">Share ideas, brainstorm, learn.</h2>
   <p class="lw-1">Live video conversations in small groups. Host your own table or join one.</p>
-  <p class="lw-2">When a video call ends, the ideas, links and comments are usually lost. Here, a conversation can be preserved, and anyone interested can pick it up again and keep it alive.</p>
+  <div class="lw-2">
+    <div class="lw-sad"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bb" d="M14 8h36a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H30L18 58V48h-4a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z"/><path d="M23 22v3M41 22v3M23 38c4.5-6 13.5-6 18 0"/></svg><p>When a video call ends, the ideas, links and comments are usually lost.</p></div>
+    <div class="lw-joy"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bb" d="M14 8h36a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H30L18 58V48h-4a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z"/><path d="M23 21v3M41 21v3M22 32c4.5 7.5 15.5 7.5 20 0"/></svg><p>Here, a conversation can be preserved, and anyone interested can pick it up again and keep it alive.</p></div>
+  </div>
 </div>
 </section>
 <section class="lp-123" id="how" aria-labelledby="h-how">

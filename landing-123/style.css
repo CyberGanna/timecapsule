@@ -2,9 +2,16 @@
 .lp .lp-what{background:var(--pg);scroll-margin-top:64px;padding:88px 0 0;text-align:center}
 .lp-what .lp-w{max-width:940px}
 .lp-what .lw-1{margin:20px 0 0;font-size:21px;line-height:1.45;color:var(--head)}
-.lp-what .lw-2{margin:16px auto 0;max-width:600px;font-size:16.5px;line-height:1.6;color:var(--mut);text-wrap:pretty}
+.lp-what .lw-2{margin:44px auto 0;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:56px;font-size:16.5px;line-height:1.6;color:var(--mut)}
+.lp-what .lw-2 p{margin:16px 0 0;text-wrap:balance}
+.lp-what .lw-2 svg{display:block;margin:0 auto;width:76px;height:76px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lw-sad svg{stroke:#7F88B8}
+.lw-sad .bb{stroke-dasharray:1.5 5.5}
+.lw-joy svg{stroke:var(--tea)}
+.lw-joy .bb{fill:rgba(23,195,200,.1)}
+.lp-what .lw-joy p{color:var(--head)}
 .lp .lp-what+.lp-123{padding-top:64px;border-top:0}
-@media (max-width:900px){.lp .lp-what{padding-top:60px}.lp-what .lw-1{font-size:18.5px;text-wrap:balance}.lp-what .lw-2{font-size:15.5px;text-wrap:balance}.lp .lp-what+.lp-123{padding-top:48px}}
+@media (max-width:900px){.lp .lp-what{padding-top:60px}.lp-what .lw-1{font-size:18.5px;text-wrap:balance}.lp-what .lw-2{font-size:15.5px;grid-template-columns:minmax(0,320px);justify-content:center;gap:32px;margin-top:36px}.lp-what .lw-2 p{margin-top:12px}.lp .lp-what+.lp-123{padding-top:48px}}
 /* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
 .lp-123{background:var(--pg);scroll-margin-top:64px;padding:96px 0 88px}
 .lp-123 h2{text-align:center}
