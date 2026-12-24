@@ -295,3 +295,25 @@ This place needs your voice.|Questo posto ha bisogno della tua voce.|Este lugar 
 Appreciate valuable contributions. TimeCoins recognize them, and trust grows through participation over time.|Apprezza i contributi di valore. I TimeCoins li riconoscono, e la fiducia cresce con la partecipazione nel tempo.|Valora las aportaciones valiosas. Los TimeCoins las reconocen, y la confianza crece con la participación a lo largo del tiempo.
 Each table decides whether to preserve its conversation. You decide whether to appear under your name or anonymously, and can change that at any time.|Ogni tavolo decide se conservare la propria conversazione. Tu decidi se apparire con il tuo nome o in forma anonima, e puoi cambiare idea in qualsiasi momento.|Cada mesa decide si conserva su conversación. Tú decides si apareces con tu nombre o de forma anónima, y puedes cambiarlo cuando quieras.
 When machines can do almost everything, being human together becomes even more important.|Quando le macchine sanno fare quasi tutto, essere umani insieme diventa ancora più importante.|Cuando las máquinas pueden hacer casi todo, ser humanos juntos se vuelve aún más importante.
+Talk|Parla|Habla
+Join a small group for a live video conversation.|Unisciti a un piccolo gruppo per una conversazione in video, dal vivo.|Únete a un grupo pequeño para una conversación por vídeo, en directo.
+Preserve|Conserva|Conserva
+Decide together whether the conversation is worth preserving.|Decidete insieme se vale la pena conservare la conversazione.|Decidid juntos si vale la pena conservar la conversación.
+Return|Ritorna|Vuelve
+Revisit what you discussed. Discover new ideas. Meet again.|Rivedi ciò di cui avete parlato. Scopri nuove idee. Ritrovatevi.|Vuelve a lo que hablasteis. Descubre nuevas ideas. Volved a encontraros.
+A world of live video conversations.|Un mondo di conversazioni in video, dal vivo.|Un mundo de conversaciones por vídeo, en directo.
+The table just ended|Il tavolo è appena finito|La mesa acaba de terminar
+Is this conversation worth preserving?|Vale la pena conservare questa conversazione?|¿Vale la pena conservar esta conversación?
+Yes, preserve it|Sì, conservala|Sí, consérvala
+No, let it go|No, lasciala andare|No, déjala ir
+Preserved|Conservata|Conservada
+Next round|Prossimo round|Próxima ronda
+People first. AI as support|Prima le persone. L'IA come supporto|Primero las personas. La IA como apoyo
+Your privacy comes first|La tua privacy viene prima|Tu privacidad es lo primero
+Participants decide together whether to preserve a conversation. You choose whether your contributions appear under your name or anonymously, and can change that choice at any time.|I partecipanti decidono insieme se conservare una conversazione. Tu scegli se i tuoi contributi appaiono con il tuo nome o in forma anonima, e puoi cambiare questa scelta in qualsiasi momento.|Los participantes deciden juntos si conservar una conversación. Tú eliges si tus aportaciones aparecen con tu nombre o de forma anónima, y puedes cambiar esa elección cuando quieras.
+Join with just your first name. We never sell your personal data or use your conversations to train AI.|Entra con il solo nome. Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per addestrare l'IA.|Únete solo con tu nombre. Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar IA.
+Thursday|Giovedì|Jueves
+Chair saved|Sedia prenotata|Silla reservada
+TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.|TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.|TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo.
+The thinking behind TimeCapsule, in five short chapters.|Il pensiero dietro TimeCapsule, in cinque brevi capitoli.|El pensamiento detrás de TimeCapsule, en cinco capítulos breves.
+Start reading|Inizia a leggere|Empieza a leer

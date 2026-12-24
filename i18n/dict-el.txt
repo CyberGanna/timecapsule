@@ -1113,7 +1113,7 @@ Always free|Πάντα δωρεάν
 Taking part never costs coins. Coins only pay for extras that cost us something to run, like longer video, translation or AI help.|Η συμμετοχή δεν κοστίζει ποτέ νομίσματα. Τα νομίσματα πληρώνουν μόνο έξτρα που μας κοστίζουν κάτι, όπως περισσότερο βίντεο, μετάφραση ή βοήθεια από AI.
 Used|Χρησιμοποιήθηκαν
 Two more chairs|Δύο ακόμα καρέκλες
-Open 2 extra chairs at one of your tables, up to 12.|Άνοιξε 2 επιπλέον καρέκλες σε ένα από τα τραπέζια σου, έως 12.
+Open one more chair at one of your tables. 5 TimeCoins each, up to 12 chairs.|Άνοιξε 2 επιπλέον καρέκλες σε ένα από τα τραπέζια σου, έως 12.
 Thirty more minutes|Τριάντα λεπτά ακόμα
 Let a good conversation run longer, once per table.|Άφησε μια καλή συζήτηση να κρατήσει περισσότερο, μία φορά ανά τραπέζι.
 Live translated captions|Ζωντανοί μεταφρασμένοι υπότιτλοι
@@ -1215,7 +1215,7 @@ Caps keep tables small: at most 12 chairs and one extra half hour per table.|Τ�
 Coins people pledge to a topic go back to them if nobody hosts it within 30 days.|Τα νομίσματα που δεσμεύονται σε ένα θέμα επιστρέφουν αν κανείς δεν το φιλοξενήσει μέσα σε 30 ημέρες.
 Open questions|Ανοιχτά ερωτήματα
 Prices.|Τιμές.
-Are 10 coins for two more chairs and 20 for live captions right for the pilot?|Είναι σωστά τα 10 νομίσματα για δύο ακόμα καρέκλες και τα 20 για ζωντανούς υπότιτλους για τον πιλότο;
+Are 5 coins for one more chair and 20 for live captions right for the pilot?|Είναι σωστά τα 10 νομίσματα για δύο ακόμα καρέκλες και τα 20 για ζωντανούς υπότιτλους για τον πιλότο;
 TimeRepublik credits.|Μονάδες TimeRepublik.
 Can old TimeRepublik credits turn into To use coins, but never into Received?|Μπορούν οι παλιές μονάδες TimeRepublik να γίνουν νομίσματα Προς χρήση, αλλά ποτέ Ληφθέντα;
 School tables.|Σχολικά τραπέζια.
@@ -1303,7 +1303,7 @@ Hosting means bringing a question and keeping the conversation kind and moving. 
 Pick a question|Διάλεξε μια ερώτηση
 Choose Host a table, pick a topic and write what you want to discuss. Open, short questions work best, because nobody can answer them alone.|Διάλεξε Φιλοξένησε τραπέζι, επίλεξε ένα θέμα και γράψε τι θέλεις να συζητήσετε. Οι ανοιχτές, σύντομες ερωτήσεις δουλεύουν καλύτερα, γιατί κανείς δεν μπορεί να τις απαντήσει μόνος.
 Choose when and who|Διάλεξε πότε και ποιοι
-Start now, later today or on a date you pick. Open tables appear on the Tables page for anyone to join. Private tables stay off the Tables page, and only people with your invite link can join.|Ξεκίνα τώρα, αργότερα σήμερα ή σε μια ημερομηνία που διαλέγεις. Τα ανοιχτά τραπέζια εμφανίζονται στη σελίδα Τραπέζια για όποιον θέλει να μπει. Τα ιδιωτικά τραπέζια δεν εμφανίζονται στη σελίδα Τραπέζια και μπαίνουν μόνο όσοι έχουν τον σύνδεσμο πρόσκλησής σου.
+Your table opens right now, unless you choose Plan it for later and set a day and time. Open tables appear on the Tables page for anyone to join. Private tables stay off the Tables page, and only people with your invite link can join.|Ξεκίνα τώρα, αργότερα σήμερα ή σε μια ημερομηνία που διαλέγεις. Τα ανοιχτά τραπέζια εμφανίζονται στη σελίδα Τραπέζια για όποιον θέλει να μπει. Τα ιδιωτικά τραπέζια δεν εμφανίζονται στη σελίδα Τραπέζια και μπαίνουν μόνο όσοι έχουν τον σύνδεσμο πρόσκλησής σου.
 Set the table|Στρώσε το τραπέζι
 Choose up to eight chairs and the language you will speak. Decide whether to keep a transcript and a video recording. Afterwards, everyone chooses to appear as themselves or anonymously.|Διάλεξε έως οκτώ θέσεις και τη γλώσσα που θα μιλήσετε. Αποφάσισε αν θα κρατήσεις απομαγνητοφώνηση και βιντεοσκόπηση. Μετά, ο καθένας επιλέγει αν θα εμφανίζεται με το όνομά του ή ανώνυμα.
 Share the table link, or use Invite friends to save a chair for someone next to yours: when you sit together you both gain 5 TimeCoins. Before the table, My tables shows who is coming and lets you message your guests.|Μοιράσου τον σύνδεσμο του τραπεζιού ή χρησιμοποίησε το Κάλεσε φίλους για να κρατήσεις μια καρέκλα για κάποιον δίπλα στη δική σου: όταν κάθεστε μαζί κερδίζετε και οι δύο 5 TimeCoins. Πριν από το τραπέζι, τα Τραπέζια μου δείχνουν ποιοι έρχονται και σου επιτρέπουν να γράψεις στους καλεσμένους σου.
@@ -1320,7 +1320,7 @@ After each table you finish, you get 8 TimeCoins to award. Split them between th
 Coins you receive|Νομίσματα που λαμβάνεις
 Every coin someone awards you adds to your Received total on your profile. It only goes up. It shows that people valued your voice, and it counts toward becoming Trusted.|Κάθε νόμισμα που σου δίνει κάποιος προστίθεται στο σύνολο Ληφθέντα στο προφίλ σου. Μόνο ανεβαίνει. Δείχνει ότι οι άλλοι εκτίμησαν τη φωνή σου και μετράει για να γίνεις Αξιόπιστος.
 Coins you can use|Νομίσματα που μπορείς να χρησιμοποιήσεις
-The coins you receive also go into a balance you can spend on extras, such as two more chairs at a table you host or a recap of a past table. Spending never lowers your Received total. Sitting, hosting and your own transcript stay free.|Τα νομίσματα που λαμβάνεις μπαίνουν και σε ένα υπόλοιπο που μπορείς να ξοδέψεις σε έξτρα, όπως δύο ακόμα καρέκλες σε ένα τραπέζι που φιλοξενείς ή μια σύνοψη ενός περασμένου τραπεζιού. Το ξόδεμα δεν μειώνει ποτέ το σύνολο Ληφθέντα. Η συμμετοχή, η φιλοξενία και η δική σου απομαγνητοφώνηση μένουν δωρεάν.
+The coins you receive also go into a balance you can spend on extras, such as extra chairs at a table you host (5 TimeCoins each, up to 12 chairs) or a recap of a past table. Spending never lowers your Received total. Sitting, hosting and your own transcript stay free.|Τα νομίσματα που λαμβάνεις μπαίνουν και σε ένα υπόλοιπο που μπορείς να ξοδέψεις σε έξτρα, όπως δύο ακόμα καρέκλες σε ένα τραπέζι που φιλοξενείς ή μια σύνοψη ενός περασμένου τραπεζιού. Το ξόδεμα δεν μειώνει ποτέ το σύνολο Ληφθέντα. Η συμμετοχή, η φιλοξενία και η δική σου απομαγνητοφώνηση μένουν δωρεάν.
 See your TimeCoins|Δες τα TimeCoins σου
 Inviting friends|Πρόσκληση φίλων
 You can't buy coins, cash them out or pass them on outside an award. There are no leaderboards.|Δεν μπορείς να αγοράσεις νομίσματα, να τα εξαργυρώσεις ή να τα δώσεις εκτός απονομής. Δεν υπάρχουν κατατάξεις.
@@ -1363,7 +1363,7 @@ Only when the host turns it on, and the table page tells you before you sit down
 Who can see my notes?|Ποιος βλέπει τις σημειώσεις μου;
 Only you. A note leaves your Notes tab only when you choose Ask, which sends it to the host, or Transcript.|Μόνο εσύ. Μια σημείωση φεύγει από την καρτέλα Σημειώσεις μόνο όταν διαλέξεις Ρώτα, που τη στέλνει στον οικοδεσπότη, ή Απομαγνητοφώνηση.
 How do I host a table?|Πώς φιλοξενώ ένα τραπέζι;
-Choose Host a table at the top of the page, write your question, pick a time and open it. The guide Hosting a table walks you through it.|Διάλεξε Φιλοξένησε τραπέζι στο πάνω μέρος της σελίδας, γράψε την ερώτησή σου, διάλεξε ώρα και άνοιξέ το. Ο οδηγός Φιλοξενία τραπεζιού σε καθοδηγεί βήμα βήμα.
+Choose Host a table at the top of the page, write your question and choose Host it now. Your table opens straight away. To set a day and time instead, choose Plan it for later. The guide Hosting a table walks you through it.|Διάλεξε Φιλοξένησε τραπέζι στο πάνω μέρος της σελίδας, γράψε την ερώτησή σου, διάλεξε ώρα και άνοιξέ το. Ο οδηγός Φιλοξενία τραπεζιού σε καθοδηγεί βήμα βήμα.
 Can I host a private table?|Μπορώ να φιλοξενήσω ιδιωτικό τραπέζι;
 Yes. Choose Private under Who can join. The table stays off the Tables page and only people with your link can join.|Ναι. Διάλεξε Ιδιωτικό στο Ποιος μπορεί να μπει. Το τραπέζι δεν εμφανίζεται στη σελίδα Τραπέζια και μπαίνουν μόνο όσοι έχουν τον σύνδεσμό σου.
 How do I change or cancel my table?|Πώς αλλάζω ή ακυρώνω το τραπέζι μου;
