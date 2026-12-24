@@ -24,6 +24,9 @@ exploit it? Let's say that he hosts it and in the picture he adds some advertisi
    (days left, Take my TimeCoins back), and under Past the ones that happened. Not counted in All.
    The report link opens the table page with &bgreport=1, which opens the report form there.
 
+4. "Backed by N people" also on the Tables page cards and on the table's own page (he said "do 5" to the
+   coordinator's list, 2026-12-24); the guest's Details there say "No tips" instead of "8 to give".
+
 Not built: the review itself (Admin is on hold), a notification to backers.
 Idempotent. Re-run after rebuilding these pages, after table-ideas/, host-steps/, edit-table/, edit-blocks/,
 before lang-dormant/ and fouc/. New strings EN/IT/ES (Greek paused).
@@ -60,6 +63,8 @@ DICT = {
  "The TimeCoins people pledged stay on the question for another host.": ["I TimeCoins impegnati restano sulla domanda per un altro host.", "Las TimeCoins comprometidas quedan en la pregunta para otro anfitrión."],
  "It was reported as advertising or spam, and we agreed. Thank you to those who told us.": ["È stato segnalato come pubblicità o spam, e siamo d'accordo. Grazie a chi ce l'ha detto.", "Fue denunciada como publicidad o spam, y estamos de acuerdo. Gracias a quienes nos avisaron."],
  "See other tables": ["Vedi altri tavoli", "Ver otras mesas"],
+ "Backed by": ["Sostenuto da", "Apoyada por"], "people": ["persone", "personas"], "No tips": ["Niente mance", "Sin propinas"],
+ "This table was backed. The backers' TimeCoins go to the host after the table.": ["Questo tavolo è stato sostenuto. I TimeCoins dei sostenitori vanno a chi ospita dopo il tavolo.", "Esta mesa fue apoyada. Las TimeCoins de quienes la apoyaron van al anfitrión después de la mesa."],
 }
 FAQ_Q = "Can a host use a backed table to advertise?"
 FAQ_A = ("No. The subject stays as people asked for it, and the picture comes from our own set, so nothing can be uploaded. "

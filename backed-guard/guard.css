@@ -37,3 +37,8 @@ html.tchost #cpage .hb-pic:has(.bg-set){padding-top:4px!important}
 #bg-state p{margin:0 0 12px;font-size:15.5px;line-height:1.55;color:var(--mute,#A9B0D6)}
 #bg-state p b{color:var(--text,#fff);font-weight:600}
 #bg-state .bg-go{display:inline-block;margin-top:16px;padding:13px 24px;border-radius:999px;background:#17C3C8;color:#0B1030;font-weight:600;font-size:15px;text-decoration:none}
+/* "Backed by N people" on cards and on the table's own page */
+.tbl .tci-asked.bg-card{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mute,#A9B0D6)}
+.tbl .tci-asked.bg-card b{color:var(--text,#EEF1FF);font-weight:600}
+#page .tdm .bg-by{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--mute,#A9B0D6)}
+#page .tdm .bg-by b{color:var(--text,#fff);font-weight:600}
