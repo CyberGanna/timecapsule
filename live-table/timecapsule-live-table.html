@@ -590,7 +590,7 @@ a.back{text-decoration:none}
 <body>
 <div class="proto" id="proto"><b>Prototype</b><label>View as <span class="seg" id="roleSeg"><button type="button" data-role="guest" aria-pressed="true">Guest (Gabriele)</button><button type="button" data-role="mod" aria-pressed="false">Host</button><button type="button" data-role="lis" aria-pressed="false">Listener</button></span></label><button type="button" class="pskip" id="skipEnd">Skip to the end ›</button></div>
 <header class="top">
-  <a class="tc-logo" href="../world/timecapsule-world.html" target="_top" aria-label="TimeCapsule home"><svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tchL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#534BFC"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#534BFC"/><circle cx="75" cy="35" r="30" fill="#00B0CB"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#00B0CB"/><g clip-path="url(#tchL)"><circle cx="75" cy="35" r="30" fill="#0046AE"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#0046AE"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg><span><span class="sds"><b>sitdown</b><i>society</i></span></span></a>
+  <span class="tc-logo" role="img" aria-label="TimeCapsule"><svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tchL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#534BFC"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#534BFC"/><circle cx="75" cy="35" r="30" fill="#00B0CB"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#00B0CB"/><g clip-path="url(#tchL)"><circle cx="75" cy="35" r="30" fill="#0046AE"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#0046AE"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg><span><span class="sds"><b>sitdown</b><i>society</i></span></span></span>
   <a class="back" href="../help/live-pages/agenda.html" target="_top">← <span>Back to tables</span></a>
   <div class="ttl"><span class="lpill" data-noi18n><i></i><b>Live</b><span id="clock">41:00</span></span><h1>Is free will an illusion?</h1></div>
   <span class="modtag" id="modtag">★ You're hosting</span>
@@ -770,7 +770,7 @@ function renderPeople(){
   const out=S.people.filter(p=>p.out);
   document.getElementById("pp").innerHTML=h.map(p=>{
     const me=p.n===ME, muted=me?!S.myMic:p.muted;
-    const st=p.n===MOD?'<small>Host</small>':p.hand?'<small style="color:var(--gold)">Wants to speak</small>':muted?'<small class="mu">'+(S.role==="mod"?"Muted by you":"Muted")+'</small>':S.speaking===p.n?'<small class="sp">Speaking</small>':'<small>Listening</small>';
+    const st=p.n===MOD?'<small>Host</small>':p.hand?'<small style="color:#2CC5C9">Wants to speak</small>':muted?'<small class="mu">'+(S.role==="mod"?"Muted by you":"Muted")+'</small>':S.speaking===p.n?'<small class="sp">Speaking</small>':'';
     return `<div class="pp"><div class="a">${av(p.n)}</div><div class="i"><div>${me?"You":p.n} ${trust(p.n)}</div>${st}</div>
       ${S.role==="guest"?"":`<span class="ppmc">${me?`<span class="ppm${muted?" off":""}" role="img" title="${muted?"Microphone off":"Microphone on"}" aria-label="${muted?"Microphone off":"Microphone on"}">${muted?I.micOff:I.mic}</span>`:`<button class="act${p.muted?" on":""}" data-a="mute" data-n="${p.n}" aria-label="${p.muted?"Unmute":"Mute"} ${p.n}">${p.muted?I.micOff:I.mic}</button>`}${me?`<span class="ppm${S.myCam?"":" off"}" role="img" aria-label="${S.myCam?"Camera on":"Camera off"}">${S.myCam?I.cam:I.camOff}</span>`:`<button class="act camb${p.cam===false?" off":""}" data-a="cam" data-n="${p.n}" aria-label="${p.cam===false?p.n+"'s camera is off":"Turn off "+p.n+"'s camera"}">${p.cam===false?I.camOff:I.cam}</button>`}</span>`/*tc-ppcamoff*/}
       ${/*tc-ppchat*/!me&&S.role==="guest"?`<button class="act" data-a="msg" data-n="${p.n}" aria-label="Chat with ${p.n}">${I.msg}</button>`:""}
@@ -1873,5 +1873,159 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
   }
   paint();iv=setInterval(paint,5000);addEventListener("pageshow",function(e){if(e.persisted){clearInterval(iv);paint();iv=setInterval(paint,5000)}});
 })();
-</script></body>
+</script><style id="tc-firstrules">.qban.tc-fr{border-color:rgba(44,197,201,.5);padding-right:46px;padding-left:46px}.qban.tc-fr small{color:#2CC5C9}
+.qban .tc-frx{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#C9CFF0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.qban .tc-frx:hover{background:rgba(255,255,255,.08);color:#fff}.qban .tc-frx svg{width:16px;height:16px}</style>
+<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Listen with curiosity. Make room for others. Disagreement is welcome.":["Ascolta con curiosità. Lascia spazio agli altri. Il disaccordo è benvenuto.","Escucha con curiosidad. Deja espacio a los demás. El desacuerdo es bienvenido."],"Welcome to the table":["Benvenuto al tavolo","Bienvenido a la mesa"],"Close":["Chiudi","Cerrar"]});
+(function(){try{
+ var b=document.getElementById("qban"),stage=document.getElementById("stage");if(!b||!stage)return;
+ var force=/[#&]firstrules(&|$)/.test(location.hash),done=false;
+ try{if(!force&&localStorage.getItem("tc-first-rules"))return}catch(e){}
+ function T(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}}
+ function E(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+ function off(){if(b.classList.contains("tc-fr")){b.classList.remove("tc-fr");b.hidden=true}}
+ function show(){
+  if(done)return;
+  if(document.body.classList.contains("lis"))return;
+  try{if(typeof S!=="undefined"&&S.role==="mod")return}catch(e){}
+  if(!stage.querySelector(".tile"))return;
+  if(!b.hidden)return; /* something is on screen already: try again later */
+  done=true;try{localStorage.setItem("tc-first-rules","1")}catch(e){}
+  b.classList.add("tc-fr");b.innerHTML="<small>"+E(T("Welcome to the table"))+"</small><p>"+E(T("Listen with curiosity. Make room for others. Disagreement is welcome."))+"</p>"+'<button type="button" class="tc-frx" aria-label="'+E(T("Close"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';b.hidden=false;
+ }
+ b.addEventListener("click",function(e){if(e.target.closest(".tc-frx"))off()});
+ /* a host message replaces ours: it rewrites the box, so drop our look */
+ new MutationObserver(function(){if(b.classList.contains("tc-fr")&&!/Welcome|Benvenuto|Bienvenido/.test((b.querySelector("small")||{}).textContent||""))b.classList.remove("tc-fr")}).observe(b,{childList:true});
+ var n=0,iv=setInterval(function(){show();if(done||++n>40)clearInterval(iv)},1500);
+}catch(e){}})();</script><style id="tc-ppread">.pp{gap:12px;padding:11px 0}
+.pp .a{width:40px;height:40px}
+.pp .i div{font-size:16px;line-height:1.3}
+.pp .i small{font-size:14px;line-height:1.3}
+.phead,#pphead{font-size:14px}
+.pp .tchip{padding:2px 3px;margin-left:6px;margin-right:0;vertical-align:-3px;box-shadow:none}
+.pp .tchip em{display:none}
+.pp .tchip svg{width:14px;height:14px}
+@media (max-width:640px){.pp .i div{font-size:17px}.pp .i small{font-size:15px}.phead,#pphead{font-size:15px}}</style><style id="tc-panelread">html .tab{font-size:15px;height:40px}
+html .tab b{min-width:20px;height:20px;border-radius:10px;font-size:12px}
+html .tc-bal{font-size:14px}
+@media (max-width:640px){html .tab{font-size:15px}html .tc-bal{font-size:15px}}</style><style id="tc-ppbtn">html .pp .act{width:38px;height:38px;border-radius:11px}
+html .pp .act svg{width:20px;height:20px}
+html .pp .ppm{width:26px;height:26px}html .pp .ppm svg,html .pp .ppm svg.mic{width:22px;height:22px}
+html .pp{gap:10px}</style><style id="tc-leavesure">#tc-ls{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,14,34,.72)}
+#tc-ls[hidden]{display:none!important}
+#tc-ls .c{width:100%;max-width:360px;background:var(--surface,#20264A);border:1px solid var(--line,#2E3566);border-radius:18px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#tc-ls h2{margin:0 0 8px;font-size:20px;font-weight:600;color:var(--fg,#EEF1FF)}
+#tc-ls p{margin:0;font-size:15px;line-height:1.45;color:var(--soft,#C9CEEA)}
+#tc-ls .b{display:flex;gap:10px;margin-top:18px}
+#tc-ls .b button{flex:1;height:46px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#tc-ls .no{border:1px solid var(--line,#2E3566);background:none;color:var(--fg,#EEF1FF)}
+#tc-ls .go{border:0;background:#1BC3C7;color:#0B1430}
+#tc-ls button:focus-visible{outline:2px solid #2CC5C9;outline-offset:2px}</style>
+<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Leave the table?":["Lasciare il tavolo?","¿Salir de la mesa?"],"End the table for everyone?":["Chiudere il tavolo per tutti?","¿Terminar la mesa para todos?"],"This ends the call for everyone at the table.":["La chiamata termina per tutti al tavolo.","La llamada termina para todos en la mesa."],"Keep going":["Continua","Seguir"],"Close your table?":["Chiudere il tuo tavolo?","¿Cerrar tu mesa?"],"Nobody has joined, so it just closes and nothing is saved.":["Non è entrato nessuno, quindi si chiude e non viene salvato nulla.","Nadie se ha unido, así que simplemente se cierra y no se guarda nada."],"Your table stays open for 10 minutes. If you're not back by then, it closes.":["Il tuo tavolo resta aperto per 10 minuti. Se non torni entro allora, si chiude.","Tu mesa sigue abierta 10 minutos. Si no vuelves para entonces, se cierra."]});
+(function(){try{
+ var btn=document.getElementById("endbtn");if(!btn)return;
+ window.tcLeaveAsk=true;
+ function T(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}}
+ function kind(){if(btn.hidden||document.body.classList.contains("lis"))return "";var t=(btn.textContent||"").trim();
+  return t===T("End table")||t==="End table"?"end":t===T("Leave table")||t==="Leave table"?"leave":""}
+ var ov=document.createElement("div");ov.id="tc-ls";ov.hidden=true;
+ ov.innerHTML='<div class="c" role="dialog" aria-modal="true" aria-labelledby="tc-lsh"><h2 id="tc-lsh"></h2><p></p><div class="b"><button type="button" class="no"></button><button type="button" class="go"></button></div></div>';
+ document.body.appendChild(ov);
+ var h=ov.querySelector("h2"),p=ov.querySelector("p"),no=ov.querySelector(".no"),go=ov.querySelector(".go"),target=null,from=null;
+ function close(){ov.hidden=true;if(from&&from.focus)from.focus();target=null}
+ function alone(){try{return typeof S!=="undefined"&&S.people&&S.people.filter(function(x){return !x.out}).length<=1}catch(e){return false}}
+ function ask(k,el){target=el;from=el;var end=k==="end",solo=end&&alone(),hl=k==="hostleave";
+  h.textContent=T(solo?"Close your table?":end?"End the table for everyone?":"Leave the table?");
+  p.textContent=T(solo?"Nobody has joined, so it just closes and nothing is saved.":end?"This ends the call for everyone at the table.":hl?"Your table stays open for 10 minutes. If you're not back by then, it closes.":"The table is still going. You can go back in while it's live.");
+  no.textContent=T(end?"Keep going":"Stay");go.textContent=T(end?"End table":"Leave table");
+  ov.hidden=false;no.focus()}
+ no.addEventListener("click",close);
+ ov.addEventListener("click",function(e){if(e.target===ov)close()});
+ document.addEventListener("keydown",function(e){if(ov.hidden)return;if(e.key==="Escape"){e.preventDefault();close()}
+  else if(e.key==="Tab"){e.preventDefault();(document.activeElement===no?go:no).focus()}});
+ go.addEventListener("click",function(){var el=target;ov.hidden=true;target=null;if(!el)return;
+  window.tcLeaveOk=true;try{el.click()}finally{window.tcLeaveOk=false}});
+ window.addEventListener("click",function(e){
+  if(window.tcLeaveOk)return;var t=e.target;if(!t||!t.closest)return;
+  var el=t.closest("#endbtn"),k=kind();
+  if(el){if(!k)return;e.preventDefault();e.stopImmediatePropagation();ask(k,el);return}
+  el=t.closest("header.top a.back");
+  if(el&&k){e.preventDefault();e.stopImmediatePropagation();ask(k==="end"?"hostleave":"leave",el)}
+ },true);
+}catch(e){}})();</script><style id="tc-camsure">html #scrim{z-index:120}html #tc-ls{z-index:125}
+#tc-cs{position:fixed;inset:0;z-index:125;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,14,34,.72)}
+#tc-cs[hidden]{display:none!important}
+#tc-cs .c{width:100%;max-width:360px;background:var(--surface,#20264A);border:1px solid var(--line,#2E3566);border-radius:18px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#tc-cs h2{margin:0 0 8px;font-size:20px;font-weight:600;color:var(--fg,#EEF1FF)}
+#tc-cs p{margin:0;font-size:15px;line-height:1.45;color:var(--soft,#C9CEEA)}
+#tc-cs .b{display:flex;gap:10px;margin-top:18px}
+#tc-cs .b button{flex:1;height:46px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#tc-cs .no{border:1px solid var(--line,#2E3566);background:none;color:var(--fg,#EEF1FF)}
+#tc-cs .go{border:0;background:#1BC3C7;color:#0B1430}
+#tc-cs button:focus-visible{outline:2px solid #2CC5C9;outline-offset:2px}</style>
+<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Turn off {n}'s camera?":["Spegnere la videocamera di {n}?","¿Apagar la cámara de {n}?"],"You can turn it off, but only {n} can turn it back on.":["Puoi spegnerla, ma solo {n} può riaccenderla.","Puedes apagarla, pero solo {n} puede volver a encenderla."],"Keep it on":["Lasciala accesa","Dejarla encendida"],"Turn off":["Spegni","Apagar"]});
+(function(){try{
+ function T(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}}
+ var ov=document.createElement("div");ov.id="tc-cs";ov.hidden=true;
+ ov.innerHTML='<div class="c" role="dialog" aria-modal="true" aria-labelledby="tc-csh"><h2 id="tc-csh"></h2><p></p><div class="b"><button type="button" class="no"></button><button type="button" class="go"></button></div></div>';
+ document.body.appendChild(ov);
+ var h=ov.querySelector("h2"),p=ov.querySelector("p"),no=ov.querySelector(".no"),go=ov.querySelector(".go"),name=null;
+ function close(){ov.hidden=true;var n=name;name=null;if(n){var b=document.querySelector('.pp [data-a="cam"][data-n="'+n.replace(/"/g,"")+'"]');if(b)b.focus()}}
+ no.addEventListener("click",close);
+ ov.addEventListener("click",function(e){if(e.target===ov)close()});
+ document.addEventListener("keydown",function(e){if(ov.hidden)return;if(e.key==="Escape"){e.preventDefault();close()}
+  else if(e.key==="Tab"){e.preventDefault();(document.activeElement===no?go:no).focus()}});
+ go.addEventListener("click",function(){var n=name;ov.hidden=true;name=null;if(n&&typeof act==="function")act("cam",n)});
+ window.addEventListener("click",function(e){
+  var t=e.target;if(!t||!t.closest)return;var b=t.closest('[data-a="cam"]');if(!b||b.classList.contains("off"))return;
+  e.preventDefault();e.stopImmediatePropagation();name=b.dataset.n;
+  h.textContent=T("Turn off {n}'s camera?").replace("{n}",name);
+  p.textContent=T("You can turn it off, but only {n} can turn it back on.").split("{n}").join(name);
+  no.textContent=T("Keep it on");go.textContent=T("Turn off");ov.hidden=false;no.focus();
+ },true);
+}catch(e){}})();</script><style id="tc-paneltype">.panel{--tc-t1:16px;--tc-t2:14px}
+@media (max-width:640px){.panel{--tc-t1:17px;--tc-t2:15px}}
+html .panel .bub,html .panel .nb p,html .panel .inrow input,html .panel .inrow textarea,html .panel .pvbar .pvi{font-size:var(--tc-t1)}
+html .panel .bub small,html .panel .bub .qfrom,html .panel .nb .nt,html .panel .compose .to,html .panel .compose .to select,html .panel .quick button,html .panel .oshint,html .panel .empty,html .panel .phead,html .panel .phead .link,html .panel .pvbar .pvi small,html .panel .pvbar .pvback,html .panel .undo,html .panel .nundo{font-size:var(--tc-t2)}
+html .panel .bub small{opacity:.85}
+html .panel .quick button{padding:7px 12px}</style><style id="tc-ossafe">.compose.tc-oson .inrow input{border-color:#2CC5C9!important;box-shadow:0 0 0 1px #2CC5C9}
+.compose .send .tc-osl{display:none}
+.compose.tc-oson .send{width:auto;flex:none;padding:0 14px;font:inherit;font-size:var(--tc-t2,14px);font-weight:600;white-space:nowrap}
+.compose.tc-oson .send svg{display:none}.compose.tc-oson .send .tc-osl{display:inline}
+.tc-ostake{display:flex;align-items:center;gap:8px;font-size:var(--tc-t2,14px);line-height:1.4;color:var(--gold,#F2C14E)}
+.tc-ostake[hidden]{display:none}
+.tc-ostake i{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.tc-ostake button{margin-left:auto;border:1px solid rgba(44,197,201,.6);background:none;color:#2CC5C9;border-radius:10px;height:34px;padding:0 12px;font:inherit;font-weight:600;cursor:pointer}
+.bub.os.tc-down{opacity:.6}</style>
+<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Show on screen":["Mostra sullo schermo","Mostrar en pantalla"],"On screen now":["Ora sullo schermo","Ahora en pantalla"],"Take it down":["Toglilo","Quitar"],"Taken off the screen":["Tolto dallo schermo","Quitado de la pantalla"],"taken down":["tolto","quitado"]});
+(function(){try{
+ var OS="__screen",sel=document.getElementById("to"),form=document.getElementById("compose"),ban=document.getElementById("qban"),msgs=document.getElementById("msgs");
+ if(!sel||!form||!ban||!msgs||typeof S==="undefined")return;
+ var btn=form.querySelector(".send");if(!btn)return;
+ function T(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}}
+ var lab=document.createElement("span");lab.className="tc-osl";btn.appendChild(lab);
+ var send0=btn.getAttribute("aria-label")||"Send";
+ var line=document.createElement("div");line.className="tc-ostake";line.hidden=true;line.setAttribute("role","status");
+ line.innerHTML='<i></i><span></span><button type="button"></button>';form.appendChild(line);
+ function mode(){var on=S.role==="mod"&&sel.value===OS;form.classList.toggle("tc-oson",on);
+  lab.textContent=T("Show on screen");btn.setAttribute("aria-label",on?T("Show on screen"):send0)}
+ function live(){return S.role==="mod"&&!ban.hidden&&!ban.classList.contains("tc-fr")}
+ function sync(){var on=live();line.hidden=!on;if(on){line.children[1].textContent=T("On screen now");line.children[2].textContent=T("Take it down")}}
+ function deco(){[].filter.call(msgs.children,function(c){return c.classList.contains("bub")}).forEach(function(b,i){var m=S.msgs[i];
+  if(m&&m.os&&m.down){b.classList.add("tc-down");var s=b.querySelector("small");if(s&&s.textContent.indexOf(T("taken down"))<0)s.textContent+=" \u00b7 "+T("taken down")}})}
+ line.children[2].addEventListener("click",function(){
+  if(!live())return;ban.hidden=true;try{clearTimeout(showBanner.t)}catch(e){}
+  for(var i=S.msgs.length-1;i>=0;i--)if(S.msgs[i].os){S.msgs[i].down=true;break}
+  try{renderMsgs()}catch(e){}try{toast(T("Taken off the screen"))}catch(e){}sync()});
+ sel.addEventListener("change",function(){setTimeout(mode,0)});
+ if(typeof renderTo==="function"){var rt=renderTo;renderTo=function(){var r=rt.apply(this,arguments);try{mode();sync()}catch(e){}return r}}
+ if(typeof renderMsgs==="function"){var rm=renderMsgs;renderMsgs=function(){var r=rm.apply(this,arguments);try{deco()}catch(e){}return r}}
+ new MutationObserver(sync).observe(ban,{attributes:true,attributeFilter:["hidden","class"]});
+ new MutationObserver(function(){mode();sync()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ mode();sync();
+}catch(e){}})();</script><style id="tc-noquick">html .panel .quick{display:none!important}</style><style id="tc-hostgold">html .tab b.q{background:#2CC5C9;color:#0B1430}
+html .hand{background:rgba(44,197,201,.18);color:#2CC5C9}
+html .hand .hn{background:#2CC5C9;color:#0B1430}
+html .cb.up{background:rgba(44,197,201,.18);border-color:rgba(44,197,201,.55);color:#2CC5C9}
+</style><style id="tc-nobounce">@media (max-width:640px){html,body{overscroll-behavior:none}}</style></body>
 </html>

@@ -177,7 +177,7 @@
     var box = $("pp"); if (!box) return;
     box.innerHTML = h.map(function (p) {
       var me = p.n === ME, host = ROLES[p.n] === "host";
-      var st = host ? "<small>" + esc(T("Host")) + "</small>" : p.hand ? '<small style="color:var(--gold)">' + esc(T("Wants to speak")) + "</small>" : p.muted ? '<small class="mu">' + esc(T("Muted")) + "</small>" : S.speaking === p.n ? '<small class="sp">' + esc(T("Speaking")) + "</small>" : "<small>" + esc(T("Listening")) + "</small>";
+      var st = host ? "<small>" + esc(T("Host")) + "</small>" : p.hand ? '<small style="color:#2CC5C9">' + esc(T("Wants to speak")) + "</small>" : p.muted ? '<small class="mu">' + esc(T("Muted")) + "</small>" : S.speaking === p.n ? '<small class="sp">' + esc(T("Speaking")) + "</small>" : ""; /* no "Listening" for people at the table: that word is for listeners */
       return '<div class="pp"><div class="a">' + window.av(p.n) + '</div><div class="i"><div>' + esc(nm(p.n)) + "</div>" + st + "</div>" +
         (me || myRole !== "host" ? "" : '<button class="act" data-a="mute" data-n="' + esc(p.n) + '" aria-label="' + esc(T("Mute")) + '">' + I.micOff + '</button><button class="act" data-a="msg" data-n="' + esc(p.n) + '" aria-label="' + esc(T("Chat")) + '">' + I.msg + '</button><button class="act danger" data-a="out" data-n="' + esc(p.n) + '" aria-label="' + esc(T("Remove")) + '">' + I.out + "</button>") + "</div>";
     }).join("");
@@ -455,9 +455,11 @@
     if (t.closest("#raudioon")) { e.stopImmediatePropagation(); if (room) room.startAudio(); return; }
     if (!room && !t.closest("#goback")) return;
     if (t.closest("#endbtn")) {
+      /* leave-sure/patch.py asks "are you sure?" first, then clicks again with tcLeaveOk set */
+      if (window.tcLeaveAsk && !window.tcLeaveOk && myRole !== "listen") return;
       e.preventDefault(); e.stopImmediatePropagation();
       if (myRole === "host") {
-        if (Date.now() - ending > 5000) { ending = Date.now(); $("endbtn").textContent = T("Tap again to end for everyone"); setTimeout(function () { if (room && Date.now() - ending >= 5000) $("endbtn").textContent = T("End table"); }, 5100); return; }
+        if (!window.tcLeaveAsk && Date.now() - ending > 5000) { ending = Date.now(); $("endbtn").textContent = T("Tap again to end for everyone"); setTimeout(function () { if (room && Date.now() - ending >= 5000) $("endbtn").textContent = T("End table"); }, 5100); return; }
         hostCall("end").then(function (ok) { if (!ok && room) room.disconnect(); });
         return;
       }
