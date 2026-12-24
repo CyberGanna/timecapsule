@@ -645,7 +645,7 @@ vTopics=()=>{const full=S.topics.length>=5;
 vDone=()=>`<section class="step">
  <h1>Welcome, ${esc(S.name.trim()||"friend")}. ${S.topics.length?"These tables are for you.":"Here is what's coming up."}</h1>
  <ul class="tb">${forYou().map(t=>`<li><a href="${linkOf(t)}" target="_top" style="--c:${TOPICS[t.theme]}"><span class="m"><i></i>${esc(t.theme)} · ${whenOf(t)}</span><b>${esc(t.title)}</b><small>${t.seats-t.people.length} chairs left</small><span class="b${t.live?"":" q"}">${t.live?"Join table":"Save chair"}</span></a></li>`).join("")}</ul>
- ${bar(`<a class="primary" href="${TABLES_URL}" target="_top">Come on in</a>`)}
+ ${bar(`<a class="primary" href="${TABLES_URL}" target="_top">Explore</a>`)}
 </section>`;
 function vFill(){
  const row=(k,ic,t,sub,has)=>`<li><button type="button" class="r" data-fill="${k}">${ic}<span class="t"><b>${t}</b><small>${has||sub}</small></span>${has?'<span class="ok">Added</span>':PAY[k]?`<span class="coin" aria-label="${PAY[k]} TimeCoins">+${PAY[k]}</span>`:'<span class="go">Add</span>'}</button></li>`;
