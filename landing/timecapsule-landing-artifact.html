@@ -1099,23 +1099,25 @@ function gcHint(now){
   /* a click that starts listening: the hover label of that table goes at once, it does not ride the turning globe to the host */
   {const lt=typeof LIS!=="undefined"?LIS.T:null;if(lt!==GC.lt){GC.lt=lt;if(lt){try{HOV=null;tip.hidden=true;cv.classList.remove("on")}catch(e){}}}}
   if(typeof LIS!=="undefined"&&LIS.T&&!GC.done){GC.done=true;document.documentElement.classList.add("gc-done");try{sessionStorage.setItem("tc-gc-done","1")}catch(e){}}
-  const ph=W<760, bx=ph?[54,W-54,H*.5,H*.8]:[W*.3,W*.8,H*.4,H*.76];
-  const at=T=>{const c=CITY[T.p[0][1]];if(!c)return null;const q=proj(c[0],c[1]);return q[2]>.45?q:null};
-  const inb=(q,m)=>q&&q[0]>bx[0]-m&&q[0]<bx[1]+m&&q[1]>bx[2]-m&&q[1]<bx[3]+m;
-  const show=!GC.done&&card.hidden&&!dragging&&!(typeof LIS!=="undefined"&&LIS.T);
-  let q=GC.T?at(GC.T):null;const ok=show&&inb(q,40);
-  /* a click on a dot (listening or card open): the label goes at once, it does not ride the turning globe */if(!show&&!dragging)GC.a=0;GC.a+=((ok?1:0)-GC.a)*.07;if(GC.a<.01)GC.a=0;
-  if(!ok&&!GC.a){GC.T=null;if(!show)return;let best=null,bd=1e9;
-    for(const T of TABLES){if(T.lis===false)continue;const p=at(T);if(!inb(p,0))continue;const d=Math.hypot(p[0]-(bx[0]+bx[1])/2,p[1]-(bx[2]+bx[3])/2)-p[2]*60;if(d<bd){bd=d;best=T}}
-    if(best){GC.T=best;const p=at(best);GC.side=p[0]>W*.55?-1:1}return}
-  if(!q||!GC.a)return;
-  const [x,y]=q,s=GC.side,lx=x+s*(ph?62:84),ly=y-(ph?54:64);
+/*tc-rim-hint*/  const ph=W<760,show=!GC.done&&card.hidden&&!(typeof LIS!=="undefined"&&LIS.T);
+  if(!show)GC.a=0;GC.a+=((show?1:0)-GC.a)*.07;if(GC.a<.01)return;
   const L=(window.TCI18N&&TCI18N.lang)||"en",tx=({it:[ "clicca un punto per ascoltare","tocca un punto per ascoltare"],es:["haz clic en un punto para escuchar","toca un punto para escuchar"]}[L]||["click a dot to listen in","tap a dot to listen in"])[ph?1:0];
   ctx.save();ctx.globalAlpha=GC.a;ctx.font='italic 500 '+(ph?14:15)+'px Sora, system-ui, sans-serif';ctx.textAlign="center";ctx.textBaseline="alphabetic";
-  const tw=ctx.measureText(tx).width,cx=Math.max(tw/2+12,Math.min(W-tw/2-12,lx));
+  const tw=ctx.measureText(tx).width,m=ph?20:40;
+  if(!GC.box||GC.box.W!==W||GC.box.H!==H||now-GC.box.t>1000){const c=cv.getBoundingClientRect(),q=k=>{const e=document.querySelector(k);return e&&e.getBoundingClientRect()};
+    /* narrow screens have the numbers at the bottom: there the words sit beside Join */
+    let r=q(".count");const low=!r||r.top-c.top>H/2;if(low)r=q(".hud .lp-acts .cta");GC.box={W,H,low,t:now,b:r?r.bottom-c.top:H*.3,l:r?r.left:W}}
+  const rim=(y,r)=>Math.sqrt(Math.max(0,r*r-(CY-y)*(CY-y))),top=x=>CY-Math.sqrt(Math.max(0,(R+30)*(R+30)-Math.max(0,x-CX)**2));
+  const low=GC.box.low;let far=W-m-tw/2,ly=GC.box.b+(low?-14:56),cx=CX+rim(ly+8,R+34)+tw/2;
+  /* no room beside the globe (phones, tablets): above its right shoulder */
+  const over=low||cx>far;
+  if(over){cx=far;const y=top(cx-tw/2)-8;if(low)ly=Math.min(ly,y);else{if(y<GC.box.b+50)cx=Math.min(far,GC.box.l-28-tw/2);ly=Math.min(ly,top(cx-tw/2)-26)}}
+  else cx=Math.min(far,cx+18);
   /* soft dark shadow so the words read over bright land */ctx.shadowColor="rgba(4,6,20,.95)";ctx.shadowBlur=12;ctx.shadowOffsetY=1;ctx.fillStyle="#fff";ctx.fillText(tx,cx,ly);ctx.shadowBlur=5;ctx.fillText(tx,cx,ly);ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.fillText(tx,cx,ly);
   /* a curved arrow from under the words to the dot, like the onboarding "you're here" */
-  const sx=cx,sy=ly+9,kx=cx,ky=y,dd=Math.hypot(x-kx,y-ky)||1,ex=x-(x-kx)/dd*11,ey=y-(y-ky)/dd*11;
+  const sx=cx,sy=ly+11;let ex,ey,kx=cx,ky;
+  if(over){const an=Math.asin(Math.max(0,cx-34-CX)/(R+10));ex=CX+(R+10)*Math.sin(an);ey=CY-(R+10)*Math.cos(an);ky=ey-6}
+  else{ey=sy+50;ex=CX+rim(ey,R+12);ky=ey}
   ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.shadowColor="rgba(4,6,20,.9)";ctx.shadowBlur=6;ctx.shadowOffsetY=1;ctx.lineCap="round";ctx.lineJoin="round";
   ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(kx,ky,ex,ey);ctx.stroke();
   const an=Math.atan2(ey-ky,ex-kx);ctx.beginPath();ctx.moveTo(ex-9*Math.cos(an-.5),ey-9*Math.sin(an-.5));ctx.lineTo(ex,ey);ctx.lineTo(ex-9*Math.cos(an+.5),ey-9*Math.sin(an+.5));ctx.stroke();
@@ -2092,12 +2094,12 @@ body.out .hud>p .tl2{display:inline}
 @media (max-width:424px){body.out .hud>p{font-size:17.5px}}
 @media (max-width:408px){body.out .hud>p{font-size:17px}}
 @media (max-width:340px){body.out .hud>p{font-size:15px}}
-/* Join under the globe line: same type size as the line, the button grows with it */
-body.out .hud .lp-acts .cta{font-size:20px;height:52px;padding:0 25px;gap:10px;border-radius:14px}
-@media (max-width:480px){body.out .hud .lp-acts .cta{font-size:18.5px;height:48px;padding:0 23px}}
-@media (max-width:424px){body.out .hud .lp-acts .cta{font-size:17.5px;height:46px;padding:0 22px;gap:9px;border-radius:13px}}
-@media (max-width:408px){body.out .hud .lp-acts .cta{font-size:17px}}
-@media (max-width:340px){body.out .hud .lp-acts .cta{font-size:15px}}
+/* Join under the globe line: bold, so one point under the line, the button grows with it */
+body.out .hud .lp-acts .cta{font-size:19px;height:50px;padding:0 24px;gap:10px;border-radius:14px}
+@media (max-width:480px){body.out .hud .lp-acts .cta{font-size:17.5px;height:46px;padding:0 22px}}
+@media (max-width:424px){body.out .hud .lp-acts .cta{font-size:16.5px;height:44px;padding:0 21px;gap:9px;border-radius:13px}}
+@media (max-width:408px){body.out .hud .lp-acts .cta{font-size:16px}}
+@media (max-width:340px){body.out .hud .lp-acts .cta{font-size:14px}}
 </style>
 <section class="lp-what" id="what" aria-labelledby="h-what">
 <div class="lp-w">
