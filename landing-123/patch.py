@@ -90,7 +90,7 @@ STR = [
   "Conversaciones por vídeo en directo, en grupos pequeños. Organiza tu mesa o únete a una."),
  ("A philosophical question", "Una domanda filosofica", "Una pregunta filosófica"),
  ("A scientific discovery", "Una scoperta scientifica", "Un descubrimiento científico"),
- ("A shared project", "Un progetto comune", "Un proyecto en común"),
+ ("A project to build together", "Un progetto da costruire insieme", "Un proyecto para construir juntos"),
  ("Someone's life experience", "L'esperienza di vita di qualcuno", "La experiencia de vida de alguien"),
  ("Usually, when a video call ends, the ideas, links and comments are lost, and so are the connections you made.",
   "Di solito, quando una videochiamata finisce, le idee, i link e i commenti vanno persi, e con loro i legami che hai creato.",
