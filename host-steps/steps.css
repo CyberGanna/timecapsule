@@ -97,3 +97,8 @@ html.tchost #cpage .sparks.hb-nosug,html.tchost #cpage .sgl .hb-nouni{display:no
 /* phones: each suggestion on two lines, the book or film under the question */
 html.tcph #cpage .hb-q .sgl>[data-spark],html.tcph #cpage .hb-q .sgl [data-tci-askedgrp]>[data-spark]{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:baseline;text-align:left}
 html.tcph #cpage .hb-q .sgl [data-spark]>small{grid-column:2;white-space:normal}
+/* chairs: a quiet line at 8, the most this form allows */
+.hb-more{display:none}
+html.tchost #cpage .hb-chairs{flex-wrap:wrap}
+html.tchost #cpage .hb-more{display:block;flex:1 0 100%;margin:2px 0 6px;font-size:13.5px;line-height:1.4;color:#A9B0D6}
+html.tchost #cpage .hb-more[hidden]{display:none}
