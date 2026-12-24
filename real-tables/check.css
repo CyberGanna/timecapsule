@@ -8,3 +8,4 @@
 .tc-waitg .bc-sp,.tc-waitg .lsn{display:none!important}
 body.tp2 main#main .agenda.agenda .tc-waitg .ev.lc>.tm .lc-bars,body.tp2 main#main .tc-waitg .ev.lc.lc>.tm.tm .lc-bars,.tc-waitg .tp2-pan{display:none!important}
 .tc-waitg .lc-faces .f.sp,.tc-waitg .lc-faces .f.sp *{box-shadow:none!important;animation:none!important}
+.tc-waitg .tp2-tip{display:none!important}

@@ -1410,10 +1410,11 @@ function evRow(t){
     ${chairs(t)}
     ${t.mine?`<button class="jbtn on" data-hosting>You're hosting</button>`:mine?`<button class="jbtn on" data-id="${t.id}">Chair saved</button>`:full?`<button class="jbtn ghost" data-id="${t.id}">Join waitlist</button>`:`<button class="jbtn ghost" data-id="${t.id}">Save<span class="lg"> a chair</span></button>`}</article>`;
 }
+const tcAlone=t=>t.live&&!t.mine&&t.people.length+(S.joined.has(t.id)?1:0)<2;
 function renderNav(){
-  const live=T.filter(match).filter(t=>t.live&&t.people.length>1).length;
-  const D=[["all","All"],["live","Live now"],["0","Today"],["1","Tomorrow"],["week","This week"],["mine","My tables"]];
-  document.getElementById("days").innerHTML=D.map(([k,l])=>`<button class="day${k==="live"?" now":""}${k==="mine"?" mine":""}" data-day="${k}" aria-pressed="${S.day===k}"${k==="live"&&!live?" disabled":""}><b>${l}</b>${k==="live"&&live?`<span class="cnt">${live}</span>`:""}</button>`).join("");
+  const live=T.filter(match).filter(t=>t.live&&!tcAlone(t)).length, wait=T.filter(match).filter(tcAlone).length;
+  const D=[["all","All"],["live","Live now"],...(wait||S.day==="wait"?[["wait","Waiting for guests"]]:[]),["0","Today"],["1","Tomorrow"],["week","This week"],["mine","My tables"]];
+  document.getElementById("days").innerHTML=D.map(([k,l])=>`<button class="day${k==="live"?" now":""}${k==="mine"?" mine":""}" data-day="${k}" aria-pressed="${S.day===k}"${k==="live"&&!live?" disabled":""}><b>${l}</b>${k==="live"&&live?`<span class="cnt">${live}</span>`:k==="wait"&&wait?`<span class="cnt">${wait}</span>`:""}</button>`).join("");
   const ts=document.getElementById("topic"); if(!ts.options.length) ts.innerHTML=`<option value="">All topics</option>`+Object.keys(THEMES).map(k=>`<option>${k}</option>`).join("");
   const L=T.filter(t=>t.live), ppl=[...new Set(L.flatMap(t=>t.people))];
 }
@@ -1430,19 +1431,19 @@ function render(){
   const D0=S.day, mineOnly=D0==="mine"; if(mineOnly) S.day="all";
   const vis=T.filter(match).filter(t=>!mineOnly||t.mine||S.joined.has(t.id));
   let h="";
-  const alone=t=>t.live&&!t.mine&&t.people.length+(S.joined.has(t.id)?1:0)<2, waitg=vis.filter(alone), live=vis.filter(t=>t.live&&!alone(t)).sort((a,b)=>b.live-a.live);
+  const waitg=vis.filter(tcAlone), live=vis.filter(t=>t.live&&!tcAlone(t)).sort((a,b)=>b.live-a.live);
   if((S.day==="all"||S.day==="live")&&live.length){
     h+=`<section class="sec"><div class="sh"><h2>Happening now</h2><span class="lv"><span class="dot"></span>${live.filter(x=>x.people.length<x.seats).length} ${live.filter(x=>x.people.length<x.seats).length===1?"open table":"open tables"}</span></div>${box(live)}</section>`;
+  }
+  if((S.day==="all"||S.day==="live"||S.day==="wait")&&waitg.length){
+    h+=`<section class="sec tc-waitg"><div class="sh"><h2>Waiting for guests</h2><span>The first chair is yours</span></div>${box(waitg)}</section>`;
   }
   const soonT=vis.filter(isSoon).sort((a,b)=>a.at-b.at);
   const soonShown=(S.day==="all"||S.day==="0")&&soonT.length>0;
   if(soonShown){
     h+=`<section class="sec"><div class="sh"><h2>Starting soon</h2><span class="sv">within the next hour</span></div>${box(soonT)}</section>`;
   }
-  if((S.day==="all"||S.day==="live")&&waitg.length){
-    h+=`<section class="sec tc-waitg"><div class="sh"><h2>Waiting for guests</h2><span>The first chair is yours</span></div>${box(waitg)}</section>`;
-  }
-  if(S.day!=="live"){
+  if(S.day!=="live"&&S.day!=="wait"){
     const up=vis.filter(t=>t.at&&t.at>NOW&&(S.day==="week"||!isSoon(t))&&(S.day==="all"||(S.day==="week"?dayKey(t.at)<7:dayKey(t.at)===+S.day))).sort((a,b)=>a.at-b.at);
     const groups={}; up.forEach(t=>{(groups[dayKey(t.at)]??=[]).push(t)});
     Object.keys(groups).sort((a,b)=>a-b).forEach(k=>{
@@ -1455,7 +1456,7 @@ function render(){
   if(mineOnly){if(!h) h=`<div class="empty">Nothing coming up yet. Save a chair at a table, or open your own.<br><button id="reset">Show all tables</button></div>`;
     h+=`<p class="mfoot"><span>Past tables, notes and transcripts are in</span> <a href="mytables.html#past" target="_top">My tables ›</a></p>`}
   if(!h) h=`<div class="empty">No tables match these filters yet.<br><button id="reset">Show all tables</button></div>`;
-  if(window.tcIdeasHTML&&S.day!=="live"&&S.day!=="mine")h+=tcIdeasHTML();
+  if(window.tcIdeasHTML&&S.day!=="live"&&S.day!=="wait"&&S.day!=="mine")h+=tcIdeasHTML();
   h+=`<div class="host-cta"><div><h3>Have a question worth an hour?</h3><p>Open your own table, pick a time and invite people who care.</p></div><button class="jbtn" id="create2">Host a table</button></div>`;
   document.getElementById("main").innerHTML=h;
 }
@@ -3970,6 +3971,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .tc-waitg .bc-sp,.tc-waitg .lsn{display:none!important}
 body.tp2 main#main .agenda.agenda .tc-waitg .ev.lc>.tm .lc-bars,body.tp2 main#main .tc-waitg .ev.lc.lc>.tm.tm .lc-bars,.tc-waitg .tp2-pan{display:none!important}
 .tc-waitg .lc-faces .f.sp,.tc-waitg .lc-faces .f.sp *{box-shadow:none!important;animation:none!important}
+.tc-waitg .tp2-tip{display:none!important}
 </style><script id="tc-real-js">/* Host a table: keep test tables off the Tables page (2026-12-23).
    - tcQCheck(text) → "" (fine), "test", "short" or "rude". Simple rules, on purpose: when unsure it says fine.
      The insults part is a stand-in: the real product reads the whole question with a small AI model on the server.
