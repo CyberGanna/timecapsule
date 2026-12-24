@@ -638,7 +638,7 @@ vTopics=()=>{const full=S.topics.length>=5;
  <p class="lead">Pick up to five. We'll show you tables about them first.</p>
  <div class="tgroup"><div class="pick">${Object.keys(TOPICS).map(t=>`<button type="button" data-topic="${esc(t)}" style="--c:${TOPICS[t]}" aria-pressed="${S.topics.includes(t)}" ${full&&!S.topics.includes(t)?"disabled":""}>${esc(t)}</button>`).join("")}</div></div>
  <span class="count">${S.topics.length} of 5 picked</span>
- ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${S.topics.length?"":"disabled"}>See my tables</button>`)}
+ ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${S.topics.length?"":"disabled"}>Show me tables</button>`)}
 </section>`};
 vDone=()=>`<section class="step">
  <h1>Welcome, ${esc(S.name.trim()||"friend")}. ${S.topics.length?"These tables are for you.":"Here is what's coming up."}</h1>
@@ -739,7 +739,7 @@ window.tcPick=(function(){var K="tc-pick",S=function(){try{return sessionStorage
   THEN={join:"then you join",save:"then your chair is saved at",listen:"then you listen in on"};
  const w0=vWelcome,t0=vTopics,r0=render;
  vWelcome=()=>{const p=P(),h=w0();return p?h.replace(/<p class="lead">[^<]*<\/p>/,`<p class="lead">Setting up takes about a minute, ${THEN[p.act]} <b style="font-weight:500;color:var(--fg,#EEF1FF)">“${esc(p.d.title)}”</b>.</p>`):h};
- vTopics=()=>{const p=P(),h=t0();return p?h.replace(">See my tables<",">"+DO[p.act]+"<"):h};
+ vTopics=()=>{const p=P(),h=t0();return p?h.replace(">Show me tables<",">"+DO[p.act]+"<"):h};
  render=(focus=true)=>{const p=P();
   if(p&&STEPS[S.i]==="done"){welcome();save();tcPick.clear();location.replace(tcPick.link(p));return}
   r0(focus)};
