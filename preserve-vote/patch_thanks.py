@@ -22,7 +22,6 @@ CSS = """<style id="tc-thanks">
 #pvThanks .tq p{margin:0;font-family:Newsreader,Georgia,serif;font-size:17px;line-height:1.45}
 #pvThanks .tq small{display:block;font-family:Sora,sans-serif;font-size:12px;color:var(--mute,#A9B0D6);margin-top:3px}
 #pvThanks .ts{display:flex;flex-direction:column;align-items:center;gap:10px}
-#pvThanks .td{display:flex;gap:6px}#pvThanks .td i{width:9px;height:9px;border-radius:50%;background:var(--line,#3A4175)}#pvThanks .td i.on{background:#17C3C8}
 #pvThanks .ts p{margin:0;font-size:14px;color:var(--soft,#C9CFF0);line-height:1.55;max-width:460px}
 #pvThanks .ts p b{color:var(--fg,#EEF1FF);font-weight:500}
 #pvThanks .tm{margin-top:44px;font-size:14px;color:var(--mute,#A9B0D6)}
@@ -55,7 +54,7 @@ function show(y){var v=document.getElementById("vsave");if(!v)return;var old=doc
  +'<section class="ta"><h2>'+sp("Asked at this table")+'</h2>'
  +'<div class="tq">'+Q+'<p data-noi18n>Can you be responsible for a choice you didn\'t make freely?<small>Lena · 41:10</small></p></div>'
  +'<div class="tq">'+Q+'<p data-noi18n>Is predictable the same as forced?<small>Tom · 39:15</small></p></div></section>'
- +'<div class="ts"><div class="td" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><p><b>'+T("3 of 6 have answered.")+'</b> '+sp("The table decides within 24 hours. We'll let you know.")+'</p></div>'
+ +'<div class="ts"><p><b>'+T("3 of 6 have answered.")+'</b> '+sp("The table decides within 24 hours. We'll let you know.")+'</p></div>'
  +'<p class="tm">'+sp("More")+' <a href="../help/live-pages/agenda.html" target="_top">'+sp("Philosophy tables this week")+'</a></p></div>';
  v.insertAdjacentHTML("afterbegin",h);v.classList.add("pv-th");scrollTo(0,0)}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#pvYes,#pvNo");if(!b)return;var y=b.id==="pvYes";setTimeout(function(){show(y)},30)});
