@@ -61,7 +61,7 @@ function forYou(){const mine=TBL.filter(t=>S.topics.includes(t.theme));return mi
 /* ---------- saved answers ---------- */
 const KEEP=["name","city","country","lat","lng","topics","book","film","photo"];
 function save(){if(!S.city)S.country=S.lat=S.lng="";KEEP.forEach(k=>OB[k]=S[k]);LSS("tc-ob",JSON.stringify(OB))}
-function fresh(){OB={paid:{}};LSD("tc-ob")}
+function fresh(){OB={paid:{}};LSD("tc-ob");tcMail.clear();mailOpen=false}
 /* A photo is made small (256 x 256) straight from the file, before it is shown or saved. Phone cameras make files of
    5 to 20 MB: putting one of those in the page as text first is what failed on phones (Gabriele 2026-12-24).
    The listener sits on the field itself, so it still answers if the page was redrawn while the camera was open. */
@@ -82,10 +82,14 @@ function pay(){for(const k in PAY)if(S[k]&&!OB.paid[k]){OB.paid[k]=1;const n=LSG
 /* ---------- screens ---------- */
 prog=n=>n>2?"":`<div class="prog"><small>Step ${n} of 2</small><div class="bars">${[1,2].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`;
 const vWelcome0=vWelcome;
-vWelcome=()=>vWelcome0().replace("</section>",`<p class="fine">By continuing, you confirm you're 16 or older and accept our <a href="../legal/timecapsule-legal.html" target="_top">Terms &amp; Privacy</a>.</p></section>`);
+/* "Continue with email" opens the address right there; the link is sent and sign-up goes on (email-link/gate.js) */
+let mailOpen=false;
+const vMail=()=>`<form class="mail" id="mailf" novalidate><label for="em">Your email</label><input class="inp" id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" value="${esc((tcMail.get()||{}).a||"")}" aria-describedby="emh"><p class="cmsg" id="emh" role="status"></p><button class="primary" type="submit">Continue</button></form>`;
+vWelcome=()=>vWelcome0().replace(/<button class="a2"[^>]*>((?:(?!<\/button>).)*Continue with email)<\/button>/s,(m,b)=>mailOpen?vMail():`<button class="a2" type="button" id="mailb">${b}</button>`).replace("</section>",`<p class="fine">By continuing, you confirm you're 16 or older and accept our <a href="../legal/timecapsule-legal.html" target="_top">Terms &amp; Privacy</a>.</p></section>`);
 const cityText=()=>S.city?S.city+(S.country?", "+S.country:""):"";
 vName=()=>`<section class="step">${prog(1)}
  <h1>What should we call you at the table?</h1>
+ ${tcMail.pending()?`<p class="fine sent">We sent a link to <b>${esc(tcMail.pending())}</b>. Open it when you have a moment, there is no need to do it now. <button type="button" class="wrong" id="mailx">Wrong address?</button></p>`:""}
  <div class="who">
   <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
   <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>${badPhoto?"This photo could not be opened. Try another one.":S.photo?"Tap the photo to change it.":"Optional. A friendly face helps people say hello."}</small></div>
@@ -160,6 +164,13 @@ function cityField(){const f=$("#ct")||$("#cq");CT=null;if(!f)return;const step1
   clear:()=>{typed=f.value;if(S.city){S.city="";drawUni()}save()}})}
 document.addEventListener("input",e=>{if(e.target.id==="nm")save()});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ct"&&S.name.trim())go(1)});
+document.addEventListener("click",e=>{const b=e.target.closest(".auth button");if(!b)return;
+ if(b.id==="mailb"){mailOpen=true;render(false);$("#em").focus()}else if(b.type!=="submit"){tcMail.clear();mailOpen=false} /* Apple and Google: already confirmed */},true);
+document.addEventListener("click",e=>{if(e.target.id!=="mailx")return;mailOpen=true;S.i=at("welcome");render(false);window.scrollTo({top:0});$("#em").focus();$("#em").select()});
+document.addEventListener("submit",e=>{if(e.target.id!=="mailf")return;e.preventDefault();const v=$("#em").value.trim();
+ if(!tcMail.valid(v)){$("#emh").textContent="This doesn't look like an email address.";$("#em").setAttribute("aria-invalid","true");$("#em").focus();return}
+ $("#em").removeAttribute("aria-invalid");const on=a=>{if((tcMail.get()||{}).a!==a)tcMail.send(a);go(1)};
+ if((tcMail.get()||{}).a===v||!tcMail.ask($("#emh"),v,on))on(v)});
 /* "Just enter" on the topics screen: straight to the Tables page, without the welcome screen */
 document.addEventListener("click",e=>{if(e.target.closest("[data-act=enter]")){welcome();const t=Date.now();(function leave(){if(shrinking&&Date.now()-t<3000)return setTimeout(leave,50);save();location.href=TABLES_URL})()}});
 document.addEventListener("click",e=>{const f=e.target.closest("[data-fill]");

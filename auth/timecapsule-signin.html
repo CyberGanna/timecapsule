@@ -703,5 +703,16 @@ window.tcPick=(function(){var K="tc-pick",S=function(){try{return sessionStorage
 /* "Go to the tables" opens the table picked on the home page */
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]"),p=tcPick.get();
  if(!a||!p||a.getAttribute("href").indexOf(AGENDA)!==0)return;e.preventDefault();tcPick.clear();window.top.location.href=tcPick.link(p)},true);</script>
+<script id="tc-mail-open">
+/* email-link/: #mail = the email as it arrives; its button confirms the address kept in "tc-mail" */
+(function(){var K="tc-mail";function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+ V.mail=function(){return '<section class="step">'+mailPreview("verify")+'</section>'};
+ var v0=V.verified,m=get();
+ V.verified=function(){var m=get();if(m&&!m.ok){m.ok=1;try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}}
+  var member=0;try{member=localStorage.getItem("tc-new")}catch(e){}
+  if(m)S.newUser=!member;return m&&!member?v0().replace(ONBOARD+'"',ONBOARD+'#name"'):v0()};
+ var h=location.hash.replace(/^#/,"").split("&")[0];
+ if(h==="mail"||h==="verified"){S.v=h;if(m)S.email=m.a;render(false)}})();
+</script>
 </body>
 </html>
