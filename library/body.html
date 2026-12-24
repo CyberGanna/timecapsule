@@ -439,7 +439,7 @@ function dlFile(kind){
 $("dlTx").onclick=function(){dlFile("tx")};$("dlMy").onclick=function(){dlFile("my")};
 function render(){
  var r=rec(),rd=r.rounds[S.round],tl=rd.tx;
- document.title="TimeCapsule Conversations";
+ document.title="SitDownSociety Conversations";
  $("rcTop").innerHTML='<i style="--c:'+r.col+'"></i><span>'+esc(r.topic)+'</span>';$("rcSub").textContent=r.sub;
  $("rTitle").textContent=r.title;var cl=$("rcLib");var HN=r.host||"Gregory",HL="../help/live-pages/discussions.html#h="+HN;cl.href=HL;cl.innerHTML=r.host?'<span>Conversations by</span> <span data-noi18n>'+esc(HN)+'</span>':'<span>Gregory\'s conversations</span>';
  var MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12},kk=function(x){var p=x.rounds[x.rounds.length-1].date.split(" ");return MON[p[2]]*100+ +p[1]};

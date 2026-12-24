@@ -35,7 +35,7 @@
   function wall(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return WALLS[h % WALLS.length]; }
 
   document.documentElement.classList.add("real");
-  document.title = "TimeCapsule Live Table";
+  document.title = "SitDownSociety Live Table";
 
   /* ---------- 1. stop the prototype: sample people, scripted lines, timers ---------- */
   function stopPrototype() {

@@ -1,5 +1,5 @@
 <meta charset="utf-8"><style id="tc-hidden-base">[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TimeCapsule Onboarding</title>
+<title>SitDownSociety Onboarding</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap">
 <style>
@@ -227,7 +227,7 @@ h1{margin:0;font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-1px;
 </style>
 <div class="app">
 <header><style id="tc-sitdown-logo">.sds{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;font-family:Sora,ui-sans-serif,system-ui,sans-serif;font-size:1.2em;vertical-align:middle}html body .sds b{font:inherit!important;font-weight:600!important;letter-spacing:-.024em!important;line-height:1!important}html body .sds i{font:inherit!important;font-style:normal!important;font-weight:300!important;font-size:.413em!important;line-height:1!important;margin:-.1em -.9678em 0 .1573em!important;letter-spacing:.9678em!important;white-space:nowrap}#tch .tch-logo .tch-wm .sds{font-size:23px}</style>
- <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="TimeCapsule">
+ <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="SitDownSociety">
   <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#534BFC"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#534BFC"/><circle cx="75" cy="35" r="30" fill="#00B0CB"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#00B0CB"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#0046AE"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#0046AE"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
   <span><span class="sds"><b>sitdown</b><i>society</i></span></span>
  </a>
@@ -421,7 +421,7 @@ function vPick(kind){
 function results(kind){
  const isB=kind==="book",list=isB?BOOKS:FILMS,q=S.q.trim().toLowerCase(),box=$("#results");if(!box)return;
  if(!q){const sc=it=>it.tp.filter(t=>S.topics.includes(t)).length;const ranked=list.map((it,i)=>[it,i]).sort((a,b)=>sc(b[0])-sc(a[0]));const hit=S.topics.length&&sc(ranked[0][0]);
-  box.innerHTML=`<div class="tgroup"><p class="sub" id="qh">${hit?`Loved by people who talk about ${S.topics.slice(0,2).join(" and ")}`:isB?"Loved at TimeCapsule tables":"Often mentioned at tables"}</p><ul class="pop">${ranked.slice(0,10).map(([it,i])=>`<li><button type="button" data-pick="${i}" aria-label="${esc(it.t)} by ${esc(it.a)}">${cover(it,kind)}<small>${esc(it.t)}</small></button></li>`).join("")}</ul></div>`;return}
+  box.innerHTML=`<div class="tgroup"><p class="sub" id="qh">${hit?`Loved by people who talk about ${S.topics.slice(0,2).join(" and ")}`:isB?"Loved at SitDownSociety tables":"Often mentioned at tables"}</p><ul class="pop">${ranked.slice(0,10).map(([it,i])=>`<li><button type="button" data-pick="${i}" aria-label="${esc(it.t)} by ${esc(it.a)}">${cover(it,kind)}<small>${esc(it.t)}</small></button></li>`).join("")}</ul></div>`;return}
  const m=list.map((it,i)=>[it,i]).filter(([it])=>(it.t+" "+it.a).toLowerCase().includes(q)).slice(0,6);
  box.innerHTML=`<ul class="res">${m.map(([it,i])=>`<li><button type="button" data-pick="${i}">${cover(it,kind,"sm")}<span class="t"><b>${esc(it.t)}</b><small>${esc(it.a)} · ${it.y}</small></span></button></li>`).join("")}
   <li><button type="button" class="userow" data-custom="1"><span class="t"><b>“${esc(S.q.trim())}”</b><small>Not in the list? Add it as you typed it.</small></span><span class="usebtn">${isB?"Add this book":"Add this film"}</span></button></li></ul>`;
@@ -445,7 +445,7 @@ function vDone(){
  return `<section class="step">
  <h1>Welcome, ${esc(nm)}. Your universe has begun.</h1>
  ${picks.length||tops.length?`<div class="sumwrap">${picks.length?`<div class="summary">${picks.join("")}</div>`:""}${tops.length?`<div class="summary">${tops.join("")}</div>`:""}</div>`:`<p class="lead">It's empty for now. Add a few favourites anytime from your profile.</p>`}
- <p class="fine">Your favourites help you meet people on your wavelength. Only TimeCapsule uses them, never for ads. Change them anytime on your profile.</p>
+ <p class="fine">Your favourites help you meet people on your wavelength. Only SitDownSociety uses them, never for ads. Change them anytime on your profile.</p>
  <div class="cta"><a class="primary" href="../help/live-pages/agenda.html" target="_top">Join the conversation</a></div>
 </section>`}
 

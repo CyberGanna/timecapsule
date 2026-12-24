@@ -3,7 +3,7 @@
 <head><style id="tc-sitdown-logo">.sds{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;font-family:Sora,ui-sans-serif,system-ui,sans-serif;font-size:1.2em;vertical-align:middle}html body .sds b{font:inherit!important;font-weight:600!important;letter-spacing:-.024em!important;line-height:1!important}html body .sds i{font:inherit!important;font-style:normal!important;font-weight:300!important;font-size:.413em!important;line-height:1!important;margin:-.1em -.9678em 0 .1573em!important;letter-spacing:.9678em!important;white-space:nowrap}#tch .tch-logo .tch-wm .sds{font-size:23px}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TimeCapsule Sign in</title>
+<title>SitDownSociety Sign in</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap">
 <style>
@@ -158,7 +158,7 @@ form{display:grid;gap:16px;margin:0}
 <body>
 <div class="app">
 <header>
- <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="TimeCapsule">
+ <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="SitDownSociety">
   <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#534BFC"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#534BFC"/><circle cx="75" cy="35" r="30" fill="#00B0CB"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#00B0CB"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#0046AE"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#0046AE"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
   <span data-noi18n><span class="sds"><b>sitdown</b><i>society</i></span></span>
  </a>
@@ -166,7 +166,7 @@ form{display:grid;gap:16px;margin:0}
 
 <main class="stage">
  <div class="flow" id="flow" aria-live="polite"></div>
- <aside class="side" aria-label="Right now on TimeCapsule">
+ <aside class="side" aria-label="Right now on SitDownSociety">
   <div class="card">
    <div class="livehd"><span class="pill" data-noi18n><i></i>LIVE</span><span>650 people · 89 tables</span></div>
    <div class="tbl">
@@ -245,11 +245,11 @@ function banner(){const b=S.banner;if(!b)return"";return `<div class="note ${b.k
 function backBtn(to){return `<div><button class="back" type="button" data-go="${to}" aria-label="Back">${ICON.back}</button></div>`}
 function sendBtn(){return S.cool>0?`<button class="ghost" type="button" disabled>Send again in <span data-noi18n>&nbsp;0:${String(S.cool).padStart(2,"0")}</span></button>`:`<button class="ghost" type="button" data-act="resend">Send again</button>`}
 function mailPreview(kind){const r=kind==="reset";return `<div class="mailp"><span class="tag">Prototype: the email</span>
- <div class="mail"><div class="from">${ICON.logo}<span>TimeCapsule</span></div>
+ <div class="mail"><div class="from">${ICON.logo}<span>SitDownSociety</span></div>
   <h3>${r?"Set a new password":"Confirm your email"}</h3>
   <p>${r?"Someone asked to reset the password for this account. If it was you, use the button below. The link works for 30 minutes, once.":"Tap the button to confirm this is your email. Then you can join your first table."}</p>
   <button class="mb" type="button" data-go="${r?"reset":"verified"}">${r?"Set a new password":"Confirm my email"}</button>
-  <small>${r?"If you didn't ask for this, you can ignore this email. Your password stays the same.":"If you didn't sign up for TimeCapsule, you can ignore this email."}</small></div>
+  <small>${r?"If you didn't ask for this, you can ignore this email. Your password stays the same.":"If you didn't sign up for SitDownSociety, you can ignore this email."}</small></div>
  ${r?`<button class="lk alt" type="button" data-go="expired">Open an old link instead</button>`:""}</div>`}
 
 const V={
@@ -267,7 +267,7 @@ signin:()=>`<section class="step">
   ${pwField("pw","Password","current-password",`<button class="lk" type="button" data-go="forgot">Forgot password?</button>`)}
   <button class="primary full" type="submit"${S.busy?" disabled":""}>${S.busy?`<span class="spin" aria-hidden="true"></span>Signing in…`:"Sign in"}</button>
  </form>
- <p class="fine">New to TimeCapsule? <a href="${ONBOARD}" target="_top">Create an account</a></p>
+ <p class="fine">New to SitDownSociety? <a href="${ONBOARD}" target="_top">Create an account</a></p>
 </section>`,
 
 locked:()=>`<section class="step">
