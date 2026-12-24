@@ -18,19 +18,21 @@ function load(q){var f=file(q.slice(0,2));
  if(!cache[f]){cache[f]=fetch(base+f+".json").then(function(r){if(!r.ok)throw 0;return r.json()});cache[f].catch(function(){delete cache[f]})}
  return cache[f]}
 /* "Paris", or "Paris, Texas" / "Paris, France" to narrow it down */
-function find(text,max){var p=text.split(","),q=norm(p[0]),w=norm(p.slice(1).join(" "));if(q.length<2)return Promise.resolve(null);
- return load(q).then(function(rows){var a=[],b=[];
-  rows.forEach(function(r){var own=norm(r[0]),al=r[5]?r[5].split("|"):[],ex=own===q||al.indexOf(q)>=0;
-   if(!ex&&own.indexOf(q)&&!al.some(function(x){return x.indexOf(q)===0}))return;
-   if(w&&norm(r[1]).indexOf(w)&&norm(country(r[2])).indexOf(w))return;(ex?a:b).push(r)});
-  return a.concat(b).slice(0,max||5).map(function(r){return{city:r[0],region:r[1],country:country(r[2]),cc:r[2],lat:r[3],lng:r[4]}})})}
+function find(text,max){var p=text.split(","),q=norm(p[0]),w=norm(p.slice(1).join(" "));if(q.length<2)return Promise.resolve(q||!p[0].trim()?null:[]);
+ return load(q).then(function(rows){/* the name itself (or, from 4 letters, another name for it), a short other name, starts with it, other name starts with it */var out=[[],[],[],[]];
+  rows.forEach(function(r){var own=norm(r[0]),al=r[5]?r[5].split("|"):[],k=own===q||q.length>3&&al.indexOf(q)>=0?0:al.indexOf(q)>=0?1:own.indexOf(q)===0||q.length>3&&al.some(function(x){return x.indexOf(q)===0&&q.length*2>=x.length})?2:al.some(function(x){return x.indexOf(q)===0})?3:-1;
+   if(k<0)return;
+   if(w&&norm(r[1]).indexOf(w)&&norm(country(r[2])).indexOf(w))return;out[k].push(r)});
+  return [].concat.apply([],out).slice(0,max||5).map(function(r){return{city:r[0],region:r[1],country:country(r[2]),cc:r[2],lat:r[3],lng:r[4]}})})}
 var PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 function attach(inp,o){var hits=[],seq=0,done=!!o.picked||!inp.value.trim();
  function say(s){o.msg.textContent=s?t(s):""}
  function close(){hits=[];o.list.innerHTML=""}
+ /* on a phone, bring the field up so the list is not behind the keyboard or the buttons */
+ function show(){var h=window.visualViewport?visualViewport.height:innerHeight;if(innerWidth<=900&&o.list.getBoundingClientRect().bottom>h-90){inp.style.scrollMarginTop="96px";inp.scrollIntoView({block:"start",behavior:"smooth"})}}
  function choose(p){done=true;seq++;close();say("");inp.value=p.city+", "+p.country;o.pick(p)}
  function look(){var n=++seq;say("");return find(inp.value,5).then(function(r){if(n!==seq)return;hits=r||[];
-   o.list.innerHTML=hits.map(function(p,i){return '<li><button type="button" data-tcp="'+i+'">'+PIN+'<span><b>'+esc(p.city)+'</b><small>'+esc([p.region,p.country].filter(Boolean).join(", "))+'</small></span></button></li>'}).join("");
+   o.list.innerHTML=hits.map(function(p,i){return '<li><button type="button" data-tcp="'+i+'">'+PIN+'<span><b>'+esc(p.city)+'</b><small>'+esc([p.region,p.country].filter(Boolean).join(", "))+'</small></span></button></li>'}).join("");if(hits.length)show();
    if(r&&!r.length)say("We can't find that place. Try the nearest town.")},
   function(){if(n===seq){close();say("The list of places didn't load. Check your connection and try again.")}})}
  inp.setAttribute("autocomplete","off");

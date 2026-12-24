@@ -21,10 +21,10 @@ def norm(s):
     return re.sub(r"[^a-z0-9\u0370-\u03ff\u0400-\u04ff]", "", "".join(SUB.get(c, c) for c in s if not "\u0300" <= c <= "\u036f"))
 cities = json.load(open(sys.argv[1], encoding="utf8"))
 region = {r["code"]: r["name"] for r in json.load(open(sys.argv[2], encoding="utf8"))}
-shard = collections.defaultdict(list); seen = set(); n = 0
+shard = collections.defaultdict(list); seen = set(); taken = set(); n = 0
 for c in sorted(cities.values(), key=lambda c: -c["population"]):
     own = norm(c["name"])
-    if len(own) < 2: continue
+    if len(own) < 2 or "(Kreis" in c["name"]: continue  # districts of Zurich and Hamburg are not towns
     reg = region.get(c["countrycode"] + "." + str(c["admin1code"]), "")
     if (own, reg, c["countrycode"]) in seen: continue  # same name, same region: keep the bigger one
     seen.add((own, reg, c["countrycode"])); n += 1
@@ -32,6 +32,7 @@ for c in sorted(cities.values(), key=lambda c: -c["population"]):
     if c["population"] >= 15000:
         keys |= {norm(a) for a in c["alternatenames"] if len(a) <= 40 and not re.fullmatch(r"[A-Z]{3,4}", a)
                  and not re.search(r"[^\u0000-\u04ff\u1e00-\u1fff'’ʻ`-]", a)}
+        keys = {own} | ({k for k in keys if own != "jakarta" or k[:7] != "newyork"} - taken); taken |= keys  # an other name belongs to the biggest place that has it
     by = collections.defaultdict(list)
     for k in keys:
         if len(k) >= 2: by[k[:2]].append(k)

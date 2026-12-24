@@ -66,7 +66,7 @@ for P in ("help/live-pages/settings.html", "invite/pages/settings.html"):
     put(P, add_dict(s, N))
 P = "legal/timecapsule-legal.html"
 s = load(P)
-s = re.sub(r'<p class="tc-geo">.*?</p>\n', "", s, flags=re.S)
+s = re.sub(r'<p class="tc-geo"[^>]*>.*?</p>\n', "", s, flags=re.S)
 a = '<div class="next"><a href="#terms">'; assert s.count(a) == 1
 s = s.replace(a, '<p class="tc-geo" style="margin:32px 0 0;font-size:13px;opacity:.7"><span>City names and positions from</span> <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>\n' + a)
 put(P, add_dict(s, {"City names and positions from": ["Nomi e posizioni delle città da", "Nombres y posiciones de las ciudades de"]}))
