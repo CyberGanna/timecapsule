@@ -526,9 +526,14 @@ html.lp-has-lang{scroll-padding-top:108px}
 .lw-joy svg{stroke:var(--tea)}
 .lw-joy .bb{fill:rgba(23,195,200,.1)}
 .lp-what .lw-joy p{color:var(--head)}
-.lp-what .lw-ex{margin:56px auto 0;max-width:34em;font-size:18px;line-height:1.6;color:var(--head);text-wrap:balance}
+/* examples: dots in the colours the tables use for Philosophy, Science, Technology, Society */
+.lp-what .lw-ex{list-style:none;padding:0;margin:60px auto 0;display:flex;justify-content:center;gap:30px;white-space:nowrap;font-size:17px;line-height:1.4;color:var(--head)}
+.lp-what .lw-ex li{display:flex;align-items:center;gap:10px}
+.lp-what .lw-ex li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--d)}
+@media (max-width:1040px){.lp-what .lw-ex{display:grid;grid-template-columns:repeat(2,max-content);gap:14px 44px}}
 @media (min-width:901px){.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:36px}.lp .lp-123{padding:80px 0 84px}}
-@media (max-width:900px){.lp .lp-what{padding:68px 0 76px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px;padding:56px 0 60px}.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:29px}.lp-what .lw-1{font-size:17.5px;text-wrap:balance}.lp-what .lw-2{font-size:16.5px;grid-template-columns:minmax(0,356px);justify-content:center;gap:34px;margin-top:38px}.lp-what .lw-2 svg{width:68px;height:68px}.lp-what .lw-2 p{margin-top:12px}.lp-what .lw-ex{margin-top:44px;font-size:16.5px;max-width:356px}}
+@media (max-width:900px){.lp .lp-what{padding:68px 0 76px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px;padding:56px 0 60px}.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:29px}.lp-what .lw-1{font-size:17.5px;text-wrap:balance}.lp-what .lw-2{font-size:16.5px;grid-template-columns:minmax(0,356px);justify-content:center;gap:34px;margin-top:38px}.lp-what .lw-2 svg{width:68px;height:68px}.lp-what .lw-2 p{margin-top:12px}.lp-what .lw-ex{margin-top:44px;font-size:16.5px}}
+@media (max-width:560px){.lp-what .lw-ex{grid-template-columns:max-content;gap:11px}}
 /* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
 .lp-123{scroll-margin-top:-8px;padding:96px 0 88px}
 .lp-123 h2{text-align:left}
@@ -736,7 +741,7 @@ body.out .hud>p .tl2{display:inline}
     <div class="lw-sad"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bb" d="M14 8h36a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H30L18 58V48h-4a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z"/><path d="M23 22v3M41 22v3M23 38c4.5-6 13.5-6 18 0"/></svg><p>Usually, when a video call ends, the ideas, links and comments are lost, and so are the connections you made.</p></div>
     <div class="lw-joy"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bb" d="M14 8h36a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H30L18 58V48h-4a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z"/><path d="M23 21v3M41 21v3M22 32c4.5 7.5 15.5 7.5 20 0"/></svg><p>Here, conversations can live beyond the moment. Return to the ideas, and to the people you met.</p></div>
   </div>
-  <p class="lw-ex">Explore a philosophical question, talk science, shape a project together, or learn from someone else's experience.</p>
+  <ul class="lw-ex"><li style="--d:#F29BD0">A philosophical question</li><li style="--d:#8BE38B">A scientific discovery</li><li style="--d:#7FD3FF">A shared project</li><li style="--d:#FFD166">Someone's life experience</li></ul>
 </div>
 </section>
 <section class="lp-123" id="how" aria-labelledby="h-how">
