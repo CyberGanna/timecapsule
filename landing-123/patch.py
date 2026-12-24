@@ -63,7 +63,7 @@ STR = [
  ("Revisit what you discussed. Discover new ideas. Meet again.",
   "Rivedi ciò di cui avete parlato. Scopri nuove idee. Ritrovatevi.",
   "Vuelve a lo que hablasteis. Descubre nuevas ideas. Volved a encontraros."),
- ("Discuss, brainstorm, learn.", "Discuti, confrontati, impara.", "Debate, comparte ideas, aprende."),
+ ("Share ideas, brainstorm, learn.", "Condividi idee, confrontati, impara.", "Comparte ideas, crea con otros, aprende."),
  ("Live video conversations in small groups. Host your own table or join one.",
   "Conversazioni in video dal vivo, in piccoli gruppi. Ospita il tuo tavolo o unisciti a uno.",
   "Conversaciones por vídeo en directo, en grupos pequeños. Organiza tu mesa o únete a una."),
