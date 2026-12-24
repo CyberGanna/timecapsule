@@ -3745,6 +3745,8 @@ function build(){
   var foot=document.createElement("div");foot.className="hb-foot";p.appendChild(foot);
   foot.addEventListener("click",function(){var b=p.querySelector("#create");if(b&&b.disabled){need.hidden=false;q.focus()}});
   q.addEventListener("input",function(){if(ok())need.hidden=true});
+  /* the page element outlives the form inside it: wire it once, or a redrawn form would answer every tap twice */
+  if(p.__hbWired)return true;p.__hbWired=true;
   p.addEventListener("click",function(e){
     var t=e.target.closest&&e.target.closest(".hb-row");
     if(t){var o=t.parentNode,was=o.classList.contains("open");
@@ -3817,12 +3819,13 @@ function refresh(){
   times(p);
 }
 function apply(){
-  var p=pg(),show=!!(p&&!p.hidden&&build()),phone=show&&mq.matches,was=H.classList.contains("tchost");
+  /* fresh = the page drew the form again (a second click on Host a table), so the rows need their text again */
+  var p=pg(),open=!!(p&&!p.hidden),had=open&&!!p.querySelector(".hb-top"),show=open&&!!build(),fresh=show&&!had,phone=show&&mq.matches,was=H.classList.contains("tchost");
   H.classList.toggle("tchost",show);H.classList.toggle("tcph",phone);
   if(!p)return;var cr=p.querySelector("#create"),foot=p.querySelector(".hb-foot"),acts=p.querySelector(".cform>.acts"),moved=false;
   if(phone){if(cr&&foot&&cr.parentNode!==foot){foot.appendChild(cr);moved=true}}
   else if(cr&&acts&&cr.parentNode!==acts)acts.appendChild(cr);
-  if(show&&(!was||moved)){refresh();setTimeout(refresh,400)}
+  if(show&&(!was||moved||fresh)){refresh();setTimeout(refresh,400)}
 }
 function start(){
   apply();
