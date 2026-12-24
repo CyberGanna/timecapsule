@@ -5,6 +5,8 @@ Phones only (640px and below); desktop is untouched.
   "Host your table today, or suggest a table." links are hidden (Host is in the bottom bar,
   suggesting lives at "Tables people are asking for").
 - Tabs: plain words with a white line under the chosen one; counts are plain grey numbers.
+  The focus mark on a tab or on the topic menu is a teal line under it (the round teal outline
+  was cut off by the row; Gabriele 2026-12-24 screenshot, "Fix").
 - "Happening now · N open tables" heading hidden (the cards already say LIVE).
 - Live cards: only the dot is green; "41 min" (no "in"), no sound bars; question takes the full
   width; bottom row = three faces of one size, side by side, 36px (+N) and the button; "N chairs free"
@@ -40,6 +42,9 @@ html body.tp2 .navrow .days .day.mine{margin-left:0!important}
 html body.tp2 .navrow .days .day.mine:before{display:none!important}
 html body.tp2 .navrow .sels{border-left:0!important;padding-left:22px!important}
 html body.tp2 .navrow .sels select{border:0!important;padding-left:0!important;color:#9AA1C9!important;font-size:14.5px!important;height:44px!important}
+html body.tp2 .navrow .sels select,html body.tp2 .navrow .sels select:focus,html body.tp2 .navrow .sels select:focus-visible{outline:0!important;border-radius:0!important;box-shadow:none!important}
+html body.tp2 .navrow .sels select:focus-visible{color:#fff!important;box-shadow:inset 0 -2px 0 #17C3C8!important}
+html body.tp2 .navrow .days .day:focus-visible{outline:0!important;color:#fff!important;box-shadow:inset 0 -2px 0 #17C3C8!important}
 html body.tp2 main#main{padding-top:16px!important}
 html body.tp2 main#main>.sec:first-child{margin-top:0!important;padding-top:0!important}
 html body.tp2 main#main .sec>.sh:has(>.lv){display:none!important}
