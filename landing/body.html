@@ -518,7 +518,6 @@ html.lp-has-lang{scroll-padding-top:108px}
 .lp-hero-spacer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(1,2,8,0),#010208);pointer-events:none}
 .lp-what .lp-w{max-width:940px;width:100%}
 .lp-what .lw-1{margin:18px 0 0;font-size:20px;line-height:1.45;color:var(--head)}
-.lp-what .lw-ex{margin:12px auto 0;max-width:34em;font-size:18px;line-height:1.6;color:var(--mut);text-wrap:balance}
 .lp-what .lw-2{margin:56px auto 0;max-width:840px;display:grid;grid-template-columns:1fr 1fr;gap:64px;font-size:18px;line-height:1.6;color:var(--mut)}
 .lp-what .lw-2 p{margin:20px 0 0;text-wrap:balance}
 .lp-what .lw-2 svg{display:block;margin:0 auto;width:76px;height:76px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -527,8 +526,9 @@ html.lp-has-lang{scroll-padding-top:108px}
 .lw-joy svg{stroke:var(--tea)}
 .lw-joy .bb{fill:rgba(23,195,200,.1)}
 .lp-what .lw-joy p{color:var(--head)}
+.lp-what .lw-ex{margin:56px auto 0;max-width:34em;font-size:18px;line-height:1.6;color:var(--head);text-wrap:balance}
 @media (min-width:901px){.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:36px}.lp .lp-123{padding:80px 0 84px}}
-@media (max-width:900px){.lp .lp-what{padding:68px 0 76px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px;padding:56px 0 60px}.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:29px}.lp-what .lw-1{font-size:17.5px;text-wrap:balance}.lp-what .lw-ex{font-size:16.5px;max-width:356px}.lp-what .lw-2{font-size:16.5px;grid-template-columns:minmax(0,356px);justify-content:center;gap:34px;margin-top:38px}.lp-what .lw-2 svg{width:68px;height:68px}.lp-what .lw-2 p{margin-top:12px}}
+@media (max-width:900px){.lp .lp-what{padding:68px 0 76px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px;padding:56px 0 60px}.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:29px}.lp-what .lw-1{font-size:17.5px;text-wrap:balance}.lp-what .lw-2{font-size:16.5px;grid-template-columns:minmax(0,356px);justify-content:center;gap:34px;margin-top:38px}.lp-what .lw-2 svg{width:68px;height:68px}.lp-what .lw-2 p{margin-top:12px}.lp-what .lw-ex{margin-top:44px;font-size:16.5px;max-width:356px}}
 /* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
 .lp-123{scroll-margin-top:-8px;padding:96px 0 88px}
 .lp-123 h2{text-align:left}
@@ -732,11 +732,11 @@ body.out .hud>p .tl2{display:inline}
 <div class="lp-w">
   <h2 id="h-what">Share ideas, brainstorm, learn.</h2>
   <p class="lw-1">Live video conversations in small groups. Host your own table or join one.</p>
-  <p class="lw-ex">Explore a philosophical question, talk science, shape a project together, or learn from someone else's experience.</p>
   <div class="lw-2">
     <div class="lw-sad"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bb" d="M14 8h36a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H30L18 58V48h-4a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z"/><path d="M23 22v3M41 22v3M23 38c4.5-6 13.5-6 18 0"/></svg><p>Usually, when a video call ends, the ideas, links and comments are lost, and so are the connections you made.</p></div>
     <div class="lw-joy"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bb" d="M14 8h36a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H30L18 58V48h-4a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z"/><path d="M23 21v3M41 21v3M22 32c4.5 7.5 15.5 7.5 20 0"/></svg><p>Here, conversations can live beyond the moment. Return to the ideas, and to the people you met.</p></div>
   </div>
+  <p class="lw-ex">Explore a philosophical question, talk science, shape a project together, or learn from someone else's experience.</p>
 </div>
 </section>
 <section class="lp-123" id="how" aria-labelledby="h-how">
