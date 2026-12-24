@@ -12,12 +12,14 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
   chair is saved for the next round). One Join button under it (the page keeps exactly three).
   The two card pictures are big-card.jpg and small-cards.jpg: retake them with
   `node landing-123/shoot.js` whenever the Conversations cards change, then run this again.
-- Our roots also shows, in white, where TimeRepublik was written about (press/*.png, cut out
-  of the logos Gabriele sent). The line above them says the press was about TimeRepublik.
+- Our roots also shows, in white, where TimeRepublik was written about (press/*.svg), in one row
+  from edge to edge under a thin line; on phones in three full rows.
+- The header shows Join next to Sign in once the Join under the globe is out of sight
+  (Gabriele, 2026-12-24; until then the header had no Join on purpose).
 - Taken off the page: What it is, the old How it works (four steps and the Live Table picture),
   Conversations, My universe. Their thinking stays in the long read.
 - Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
-- Header: How it works, Manifesto, Tables.
+- Header: How it works, Go deeper, Tables.
 - What we promise: three boxes instead of four (Gabriele, 2026-12-22: "shall we reduce this
   into 3 boxes?"). "A first name is enough" is folded into "Your conversations are yours".
 - Hero subtitle on this page only: "Small tables. Real people. A world of live video
@@ -44,13 +46,15 @@ SECTION, CSS, JS = rd("section.html"), rd("style.css"), rd("script.js")
 SECTION = SECTION.replace("{{BIG}}", b64("big-card.jpg", "jpeg")).replace("{{CARDS}}", b64("small-cards.jpg", "jpeg"))
 for _k in "123456":
     SECTION = SECTION.replace("{{F%s}}" % _k, b64("faces/f%s.jpg" % _k, "jpeg"))
-# press logos: (file, name, height in px)
-PRESS = [("time", "TIME", 20), ("wired", "WIRED", 19), ("fast-company", "Fast Company", 19),
-         ("vanity-fair", "Vanity Fair", 18), ("al-jazeera-america", "Al Jazeera America", 27),
-         ("daily-news", "Daily News", 12), ("huffpost", "HuffPost", 14)]
+# press logos: (file, name, height in px on desktop, height on phones). Vector files, white.
+# The published vector logos; Daily News is traced from Gabriele's picture, and in Al Jazeera
+# America the word AMERICA is set again in a light sans at the same place and size.
+PRESS = [("time", "TIME", 25, 22), ("wired", "WIRED", 19, 17), ("fast-company", "Fast Company", 22, 20),
+         ("vanity-fair", "Vanity Fair", 24, 21), ("al-jazeera-america", "Al Jazeera America", 32, 29),
+         ("daily-news", "Daily News", 14, 13), ("huffpost", "HuffPost", 14, 13)]
 PRESS_HTML = (PMARK + '<div class="lp-press"><ul aria-label="TimeRepublik in the press">' + "".join(
-    '<li><img src="%s" alt="%s" style="--h:%d"></li>' % (b64("press/%s.png" % f, "png"), n, h)
-    for f, n, h in PRESS) + "</ul></div>")
+    '<li class="p-%s"><img src="%s" alt="%s" style="--h:%d;--m:%d"></li>' % (f, b64("press/%s.svg" % f, "svg+xml"), n, h, m)
+    for f, n, h, m in PRESS) + "</ul></div>")
 
 # new text: (EN, IT, ES)
 STR = [
@@ -102,6 +106,9 @@ STR = [
   "TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo."),
  ("The thinking behind TimeCapsule, in five short chapters.", "Il pensiero dietro TimeCapsule, in cinque brevi capitoli.",
   "El pensamiento detrás de TimeCapsule, en cinco capítulos breves."),
+ ("Some questions are too good to think about alone. Find yours, and see where other people take it.",
+  "Alcune domande sono troppo belle per pensarci da soli. Trova la tua e scopri dove la portano gli altri.",
+  "Algunas preguntas son demasiado buenas para pensarlas a solas. Encuentra la tuya y descubre adónde la llevan los demás."),
  ("Start reading", "Inizia a leggere", "Empieza a leer"),
 ]
 SWAP = [
@@ -115,6 +122,11 @@ SWAP = [
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
  ('  <p class="ey">The long read</p>\n  <h2 id="h-deep">', '  <h2 id="h-deep">'),
+ # "Manifesto" sounded too political in the menu (Gabriele, 2026-12-24)
+ ('<a href="#deeper">Manifesto</a>', '<a href="#deeper">Go deeper</a>'),
+ # what a table is stands in How it works already; here, why you would sit down (Gabriele, 2026-12-24)
+ ("Each table is a small group of people having a live, face-to-face video conversation about one topic. Pick a topic, see who's talking right now, or save a chair for later.",
+  "Some questions are too good to think about alone. Find yours, and see where other people take it."),
  ('<a href="#about">About</a>', ""),
  ('<a href="#conversations" data-tc-landconv>Conversations</a>', ""),
 
