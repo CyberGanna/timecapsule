@@ -1113,7 +1113,7 @@ Always free|Πάντα δωρεάν
 Taking part never costs coins. Coins only pay for extras that cost us something to run, like longer video, translation or AI help.|Η συμμετοχή δεν κοστίζει ποτέ νομίσματα. Τα νομίσματα πληρώνουν μόνο έξτρα που μας κοστίζουν κάτι, όπως περισσότερο βίντεο, μετάφραση ή βοήθεια από AI.
 Used|Χρησιμοποιήθηκαν
 Two more chairs|Δύο ακόμα καρέκλες
-Open 2 extra chairs at one of your tables, up to 12.|Άνοιξε 2 επιπλέον καρέκλες σε ένα από τα τραπέζια σου, έως 12.
+Open one more chair at one of your tables. 5 TimeCoins each, up to 12 chairs.|Άνοιξε 2 επιπλέον καρέκλες σε ένα από τα τραπέζια σου, έως 12.
 Thirty more minutes|Τριάντα λεπτά ακόμα
 Let a good conversation run longer, once per table.|Άφησε μια καλή συζήτηση να κρατήσει περισσότερο, μία φορά ανά τραπέζι.
 Live translated captions|Ζωντανοί μεταφρασμένοι υπότιτλοι
@@ -1215,7 +1215,7 @@ Caps keep tables small: at most 12 chairs and one extra half hour per table.|Τ�
 Coins people pledge to a topic go back to them if nobody hosts it within 30 days.|Τα νομίσματα που δεσμεύονται σε ένα θέμα επιστρέφουν αν κανείς δεν το φιλοξενήσει μέσα σε 30 ημέρες.
 Open questions|Ανοιχτά ερωτήματα
 Prices.|Τιμές.
-Are 10 coins for two more chairs and 20 for live captions right for the pilot?|Είναι σωστά τα 10 νομίσματα για δύο ακόμα καρέκλες και τα 20 για ζωντανούς υπότιτλους για τον πιλότο;
+Are 5 coins for one more chair and 20 for live captions right for the pilot?|Είναι σωστά τα 10 νομίσματα για δύο ακόμα καρέκλες και τα 20 για ζωντανούς υπότιτλους για τον πιλότο;
 TimeRepublik credits.|Μονάδες TimeRepublik.
 Can old TimeRepublik credits turn into To use coins, but never into Received?|Μπορούν οι παλιές μονάδες TimeRepublik να γίνουν νομίσματα Προς χρήση, αλλά ποτέ Ληφθέντα;
 School tables.|Σχολικά τραπέζια.
@@ -1320,7 +1320,7 @@ After each table you finish, you get 8 TimeCoins to award. Split them between th
 Coins you receive|Νομίσματα που λαμβάνεις
 Every coin someone awards you adds to your Received total on your profile. It only goes up. It shows that people valued your voice, and it counts toward becoming Trusted.|Κάθε νόμισμα που σου δίνει κάποιος προστίθεται στο σύνολο Ληφθέντα στο προφίλ σου. Μόνο ανεβαίνει. Δείχνει ότι οι άλλοι εκτίμησαν τη φωνή σου και μετράει για να γίνεις Αξιόπιστος.
 Coins you can use|Νομίσματα που μπορείς να χρησιμοποιήσεις
-The coins you receive also go into a balance you can spend on extras, such as two more chairs at a table you host or a recap of a past table. Spending never lowers your Received total. Sitting, hosting and your own transcript stay free.|Τα νομίσματα που λαμβάνεις μπαίνουν και σε ένα υπόλοιπο που μπορείς να ξοδέψεις σε έξτρα, όπως δύο ακόμα καρέκλες σε ένα τραπέζι που φιλοξενείς ή μια σύνοψη ενός περασμένου τραπεζιού. Το ξόδεμα δεν μειώνει ποτέ το σύνολο Ληφθέντα. Η συμμετοχή, η φιλοξενία και η δική σου απομαγνητοφώνηση μένουν δωρεάν.
+The coins you receive also go into a balance you can spend on extras, such as extra chairs at a table you host (5 TimeCoins each, up to 12 chairs) or a recap of a past table. Spending never lowers your Received total. Sitting, hosting and your own transcript stay free.|Τα νομίσματα που λαμβάνεις μπαίνουν και σε ένα υπόλοιπο που μπορείς να ξοδέψεις σε έξτρα, όπως δύο ακόμα καρέκλες σε ένα τραπέζι που φιλοξενείς ή μια σύνοψη ενός περασμένου τραπεζιού. Το ξόδεμα δεν μειώνει ποτέ το σύνολο Ληφθέντα. Η συμμετοχή, η φιλοξενία και η δική σου απομαγνητοφώνηση μένουν δωρεάν.
 See your TimeCoins|Δες τα TimeCoins σου
 Inviting friends|Πρόσκληση φίλων
 You can't buy coins, cash them out or pass them on outside an award. There are no leaderboards.|Δεν μπορείς να αγοράσεις νομίσματα, να τα εξαργυρώσεις ή να τα δώσεις εκτός απονομής. Δεν υπάρχουν κατατάξεις.
