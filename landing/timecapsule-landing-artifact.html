@@ -2030,7 +2030,10 @@ html.lp-has-lang{scroll-padding-top:108px}
 }
 /* one title size for every section of the page */
 .lp .lp-find h2,.lp .lp-prs h2,.lp .lp-roots h2,.lp .lp-deep h2,.lp .lp-end h2{font-size:35px}
-.lp .lp-roots h2{margin-bottom:22px}
+/* Our roots: the title sits higher, with the same space above and below it as How it works */
+.lp .lp-roots{padding-top:80px}
+.lp .lp-roots h2{margin-bottom:46px}
+@media (max-width:900px){.lp .lp-roots{padding-top:56px}.lp .lp-roots h2{margin-bottom:36px}}
 @media (max-width:900px){.lp .lp-find h2,.lp .lp-prs h2,.lp .lp-roots h2,.lp .lp-deep h2,.lp .lp-end h2{font-size:28px}}
 /* press logos: one row from edge to edge; two rows on tablets; three full rows on phones */
 .lp-press{margin-top:38px;padding-top:34px;border-top:1px solid var(--line,#2A3060)}
