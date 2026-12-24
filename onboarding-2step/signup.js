@@ -106,7 +106,7 @@ vTopics=()=>{const full=S.topics.length>=5;
 </section>`};
 vDone=()=>`<section class="step">
  <h1>Welcome, ${esc(S.name.trim()||"friend")}. ${S.topics.length?"These tables are for you.":"Here is what's coming up."}</h1>
- <ul class="tb">${forYou().map(t=>`<li data-tid="${t.id}" style="--c:${TOPICS[t.theme]}"><button type="button" class="h" aria-expanded="false" aria-controls="tb${t.id}"><span class="m"><i></i>${esc(t.theme)} · ${whenOf(t)}</span><b>${esc(t.title)}</b><small>${t.seats-t.people.length} chairs left</small><span class="b q">View</span></button><div class="more" id="tb${t.id}" hidden>${moreOf(t)}</div></li>`).join("")}</ul>
+ <ul class="tb">${forYou().map(t=>`<li data-tid="${t.id}" style="--c:${TOPICS[t.theme]}"><button type="button" class="h" aria-expanded="false" aria-controls="tb${t.id}"><span class="m"><i></i>${esc(t.theme)} · ${t.live?whenOf(t):`<em class="when">${whenOf(t)}</em>`}</span><b>${esc(t.title)}</b><small>${t.seats-t.people.length} chairs left</small><span class="b q">View</span></button><div class="more" id="tb${t.id}" hidden>${moreOf(t)}</div></li>`).join("")}</ul>
  ${bar(`<a class="primary" href="${TABLES_URL}" target="_top">Just enter</a>`)}
 </section>`;
 function vFill(){
