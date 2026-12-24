@@ -22,6 +22,9 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
   into 3 boxes?"). "A first name is enough" is folded into "Your conversations are yours".
 - Hero subtitle on this page only: "Small tables. Real people. A world of live video
   conversations." (Gabriele's wording; a review asked to say what people are joining).
+- The steps carry no numbers (Gabriele, 2026-12-24: it is clear that they are three steps).
+- Every section has one white title in the same size (34px, 27px on phones) and no small
+  violet label above it (Gabriele, 2026-12-24: the names of sections were inconsistent).
 The pictures stand still when out of sight and for people who ask for reduced motion.
 
 Can be run again: it replaces its own section. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt
@@ -52,9 +55,9 @@ PRESS_HTML = (PMARK + '<div class="lp-press"><ul aria-label="TimeRepublik in the
 # new text: (EN, IT, ES)
 STR = [
  ("Talk", "Parla", "Habla"),
- ("Join a small group for a live video conversation.",
-  "Unisciti a un piccolo gruppo per una conversazione in video, dal vivo.",
-  "Únete a un grupo pequeño para una conversación por vídeo, en directo."),
+ ("Join or host a live video conversation.",
+  "Partecipa a una conversazione in video dal vivo, o ospitane una.",
+  "Únete a una conversación por vídeo en directo, u organiza la tuya."),
  ("Preserve", "Conserva", "Conserva"),
  ("Decide together whether the conversation is worth preserving.",
   "Decidete insieme se vale la pena conservare la conversazione.",
@@ -63,6 +66,16 @@ STR = [
  ("Revisit what you discussed. Discover new ideas. Meet again.",
   "Rivedi ciò di cui avete parlato. Scopri nuove idee. Ritrovatevi.",
   "Vuelve a lo que hablasteis. Descubre nuevas ideas. Volved a encontraros."),
+ ("Share ideas, brainstorm, learn.", "Condividi idee, confrontati, impara.", "Comparte ideas, crea con otros, aprende."),
+ ("Live video conversations in small groups. Host your own table or join one.",
+  "Conversazioni in video dal vivo, in piccoli gruppi. Ospita il tuo tavolo o unisciti a uno.",
+  "Conversaciones por vídeo en directo, en grupos pequeños. Organiza tu mesa o únete a una."),
+ ("Usually, when a video call ends, the ideas, links and comments are lost, and so are the connections you made.",
+  "Di solito, quando una videochiamata finisce, le idee, i link e i commenti vanno persi, e con loro i legami che hai creato.",
+  "Normalmente, cuando una videollamada termina, las ideas, los enlaces y los comentarios se pierden, y también las conexiones que hiciste."),
+ ("Here, a conversation can be preserved, and you keep in touch with the people who made it special.",
+  "Qui una conversazione può essere conservata, e resti in contatto con le persone che l'hanno resa speciale.",
+  "Aquí una conversación puede conservarse, y sigues en contacto con las personas que la hicieron especial."),
  ("A world of live video conversations.",
   "Un mondo di conversazioni in video, dal vivo.",
   "Un mundo de conversaciones por vídeo, en directo."),
@@ -92,12 +105,16 @@ STR = [
  ("Start reading", "Inizia a leggere", "Empieza a leer"),
 ]
 SWAP = [
- ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#how"><span>How it works</span>'),
+ ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#what"><span>What it is</span>'),
  ('<span class="tl2">A world of conversations.</span>', '<span class="tl2">A world of live video conversations.</span>'),
  (" around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.</p>",
   " around a simple belief: everyone's time has equal value.</p>"),
  ('<p class="sub">The thinking behind TimeCapsule, in five short chapters. Start anywhere.</p>',
   '<p class="sub">The thinking behind TimeCapsule, in five short chapters.</p>'),
+ # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
+ ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
+ ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
+ ('  <p class="ey">The long read</p>\n  <h2 id="h-deep">', '  <h2 id="h-deep">'),
  ('<a href="#about">About</a>', ""),
  ('<a href="#conversations" data-tc-landconv>Conversations</a>', ""),
 
@@ -142,6 +159,7 @@ for rel in FILES:
     s = s.replace("<b>Your conversations are yours</b>", "<b>Your privacy comes first</b>")
     s = s.replace("<span>Each table decides whether to preserve its conversation. You decide whether to appear under your name or anonymously, and can change that at any time.</span>",
                   "<span>Participants decide together whether to preserve a conversation. You choose whether your contributions appear under your name or anonymously, and can change that choice at any time.</span>")
+    s = s.replace('class="lp-down" href="#how"><span>How it works</span>', 'class="lp-down" href="#what"><span>What it is</span>')
     for x, y in SWAP:
         s = s.replace(x, y)
     m = re.search(r'<ol class="lp-chl">.*?</ol>', s, flags=re.S)
