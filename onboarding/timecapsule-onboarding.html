@@ -722,3 +722,25 @@ results=function(kind){var n=++seq,q=S.q.trim(),isB=kind==="book";if(!q){sample(
    '<li><button type="button" class="userow" data-custom="1"><span class="t"><b>“'+esc(q)+'”</b><small>Not in the list? Add it as you typed it.</small></span><span class="usebtn">'+(isB?"Add this book":"Add this film")+'</span></button></li></ul>'}
  TCTitles.find(kind,q,6).then(function(r){draw(r||[])},function(){draw([])})};
 })();</script>
+<script id="tc-joinsignup">/* tc-joinsignup: the table a signed-out visitor picked on the home page, and what they wanted there
+   (join | save | listen). Kept for this browser tab only, for two hours, and used once. */
+window.tcPick=(function(){var K="tc-pick",S=function(){try{return sessionStorage}catch(e){return null}}();
+ function b64(d){return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+ return {
+  put:function(d,act){try{S.setItem(K,JSON.stringify({d:d,act:act,ts:Date.now()}))}catch(e){}},
+  get:function(){try{var p=JSON.parse(S.getItem(K));return p&&p.d&&p.d.title&&Date.now()-p.ts<72e5?p:null}catch(e){return null}},
+  clear:function(){try{S.removeItem(K)}catch(e){}},
+  /* the table's own page: live tables open live, a saved chair is already saved */
+  link:function(p,base){var d=Object.assign({},p.d,{in:p.act==="save"?1:0});return (base||"../")+"table-detail/timecapsule-table.html#"+(d.live?"live&":"")+"tbd="+b64(d)}}})();
+/* tc-joinsignup: someone who picked a table on the home page signs up and then arrives at that table,
+   instead of at "These tables are for you". The first screen and the last button say so. */
+(function(){const P=()=>window.tcPick&&tcPick.get();
+ const DO={join:"Join table",save:"Save my chair",listen:"Listen in"},
+  THEN={join:"then you join",save:"then your chair is saved at",listen:"then you listen in on"};
+ const w0=vWelcome,t0=vTopics,r0=render;
+ vWelcome=()=>{const p=P(),h=w0();return p?h.replace(/<p class="lead">[^<]*<\/p>/,`<p class="lead">Setting up takes about a minute, ${THEN[p.act]} <b style="font-weight:500;color:var(--fg,#EEF1FF)">“${esc(p.d.title)}”</b>.</p>`):h};
+ vTopics=()=>{const p=P(),h=t0();return p?h.replace(">See my tables<",">"+DO[p.act]+"<"):h};
+ render=(focus=true)=>{const p=P();
+  if(p&&STEPS[S.i]==="done"){welcome();save();tcPick.clear();location.replace(tcPick.link(p));return}
+  r0(focus)};
+ if(P())render(false)})();</script>

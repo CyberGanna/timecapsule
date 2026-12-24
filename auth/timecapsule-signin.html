@@ -690,5 +690,18 @@ window.addEventListener("tc-lang",ogl);ogl();
 .tcp .tcpa a.ic svg{color:#17C3C8!important}
 .tcp .tcpa a.ic:hover{border-color:#17C3C8!important;background:rgba(23,195,200,.14)!important}
 .toast button{color:#17C3C8!important}
-.primary{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}</style></body>
+.primary{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}</style><script id="tc-joinsignup">/* tc-joinsignup: the table a signed-out visitor picked on the home page, and what they wanted there
+   (join | save | listen). Kept for this browser tab only, for two hours, and used once. */
+window.tcPick=(function(){var K="tc-pick",S=function(){try{return sessionStorage}catch(e){return null}}();
+ function b64(d){return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+ return {
+  put:function(d,act){try{S.setItem(K,JSON.stringify({d:d,act:act,ts:Date.now()}))}catch(e){}},
+  get:function(){try{var p=JSON.parse(S.getItem(K));return p&&p.d&&p.d.title&&Date.now()-p.ts<72e5?p:null}catch(e){return null}},
+  clear:function(){try{S.removeItem(K)}catch(e){}},
+  /* the table's own page: live tables open live, a saved chair is already saved */
+  link:function(p,base){var d=Object.assign({},p.d,{in:p.act==="save"?1:0});return (base||"../")+"table-detail/timecapsule-table.html#"+(d.live?"live&":"")+"tbd="+b64(d)}}})();
+/* "Go to the tables" opens the table picked on the home page */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]"),p=tcPick.get();
+ if(!a||!p||a.getAttribute("href").indexOf(AGENDA)!==0)return;e.preventDefault();tcPick.clear();window.top.location.href=tcPick.link(p)},true);</script>
+</body>
 </html>

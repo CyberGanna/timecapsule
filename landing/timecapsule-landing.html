@@ -2222,7 +2222,7 @@ s.classList.add("l3-js");[].forEach.call(s.querySelectorAll(".l3-st"),function(x
 (function(){
   /* find a table: browse by topic, drawn like the Search page (sample tables) */
   var app=document.getElementById('lfApp');if(!app)return;
-  var AG='../help/live-pages/agenda.html';
+  var AG='../help/live-pages/agenda.html',SU='../onboarding/timecapsule-onboarding.html';/*tc-joinsignup*/
   var P={Lena:["#E6E0FF","#17C3C8","#F3D2B8","#D9B26A","long"],David:["#D9F8FA","#7C5CFF","#D9A47C","#4A3426","short"],Marco:["#E6E0FF","#17C3C8","#C68E6B","#1B1B1B","short"],Ana:["#D9F8FA","#7C5CFF","#E8B994","#2B1B14","long"],Sofia:["#D9F8FA","#090B16","#F1C9A5","#8A4B2A","bun"],Jonas:["#E6E0FF","#7C5CFF","#F3D2B8","#C9A15A","short"],Gregory:["#FFE9C7","#2E3566","#E8B994","#6B4A33","beard"],Mia:["#FFE0EC","#F4A6D7","#F1C9A5","#1B1B1B","long"],Omar:["#E6E0FF","#17C3C8","#A86F4C","#1B1B1B","beard"],Yuki:["#D9F8FA","#C9A7FF","#F3D2B8","#121212","bun"],Tom:["#FFE9C7","#7C5CFF","#F1C9A5","#B0B6C9","bald"],Priya:["#FFE0EC","#17C3C8","#B9805A","#1B1B1B","long"],Elif:["#E6E0FF","#FF9E8A","#E8B994","#3A2A20","long"],Kofi:["#D9F8FA","#E9F27A","#7A4E33","#121212","short"],Amara:["#FFE9C7","#17C3C8","#6E4630","#121212","bun"],Noah:["#D9F8FA","#F4A6D7","#E8B994","#8A4B2A","short"]};
   var HAIR={short:function(c){return '<path d="M20 26C19 12 45 12 44 26C40 19 24 19 20 26Z" fill="'+c+'"/>'},long:function(c){return '<path d="M19 30C16 9 48 9 45 30L45 44L40 44L40 27C36 20 28 20 24 27L24 44L19 44Z" fill="'+c+'"/>'},bun:function(c){return '<path d="M20 26C19 12 45 12 44 26C40 19 24 19 20 26Z" fill="'+c+'"/><circle cx="32" cy="9" r="6" fill="'+c+'"/>'},bald:function(c){return '<path d="M21 22C23 15 41 15 43 22C39 19 25 19 21 22Z" fill="'+c+'"/>'},beard:function(c){return '<path d="M20 26C19 12 45 12 44 26C40 19 24 19 20 26Z" fill="'+c+'"/><path d="M22 28C22 40 42 40 42 28C40 34 24 34 22 28Z" fill="'+c+'"/>'}};
   function av(n){var p=P[n];return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="'+p[0]+'"/><path d="M8 66C8 47 20 43 32 43C44 43 56 47 56 66Z" fill="'+p[1]+'"/><rect x="27" y="34" width="10" height="11" fill="'+p[2]+'"/><circle cx="32" cy="26" r="12" fill="'+p[2]+'"/>'+HAIR[p[4]](p[3])+'<circle cx="28" cy="27" r="1.5" fill="#090B16"/><circle cx="36" cy="27" r="1.5" fill="#090B16"/><path d="M28.5 31.5Q32 34.5 35.5 31.5" stroke="#090B16" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>'}
@@ -2293,8 +2293,11 @@ s.classList.add("l3-js");[].forEach.call(s.querySelectorAll(".l3-st"),function(x
     var pi=(LFPH[cur]||[5,6,7])[ix],hd=pi!=null?'<div class="cc-hd"><img src="'+(LNP[r[3]]?'https://images.unsplash.com/photo-'+LNP[r[3]]+'?w=760&h=320&fit=crop&q=70&auto=format':LFPIC[pi])+'" alt="" loading="lazy"></div>':'<div class="cc-hd plain"><svg viewBox="0 0 24 24" aria-hidden="true">'+TI[cur]+'</svg></div>';
     var faces=r[4].map(function(n){return '<span>'+(typeof face==='function'?face(n):av(n))+'</span>'}).join('')+new Array(Math.max(0,tot-r[4].length)+1).join('<em aria-hidden="true"></em>').replace('<em','<em class="ln-first"');/*tc-landnow*/
     var when=live?'<span class="cc-live">LIVE<span>'+mins+' of 60 min</span></span>':'<span class="cc-when"><span>'+r[2]+'</span> · <b data-noi18n style="font-weight:400">'+r[1]+'</b></span>';
-    var btn=live?'<a class="cc-gh" href="'+AG+'" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span>Listen in</span></a><a class="cc-go" href="'+AG+'" target="_top">Join table</a>':'<a class="cc-sv" href="'+AG+'" target="_top">Save chair</a>';
-    return '<article class="lf-cc" style="--c:'+c+'">'+hd+'<div class="cc-in">'+(live?'<div class="cc-hour"><i style="width:'+Math.min(100,mins/60*100)+'%"></i></div>':'')+
+    /*tc-joinsignup: what the table's own page needs to show this table after sign-up*/
+    var at=0;if(!live){var hm=r[1].split(':'),dt=new Date();dt.setHours(+hm[0],+hm[1],0,0);if(r[2]!=='Today'||dt<Date.now())dt.setDate(dt.getDate()+1);at=+dt}
+    var pick=JSON.stringify({id:900,title:r[3],theme:cur,host:r[4][0],country:'',seats:tot,people:r[4],talk:live&&r[4][1]||null,live:live?Math.max(1,mins):0,at:at,pic:LNP[r[3]]||null,'in':0}).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+    var btn=live?'<a class="cc-gh" href="'+SU+'" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span>Listen in</span></a><a class="cc-go" href="'+SU+'" target="_top">Join table</a>':'<a class="cc-sv" href="'+SU+'" target="_top">Save chair</a>';
+    return '<article class="lf-cc" data-pick="'+pick+'" style="--c:'+c+'">'+hd+'<div class="cc-in">'+(live?'<div class="cc-hour"><i style="width:'+Math.min(100,mins/60*100)+'%"></i></div>':'')+
       '<div class="cc-top"><span class="cc-topic"><i></i><span>'+cur+'</span></span>'+when+'</div>'+
       '<h4 data-noi18n>'+esc(r[3])+'</h4><div class="cc-host"><span>with</span> <b data-noi18n>'+r[4][0]+'</b></div>'+
       '<div class="cc-foot">'+(live&&r[4].length>1?'<div class="ln-sp" data-p="'+r[4].join('|')+'"><b data-noi18n>'+r[4][1]+'</b> <span>is speaking</span></div>':'')+'<div><span class="cc-faces">'+faces+'</span><span class="cc-seats ln-left">'+free+' '+(free===1?'chair':'chairs')+' left</span></div><div class="cc-btns">'+btn+'</div></div></div></article>'}
@@ -2499,7 +2502,7 @@ function tick(){
   if(!LIS.on||!SO)return;LIS.left--;bar.querySelector(".lb-left").textContent=fmtLeft(LIS.left);
   if(LIS.left<=0)gateOpen();
 }
-function gateOpen(){lisStop();card.hidden=true;gate.hidden=false;gate.querySelector("a.join").focus()}
+function gateOpen(){window.tcGateT=LIS.T;/*tc-joinsignup*/lisStop();card.hidden=true;gate.hidden=false;gate.querySelector("a.join").focus()}
 function hostOff(){
   const T=LIS.T;if(!T)return;T.lis=false;LIS.sid++;LIS.on=false;clearInterval(LIS.timer);clearTimeout(LIS.next);hush();
   bar.classList.add("off");bar.querySelector(".lb-who").innerHTML="<span>The table closed to listeners</span>";bar.querySelector(".lb-free").hidden=true;
@@ -2703,5 +2706,24 @@ html body .lp-rt p{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!importa
 @media(max-width:640px){html body .lp-rt p{font-size:17px!important}}
 /* product pictures */
 html body .lp-cards,html body .lcall{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important}
-</style></body>
+</style><script id="tc-joinsignup">/* tc-joinsignup: the table a signed-out visitor picked on the home page, and what they wanted there
+   (join | save | listen). Kept for this browser tab only, for two hours, and used once. */
+window.tcPick=(function(){var K="tc-pick",S=function(){try{return sessionStorage}catch(e){return null}}();
+ function b64(d){return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+ return {
+  put:function(d,act){try{S.setItem(K,JSON.stringify({d:d,act:act,ts:Date.now()}))}catch(e){}},
+  get:function(){try{var p=JSON.parse(S.getItem(K));return p&&p.d&&p.d.title&&Date.now()-p.ts<72e5?p:null}catch(e){return null}},
+  clear:function(){try{S.removeItem(K)}catch(e){}},
+  /* the table's own page: live tables open live, a saved chair is already saved */
+  link:function(p,base){var d=Object.assign({},p.d,{in:p.act==="save"?1:0});return (base||"../")+"table-detail/timecapsule-table.html#"+(d.live?"live&":"")+"tbd="+b64(d)}}})();
+/* tc-joinsignup: signed out, "Join table", "Save chair", "Listen in" and the globe's "Join on video"
+   lead to sign-up (or sign-in), and the table is remembered so the visitor arrives at it afterwards.
+   Any other link to sign-up or sign-in forgets it. */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.tcPick)return;
+ var card=a.closest(".lf-cc[data-pick]"),globe=a.closest("#lbar .lb-chair,#lgate .btns a"),T=globe&&(typeof LIS!=="undefined"&&LIS.T||window.tcGateT);
+ if(card&&a.closest(".cc-btns")){try{tcPick.put(JSON.parse(card.getAttribute("data-pick")),a.className==="cc-gh"?"listen":a.className==="cc-sv"?"save":"join")}catch(x){}}
+ else if(T){var p=T.p.map(function(x){return x[0]});
+  tcPick.put({id:900,title:T.t,theme:T.th,host:p[0],country:"",seats:Math.max(8,p.length),people:p,talk:null,live:20,at:0,pic:null,in:0},a.closest("#lbar")?"join":"listen")}
+ else if(/onboarding|signin/.test(a.getAttribute("href")))tcPick.clear()},true);</script>
+</body>
 </html>
