@@ -1107,17 +1107,14 @@ function gcHint(now){
   if(!GC.box||GC.box.W!==W||GC.box.H!==H||now-GC.box.t>1000){const c=cv.getBoundingClientRect(),q=k=>{const e=document.querySelector(k);return e&&e.getBoundingClientRect()};
     /* narrow screens have the numbers at the bottom: there the words sit beside Join */
     let r=q(".count");const low=!r||r.top-c.top>H/2;if(low)r=q(".hud .lp-acts .cta");GC.box={W,H,low,t:now,b:r?r.bottom-c.top:H*.3,l:r?r.left:W}}
-  const rim=(y,r)=>Math.sqrt(Math.max(0,r*r-(CY-y)*(CY-y))),top=x=>CY-Math.sqrt(Math.max(0,(R+30)*(R+30)-Math.max(0,x-CX)**2));
-  const low=GC.box.low;let far=W-m-tw/2,ly=GC.box.b+(low?-14:56),cx=CX+rim(ly+8,R+34)+tw/2;
-  /* no room beside the globe (phones, tablets): above its right shoulder */
-  const over=low||cx>far;
-  if(over){cx=far;const y=top(cx-tw/2)-8;if(low)ly=Math.min(ly,y);else{if(y<GC.box.b+50)cx=Math.min(far,GC.box.l-28-tw/2);ly=Math.min(ly,top(cx-tw/2)-26)}}
-  else cx=Math.min(far,cx+18);
+  const low=GC.box.low,d=low?28:46,Q=R+10+d,far=low?W-m-tw/2:GC.box.l-28-tw/2;
+  /* one angle from the top of the globe places everything: 35 degrees, less where the screen is narrow.
+     Q is the bend of the arrow, out along the radius from the landing point, with the words above the bend */
+  const th=Math.min(35*rad,Math.asin(Math.max(0,Math.min(1,(far-CX)/Q)))),cx=CX+Q*Math.sin(th),ky=CY-Q*Math.cos(th);
+  const ly=low?Math.min(GC.box.b-14,ky-24):ky-39;
   /* soft dark shadow so the words read over bright land */ctx.shadowColor="rgba(4,6,20,.95)";ctx.shadowBlur=12;ctx.shadowOffsetY=1;ctx.fillStyle="#fff";ctx.fillText(tx,cx,ly);ctx.shadowBlur=5;ctx.fillText(tx,cx,ly);ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.fillText(tx,cx,ly);
   /* a curved arrow from under the words to the dot, like the onboarding "you're here" */
-  const sx=cx,sy=ly+11;let ex,ey,kx=cx,ky;
-  if(over){const an=Math.asin(Math.max(0,cx-34-CX)/(R+10));ex=CX+(R+10)*Math.sin(an);ey=CY-(R+10)*Math.cos(an);ky=ey-6}
-  else{ey=sy+50;ex=CX+rim(ey,R+12);ky=ey}
+  const sx=cx,sy=ly+11,kx=cx,ex=CX+(R+10)*Math.sin(th),ey=CY-(R+10)*Math.cos(th);
   ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.shadowColor="rgba(4,6,20,.9)";ctx.shadowBlur=6;ctx.shadowOffsetY=1;ctx.lineCap="round";ctx.lineJoin="round";
   ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(kx,ky,ex,ey);ctx.stroke();
   const an=Math.atan2(ey-ky,ex-kx);ctx.beginPath();ctx.moveTo(ex-9*Math.cos(an-.5),ey-9*Math.sin(an-.5));ctx.lineTo(ex,ey);ctx.lineTo(ex-9*Math.cos(an+.5),ey-9*Math.sin(an+.5));ctx.stroke();
