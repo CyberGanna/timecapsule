@@ -14,8 +14,11 @@
 .lw-joy svg{stroke:var(--tea)}
 .lw-joy .bb{fill:rgba(23,195,200,.1)}
 .lp-what .lw-joy p{color:var(--head)}
-/* examples: one centred line, one example at a time, four seconds each */
-.lp-what .lw-ex{list-style:none;padding:0;margin:14px 0 0;display:grid;justify-items:center;font-size:20px;line-height:1.45;color:var(--mut)}
+/* examples: one centred line, one example at a time, four seconds each; dots in the colours the
+   tables use for Philosophy, Science, Technology, Society */
+.lp-what .lw-ex{list-style:none;padding:0;margin:14px 0 0;display:grid;justify-items:center;font-size:17.5px;line-height:1.45;color:var(--mut)}
+.lp-what .lw-ex li{display:flex;align-items:center;gap:10px}
+.lp-what .lw-ex li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--d)}
 @media (prefers-reduced-motion:no-preference){
 .lw-ex li{grid-area:1/1;opacity:0;animation:lwex 16s ease-in-out infinite backwards}
 .lw-ex li:nth-child(1){animation-delay:-.8s}.lw-ex li:nth-child(2){animation-delay:3.2s}.lw-ex li:nth-child(3){animation-delay:7.2s}.lw-ex li:nth-child(4){animation-delay:11.2s}
@@ -23,7 +26,7 @@
 }
 @keyframes lwex{0%{opacity:0}5%,21%{opacity:1}26%,100%{opacity:0}}
 @media (min-width:901px){.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:36px}.lp .lp-123{padding:80px 0 84px}}
-@media (max-width:900px){.lp .lp-what{padding:68px 0 76px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px;padding:56px 0 60px}.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:29px}.lp-what .lw-1{font-size:17.5px;text-wrap:balance}.lp-what .lw-2{font-size:16.5px;grid-template-columns:minmax(0,356px);justify-content:center;gap:34px;margin-top:38px}.lp-what .lw-2 svg{width:68px;height:68px}.lp-what .lw-2 p{margin-top:12px}.lp-what .lw-ex{margin-top:12px;font-size:17.5px}}
+@media (max-width:900px){.lp .lp-what{padding:68px 0 76px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px;padding:56px 0 60px}.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:29px}.lp-what .lw-1{font-size:17.5px;text-wrap:balance}.lp-what .lw-2{font-size:16.5px;grid-template-columns:minmax(0,356px);justify-content:center;gap:34px;margin-top:38px}.lp-what .lw-2 svg{width:68px;height:68px}.lp-what .lw-2 p{margin-top:12px}.lp-what .lw-ex{margin-top:12px;font-size:16px}}
 /* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
 .lp-123{scroll-margin-top:-8px;padding:96px 0 88px}
 .lp-123 h2{text-align:left}
@@ -217,7 +220,7 @@ body.out #tch.hj .tch-auth a.j{display:inline-flex!important;gap:7px;animation:h
 /* the line under The world, talking: it breaks after "A world of live", so the lines get shorter
    towards the globe (the width leaves no room for "video" on the first line); on phones narrower
    than 385px "live" does not fit and starts the second line */
-body.out .hud>p{font-size:20px;max-width:21.2em}
+body.out .hud>p{font-size:21px;max-width:21.2em}
 body.out .hud>p .tl2{display:inline}
 @media (max-width:480px){body.out .hud>p{font-size:18.5px}}
 @media (max-width:424px){body.out .hud>p{font-size:17.5px}}
