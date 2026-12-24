@@ -28,7 +28,7 @@ const TBL=[
  {id:33,title:"Will AI change what work means?",theme:"Work & Tech",host:"Jonas",country:"United States",day:3,h:[18,30],seats:8,people:["Jonas","Kofi"]},
  {id:35,title:"Why do we keep making art?",theme:"Art",host:"Mia",country:"France",day:4,h:[19,0],seats:8,people:["Mia","Gabriele"]},
  {id:36,title:"Songs that carry a place",theme:"Music",host:"Kofi",country:"Ghana",day:5,h:[20,0],seats:8,people:["Kofi","Sofia","Omar"]}];
-const TABLES_URL="../help/live-pages/agenda.html";
+const TABLES_URL="../help/live-pages/agenda.html",PROFILE_URL="../profile/timecapsule-profile-v2.html#new&me";
 function startOf(t){if(t.live)return null;const d=new Date();if(t.min)return new Date(Math.ceil((+d+t.min*6e4)/3e5)*3e5);d.setDate(d.getDate()+t.day);d.setHours(t.h[0],t.h[1],0,0);return d}
 function whenOf(t){if(t.live)return '<span class="live">LIVE</span>';if(t.min)return `In ${Math.round((startOf(t)-Date.now())/6e4)} min`;const d=startOf(t),hm=d.toTimeString().slice(0,5);return (t.day===1?"Tomorrow":d.toLocaleDateString("en-GB",{weekday:"long"}))+" · "+hm}
 function linkOf(t){const at=startOf(t),d={id:t.id,title:t.title,theme:t.theme,host:t.host,country:t.country,seats:t.seats,people:t.people,talk:null,live:t.live||0,at:at?+at:0,pic:null,in:0};
@@ -92,7 +92,9 @@ function vFill(){
  <li><label class="r">${S.photo?`<img class="av" src="${S.photo}" alt="">`:ICON.cam}<span class="t"><b>A photo</b><small>A friendly face helps people say hello</small></span>${S.photo?'<span class="ok">Added</span>':'<span class="coin" aria-label="1 TimeCoin">+1</span>'}<input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label></li>
  ${row("place",PIN,"Your city","Puts you on the globe",esc(cityText()))}</ul>
  <p class="fine">${left?`${left===5?"Complete your universe for 5 TimeCoins to use, enough to back a table you'd love to see.":`${left} more TimeCoin${left===1?"":"s"} to use when you complete your universe.`} They don't count toward your reputation.`:`Your universe has begun, and your 5 TimeCoins are ready to use. <a href="${TABLES_URL}#ideas" target="_top">Back a table you'd love to see</a>.`}</p>
- ${bar(`<a class="primary" href="${TABLES_URL}" target="_top">${left?"Back to Tables":"See all tables"}</a>`)}</section>`}
+ ${bar(added()?`<a class="primary" href="${PROFILE_URL}" target="_top">See my profile</a><a class="quiet" href="${TABLES_URL}" target="_top">See all tables</a>`:`<a class="primary" href="${TABLES_URL}" target="_top">See all tables</a>`)}</section>`}
+/* did they add anything here? had = what sign-up already gave them */
+function added(){return !!(S.book||S.film||(S.photo&&!OB.had.photo)||(S.city&&!OB.had.city))}
 
 /* the book, film and city screens, opened from #fill: no step count, no Skip, and they come back to it */
 const SUB=["book","film","place"],bare=h=>h.replace(/<button class="skip"[^>]*>Skip<\/button>/,"").replace(">Continue<",">Done<");
@@ -118,8 +120,8 @@ drawUni=()=>{draw0();
  if(cap){$("#ucapB").textContent=cap[0];$("#ucapS").textContent=cap[1]}};
 
 const render0=render;
-render=(focus=true)=>{const s=STEPS[S.i];if(s==="done")welcome();if(s==="fill"){pay();shrink()}else if(s==="name")shrink();
- render0(focus);cityField();if(S.i>0)save()};
+render=(focus=true)=>{const s=STEPS[S.i];if(s==="done")welcome();if(s==="fill"){if(!OB.had)OB.had={photo:!!S.photo,city:!!S.city};pay();shrink()}else if(s==="name")shrink();
+ render0(focus);cityField();if(s==="fill")LSS("tc-uni",$("#u").outerHTML);if(S.i>0)save()};
 
 /* city field on step 1 and on the city screen of #fill: only a place picked from the list is kept (places/) */
 let CT=null,typed="";
