@@ -707,4 +707,15 @@ function load(){const i=at(here());
  render(false)}
 window.addEventListener("hashchange",()=>{const i=at(here());if(i>=0&&i!==S.i){S.i=i;render()}});
 load();
-</script>
+</script><script src="../titles/titles.js"></script><script id="tc-titles">(function(){
+/* tc-titles: typing looks in the list of well-known books and films; "add it as you typed it" stays as the last row */
+var seq=0,sample=results,key=function(t){return TCTitles.words(t).join(" ")};
+/* a work from the list joins BOOKS or FILMS, so the page's own pick does the rest; a sample title keeps its topics */
+function slot(kind,w){var list=kind==="book"?BOOKS:FILMS,k=key(w.t),last=function(x){return TCTitles.words(x||"").pop()},i=list.findIndex(function(b){return key(b.t)===k&&(b.y===w.y||last(b.a)===last(w.a))});
+ return i<0?list.push({t:w.t,a:w.a,y:w.y,tp:[],g:w.g})-1:i}
+results=function(kind){var n=++seq,q=S.q.trim(),isB=kind==="book";if(!q){sample(kind);return}
+ function draw(hits){var box=$("#results");if(n!==seq||!box)return;
+  box.innerHTML='<ul class="res">'+hits.map(function(w){var i=slot(kind,w);return '<li><button type="button" data-pick="'+i+'">'+cover((isB?BOOKS:FILMS)[i],kind,"sm")+'<span class="t"><b>'+esc(w.t)+'</b><small>'+esc(TCTitles.line(w))+'</small></span></button></li>'}).join("")+
+   '<li><button type="button" class="userow" data-custom="1"><span class="t"><b>“'+esc(q)+'”</b><small>Not in the list? Add it as you typed it.</small></span><span class="usebtn">'+(isB?"Add this book":"Add this film")+'</span></button></li></ul>'}
+ TCTitles.find(kind,q,6).then(function(r){draw(r||[])},function(){draw([])})};
+})();</script>
