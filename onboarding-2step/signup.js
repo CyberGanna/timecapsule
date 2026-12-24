@@ -74,7 +74,7 @@ vTopics=()=>{const full=S.topics.length>=5;
  <p class="lead">Pick up to five. We'll show you tables about them first.</p>
  <div class="tgroup"><div class="pick">${Object.keys(TOPICS).map(t=>`<button type="button" data-topic="${esc(t)}" style="--c:${TOPICS[t]}" aria-pressed="${S.topics.includes(t)}" ${full&&!S.topics.includes(t)?"disabled":""}>${esc(t)}</button>`).join("")}</div></div>
  <span class="count">${S.topics.length} of 5 picked</span>
- ${bar(`${backBtn}<span class="spacer"></span><button class="skip enter" type="button" data-act="enter">Enter SitDownSociety</button><button class="primary" type="button" data-act="next" ${S.topics.length?"":"disabled"}>See tables picked for you</button>`)}
+ ${bar(`${backBtn}<span class="spacer"></span><button class="skip enter" type="button" data-act="enter">Just enter</button><button class="primary" type="button" data-act="next" ${S.topics.length?"":"disabled"}>See tables picked for you</button>`)}
 </section>`};
 vDone=()=>`<section class="step">
  <h1>Welcome, ${esc(S.name.trim()||"friend")}. ${S.topics.length?"These tables are for you.":"Here is what's coming up."}</h1>
@@ -132,7 +132,7 @@ function cityField(){const f=$("#ct")||$("#cq");CT=null;if(!f)return;const step1
   clear:()=>{typed=f.value;if(S.city){S.city="";drawUni()}save()}})}
 document.addEventListener("input",e=>{if(e.target.id==="nm")save()});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ct"&&S.name.trim())go(1)});
-/* "Enter SitDownSociety" on the topics screen: straight to the Tables page, without the welcome screen */
+/* "Just enter" on the topics screen: straight to the Tables page, without the welcome screen */
 document.addEventListener("click",e=>{if(e.target.closest("[data-act=enter]")){welcome();save();location.href=TABLES_URL}});
 document.addEventListener("click",e=>{const f=e.target.closest("[data-fill]");
  if(f){S.i=at(f.dataset.fill);S.q="";render();window.scrollTo({top:0})}});
