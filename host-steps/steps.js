@@ -17,7 +17,7 @@ function build(){
   if(p.querySelector(".hb-top"))return true;
   var qo=opt(p,"#ntq");qo.classList.add("hb-b","hb-q");
   fold(opt(p,".ntchips"),"topic");fold(opt(p,"[data-nw]"),"when");fold(opt(p,"[data-nv]"),"who");
-  var c=opt(p,"#nts");if(c)c.classList.add("hb-b","hb-chairs");
+  var c=opt(p,"#nts");if(c){c.classList.add("hb-b","hb-chairs");var mo=el("p","hb-more",T("Need more? You can add chairs from your table page."));mo.hidden=true;c.appendChild(mo)}
   var pc=opt(p,"#ntcover");if(pc)pc.classList.add("hb-b","hb-pic");
   var as=p.querySelector("#tcasked");if(as)as.classList.add("hb-b");
   var lg=opt(p,"#ntl");if(lg)lg.classList.add("hb-b","hb-lang","hb-offp");
@@ -99,6 +99,8 @@ function refresh(){
       v.textContent=k==="now"?txt(w):(k==="date"?txt(o.querySelector("#ntdb")):txt(w))+(tt?", "+tt:"")}
     else if(o.classList.contains("hb-who"))v.textContent=txt(o.querySelector('[data-nv][aria-pressed="true"]'));
   });
+  /* at the most chairs this form allows (8), say where more can be added */
+  var n=p.querySelector("#nts"),mo=p.querySelector(".hb-more");if(n&&mo)mo.hidden=(+n.textContent||0)<8;
   times(p);
 }
 function apply(){

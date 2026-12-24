@@ -26,6 +26,7 @@ BLOCK = '<style id="tc-host-steps-css">' + rd("steps.css") + '</style><script id
 # EN: [IT, ES, EL]. Greek is paused for new strings, so it stays English there.
 DICT = {
  "Other": ["Altro", "Otra"],
+ "Need more? You can add chairs from your table page.": ["Ne servono di più? Puoi aggiungere posti dalla pagina del tuo tavolo.", "¿Necesitas más? Puedes añadir sitios desde la página de tu mesa."],
 }
 for rel in ["help/live-pages/create.html", "invite/pages/create.html", "help/live-pages/agenda.html", "invite/pages/agenda.html"]:
     p = os.path.join(ROOT, rel); s = open(p, encoding="utf8").read()
