@@ -27,6 +27,8 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
 - The steps carry no numbers (Gabriele, 2026-12-24: it is clear that they are three steps).
 - Every section has one white title in the same size (35px, 28px on phones) and no small
   violet label above it (Gabriele, 2026-12-24: the names of sections were inconsistent).
+The pictures play one after the other, never together (Gabriele, 2026-12-24: less chaotic); on phones
+only the one nearest to the middle of the screen moves.
 The pictures stand still when out of sight and for people who ask for reduced motion.
 
 Can be run again: it replaces its own section. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt

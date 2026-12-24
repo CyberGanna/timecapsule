@@ -1902,10 +1902,10 @@ html.lp-has-lang{scroll-padding-top:108px}
 .l3-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* 1 Talk: six faces, the speaker changes; the chat is opened, three messages arrive, it closes again.
-   The faces make room for it: three columns become two (12s loop, like the other pictures) */
-.s1{padding:0}
+   The faces make room for it: three columns become two (--d is how long each picture takes; script.js plays them one after the other) */
+.s1{--d:10s;padding:0}
 .s1-grid{position:absolute;inset:0}
-.s1-t{position:absolute;overflow:hidden;background:var(--bg);font-size:calc(26*var(--u));animation:12s linear infinite}
+.s1-t{position:absolute;overflow:hidden;background:var(--bg);font-size:calc(26*var(--u));animation:var(--d) linear infinite}
 .s1-t:nth-child(1){left:0;top:0;width:calc(110*var(--u));height:calc(135*var(--u));animation-name:l3t1}
 .s1-t:nth-child(2){left:calc(112*var(--u));top:0;width:calc(110*var(--u));height:calc(135*var(--u));animation-name:l3t2}
 .s1-t:nth-child(3){left:calc(224*var(--u));top:0;width:calc(110*var(--u));height:calc(135*var(--u));animation-name:l3t3}
@@ -1918,28 +1918,28 @@ html.lp-has-lang{scroll-padding-top:108px}
 @keyframes l3t4{0%,25%{left:0;top:calc(137*var(--u));width:calc(110*var(--u));height:calc(135*var(--u));animation-timing-function:cubic-bezier(.45,0,.2,1)}31%,88%{left:0;top:calc(91.33*var(--u));width:calc(86*var(--u));height:calc(89.33*var(--u));animation-timing-function:cubic-bezier(.45,0,.2,1)}94%,100%{left:0;top:calc(137*var(--u));width:calc(110*var(--u));height:calc(135*var(--u))}}
 @keyframes l3t5{0%,25%{left:calc(112*var(--u));top:calc(137*var(--u));width:calc(110*var(--u));height:calc(135*var(--u));animation-timing-function:cubic-bezier(.45,0,.2,1)}31%,88%{left:0;top:calc(182.67*var(--u));width:calc(86*var(--u));height:calc(89.33*var(--u));animation-timing-function:cubic-bezier(.45,0,.2,1)}94%,100%{left:calc(112*var(--u));top:calc(137*var(--u));width:calc(110*var(--u));height:calc(135*var(--u))}}
 @keyframes l3t6{0%,25%{left:calc(224*var(--u));top:calc(137*var(--u));width:calc(110*var(--u));height:calc(135*var(--u));animation-timing-function:cubic-bezier(.45,0,.2,1)}31%,88%{left:calc(88*var(--u));top:calc(182.67*var(--u));width:calc(86*var(--u));height:calc(89.33*var(--u));animation-timing-function:cubic-bezier(.45,0,.2,1)}94%,100%{left:calc(224*var(--u));top:calc(137*var(--u));width:calc(110*var(--u));height:calc(135*var(--u))}}
-.s1-t::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 calc(2.5*var(--u)) #17C3C8;opacity:0;animation:l3spk 12s linear infinite}
-.s1-t em{position:absolute;left:calc(8*var(--u));bottom:calc(8*var(--u));display:flex;align-items:center;gap:calc(2.5*var(--u));height:calc(20*var(--u));padding:0 calc(7*var(--u));border-radius:calc(10*var(--u));background:rgba(14,18,42,.72);opacity:0;animation:l3spk 12s linear infinite}
+.s1-t::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 calc(2.5*var(--u)) #17C3C8;opacity:0;animation:l3spk var(--d) linear infinite}
+.s1-t em{position:absolute;left:calc(8*var(--u));bottom:calc(8*var(--u));display:flex;align-items:center;gap:calc(2.5*var(--u));height:calc(20*var(--u));padding:0 calc(7*var(--u));border-radius:calc(10*var(--u));background:rgba(14,18,42,.72);opacity:0;animation:l3spk var(--d) linear infinite}
 .s1-t em i{width:calc(2.5*var(--u));height:calc(11*var(--u));border-radius:calc(2*var(--u));background:#17C3C8;transform-origin:50% 50%;animation:l3bar .7s ease-in-out infinite}
 .s1-t em i:nth-child(2){animation-delay:-.25s}.s1-t em i:nth-child(3){animation-delay:-.5s}
 .s1-t:nth-child(1)::after,.s1-t:nth-child(1) em{opacity:1}
 /* who speaks: 1 with the chat closed, then 4, 5 and 2; 5 is in the bottom left corner by then */
 .s1-t:nth-child(1)::after{border-top-left-radius:calc(18*var(--u))}.s1-t:nth-child(5)::after{border-bottom-left-radius:calc(18*var(--u))}
-.s1-t:nth-child(4)::after,.s1-t:nth-child(4) em{animation-delay:-9s}
-.s1-t:nth-child(5)::after,.s1-t:nth-child(5) em{animation-delay:-6s}
-.s1-t:nth-child(2)::after,.s1-t:nth-child(2) em{animation-delay:-3s}
+.s1-t:nth-child(4)::after,.s1-t:nth-child(4) em{animation-delay:calc(var(--d)*-.75)}
+.s1-t:nth-child(5)::after,.s1-t:nth-child(5) em{animation-delay:calc(var(--d)*-.5)}
+.s1-t:nth-child(2)::after,.s1-t:nth-child(2) em{animation-delay:calc(var(--d)*-.25)}
 .s1-t:nth-child(3)::after,.s1-t:nth-child(3) em,.s1-t:nth-child(6)::after,.s1-t:nth-child(6) em{animation:none}
 /* the chat button, tapped */
-.s1-cb{position:absolute;right:calc(11*var(--u));bottom:calc(11*var(--u));width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:rgba(14,18,42,.86);display:grid;place-items:center;animation:l3cb 12s linear infinite}
+.s1-cb{position:absolute;right:calc(11*var(--u));bottom:calc(11*var(--u));width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:rgba(14,18,42,.86);display:grid;place-items:center;animation:l3cb var(--d) linear infinite}
 .s1-cb svg{width:calc(20*var(--u));height:calc(20*var(--u));fill:none;stroke:#EEF1FF;stroke-width:1.8;stroke-linejoin:round}
 .s1-cb b{position:absolute;right:calc(-3*var(--u));top:calc(-4*var(--u));min-width:calc(17*var(--u));height:calc(17*var(--u));border-radius:calc(9*var(--u));background:#17C3C8;color:#0B1030;font-size:calc(10.5*var(--u));font-weight:600;display:grid;place-items:center}
-.s1-cb::after{content:"";position:absolute;left:50%;top:50%;width:calc(44*var(--u));height:calc(44*var(--u));margin:calc(-22*var(--u)) 0 0 calc(-22*var(--u));border-radius:50%;background:#fff;opacity:0;animation:l3tap3 12s linear infinite}
+.s1-cb::after{content:"";position:absolute;left:50%;top:50%;width:calc(44*var(--u));height:calc(44*var(--u));margin:calc(-22*var(--u)) 0 0 calc(-22*var(--u));border-radius:50%;background:#fff;opacity:0;animation:l3tap3 var(--d) linear infinite}
 /* the chat */
-.s1-ch{position:absolute;right:0;top:0;bottom:0;width:calc(158*var(--u));background:#20264A;padding:calc(13*var(--u)) calc(11*var(--u)) calc(11*var(--u));display:flex;flex-direction:column;transform:translateX(102%);animation:l3ch 12s linear infinite}
+.s1-ch{position:absolute;right:0;top:0;bottom:0;width:calc(158*var(--u));background:#20264A;padding:calc(13*var(--u)) calc(11*var(--u)) calc(11*var(--u));display:flex;flex-direction:column;transform:translateX(102%);animation:l3ch var(--d) linear infinite}
 .s1-ch p{margin:0}
 .s1-hd{font-size:calc(14*var(--u));font-weight:500;line-height:1.2}
 .s1-ms{flex:1;display:flex;flex-direction:column;gap:calc(9*var(--u));margin-top:calc(11*var(--u));font-size:calc(12*var(--u));line-height:1.35}
-.s1-ms p{animation:l3m1 12s linear infinite}
+.s1-ms p{animation:l3m1 var(--d) linear infinite}
 .s1-ms p:nth-child(2){animation-name:l3m2}.s1-ms p:nth-child(3){animation-name:l3m3}
 .s1-ms b{display:block;font-size:calc(11*var(--u));font-weight:500;color:#A9B0D6}
 .s1-ms u{display:flex;align-items:center;gap:calc(4*var(--u));margin-top:calc(3*var(--u));color:#5FE0E3;text-decoration:none;font-size:calc(11*var(--u));white-space:nowrap}
@@ -1956,26 +1956,26 @@ html.lp-has-lang{scroll-padding-top:108px}
 @keyframes l3pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
 /* 2 Preserve: the table ends, one question, then the real big Conversations card */
+.s2{--d:9s}
 .s2-q,.s2-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(18*var(--u)) calc(20*var(--u))}
-.s2-q{animation:l3q 12s linear infinite}
+.s2-q{animation:l3q var(--d) linear infinite}
 .s2-fc{display:flex}
 .s2-fc>span{position:relative;width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;overflow:hidden;background:var(--bg);box-shadow:0 0 0 calc(2.5*var(--u)) #20264A;font-size:calc(14*var(--u))}
 .s2-fc>span+span{margin-left:calc(-9*var(--u))}
 .s2-fc>span:nth-child(1){z-index:6}.s2-fc>span:nth-child(2){z-index:5}.s2-fc>span:nth-child(3){z-index:4}.s2-fc>span:nth-child(4){z-index:3}.s2-fc>span:nth-child(5){z-index:2}
 .s2-end{margin:calc(12*var(--u)) 0 0;font-size:calc(12.5*var(--u));color:#A9B0D6}
-.s2-ask{margin:calc(14*var(--u)) 0 0;font-size:calc(19*var(--u));line-height:1.3;font-weight:400;letter-spacing:-.01em;max-width:calc(250*var(--u));text-wrap:balance;animation:l3ask 12s linear infinite}
-.s2-bt{display:flex;gap:calc(8*var(--u));margin-top:calc(18*var(--u));animation:l3ask 12s linear infinite;animation-delay:.3s}
+.s2-ask{margin:calc(14*var(--u)) 0 0;font-size:calc(19*var(--u));line-height:1.3;font-weight:400;letter-spacing:-.01em;max-width:calc(250*var(--u));text-wrap:balance}
+.s2-bt{display:flex;gap:calc(8*var(--u));margin-top:calc(18*var(--u))}
 .s2-bt span{position:relative;display:inline-flex;align-items:center;height:calc(36*var(--u));padding:0 calc(15*var(--u));border-radius:calc(18*var(--u));font-size:calc(13*var(--u));font-weight:600;white-space:nowrap}
-.s2-yes{background:#17C3C8;color:#0B1030;animation:l3press 12s linear infinite}
+.s2-yes{background:#17C3C8;color:#0B1030;animation:l3press var(--d) linear infinite}
 .s2-no{color:#C9CFF0;box-shadow:inset 0 0 0 calc(1.2*var(--u)) #4A5288}
-.s2-yes::after{content:"";position:absolute;left:50%;top:50%;width:calc(44*var(--u));height:calc(44*var(--u));margin:calc(-22*var(--u)) 0 0 calc(-22*var(--u));border-radius:50%;background:#fff;opacity:0;transform:scale(.2);animation:l3tap 12s linear infinite}
-.s2-done{gap:calc(4*var(--u));opacity:0;animation:l3done 12s linear infinite}
+.s2-yes::after{content:"";position:absolute;left:50%;top:50%;width:calc(44*var(--u));height:calc(44*var(--u));margin:calc(-22*var(--u)) 0 0 calc(-22*var(--u));border-radius:50%;background:#fff;opacity:0;transform:scale(.2);animation:l3tap var(--d) linear infinite}
+.s2-done{gap:calc(4*var(--u));opacity:0;animation:l3done var(--d) linear infinite}
 .s2-done svg{width:calc(58*var(--u));height:calc(58*var(--u));color:#17C3C8;margin-bottom:calc(10*var(--u))}
-.s2-ck{stroke-dasharray:28;stroke-dashoffset:0;animation:l3ck 12s linear infinite}
+.s2-ck{stroke-dasharray:28;stroke-dashoffset:0;animation:l3ck var(--d) linear infinite}
 .s2-done b{font-size:calc(21*var(--u));font-weight:500;letter-spacing:-.01em}
-.l3-st img.s2-card{object-position:0 0;transform-origin:0 0;opacity:0;animation:l3card 12s linear infinite}
+.l3-st img.s2-card{object-position:0 0;transform-origin:0 0;opacity:0;animation:l3card var(--d) linear infinite}
 @keyframes l3q{0%,33%{opacity:1;transform:none}37%,96%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}
-@keyframes l3ask{0%,5%{opacity:0;transform:translateY(8px)}9%,90%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(8px)}}
 @keyframes l3press{0%,26%{transform:none}29%{transform:scale(.94)}32%,100%{transform:none}}
 @keyframes l3tap{0%,25%{opacity:0;transform:scale(.2)}27%{opacity:.5;transform:scale(.3)}34%,100%{opacity:0;transform:scale(1.5)}}
 @keyframes l3done{0%,37%{opacity:0;transform:scale(.94)}41%,52%{opacity:1;transform:none}56%,100%{opacity:0;transform:none}}
@@ -1983,16 +1983,17 @@ html.lp-has-lang{scroll-padding-top:108px}
 @keyframes l3card{0%,54%{opacity:0;transform:scale(1.32)}59%{opacity:1;transform:scale(1.32)}66%{opacity:1;transform:scale(1.32);animation-timing-function:ease-in-out}80%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
 
 /* 3 Return: the real Conversations cards, one is opened, then a chair is saved for the next round */
-.l3-st img.s3-pg{object-position:50% 0;transform-origin:50% 26%;animation:l3zoom 12s linear infinite}
-.s3-tap{position:absolute;left:50%;top:30%;width:calc(54*var(--u));height:calc(54*var(--u));margin:calc(-27*var(--u)) 0 0 calc(-27*var(--u));border-radius:50%;background:#fff;opacity:0;animation:l3tap2 12s linear infinite}
-.s3-nx{position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));bottom:calc(12*var(--u));height:calc(52*var(--u));padding:0 calc(9*var(--u)) 0 calc(15*var(--u));border-radius:calc(14*var(--u));background:#2D3466;box-shadow:0 calc(10*var(--u)) calc(24*var(--u)) rgba(4,6,20,.55);display:flex;align-items:center;justify-content:space-between;gap:calc(8*var(--u));opacity:0;animation:l3nx 12s linear infinite}
+.s3{--d:8s}
+.l3-st img.s3-pg{object-position:50% 0;transform-origin:50% 26%;animation:l3zoom var(--d) linear infinite}
+.s3-tap{position:absolute;left:50%;top:30%;width:calc(54*var(--u));height:calc(54*var(--u));margin:calc(-27*var(--u)) 0 0 calc(-27*var(--u));border-radius:50%;background:#fff;opacity:0;animation:l3tap2 var(--d) linear infinite}
+.s3-nx{position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));bottom:calc(12*var(--u));height:calc(52*var(--u));padding:0 calc(9*var(--u)) 0 calc(15*var(--u));border-radius:calc(14*var(--u));background:#2D3466;box-shadow:0 calc(10*var(--u)) calc(24*var(--u)) rgba(4,6,20,.55);display:flex;align-items:center;justify-content:space-between;gap:calc(8*var(--u));opacity:0;animation:l3nx var(--d) linear infinite}
 .s3-nx>span:first-child{display:flex;flex-direction:column;line-height:1.3;min-width:0}
 .s3-nx b{font-size:calc(13.5*var(--u));font-weight:500}
 .s3-nx em{font-style:normal;font-size:calc(12*var(--u));color:#A9B0D6}
-.s3-sv{position:relative;display:grid;place-items:center;height:calc(34*var(--u));padding:0 calc(14*var(--u));border-radius:calc(17*var(--u));background:#17C3C8;color:#0B1030;font-size:calc(12.5*var(--u));font-weight:600;white-space:nowrap;animation:l3sv 12s linear infinite}
+.s3-sv{position:relative;display:grid;place-items:center;height:calc(34*var(--u));padding:0 calc(14*var(--u));border-radius:calc(17*var(--u));background:#17C3C8;color:#0B1030;font-size:calc(12.5*var(--u));font-weight:600;white-space:nowrap;animation:l3sv var(--d) linear infinite}
 .s3-sv span{grid-area:1/1}
-.s3-sv span:first-child{animation:l3a 12s linear infinite}
-.s3-sv span+span{opacity:0;animation:l3b 12s linear infinite}
+.s3-sv span:first-child{animation:l3a var(--d) linear infinite}
+.s3-sv span+span{opacity:0;animation:l3b var(--d) linear infinite}
 @keyframes l3zoom{0%,24%{transform:none;opacity:1;animation-timing-function:ease-in-out}38%,93%{transform:scale(1.9);opacity:1}97%{transform:scale(1.9);opacity:0}98%{transform:none;opacity:0}100%{transform:none;opacity:1}}
 @keyframes l3tap2{0%,16%{opacity:0;transform:scale(.2)}18%{opacity:.5;transform:scale(.3)}25%,100%{opacity:0;transform:scale(1.5)}}
 @keyframes l3nx{0%,50%{opacity:0;transform:translateY(14px)}56%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
@@ -2008,7 +2009,7 @@ html.lp-has-lang{scroll-padding-top:108px}
 
 /* Our roots: where TimeRepublik was written about */
 
-/* out of sight: the pictures stand still */
+/* only the picture whose turn it is moves (script.js); the others stand still at their first frame */
 .lp-123.l3-js .l3-st:not(.l3-run),.lp-123.l3-js .l3-st:not(.l3-run) *,.lp-123.l3-js .l3-st:not(.l3-run) *::after{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.lp-123 .l3-st,.lp-123 .l3-st *,.lp-123 .l3-st *::after{animation:none!important}}
 @media (max-width:900px){
@@ -2129,9 +2130,31 @@ body.out .hud>p .tl2{display:inline}
 </div>
 <div class="lp-w lp-joinrow"><a class="lp-join" href="https://claude.ai/artifact/Q7o5JaMGP7bHLXzJ6aw6TH" target="_top">Join <span aria-hidden="true">→</span></a></div>
 </section>
-<script>(function(){var s=document.querySelector(".lp-123");if(!s||!("IntersectionObserver" in window))return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("l3-run",e.isIntersecting)})},{threshold:.25});
-s.classList.add("l3-js");[].forEach.call(s.querySelectorAll(".l3-st"),function(x){io.observe(x)})})();
+<script>/* How it works: one picture moves at a time. Side by side, each starts when the one before it has
+   finished, and after Return it is Talk again; with the mouse over a step, that one plays from its
+   start and goes on until the mouse leaves. In one column (phones) it is the one nearest to the
+   middle of the screen. */
+(function(){var s=document.querySelector(".lp-123");if(!s||!("IntersectionObserver" in window))return;
+var B=[].slice.call(s.querySelectorAll(".l3-st")),L=["l3ch","l3q","l3zoom"],n=0,seen=false,t=0,over=-1,w=0;
+function col(){return B[1].getBoundingClientRect().top>B[0].getBoundingClientRect().bottom}
+function show(){B.forEach(function(x,i){x.classList.toggle("l3-run",seen&&i===n)})}
+function near(){t=0;if(!seen||!col())return;var m=innerHeight/2,d=1e9,k=n;
+ B.forEach(function(x,i){var r=x.getBoundingClientRect(),e=Math.abs((r.top+r.bottom)/2-m);if(e<d){d=e;k=i}});
+ if(k!==n){n=k;show()}}
+function q(){if(!t)t=requestAnimationFrame(near)}
+B.forEach(function(x,i){x.addEventListener("animationiteration",function(e){
+ if(i===n&&i!==over&&e.animationName===L[i]&&!col()){n=(n+1)%B.length;show()}});
+ /* the picture that is cut short goes back to its first frame with a short fade */
+ function zero(y){if(!y.getAnimations)return;y.getAnimations({subtree:true}).forEach(function(a){if(a.animationName)a.currentTime=0});y.animate([{opacity:.25},{opacity:1}],{duration:350,easing:"ease-out"})}
+ x.parentNode.addEventListener("pointerenter",function(e){if(e.pointerType!=="mouse")return;clearTimeout(w);
+  w=setTimeout(function(){if(col())return;over=i;if(i===n)return;var old=B[n];n=i;show();if(!still.matches)zero(old)},120)});
+ x.parentNode.addEventListener("pointerleave",function(){clearTimeout(w);over=-1})});
+var still=matchMedia("(prefers-reduced-motion:reduce)");
+var on=B.map(function(){return false});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){on[B.indexOf(e.target)]=e.isIntersecting});
+ seen=on.indexOf(true)>-1;near();show()},{threshold:.25});
+s.classList.add("l3-js");B.forEach(function(x){io.observe(x)});
+document.addEventListener("scroll",q,{passive:true,capture:true});addEventListener("resize",q)})();
 /* header: Join next to Sign in, once the Join under the globe has gone under the page or off the top */
 (function(){var H=document.getElementById("tch"),C=document.querySelector(".hud .lp-acts .cta"),W=document.getElementById("what"),t=0;
 if(!H||!C||!W)return;
