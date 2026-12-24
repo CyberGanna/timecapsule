@@ -9,7 +9,7 @@ Phones only (640px and below); desktop is untouched.
 - Live cards: only the dot is green; "41 min" (no "in"), no sound bars; question takes the full
   width; bottom row = three faces of one size (+N), "N chairs free" in grey, the button.
   A thin green ring marks who is talking. "Go back in" is a teal outline (no yellow). The card
-  shadow stays (card rule).
+  shadow stays but softer (Gabriele 2026-12-24: "You can make it more discrete. But add it.").
 - Swipe tip: keeps its bubble (Gabriele 2026-12-24: "The swipe to listen should be more visible").
 Carries no new strings. Idempotent. ORDER after a rebuild of agenda.html: after tables-phone-v2/,
 live-cards/, full-table/, hero-links/ and the new-user tips; before lang-dormant/ and fouc/.
@@ -41,6 +41,9 @@ html body.tp2 .navrow .sels select{border:0!important;padding-left:0!important;c
 html body.tp2 main#main{padding-top:16px!important}
 html body.tp2 main#main>.sec:first-child{margin-top:0!important;padding-top:0!important}
 html body.tp2 main#main .sec>.sh:has(>.lv){display:none!important}
+CARD,CARD.tp2-open,CARD.tp2-drag{box-shadow:0 8px 18px rgba(4,6,20,.28)!important}
+CARD:has(+.tp2-faces){box-shadow:none!important}
+html body.tp2 main#main .agenda .ev.lc+.tp2-faces{box-shadow:0 8px 18px rgba(4,6,20,.28)!important}
 CARD{padding:16px 16px 14px!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"tm tm tm" "ei ei ei" "fc cf bt"!important;gap:0!important}
 CARD>.tm .lc-bars{display:none!important}
 CARD>.tm.lv b{color:#C9CEEA!important;font-weight:600!important}
