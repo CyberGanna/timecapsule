@@ -139,7 +139,7 @@
   .p-al-jazeera-america,.p-daily-news{order:5}
 }
 /* header: Join next to Sign in, once the Join under the globe is out of sight */
-body.out #tch.hj .tch-auth a.j{display:inline-flex!important;animation:hjin .25s ease}
+body.out #tch.hj .tch-auth a.j{display:inline-flex!important;gap:7px;animation:hjin .25s ease}
 @keyframes hjin{from{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){body.out #tch.hj .tch-auth a.j{animation:none}}
 /* the line under The world, talking: it breaks after "A world of live", so the lines get shorter

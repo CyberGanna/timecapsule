@@ -5,6 +5,6 @@ s.classList.add("l3-js");[].forEach.call(s.querySelectorAll(".l3-st"),function(x
 (function(){var H=document.getElementById("tch"),C=document.querySelector(".hud .lp-acts .cta"),W=document.getElementById("what"),t=0;
 if(!H||!C||!W)return;
 function f(){t=0;var c=C.getBoundingClientRect(),w=W.getBoundingClientRect();H.classList.toggle("hj",c.bottom<64||w.top<c.bottom);
- var j=H.querySelector(".tch-auth a.j");if(j&&j.textContent!=="Join")j.textContent="Join"}
+ var j=H.querySelector(".tch-auth a.j");if(j&&!j.querySelector("span"))j.innerHTML='Join <span aria-hidden="true">→</span>'}
 function q(){if(!t)t=requestAnimationFrame(f)}
 document.addEventListener("scroll",q,{passive:true,capture:true});addEventListener("resize",q);addEventListener("load",q);q()})();

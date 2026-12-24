@@ -14,7 +14,7 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
   `node landing-123/shoot.js` whenever the Conversations cards change, then run this again.
 - Our roots also shows, in white, where TimeRepublik was written about (press/*.svg), in one row
   from edge to edge under a thin line; on phones in three full rows.
-- The header shows Join next to Sign in once the Join under the globe is out of sight
+- The header shows "Join →" (same arrow as the other Join buttons) next to Sign in once the Join under the globe is out of sight
   (Gabriele, 2026-12-24; until then the header had no Join on purpose).
 - Taken off the page: What it is, the old How it works (four steps and the Live Table picture),
   Conversations, My universe. Their thinking stays in the long read.
