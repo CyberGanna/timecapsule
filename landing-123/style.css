@@ -126,3 +126,7 @@
   .l3-p{order:4;margin-top:16px;max-width:none}
   .lp-123 .lp-joinrow{margin-top:44px}
 }
+/* one title size for every section of the page */
+.lp .lp-find h2,.lp .lp-prs h2,.lp .lp-roots h2,.lp .lp-deep h2,.lp .lp-end h2{font-size:34px}
+.lp .lp-roots h2{margin-bottom:22px}
+@media (max-width:900px){.lp .lp-find h2,.lp .lp-prs h2,.lp .lp-roots h2,.lp .lp-deep h2,.lp .lp-end h2{font-size:27px}}

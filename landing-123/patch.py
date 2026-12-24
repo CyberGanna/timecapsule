@@ -22,6 +22,8 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
   into 3 boxes?"). "A first name is enough" is folded into "Your conversations are yours".
 - Hero subtitle on this page only: "Small tables. Real people. A world of live video
   conversations." (Gabriele's wording; a review asked to say what people are joining).
+- Every section has one white title in the same size (34px, 27px on phones) and no small
+  violet label above it (Gabriele, 2026-12-24: the names of sections were inconsistent).
 The pictures stand still when out of sight and for people who ask for reduced motion.
 
 Can be run again: it replaces its own section. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt
@@ -108,6 +110,10 @@ SWAP = [
   " around a simple belief: everyone's time has equal value.</p>"),
  ('<p class="sub">The thinking behind TimeCapsule, in five short chapters. Start anywhere.</p>',
   '<p class="sub">The thinking behind TimeCapsule, in five short chapters.</p>'),
+ # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
+ ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
+ ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
+ ('  <p class="ey">The long read</p>\n  <h2 id="h-deep">', '  <h2 id="h-deep">'),
  ('<a href="#about">About</a>', ""),
  ('<a href="#conversations" data-tc-landconv>Conversations</a>', ""),
 
