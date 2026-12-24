@@ -89,7 +89,7 @@ vWelcome=()=>vWelcome0().replace(/<button class="a2"[^>]*>((?:(?!<\/button>).)*C
 const cityText=()=>S.city?S.city+(S.country?", "+S.country:""):"";
 vName=()=>`<section class="step">${prog(1)}
  <h1>What should we call you at the table?</h1>
- ${tcMail.pending()?`<p class="fine sent">We sent a link to <b>${esc(tcMail.pending())}</b>. Open it when you have a moment, there is no need to stop now.</p>`:""}
+ ${tcMail.pending()?`<p class="fine sent">We sent a link to <b>${esc(tcMail.pending())}</b>. Open it when you have a moment, there is no need to do it now. <button type="button" class="wrong" id="mailx">Wrong address?</button></p>`:""}
  <div class="who">
   <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
   <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>${badPhoto?"This photo could not be opened. Try another one.":S.photo?"Tap the photo to change it.":"Optional. A friendly face helps people say hello."}</small></div>
@@ -166,6 +166,7 @@ document.addEventListener("input",e=>{if(e.target.id==="nm")save()});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ct"&&S.name.trim())go(1)});
 document.addEventListener("click",e=>{const b=e.target.closest(".auth button");if(!b)return;
  if(b.id==="mailb"){mailOpen=true;render(false);$("#em").focus()}else if(b.type!=="submit"){tcMail.clear();mailOpen=false} /* Apple and Google: already confirmed */},true);
+document.addEventListener("click",e=>{if(e.target.id!=="mailx")return;mailOpen=true;S.i=at("welcome");render(false);window.scrollTo({top:0});$("#em").focus();$("#em").select()});
 document.addEventListener("submit",e=>{if(e.target.id!=="mailf")return;e.preventDefault();const v=$("#em").value.trim();
  if(!tcMail.valid(v)){$("#emh").textContent="This doesn't look like an email address.";$("#em").setAttribute("aria-invalid","true");$("#em").focus();return}
  if((tcMail.get()||{}).a!==v)tcMail.send(v);go(1)});
