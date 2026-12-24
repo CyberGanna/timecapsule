@@ -875,7 +875,7 @@ start();new MutationObserver(function(){h2()}).observe(document.body,{subtree:tr
 })();</script><style id="tc-tapzoom">button,a,label,select,summary,[role=button],.ctr{touch-action:manipulation}</style><style id="tc-nut-css">/* tc-nut: one-time tips for new members (same look as the swipe tip and the universe tip) */
 .nut{position:relative;display:block;margin:10px 0 16px;padding:11px 16px;border-radius:12px;background:#2A3270;color:#EEF1FF;font-size:14px;line-height:1.4;font-weight:400;text-align:left;cursor:pointer;max-width:460px;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .3s,transform .3s}
 .nut:before{content:"";position:absolute;width:12px;height:12px;background:#2A3270;transform:rotate(45deg)}
-.nut.dn:before{bottom:-6px;left:28px}
+.nut.dn:before{bottom:-6px;left:var(--ar,28px)}
 .nut.dnr:before{bottom:-6px;right:34px}
 .nut.up:before{top:-6px;right:16px}
 .nut.out{opacity:0;transform:translateY(-4px)}

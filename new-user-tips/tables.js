@@ -22,6 +22,10 @@ function bump(k){var n=+(LS.get(k)||0);if(n<3)LS.set(k,String(n+1));return n}
 var main=document.getElementById("main")||document.querySelector("main");
 var phone=window.matchMedia("(max-width:640px)").matches;
 
+/* the page's sample person already sits at one table and has a chair at another; someone who has just
+   signed up has neither */
+try{if(!LS.get("tc-first-table")&&S.joined.size){S.joined.clear();render()}}catch(e){}
+
 /* ---- tip 1: welcome ---- */
 var show1=!LS.get("tc-nut1")&&!LS.get("tc-first-table")&&bump("tc-nut1-n")<3;
 var swiped0=!!LS.get("tc-tp2-swiped");
@@ -33,13 +37,23 @@ function apply1(){
   if(!swiped0&&LS.get("tc-tp2-swiped")){end1();return}
   var tp=main.querySelector(".tp2-tip"),own=main.querySelector(".nut.nut1"),s=text1();
   if(tp){if(own)own.remove();var sp=tp.querySelector("span:not(.tp2-bars)");if(sp&&sp.textContent!==s){sp.textContent=s;tp.classList.add("nut1")}return}
-  if(own)return;
+  if(own){place(own);return}
   var sh=main.querySelector("section.sec .sh");if(!sh)return;
   var d=document.createElement("div");d.className="nut nut1 dn";d.setAttribute("role","note");d.setAttribute("data-noi18n","");d.textContent=s;
-  sh.insertAdjacentElement("afterend",d);
+  sh.insertAdjacentElement("afterend",d);place(d);
+}
+/* the arrow stands over the first "Listen in" button; the bubble slides along the row with it */
+function place(d){
+  var b=[].filter.call(main.querySelectorAll(".lsn"),function(x){return x.offsetWidth})[0],sec=d.parentNode.getBoundingClientRect();
+  if(!b||!sec.width)return;
+  var r=b.getBoundingClientRect(),w=d.offsetWidth,x=r.left+r.width/2-sec.left,
+    left=Math.round(Math.max(0,Math.min(sec.width-w,x-w/2))),ar=Math.round(Math.max(16,Math.min(w-28,x-left-6)));
+  if(d.style.marginLeft!==left+"px")d.style.marginLeft=left+"px";
+  if(d.style.getPropertyValue("--ar")!==ar+"px")d.style.setProperty("--ar",ar+"px");
 }
 if(show1&&main){
   apply1();new MutationObserver(function(){apply1()}).observe(main,{childList:true,subtree:true});
+  window.addEventListener("resize",apply1);window.addEventListener("load",apply1);
   document.addEventListener("click",function(e){
     if(!show1)return;var x=e.target.closest?e.target:e.target.parentNode;
     if(x.closest(".nut1")||x.closest("main .ev a,main .ev button"))end1();
