@@ -729,14 +729,21 @@ body.out #tch.hj .tch-auth a.j{display:inline-flex!important;gap:7px;animation:h
 @keyframes hjin{from{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){body.out #tch.hj .tch-auth a.j{animation:none}}
 /* the line under The world, talking: it breaks after "A world of live", so the lines get shorter
-   towards the globe (the width leaves no room for "video" on the first line); on phones narrower
-   than 385px "live" does not fit and starts the second line */
-body.out .hud>p{font-size:21px;max-width:21.2em}
+   towards the globe (the width leaves no room for "video" on the first line). Phones: smaller, and
+   "A world of live video conversations." has a line of its own */
+body.out .hud>p{font-size:20px;max-width:21.2em}
 body.out .hud>p .tl2{display:inline}
-@media (max-width:480px){body.out .hud>p{font-size:18.5px}}
-@media (max-width:424px){body.out .hud>p{font-size:17.5px}}
-@media (max-width:408px){body.out .hud>p{font-size:17px}}
-@media (max-width:340px){body.out .hud>p{font-size:15px}}
+@media (max-width:480px){body.out .hud>p{font-size:16.5px}body.out .hud>p .tl2{display:block}}
+@media (max-width:424px){body.out .hud>p{font-size:15.5px}}
+@media (max-width:408px){body.out .hud>p{font-size:15px}}
+@media (max-width:340px){body.out .hud>p{font-size:14px}}
+/* Join under the globe line: bold, so one point under the line on wide screens;
+   on phones it stays a little larger than the line, to be easy to tap */
+body.out .hud .lp-acts .cta{font-size:19px;height:50px;padding:0 24px;gap:10px;border-radius:14px}
+@media (max-width:480px){body.out .hud .lp-acts .cta{font-size:17.5px;height:46px;padding:0 22px}}
+@media (max-width:424px){body.out .hud .lp-acts .cta{font-size:16.5px;height:44px;padding:0 21px;gap:9px;border-radius:13px}}
+@media (max-width:408px){body.out .hud .lp-acts .cta{font-size:16px}}
+@media (max-width:340px){body.out .hud .lp-acts .cta{font-size:14px}}
 </style>
 <section class="lp-what" id="what" aria-labelledby="h-what">
 <div class="lp-w">
