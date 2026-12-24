@@ -1,3 +1,10 @@
+/* What it is, in three lines, above How it works */
+.lp .lp-what{background:var(--pg);scroll-margin-top:64px;padding:88px 0 0;text-align:center}
+.lp-what .lp-w{max-width:940px}
+.lp-what .lw-1{margin:20px 0 0;font-size:21px;line-height:1.45;color:var(--head)}
+.lp-what .lw-2{margin:16px auto 0;max-width:600px;font-size:16.5px;line-height:1.6;color:var(--mut);text-wrap:pretty}
+.lp .lp-what+.lp-123{padding-top:64px;border-top:0}
+@media (max-width:900px){.lp .lp-what{padding-top:60px}.lp-what .lw-1{font-size:18.5px}.lp-what .lw-2{font-size:15.5px}.lp .lp-what+.lp-123{padding-top:48px}}
 /* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
 .lp-123{background:var(--pg);scroll-margin-top:64px;padding:96px 0 88px}
 .lp-123 h2{text-align:center}

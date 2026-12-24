@@ -63,6 +63,13 @@ STR = [
  ("Revisit what you discussed. Discover new ideas. Meet again.",
   "Rivedi ciò di cui avete parlato. Scopri nuove idee. Ritrovatevi.",
   "Vuelve a lo que hablasteis. Descubre nuevas ideas. Volved a encontraros."),
+ ("Learn, brainstorm, discuss.", "Impara, confrontati, discuti.", "Aprende, comparte ideas, debate."),
+ ("Live video conversations in small groups. Host your own table or join one.",
+  "Conversazioni in video dal vivo, in piccoli gruppi. Ospita il tuo tavolo o unisciti a uno.",
+  "Conversaciones por vídeo en directo, en grupos pequeños. Organiza tu mesa o únete a una."),
+ ("When a video call ends, the ideas, links and comments are usually lost. Here, a conversation can be preserved, and anyone interested can pick it up again and keep it alive.",
+  "Quando una videochiamata finisce, le idee, i link e i commenti di solito vanno persi. Qui una conversazione può essere conservata, e chiunque sia interessato può riprenderla e tenerla viva.",
+  "Cuando una videollamada termina, las ideas, los enlaces y los comentarios suelen perderse. Aquí una conversación puede conservarse, y cualquiera que esté interesado puede retomarla y mantenerla viva."),
  ("A world of live video conversations.",
   "Un mondo di conversazioni in video, dal vivo.",
   "Un mundo de conversaciones por vídeo, en directo."),
@@ -92,7 +99,7 @@ STR = [
  ("Start reading", "Inizia a leggere", "Empieza a leer"),
 ]
 SWAP = [
- ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#how"><span>How it works</span>'),
+ ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#what"><span>What it is</span>'),
  ('<span class="tl2">A world of conversations.</span>', '<span class="tl2">A world of live video conversations.</span>'),
  (" around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.</p>",
   " around a simple belief: everyone's time has equal value.</p>"),
@@ -142,6 +149,7 @@ for rel in FILES:
     s = s.replace("<b>Your conversations are yours</b>", "<b>Your privacy comes first</b>")
     s = s.replace("<span>Each table decides whether to preserve its conversation. You decide whether to appear under your name or anonymously, and can change that at any time.</span>",
                   "<span>Participants decide together whether to preserve a conversation. You choose whether your contributions appear under your name or anonymously, and can change that choice at any time.</span>")
+    s = s.replace('class="lp-down" href="#how"><span>How it works</span>', 'class="lp-down" href="#what"><span>What it is</span>')
     for x, y in SWAP:
         s = s.replace(x, y)
     m = re.search(r'<ol class="lp-chl">.*?</ol>', s, flags=re.S)
