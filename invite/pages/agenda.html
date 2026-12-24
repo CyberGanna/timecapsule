@@ -2489,7 +2489,8 @@ function build(){
       if(t.hasAttribute("data-other")){otherOpen=true;refresh();if(s)s.focus();return}
       otherOpen=false;if(s){s.value=t.getAttribute("data-v");s.dispatchEvent(new Event("change",{bubbles:true}))}refresh();return}
     if(e.target.closest("[data-nw]"))otherOpen=false;
-    var pick=e.target.closest(".hb-topic .fch,.hb-who [data-nv]");
+    /* Topic closes after a pick; Who can join stays open so the line under the choice can be read */
+    var pick=e.target.closest(".hb-topic .fch");
     setTimeout(function(){if(pick){var f=pick.closest(".hb-fold");if(f){f.classList.remove("open");f.firstChild.setAttribute("aria-expanded","false")}}refresh()},0);
   });
   p.addEventListener("change",function(){setTimeout(refresh,0)});
