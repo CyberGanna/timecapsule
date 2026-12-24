@@ -11,7 +11,7 @@
    offers amounts the person has.
 5. TimeCoins page, My universe, FAQ and Guides say the same.
 
-Idempotent. Run after location/, colour-rule/, coins-sync/, help-preserve/ and table-ideas/;
+Idempotent. Run after location/ and places/, colour-rule/, coins-sync/, help-preserve/ and table-ideas/;
 then new-user-tips/patch.py; before lang-dormant/ and fouc/.
 """
 import json, os, re
@@ -47,7 +47,7 @@ a = s.find("function fromHash()")
 if a >= 0:
     b = s.index("render(false);\n</script>", a)
     s = s[:a] + "/* the page starts in onboarding-2step/signup.js */\n" + s[b + len("render(false);\n"):]
-s = s.rstrip() + '<style id="tc-2step-css">' + rd("signup.css") + '</style><script id="tc-2step-js">' + rd("signup.js") + "</script>\n"
+s = s.replace('<script src="../places/places.js"></script>', "").rstrip() + '<script src="../places/places.js"></script><style id="tc-2step-css">' + rd("signup.css") + '</style><script id="tc-2step-js">' + rd("signup.js") + "</script>\n"
 put(P, s)
 
 # ---------------- Tables page: pledges use the balance ----------------
@@ -108,9 +108,9 @@ s = before(s, "Can I buy TimeCoins?", qa(
      "Sí, 5 para empezar. Son tuyos para usar, suficientes para apoyar una mesa que te encantaría ver. Después de tu primera mesa puedes recibir 5 más ampliando tu universo: 2 por un libro, 2 por una película y 1 por una foto. Cada uno se da una sola vez y ninguno cuenta para tu reputación."), "coins"))
 s = before(s, "Is my data sold?", qa(
     ("Do I have to share my city?", "Devo condividere la mia città?", "¿Tengo que compartir mi ciudad?"),
-    ("No, it's optional. If you add it, it shows on your profile and puts you on the globe. You type it yourself: we never read your device's location. In Settings you can show only your country, or hide it.",
-     "No, è facoltativa. Se la aggiungi, appare sul tuo profilo e ti mette sul globo. La scrivi tu: non leggiamo mai la posizione del tuo dispositivo. Nelle Impostazioni puoi mostrare solo il paese, o nasconderla.",
-     "No, es opcional. Si la añades, aparece en tu perfil y te sitúa en el globo. La escribes tú: nunca leemos la ubicación de tu dispositivo. En Ajustes puedes mostrar solo tu país, u ocultarla."), "city"))
+    ("No, it's optional. If you add it, it shows on your profile and puts you on the globe. You pick it from a list: we never read your device's location. In Settings you can show only your country, or hide it.",
+     "No, è facoltativa. Se la aggiungi, appare sul tuo profilo e ti mette sul globo. La scegli da un elenco: non leggiamo mai la posizione del tuo dispositivo. Nelle Impostazioni puoi mostrare solo il paese, o nasconderla.",
+     "No, es opcional. Si la añades, aparece en tu perfil y te sitúa en el globo. La eliges de una lista: nunca leemos la ubicación de tu dispositivo. En Ajustes puedes mostrar solo tu país, u ocultarla."), "city"))
 s = rep(s, "<p>Not yet. Today TimeCoins come only from people at your tables and from inviting friends. In the future you may be able to buy coins to pay for extra services, but bought coins never count toward your reputation.</p>",
     "<p>" + t("Not yet. Today TimeCoins come from people at your tables, from inviting friends and from the few you receive when you start. In the future you may be able to buy coins to pay for extra services, but bought coins never count toward your reputation.",
     "Non ancora. Oggi i TimeCoins arrivano dalle persone ai tuoi tavoli, dagli amici che inviti e dai pochi che ricevi all'inizio. In futuro potresti poterne comprare per pagare servizi extra, ma quelli comprati non contano mai per la tua reputazione.",

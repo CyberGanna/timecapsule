@@ -36,8 +36,8 @@ function linkOf(t){const at=startOf(t),d={id:t.id,title:t.title,theme:t.theme,ho
 function forYou(){const mine=TBL.filter(t=>S.topics.includes(t.theme));return mine.concat(TBL.filter(t=>!mine.includes(t))).slice(0,3)}
 
 /* ---------- saved answers ---------- */
-const KEEP=["name","city","country","topics","book","film","photo"];
-function save(){KEEP.forEach(k=>OB[k]=S[k]);LSS("tc-ob",JSON.stringify(OB))}
+const KEEP=["name","city","country","lat","lng","topics","book","film","photo"];
+function save(){if(!S.city)S.country=S.lat=S.lng="";KEEP.forEach(k=>OB[k]=S[k]);LSS("tc-ob",JSON.stringify(OB))}
 function fresh(){OB={paid:{}};LSD("tc-ob")}
 /* photos are kept small so they fit in the browser's storage */
 let shrinking=false;
@@ -64,7 +64,7 @@ vName=()=>`<section class="step">${prog(1)}
  </div>
  <div class="field"><label for="nm">First name</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
  <p class="fine near">People see this name. A first name is enough.</p>
- <div class="field"><label for="ct">City <span class="opt">· optional</span></label><div class="city">${PIN}<input class="inp" id="ct" maxlength="60" autocomplete="off" placeholder="Type your city" value="${esc(cityText())}"><ul class="res" id="ctres"></ul></div></div>
+ <div class="field"><label for="ct">City <span class="opt">· optional</span></label><div class="city">${PIN}<input class="inp" id="ct" maxlength="60" autocomplete="off" placeholder="Search your city" value="${esc(cityText()||typed)}"><ul class="res" id="ctres"></ul></div><p class="cmsg" id="ctmsg" role="status"></p></div>
  <p class="fine near">Puts you on the globe. We never read your device's location, and you can hide your city anytime in Settings.</p>
  ${bar(`${backBtn}<span class="spacer"></span><button class="primary" type="button" data-act="next" id="go" ${S.name.trim()?"":"disabled"}>Continue</button>`)}
 </section>`;
@@ -98,9 +98,9 @@ function vFill(){
 const SUB=["book","film","place"],bare=h=>h.replace(/<button class="skip"[^>]*>Skip<\/button>/,"").replace(">Continue<",">Done<");
 const vPick0=vPick,vPlace0=vPlace;
 vPick=k=>bare(vPick0(k));
-vPlace=()=>bare(vPlace0()).replace(/<div class="prog">.*?<\/div><\/div>/,"");
+vPlace=()=>bare(vPlace0()).replace(/<div class="prog">.*?<\/div><\/div>/,"").replace('<div id="results"></div>','<div><ul class="res" id="ctres"></ul><p class="cmsg" id="ctmsg" role="status"></p></div>').replace("You type it yourself. We","We");
 const at=n=>STEPS.indexOf(n),here=()=>location.hash.slice(1).split("&")[0];
-go=d=>{const s=STEPS[S.i];S.i=SUB.includes(s)?at("fill"):Math.max(0,Math.min(at("done"),S.i+d));S.q="";render();window.scrollTo({top:0})};
+go=d=>{const s=STEPS[S.i];if(s==="name"&&d>0&&CT&&!CT.ok())return;typed="";S.i=SUB.includes(s)?at("fill"):Math.max(0,Math.min(at("done"),S.i+d));S.q="";render();window.scrollTo({top:0})};
 
 /* topic names written along their orbits */
 const draw0=drawUni;
@@ -111,7 +111,7 @@ drawUni=()=>{draw0();
   const tx=(fill,extra)=>`<text dy="3.8" font-size="${fs}" font-weight="500" letter-spacing=".5" text-anchor="middle" fill="${fill}" ${extra}><textPath href="#ob${i}" startOffset="${o*100}%">${esc(t)}</textPath></text>`;
   return `<g transform="rotate(-14 200 200)" aria-hidden="true"><path id="ob${i}" d="M${200-rx} 200 A${rx} ${ry} 0 0 ${bot?0:1} ${200+rx} 200" fill="none"/>${tx("#222856",`stroke="#222856" stroke-width="${i?7:3}" stroke-linejoin="round"`)}${tx(TOPICS[t],"")}</g>`}).join(""));
  const nm=S.name.trim(),cap={welcome:["Everyone here carries a small universe","The topics you love become orbits around your name. Yours starts in a minute."],
-  name:["This is you",S.city&&(S.country||(document.activeElement||{}).id!=="ct")?`${S.city} is now your dot on the globe.`:"Your name sits at the centre of your universe."],
+  name:["This is you",S.city?`${S.city} is now your dot on the globe.`:"Your name sits at the centre of your universe."],
   topics:["Your orbits","Each topic is an orbit. People who share one are close to you."],
   done:[nm?nm+"'s universe":"Your universe","Where your orbits cross someone else's, there's a conversation waiting."],
   fill:[nm?nm+"'s universe":"Your universe","Where your orbits cross someone else's, there's a conversation waiting."]}[STEPS[S.i]];
@@ -119,24 +119,25 @@ drawUni=()=>{draw0();
 
 const render0=render;
 render=(focus=true)=>{const s=STEPS[S.i];if(s==="done")welcome();if(s==="fill"){pay();shrink()}else if(s==="name")shrink();
- render0(focus);if(S.i>0)save()};
+ render0(focus);cityField();if(S.i>0)save()};
 
-/* city field on step 1: type freely, or pick from the list */
-function cityRes(){const q=$("#ct").value.trim().toLowerCase(),m=q?CITIES.map((c,i)=>[c,i]).filter(([c])=>c[0].toLowerCase().startsWith(q)&&c[0].toLowerCase()!==q).slice(0,4):[];
- $("#ctres").innerHTML=m.map(([c,i])=>`<li><button type="button" data-ct="${i}"><span class="add pinb">${PIN}</span><span class="t"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span></button></li>`).join("")}
-function setCity(c){S.city=c[0];S.country=c[1];$("#ct").value=cityText();$("#ctres").innerHTML="";drawUni();save()}
-document.addEventListener("input",e=>{const t=e.target;
- if(t.id==="ct"){const v=t.value.trim(),c=CITIES.find(c=>c[0].toLowerCase()===v.toLowerCase());S.city=c?c[0]:v;S.country=c?c[1]:"";cityRes();drawUni()}
- if(t.id==="ct"||t.id==="nm")save()});
-document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.target.id!=="ct")return;const f=$("#ctres [data-ct]");if(f)f.click();else if(S.name.trim())go(1)});
-document.addEventListener("click",e=>{const c=e.target.closest("[data-ct]"),f=e.target.closest("[data-fill]");
- if(c)setCity(CITIES[+c.dataset.ct]);
+/* city field on step 1 and on the city screen of #fill: only a place picked from the list is kept (places/) */
+let CT=null,typed="";
+placeRes=()=>{};
+function cityField(){const f=$("#ct")||$("#cq");CT=null;if(!f)return;const step1=f.id==="ct";
+ CT=TCPlaces.attach(f,{list:$("#ctres"),msg:$("#ctmsg"),picked:!!S.city,
+  pick:p=>{S.city=p.city;S.country=p.country;S.lat=p.lat;S.lng=p.lng;typed=S.q="";save();if(step1)drawUni();else render(false)},
+  clear:()=>{typed=f.value;if(S.city){S.city="";drawUni()}save()}})}
+document.addEventListener("input",e=>{if(e.target.id==="nm")save()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ct"&&S.name.trim())go(1)});
+document.addEventListener("click",e=>{const f=e.target.closest("[data-fill]");
  if(f){S.i=at(f.dataset.fill);S.q="";render();window.scrollTo({top:0})}});
 $("#restart").addEventListener("click",fresh);
 
 /* a reload or a link to a later screen keeps the answers; opening the page without one starts again */
 function load(){const i=at(here());
  if(i>0){try{const o=JSON.parse(LSG("tc-ob"));if(o)OB=Object.assign({paid:{}},o)}catch(e){}
+  if(!OB.lat)OB.city=OB.country="";
   KEEP.forEach(k=>{if(OB[k])S[k]=OB[k]});
   if(!S.name){S.name="Gabriele";if(i>=at("done"))S.topics=["Philosophy","History","Home"]}
   S.i=i}else fresh();
