@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Home page (signed out): "How it works" as three animated steps, second on the page, right under the globe,
+and a much shorter page (Gabriele, 2026-12-22: people had to read a lot before understanding
+what it is; "we need a 1, 2, 3"; mostly animation, very little text).
+
+- New section #how, second on the page, before Find a table (Gabriele, 2026-12-22, from a
+  review: hero, How it works, live tables, promises, go deeper; for twenty minutes it stood
+  after Find a table). The arrow under the globe says "How it works". The pictures are large
+  and grow with their column (drawn on a 334 x 272 grid, see style.css): 01 Talk (four faces, the speaker changes), 02 Preserve (the table
+  ends, "Is this conversation worth preserving?", Yes / No, "Preserved", then the REAL big
+  Conversations card), 03 Return (the REAL small Conversations cards, one is opened, then a
+  chair is saved for the next round). One Join button under it (the page keeps exactly three).
+  The two card pictures are big-card.jpg and small-cards.jpg: retake them with
+  `node landing-123/shoot.js` whenever the Conversations cards change, then run this again.
+- Our roots also shows, in white, where TimeRepublik was written about (press/*.png, cut out
+  of the logos Gabriele sent). The line above them says the press was about TimeRepublik.
+- Taken off the page: What it is, the old How it works (four steps and the Live Table picture),
+  Conversations, My universe. Their thinking stays in the long read.
+- Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
+- Header: How it works, Manifesto, Tables.
+- What we promise: three boxes instead of four (Gabriele, 2026-12-22: "shall we reduce this
+  into 3 boxes?"). "A first name is enough" is folded into "Your conversations are yours".
+- Hero subtitle on this page only: "Small tables. Real people. A world of live video
+  conversations." (Gabriele's wording; a review asked to say what people are joining).
+The pictures stand still when out of sight and for people who ask for reduced motion.
+
+Can be run again: it replaces its own section. Run after every other landing patch, before lang-dormant/ and fouc/ on a rebuilt
+page, then landing-share/build.py.
+  python3 landing-123/patch.py
+"""
+import base64, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+FILES = sys.argv[1:] or ["landing/body.html", "landing/timecapsule-landing.html",
+                         "landing/timecapsule-landing-artifact.html"]
+MARK, END = "<!--tc-land123-->", "<!--/tc-land123-->"
+PMARK = "<!--tc-landpress-->"
+rd = lambda n: open(os.path.join(HERE, n), encoding="utf8").read().strip()
+b64 = lambda n, t: "data:image/%s;base64,%s" % (t, base64.b64encode(open(os.path.join(HERE, n), "rb").read()).decode())
+SECTION, CSS, JS = rd("section.html"), rd("style.css"), rd("script.js")
+SECTION = SECTION.replace("{{BIG}}", b64("big-card.jpg", "jpeg")).replace("{{CARDS}}", b64("small-cards.jpg", "jpeg"))
+for _k in "123456":
+    SECTION = SECTION.replace("{{F%s}}" % _k, b64("faces/f%s.jpg" % _k, "jpeg"))
+# press logos: (file, name, height in px)
+PRESS = [("time", "TIME", 20), ("wired", "WIRED", 19), ("fast-company", "Fast Company", 19),
+         ("vanity-fair", "Vanity Fair", 18), ("al-jazeera-america", "Al Jazeera America", 27),
+         ("daily-news", "Daily News", 12), ("huffpost", "HuffPost", 14)]
+PRESS_HTML = (PMARK + '<div class="lp-press"><ul aria-label="TimeRepublik in the press">' + "".join(
+    '<li><img src="%s" alt="%s" style="--h:%d"></li>' % (b64("press/%s.png" % f, "png"), n, h)
+    for f, n, h in PRESS) + "</ul></div>")
+
+# new text: (EN, IT, ES)
+STR = [
+ ("Talk", "Parla", "Habla"),
+ ("Join a small group for a live video conversation.",
+  "Unisciti a un piccolo gruppo per una conversazione in video, dal vivo.",
+  "Únete a un grupo pequeño para una conversación por vídeo, en directo."),
+ ("Preserve", "Conserva", "Conserva"),
+ ("Decide together whether the conversation is worth preserving.",
+  "Decidete insieme se vale la pena conservare la conversazione.",
+  "Decidid juntos si vale la pena conservar la conversación."),
+ ("Return", "Ritorna", "Vuelve"),
+ ("Revisit what you discussed. Discover new ideas. Meet again.",
+  "Rivedi ciò di cui avete parlato. Scopri nuove idee. Ritrovatevi.",
+  "Vuelve a lo que hablasteis. Descubre nuevas ideas. Volved a encontraros."),
+ ("A world of live video conversations.",
+  "Un mondo di conversazioni in video, dal vivo.",
+  "Un mundo de conversaciones por vídeo, en directo."),
+ ("The table just ended", "Il tavolo è appena finito", "La mesa acaba de terminar"),
+ ("Is this conversation worth preserving?", "Vale la pena conservare questa conversazione?",
+  "¿Vale la pena conservar esta conversación?"),
+ ("Yes, preserve it", "Sì, conservala", "Sí, consérvala"),
+ ("No, let it go", "No, lasciala andare", "No, déjala ir"),
+ ("Preserved", "Conservata", "Conservada"),
+ ("Next round", "Prossimo round", "Próxima ronda"),
+ ("People first. AI as support", "Prima le persone. L'IA come supporto", "Primero las personas. La IA como apoyo"),
+ ("Your privacy comes first", "La tua privacy viene prima", "Tu privacidad es lo primero"),
+ ("Participants decide together whether to preserve a conversation. You choose whether your contributions appear under your name or anonymously, and can change that choice at any time.",
+  "I partecipanti decidono insieme se conservare una conversazione. Tu scegli se i tuoi contributi appaiono con il tuo nome o in forma anonima, e puoi cambiare questa scelta in qualsiasi momento.",
+  "Los participantes deciden juntos si conservar una conversación. Tú eliges si tus aportaciones aparecen con tu nombre o de forma anónima, y puedes cambiar esa elección cuando quieras."),
+ ("Join with just your first name. We never sell your personal data or use your conversations to train AI.",
+  "Entra con il solo nome. Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per addestrare l'IA.",
+  "Únete solo con tu nombre. Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar IA."),
+ ("Thursday", "Giovedì", "Jueves"),
+ ("Save chair", "Prenota la sedia", "Reserva la silla"),
+ ("Chair saved", "Sedia prenotata", "Silla reservada"),
+ ("TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.",
+  "TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.",
+  "TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo."),
+ ("The thinking behind TimeCapsule, in five short chapters.", "Il pensiero dietro TimeCapsule, in cinque brevi capitoli.",
+  "El pensamiento detrás de TimeCapsule, en cinco capítulos breves."),
+ ("Start reading", "Inizia a leggere", "Empieza a leer"),
+]
+SWAP = [
+ ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#how"><span>How it works</span>'),
+ ('<span class="tl2">A world of conversations.</span>', '<span class="tl2">A world of live video conversations.</span>'),
+ (" around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.</p>",
+  " around a simple belief: everyone's time has equal value.</p>"),
+ ('<p class="sub">The thinking behind TimeCapsule, in five short chapters. Start anywhere.</p>',
+  '<p class="sub">The thinking behind TimeCapsule, in five short chapters.</p>'),
+ ('<a href="#about">About</a>', ""),
+ ('<a href="#conversations" data-tc-landconv>Conversations</a>', ""),
+
+]
+DICTAT = '"See today\'s tables":['
+js = lambda s: '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+for rel in FILES:
+    p = os.path.join(ROOT, rel)
+    s = o = open(p, encoding="utf8").read()
+    if END in s:        # already there: take the old section out, keep this file's Join link
+        a, b = s.find(MARK), s.find(END) + len(END)
+        while s[b:b + 1] == "\n":
+            b += 1
+        old, s = s[a:b], s[:a] + s[b:]
+    else:
+        a, b = s.find('<section class="lp-about"'), s.find('<section class="lp-how lp-prs"')
+        assert 0 <= a < b, rel
+        old, s = s[a:b], s[:a] + s[b:]
+    f = s.find('<section class="lp-find"')
+    assert f >= 0, rel
+    # this file's own Join link (the artifact copy points elsewhere)
+    j = re.search(r'<div class="lp-w lp-joinrow">.*?</div>', old, flags=re.S)
+    sec = SECTION
+    if j:
+        sec = re.sub(r'<div class="lp-w lp-joinrow">.*?</div>', lambda m: j.group(0), sec, flags=re.S)
+    keep = "".join(re.findall(r'<style id="tc-tellorum">.*?</style>', old, flags=re.S))
+    s = (s[:f] + MARK + keep + '<style id="tc-land123">\n' + CSS + "\n</style>\n" + sec +
+         "\n<script>" + JS + "</script>" + END + "\n\n" + s[f:])
+    # press logos under the Our roots sentence
+    s = re.sub(re.escape(PMARK) + r'<div class="lp-press">.*?</ul></div>', "", s, flags=re.S)
+    r = s.find('<section class="lp-roots"')
+    e = s.find("</div>\n</div>\n</section>", r)
+    assert 0 <= r < e, rel
+    s = s[:e + 6] + PRESS_HTML + s[e + 6:]
+    # What we promise: four boxes become three
+    s = re.sub(r'\s*<li>(?:(?!</li>).)*<b>A first name is enough</b>(?:(?!</li>).)*</li>', "", s, flags=re.S)
+    s = s.replace("<span>We never sell your personal data or use your conversations to train AI.</span>",
+                  "<span>Join with just your first name. We never sell your personal data or use your conversations to train AI.</span>")
+    # What we promise: wording from the review Gabriele pasted on 2026-12-22
+    s = s.replace("<b>People first, AI as support</b>", "<b>People first. AI as support</b>")
+    s = s.replace("<b>Your conversations are yours</b>", "<b>Your privacy comes first</b>")
+    s = s.replace("<span>Each table decides whether to preserve its conversation. You decide whether to appear under your name or anonymously, and can change that at any time.</span>",
+                  "<span>Participants decide together whether to preserve a conversation. You choose whether your contributions appear under your name or anonymously, and can change that choice at any time.</span>")
+    for x, y in SWAP:
+        s = s.replace(x, y)
+    m = re.search(r'<ol class="lp-chl">.*?</ol>', s, flags=re.S)
+    if m:
+        ar = re.search(r'<a class="lp-more"[^>]*>[^<]*(<svg.*?</svg>)</a>', s, flags=re.S)
+        s = (s[:m.start()] + '<a class="lp-more lp-deep-go" href="#read=what" data-go="what">Start reading' +
+             (ar.group(1) if ar else "") + "</a>" + s[m.end():])
+    k = s.find(DICTAT)
+    if k >= 0:
+        s = s[:k] + "".join("%s:[%s,%s,%s]," % (js(e), js(i), js(x), js(e)) for e, i, x in STR
+                             if (js(e) + ":[") not in s) + s[k:]
+    if s != o:
+        open(p, "w", encoding="utf8").write(s)
+    print(rel, "changed" if s != o else "already done")
+
+d = os.path.join(ROOT, "landing/dict-landing.txt")
+t = open(d, encoding="utf8").read()
+add = "".join("|".join(x) + "\n" for x in STR if ("\n" + x[0] + "|") not in "\n" + t)
+if add:
+    open(d, "w", encoding="utf8").write(t.rstrip("\n") + "\n" + add)

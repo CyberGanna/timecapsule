@@ -53,7 +53,6 @@ We believe|Noi crediamo|Creemos
 The manifesto, in ten statements.|Il manifesto, in dieci affermazioni.|El manifiesto, en diez afirmaciones.
 The next table is about to start. Joining is free and takes a minute.|Il prossimo tavolo sta per iniziare. Entrare è gratis e richiede un minuto.|La próxima mesa está a punto de empezar. Unirse es gratis y lleva un minuto.
 See today's tables|Vedi i tavoli di oggi|Ver las mesas de hoy
-The long read|Per approfondire|Para profundizar
 Chapters|Capitoli|Capítulos
 Next|Avanti|Siguiente
 What|Cosa|Qué
@@ -122,7 +121,6 @@ Join table|Entra al tavolo|Unirse a la mesa
 Starts in 30 min|Inizia tra 30 min|Empieza en 30 min
 3 chairs free|3 posti liberi|3 sitios libres
 Save a chair|Tieni un posto|Reservar sitio
-Find a table|Trova un tavolo|Encuentra una mesa
 Whatever you're curious about, there's a table|Qualunque cosa ti incuriosisca, c'è un tavolo|Te interese lo que te interese, hay una mesa
 Search a topic, a question or a host. See who is talking right now, or save a chair for later.|Cerca un tema, una domanda o un host. Guarda chi sta parlando ora, o tieni un posto per dopo.|Busca un tema, una pregunta o un anfitrión. Mira quién está hablando ahora o reserva un sitio para más tarde.
 Try|Prova|Prueba
@@ -135,8 +133,6 @@ chemistry|chimica|química
 philosophy|filosofia|filosofía
 climate|clima|clima
 Live · 24 min|Live · 24 min|Live · 24 min
-3 chairs free|3 posti liberi|3 sitios libres
-2 chairs free|2 posti liberi|2 sitios libres
 4 chairs free|4 posti liberi|4 sitios libres
 5 chairs free|5 posti liberi|5 sitios libres
 Brazil|Brasile|Brasil
@@ -179,9 +175,7 @@ from|da|de
 Next to the usual things in your profile, you can have fun adding the books and films you love. They orbit around your name and help you find people on your wavelength.|Accanto alle solite informazioni del tuo profilo, puoi divertirti ad aggiungere i libri e i film che ami. Orbitano attorno al tuo nome e ti aiutano a trovare persone sulla tua lunghezza d'onda.|Junto a lo habitual de tu perfil, puedes divertirte añadiendo los libros y películas que te encantan. Orbitan alrededor de tu nombre y te ayudan a encontrar gente en tu misma onda.
 Grouped by theme|Raggruppati per tema|Agrupados por tema
 Your topics become coloured clouds, so anyone can see at a glance what you love.|I tuoi temi diventano nuvole colorate, così chiunque vede a colpo d'occhio cosa ami.|Tus temas se convierten en nubes de colores, para que cualquiera vea de un vistazo lo que te gusta.
-It grows at the table|Cresce al tavolo|Crece en la mesa
 A book or film mentioned at a table can join your orbits with one tap.|Un libro o un film citato a un tavolo può entrare nelle tue orbite con un tocco.|Un libro o una película mencionados en una mesa pueden unirse a tus órbitas con un toque.
-
 Next to the usual things in your profile, you can have fun adding the books and films you love. We use them to connect you with people who love the same ones.|Accanto alle solite informazioni del tuo profilo, puoi divertirti ad aggiungere i libri e i film che ami. Li usiamo per metterti in contatto con chi ama gli stessi.|Junto a lo habitual de tu perfil, puedes divertirte añadiendo los libros y películas que te encantan. Los usamos para conectarte con gente a la que le gustan los mismos.
 On your profile you can have fun adding your favourite books or films and connect with people on your same wavelength.|Sul tuo profilo puoi divertirti ad aggiungere i tuoi libri o film preferiti e trovare persone sulla tua stessa lunghezza d'onda.|En tu perfil puedes divertirte añadiendo tus libros o películas favoritos y conectar con gente en tu misma onda.
 Where your orbits cross someone else's, it's an opportunity for an exchange.|Dove le tue orbite incrociano quelle di qualcun altro, nasce l'occasione per uno scambio.|Donde tus órbitas se cruzan con las de otra persona, surge la oportunidad de un intercambio.
@@ -276,3 +270,50 @@ Add the books and films you love to your profile. Let them offer a glimpse into 
 Show others the stories, ideas and worlds that have shaped you.|Mostra agli altri le storie, le idee e i mondi che ti hanno formato.|Muestra a los demás las historias, las ideas y los mundos que te han marcado.
 Connect through shared interests, and discover new ones through others.|Entra in contatto grazie a interessi comuni e scoprine di nuovi attraverso gli altri.|Conecta a través de intereses comunes y descubre otros nuevos gracias a los demás.
 One click can open a world of ideas, encounters and possibilities.|Un clic può aprire un mondo di idee, incontri e possibilità.|Un clic puede abrir un mundo de ideas, encuentros y posibilidades.
+Each table is a small group of people talking face to face on video about one topic. Pick a topic, see who is talking right now, or save a chair for later.|Ogni tavolo è un piccolo gruppo di persone che parla faccia a faccia, in video, di un solo tema. Scegli un tema, guarda chi sta parlando ora, o tieni un posto per dopo.|Cada mesa es un grupo pequeño de personas que habla cara a cara, por vídeo, de un solo tema. Elige un tema, mira quién está hablando ahora, o reserva un sitio para luego.
+Sit at a table, face to face on video. One click can open a world of ideas, encounters and possibilities.|Siediti a un tavolo, faccia a faccia, in video. Un clic può aprire un mondo di idee, incontri e possibilità.|Siéntate a una mesa, cara a cara, por vídeo. Un clic puede abrir un mundo de ideas, encuentros y posibilidades.
+Each table is a small group of people having a live, face-to-face video conversation about one topic. Pick a topic, see who's talking right now, or save a chair for later.|Ogni tavolo è un piccolo gruppo di persone in una conversazione video dal vivo, faccia a faccia, su un solo tema. Scegli un tema, guarda chi sta parlando ora, o tieni un posto per dopo.|Cada mesa es un grupo pequeño de personas en una conversación por vídeo en directo, cara a cara, sobre un solo tema. Elige un tema, mira quién está hablando ahora, o reserva un sitio para luego.
+What a table leaves behind|Quello che un tavolo lascia|Lo que deja una mesa
+See the conversations|Vedi le conversazioni|Ver las conversaciones
+Conversations|Conversazioni|Conversaciones
+When a table ends, the conversation stays. Revisit what was said, discover how ideas evolve, and continue the conversation with the people who helped shape it.|Quando un tavolo finisce, la conversazione resta. Rileggi quello che è stato detto, scopri come evolvono le idee e continua la conversazione con le persone che l'hanno fatta nascere.|Cuando una mesa termina, la conversación sigue ahí. Vuelve a lo que se dijo, descubre cómo evolucionan las ideas y continúa la conversación con las personas que le dieron forma.
+A place where humans meet through technology, not a place where technology simulates the presence of humans.|Un luogo dove le persone si incontrano attraverso la tecnologia, non un luogo dove la tecnologia simula la presenza delle persone.|Un lugar donde las personas se encuentran a través de la tecnología, no un lugar donde la tecnología simula la presencia de las personas.
+This place needs your voice|Questo posto ha bisogno della tua voce|Este lugar necesita tu voz
+Meet someone you've never met. Discover an idea you hadn't considered. Find people who make you see the world differently.|Incontra qualcuno che non hai mai incontrato. Scopri un'idea a cui non avevi pensato. Trova persone che ti fanno vedere il mondo in modo diverso.|Conoce a alguien que nunca has conocido. Descubre una idea que no habías considerado. Encuentra personas que te hagan ver el mundo de otra manera.
+Technology serves human expression rather than replacing it. TimeCapsule is a shared human space where people meet, think, communicate and develop understanding together.|La tecnologia è al servizio dell'espressione umana, invece di sostituirla. TimeCapsule è uno spazio umano condiviso dove le persone si incontrano, pensano, comunicano e costruiscono insieme la comprensione.|La tecnología está al servicio de la expresión humana en lugar de sustituirla. TimeCapsule es un espacio humano compartido donde las personas se encuentran, piensan, se comunican y desarrollan juntas la comprensión.
+This makes participation more accessible and collaboration easier.|Così la partecipazione diventa più accessibile e la collaborazione più semplice.|Así la participación es más accesible y la colaboración más fácil.
+Return to conversations, add to them and pass them on, with authorship and original context intact.|Tornare alle conversazioni, arricchirle e tramandarle, con autori e contesto originale intatti.|Volver a las conversaciones, ampliarlas y transmitirlas, con la autoría y el contexto original intactos.
+The purpose is not simply to connect more people or produce more content. It is to protect the freedom, dignity and safety of the people who give this place its meaning, and the continuity of what they create together.|Lo scopo non è semplicemente connettere più persone o produrre più contenuti. È proteggere la libertà, la dignità e la sicurezza delle persone che danno senso a questo luogo, e la continuità di ciò che creano insieme.|El propósito no es simplemente conectar a más personas ni producir más contenido. Es proteger la libertad, la dignidad y la seguridad de las personas que dan sentido a este lugar, y la continuidad de lo que crean juntas.
+Meet people, discover shared interests and build relationships over time. What starts at a table can become something you make together.|Incontra persone, scopri interessi comuni e costruisci relazioni nel tempo. Quello che nasce a un tavolo può diventare qualcosa da realizzare insieme.|Conoce a personas, descubre intereses comunes y construye relaciones con el tiempo. Lo que empieza en una mesa puede convertirse en algo que hacéis juntos.
+What are we building?|Che cosa stiamo costruendo?|¿Qué estamos construyendo?
+What can people do here?|Che cosa si può fare qui?|¿Qué se puede hacer aquí?
+Why does this matter now?|Perché conta adesso?|¿Por qué importa ahora?
+What are we protecting?|Che cosa proteggiamo?|¿Qué protegemos?
+What do we believe?|In che cosa crediamo?|¿En qué creemos?
+Conversations don't have to disappear when the table ends. Revisit them, discover connections and build on what others have shared.|Le conversazioni non devono sparire quando il tavolo finisce. Ritrovale, scopri i collegamenti e costruisci su quello che gli altri hanno condiviso.|Las conversaciones no tienen por qué desaparecer cuando la mesa termina. Vuelve a ellas, descubre conexiones y construye sobre lo que otros han compartido.
+This place needs your voice.|Questo posto ha bisogno della tua voce.|Este lugar necesita tu voz.
+Appreciate valuable contributions. TimeCoins recognize them, and trust grows through participation over time.|Apprezza i contributi di valore. I TimeCoins li riconoscono, e la fiducia cresce con la partecipazione nel tempo.|Valora las aportaciones valiosas. Los TimeCoins las reconocen, y la confianza crece con la participación a lo largo del tiempo.
+Each table decides whether to preserve its conversation. You decide whether to appear under your name or anonymously, and can change that at any time.|Ogni tavolo decide se conservare la propria conversazione. Tu decidi se apparire con il tuo nome o in forma anonima, e puoi cambiare idea in qualsiasi momento.|Cada mesa decide si conserva su conversación. Tú decides si apareces con tu nombre o de forma anónima, y puedes cambiarlo cuando quieras.
+When machines can do almost everything, being human together becomes even more important.|Quando le macchine sanno fare quasi tutto, essere umani insieme diventa ancora più importante.|Cuando las máquinas pueden hacer casi todo, ser humanos juntos se vuelve aún más importante.
+Talk|Parla|Habla
+Join a small group for a live video conversation.|Unisciti a un piccolo gruppo per una conversazione in video, dal vivo.|Únete a un grupo pequeño para una conversación por vídeo, en directo.
+Preserve|Conserva|Conserva
+Decide together whether the conversation is worth preserving.|Decidete insieme se vale la pena conservare la conversazione.|Decidid juntos si vale la pena conservar la conversación.
+Return|Ritorna|Vuelve
+Revisit what you discussed. Discover new ideas. Meet again.|Rivedi ciò di cui avete parlato. Scopri nuove idee. Ritrovatevi.|Vuelve a lo que hablasteis. Descubre nuevas ideas. Volved a encontraros.
+A world of live video conversations.|Un mondo di conversazioni in video, dal vivo.|Un mundo de conversaciones por vídeo, en directo.
+The table just ended|Il tavolo è appena finito|La mesa acaba de terminar
+Is this conversation worth preserving?|Vale la pena conservare questa conversazione?|¿Vale la pena conservar esta conversación?
+Yes, preserve it|Sì, conservala|Sí, consérvala
+No, let it go|No, lasciala andare|No, déjala ir
+Preserved|Conservata|Conservada
+Next round|Prossimo round|Próxima ronda
+People first. AI as support|Prima le persone. L'IA come supporto|Primero las personas. La IA como apoyo
+Your privacy comes first|La tua privacy viene prima|Tu privacidad es lo primero
+Participants decide together whether to preserve a conversation. You choose whether your contributions appear under your name or anonymously, and can change that choice at any time.|I partecipanti decidono insieme se conservare una conversazione. Tu scegli se i tuoi contributi appaiono con il tuo nome o in forma anonima, e puoi cambiare questa scelta in qualsiasi momento.|Los participantes deciden juntos si conservar una conversación. Tú eliges si tus aportaciones aparecen con tu nombre o de forma anónima, y puedes cambiar esa elección cuando quieras.
+Join with just your first name. We never sell your personal data or use your conversations to train AI.|Entra con il solo nome. Non vendiamo mai i tuoi dati personali e non usiamo le tue conversazioni per addestrare l'IA.|Únete solo con tu nombre. Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar IA.
+Thursday|Giovedì|Jueves
+Chair saved|Sedia prenotata|Silla reservada
+TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.|TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.|TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo.
+The thinking behind TimeCapsule, in five short chapters.|Il pensiero dietro TimeCapsule, in cinque brevi capitoli.|El pensamiento detrás de TimeCapsule, en cinco capítulos breves.
+Start reading|Inizia a leggere|Empieza a leer

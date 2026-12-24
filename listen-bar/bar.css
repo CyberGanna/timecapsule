@@ -25,14 +25,14 @@
 @keyframes tclbe{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 #tclb.paused .eq i{animation:none;transform:scaleY(.25);background:#6F78A8}
 #tclb .lbb{flex:none;display:flex;align-items:center;gap:6px}
-#tclb button,#tclb a.lbgo{all:unset;box-sizing:border-box;cursor:pointer;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
+#tclb button,#tclb .lbgo{all:unset;box-sizing:border-box;cursor:pointer;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
 #tclb .ic{width:38px;color:#C9CFF0}
 #tclb [data-lb=pp]{border:1px solid rgba(255,255,255,.16);color:#E9ECF8}
 #tclb .ic:hover{background:rgba(255,255,255,.08);color:#fff}
 #tclb .lbvid{padding:0 12px;border:1px solid rgba(255,255,255,.16);color:#E9ECF8}
 #tclb .lbvid[aria-pressed=true]{border-color:#5FE0DE;color:#5FE0DE}
-#tclb a.lbgo{padding:0 14px;background:#5FE0DE;color:#0D1433}
-#tclb a.lbgo:hover{filter:brightness(1.08)}
+#tclb .lbgo{padding:0 14px;background:#5FE0DE;color:#0D1433}
+#tclb .lbgo:hover{filter:brightness(1.08)}
 #tclb svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body.tclb-on{padding-bottom:110px}
 body.tclb-on.tclb-v{padding-bottom:350px}
@@ -43,7 +43,7 @@ body.tclb-on.tclb-v{padding-bottom:350px}
  #tclb .lbc{width:40px;height:40px}
  #tclb .lbm{flex:1 1 calc(100% - 100px)}
  #tclb .lbb{width:100%;justify-content:space-between}
- #tclb a.lbgo{flex:1}
+ #tclb .lbgo{flex:1}
  #tclb .lbv{height:180px;grid-template-columns:1.6fr 1fr}
  #tclb .lbt:nth-child(n+4){display:none}
  body.tclb-on{padding-bottom:150px}
@@ -54,3 +54,5 @@ body.tclb-on.tclb-v{padding-bottom:350px}
 }
 
 #tclb .lbs q{display:none}
+/* the player steps aside while a pop-up is open (Ready to join?), and comes back if it is closed */
+body:has(#scrim.on) #tclb,body:has(.sheet.on) #tclb,body:has(dialog[open]) #tclb{display:none!important}

@@ -7,14 +7,13 @@ Suggest a topic keeps its pop-up (not asked). All screen sizes.
 Idempotent. ORDER after rebuilding agenda.html: after table-ideas/, before fouc/.
   python3 back-direct/patch.py
 """
-import os
+import os, re
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'help', 'live-pages', 'agenda.html')
-BODY = '{const x=IDEAS[open];if(x){x.backed=amt;x.host=host;x.n++}open=-1;paint();say("Backed. Your coins are on hold until the table happens.")}'
-old = 'confirmPledge(()=>' + BODY + ');return}'
-new = '/*tc-backdirect*/' + BODY + 'return}'
+# the Back it branch (not the Suggest one): confirmPledge(()=>{const x=IDEAS[open]; ... });return}
+RX = re.compile(r'confirmPledge\(\(\)=>(\{const x=IDEAS\[open\];.*?say\("Backed\.[^"]*"\)\})\);return\}')
 s = open(P, encoding='utf-8').read()
-if new not in s:
-    assert s.count(old) == 1, s.count(old)
-    s = s.replace(old, new)
+if '/*tc-backdirect*/' not in s:
+    s, n = RX.subn(lambda m: '/*tc-backdirect*/' + m.group(1) + 'return}', s)
+    assert n == 1, n
     open(P, 'w', encoding='utf-8').write(s)
 print('patched agenda.html')

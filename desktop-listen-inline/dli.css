@@ -1,0 +1,70 @@
+/*tc-dli: desktop list rows listen in place*/
+.dli-pan,.dli-faces{display:none}
+@media (min-width:641px){
+#main .agenda>.ev.dli{position:relative;--dli-w:126px}
+#main .agenda>.ev.dli>.lsw{transition:transform .28s ease}
+#main .agenda>.ev.dli-on>.lsw{transform:translateX(calc(-1*var(--dli-w)))}
+#main .agenda>.ev.dli-shift>.chairs{transition:transform .28s ease}
+#main .agenda>.ev.dli-on.dli-shift>.chairs{transform:translateX(calc(-1*var(--dli-s,0px)))}
+#main .agenda>.ev.dli .dli-pan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:absolute;right:0;top:0;height:var(--dli-h,100%);width:calc(var(--dli-w) - 14px);background:#1F3A44;box-sizing:border-box;clip-path:inset(0 0 0 100%);visibility:hidden;pointer-events:none;transition:clip-path .28s ease,visibility 0s .28s}
+#main .agenda>.ev.dli .dli-pan :is(.dli-h,.dli-vid,.dli-stop){transform:translateX(calc(var(--dli-w) - 14px));transition:transform .28s ease}
+#main .agenda>.ev.dli-on .dli-pan :is(.dli-h,.dli-vid,.dli-stop){transform:none}
+#main .agenda>.ev.dli-on .dli-pan{clip-path:inset(0);visibility:visible;pointer-events:auto;transition:clip-path .28s ease,visibility 0s}
+.dli-h{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#3DDC84;white-space:nowrap}
+.dli-bars{display:inline-flex;align-items:center;gap:2.5px;height:20px;flex:none}
+.dli-bars i{display:block;width:3px;border-radius:2px;background:#3DDC84;transform-origin:center}
+.ev.dli-on .dli-bars i{animation:dlieq 1s ease-in-out infinite}
+.dli-b{display:flex;align-items:center;justify-content:center}
+.dli-vid{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;border:1px solid rgba(238,241,255,.28);background:none;color:#EEF1FF;font:inherit;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.dli-vid:hover{border-color:rgba(238,241,255,.55)}
+.dli-vid.on{border-color:#3DDC84;color:#3DDC84}
+.dli-vid svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.dli-stop{display:none;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:13px;border:1px solid rgba(238,241,255,.28);background:none;color:#EEF1FF;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.dli-stop i{display:block;width:9px;height:9px;border-radius:2px;background:currentColor}
+.dli-stop:hover{border-color:rgba(238,241,255,.55)}
+.dli-stop:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
+.dli-vid:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
+/* while it plays, Listen in is the stop button */
+#main .agenda>.ev.dli-on>.lsw a.lsn svg{display:none!important}
+#main .agenda>.ev.dli-on>.lsw a.lsn:before{content:"";flex:none;width:10px;height:10px;border-radius:2px;background:currentColor}
+/* the listening row follows the page, just under the header */
+#main .agenda>.ev.dli-on.dli-stuck{position:fixed;top:var(--dli-top,64px);left:var(--dli-l,0px);width:var(--dli-wd,100%);box-sizing:border-box;margin:0;z-index:20;background:var(--dli-bg,#1B2144);border-bottom-color:transparent}
+/* locked: the page blue runs from one edge of the window to the other */
+#main .agenda>.ev.dli-on.dli-stuck:before{content:"";position:absolute;top:0;bottom:0;left:calc(-1*var(--dli-l,0px));right:calc(-1*var(--dli-r,0px));z-index:-1;background:var(--dli-bg,#1B2144);box-shadow:0 14px 24px -14px rgba(5,7,20,.75);pointer-events:none}
+.dli-ph{display:block;border-bottom:1px solid transparent}
+/* faces, inside the row so they stay with it */
+#main .agenda>.ev.dli .dli-faces{display:flex;grid-column:1/-1;gap:10px;overflow-x:auto;scrollbar-width:none;padding:14px 0 2px;}
+.dli-face{animation:dliin .3s ease-out backwards}
+.dli-face:nth-child(2){animation-delay:.04s}.dli-face:nth-child(3){animation-delay:.08s}.dli-face:nth-child(4){animation-delay:.12s}.dli-face:nth-child(5){animation-delay:.16s}.dli-face:nth-child(n+6){animation-delay:.2s}
+.dli-face{flex:none;width:132px;height:112px;border-radius:12px;position:relative;background:#2A3270;overflow:hidden;transition:box-shadow .3s ease}
+.dli-face.sp{box-shadow:inset 0 0 0 2px #3DDC84}
+.dli-fa{position:absolute;inset:0 0 20px;display:flex;align-items:center;justify-content:center}
+.dli-fa svg,.dli-fa img,.dli-fa>span{width:64px;height:64px;border-radius:50%}
+.dli-face b{position:absolute;left:10px;right:8px;bottom:7px;font-size:12px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .agenda>.ev.dli .dli-faces::-webkit-scrollbar{display:none}
+/* frames sit at the right, under Video, and read left to right with the host first */
+#main .agenda>.ev.dli .dli-faces>.dli-face:first-child{margin-left:auto}
+/* locked under the header: one slim line (title, wave, Video, Stop listening) */
+#main .agenda>.ev.dli-on.dli-stuck{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding:8px 4px;--dli-w:232px}
+#main .agenda>.ev.dli-on.dli-stuck>.tm{flex:none;width:auto;min-width:0}
+#main .agenda>.ev.dli-on.dli-stuck>.tm span{display:none}
+#main .agenda>.ev.dli-on.dli-stuck>.ei{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:12px}
+#main .agenda>.ev.dli-on.dli-stuck>.ei .th{flex:none;width:36px;height:36px;border-radius:9px}
+#main .agenda>.ev.dli-on.dli-stuck>.ei .et{min-width:0;padding:0}
+#main .agenda>.ev.dli-on.dli-stuck>.ei h3{margin:0;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .agenda>.ev.dli-on.dli-stuck>.ei h3 br,#main .agenda>.ev.dli-on.dli-stuck>.ei .meta,#main .agenda>.ev.dli-on.dli-stuck>.chairs,#main .agenda>.ev.dli-on.dli-stuck>.lsw .jbtn.go{display:none!important}
+#main .agenda>.ev.dli-on.dli-stuck>.lsw{flex:none;transform:none;transition:none;margin:0 var(--dli-w) 0 0}
+#main .agenda>.ev.dli-on.dli-stuck>.lsw a.lsn{height:34px;min-height:34px}
+#main .agenda>.ev.dli-on.dli-stuck .dli-pan{flex-direction:row;gap:14px}
+#main .agenda>.ev.dli-on.dli-stuck .dli-h{flex-direction:row;gap:8px}
+#main .agenda>.ev.dli-on.dli-stuck>.dli-faces{flex:0 0 100%;padding:10px 0 4px}
+#main .agenda>.ev.dli-on.dli-stuck .dli-face{width:108px;height:86px}
+#main .agenda>.ev.dli-on.dli-stuck .dli-fa svg,#main .agenda>.ev.dli-on.dli-stuck .dli-fa img,#main .agenda>.ev.dli-on.dli-stuck .dli-fa>span{width:46px;height:46px}
+/* no floating player while a row is listening in place */
+body.dli-row #tclb{display:none!important}
+body.dli-row.tclb-on{padding-bottom:0!important}
+}
+@media (min-width:641px) and (max-width:900px){#main .agenda>.ev.dli .et{transition:padding .28s ease}#main .agenda>.ev.dli-on .et{padding-right:126px}}
+@keyframes dlieq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes dliin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ev.dli-on .dli-bars i,.dli-face{animation:none!important}#main .agenda>.ev.dli>.lsw,#main .agenda>.ev.dli>.chairs,#main .agenda>.ev.dli .dli-pan,#main .agenda>.ev.dli .dli-pan *{transition:none!important}}

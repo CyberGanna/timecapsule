@@ -29,7 +29,7 @@ History|Cronologia|Historial
 All|Tutti|Todo
 Used|Usati|Usados
 Two more chairs|Due posti in più|Dos sillas más
-Open 2 extra chairs at one of your tables, up to 12.|Apri 2 posti in più a uno dei tuoi tavoli, fino a 12.|Abre 2 sillas más en una de tus mesas, hasta 12.
+Open one more chair at one of your tables. 5 TimeCoins each, up to 12 chairs.|Apri un posto in più a uno dei tuoi tavoli. 5 TimeCoins ciascuno, fino a 12 posti.|Abre una silla más en una de tus mesas. 5 TimeCoins cada una, hasta 12 sillas.
 Thirty more minutes|Trenta minuti in più|Treinta minutos más
 Let a good conversation run longer, once per table.|Lascia durare di più una bella conversazione, una volta per tavolo.|Deja que una buena conversación dure más, una vez por mesa.
 Live translated captions|Sottotitoli tradotti dal vivo|Subtítulos traducidos en directo
@@ -136,7 +136,7 @@ Caps keep tables small: at most 12 chairs and one extra half hour per table.|I l
 Coins people pledge to a topic go back to them if nobody hosts it within 30 days.|Le monete promesse a un tema tornano a chi le ha date se nessuno lo ospita entro 30 giorni.|Las monedas prometidas a un tema vuelven a quien las dio si nadie lo organiza en 30 días.
 Open questions|Domande aperte|Preguntas abiertas
 Prices.|Prezzi.|Precios.
-Are 10 coins for two more chairs and 20 for live captions right for the pilot?|10 monete per due posti in più e 20 per i sottotitoli dal vivo vanno bene per il pilota?|¿Son adecuadas 10 monedas por dos sillas más y 20 por subtítulos en directo para el piloto?
+Are 5 coins for one more chair and 20 for live captions right for the pilot?|5 monete per un posto in più e 20 per i sottotitoli dal vivo vanno bene per il pilota?|¿Son adecuadas 5 monedas por una silla más y 20 por subtítulos en directo para el piloto?
 TimeRepublik credits.|Crediti TimeRepublik.|Créditos de TimeRepublik.
 Can old TimeRepublik credits turn into To use coins, but never into Received?|I vecchi crediti TimeRepublik possono diventare monete Da usare, ma mai Ricevuti?|¿Pueden los antiguos créditos de TimeRepublik convertirse en monedas Para usar, pero nunca en Recibidos?
 School tables.|Tavoli di scuola.|Mesas escolares.
@@ -144,3 +144,5 @@ Which partner would receive coins people give to cover school tables?|Quale part
 Prototype|Prototipo|Prototipo
 View|Vista|Vista
 Show|Mostra|Mostrar
+One more chair|Un posto in più|Una silla más
+One more chair at|Un posto in più a|Una silla más en

@@ -12,6 +12,8 @@ function lines(t){var q=(typeof CCQ!=="undefined"&&CCQ[t.title])||null,out=[];if
 function speakers(t){var p=t.people.slice();var s=t.talk&&p.indexOf(t.talk)>=0?t.talk:p[0];return [s].concat(p.filter(function(x){return x!==s}))}
 function cover(t){var src=t.src||null;try{if(!src)if(t.img!=null&&typeof IMGS!=="undefined")src=IMGS[t.img];else if(typeof CCIMG!=="undefined"&&CCIMG[t.id]!=null)src=CCPOOL[CCIMG[t.id]]}catch(e){}
   var c=(typeof THEMES!=="undefined"&&THEMES[t.theme])||"#5FE0DE";return 'style="--c:'+c+(src?';background-image:url(\''+src+'\')':'')+'"'}
+/* the player is already listening, so its button is the next step: Join table while a chair is free, Enter as listener only when the table is full (Gabriele 2026-12-13) */
+function free(t){if(t.free!=null)return t.free;return t.seats!=null?t.seats-t.people.length:0}
 function el(){var b=document.getElementById("tclb");if(!b){document.body.insertAdjacentHTML("beforeend",'<div id="tclb" role="region" hidden></div>');b=document.getElementById("tclb")}return b}
 function avs(n){try{return av(n)}catch(e){return '<span>'+E(n[0])+'</span>'}}
 function tick(){if(!cur||paused)return;var t=cur,sp=speakers(t),L=lines(t);k++;
@@ -26,7 +28,7 @@ function draw(){var t=cur,b=el();if(!t){b.hidden=true;document.body.classList.re
    '<div class="lbtt" data-noi18n title="'+E(t.title)+'">'+E(t.title)+'</div><div class="lbs"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b data-noi18n>'+E(sp[0])+'</b> <q data-noi18n>'+E(lines(t)[0])+'</q></div></div>'+
    '<div class="lbb"><button type="button" class="ic" data-lb="pp" aria-label="'+E(tr(paused?"Play":"Pause"))+'" title="'+E(tr(paused?"Play":"Pause"))+'">'+(paused?IC.play:IC.pause)+'</button>'+
    '<button type="button" class="lbvid" data-lb="vid" aria-pressed="'+vid+'">'+IC.cam+'<span>'+(vid?"Hide video":"Video")+'</span></button>'+
-   '<a class="lbgo" href="'+href+'" target="_top">'+'<span>Full view</span>'+IC.go+'</a>'+
+   (free(t)>0?'<button type="button" class="lbgo" data-lb="join" data-id="'+E(t.id)+'"><span>Join table</span>'+IC.go+'</button>':'<a class="lbgo" href="'+href+'" target="_top">'+'<span>Enter as listener</span>'+IC.go+'</a>')+
    '<button type="button" class="ic" data-lb="x" aria-label="'+E(tr("Stop listening"))+'" title="'+E(tr("Stop listening"))+'">'+IC.x+'</button></div></div>';
   b.hidden=false;document.body.classList.add("tclb-on");document.body.classList.toggle("tclb-v",vid);mark()}
 function mark(){document.querySelectorAll(".lsn[data-lid]").forEach(function(a){a.classList.toggle("tclb-cur",!!cur&&a.dataset.lid==cur.id)})}
@@ -36,7 +38,7 @@ document.addEventListener("click",function(e){
   var a=e.target.closest&&e.target.closest("a.lsn[data-lid]");
   if(a){if(start(a.dataset.lid)){e.preventDefault();e.stopPropagation()}return}
   var b=e.target.closest&&e.target.closest("#tclb [data-lb]");if(!b)return;
-  var w=b.dataset.lb;if(w=="x")stop();else if(w=="pp"){paused=!paused;draw()}else if(w=="vid"){vid=!vid;draw()}
+  var w=b.dataset.lb;if(w=="join"){if(window.TCLB_JOIN){e.preventDefault();window.TCLB_JOIN(cur)}return}if(w=="x")stop();else if(w=="pp"){paused=!paused;draw()}else if(w=="vid"){vid=!vid;draw()}
 },true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur&&!document.querySelector("dialog[open],.sheet.on"))stop()});
 new MutationObserver(function(){if(cur)mark()}).observe(document.body,{childList:true,subtree:true});

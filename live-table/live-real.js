@@ -71,7 +71,10 @@
   }
   function syncPeople() {
     var list = people().filter(function (p) { return ROLES[p.identity] !== "listen"; });
-    list.sort(function (a, b) { return (ROLES[b.identity] === "host") - (ROLES[a.identity] === "host") || (a.joinedAt || 0) - (b.joinedAt || 0); });
+    /* tile rules: host first, then guests in the order they sat down; a guest sees their own picture last.
+       Nobody moves when someone speaks. Same order on every screen apart from your own picture. */
+    var rank = function (p) { return ROLES[p.identity] === "host" ? 0 : p === room.localParticipant ? 2 : 1; };
+    list.sort(function (a, b) { return rank(a) - rank(b) || (a.joinedAt || 0) - (b.joinedAt || 0) || (a.identity < b.identity ? -1 : a.identity > b.identity ? 1 : 0); });
     S.people = list.map(function (p) {
       var mic = p.getTrackPublication(LK.Track.Source.Microphone);
       var me = p === room.localParticipant;

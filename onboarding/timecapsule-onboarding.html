@@ -1,4 +1,4 @@
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><style id="tc-hidden-base">[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TimeCapsule Onboarding</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap">
@@ -40,6 +40,7 @@ header{display:flex;align-items:center;gap:12px;padding-block:14px;padding-left:
 h1{margin:0;font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-1px;text-wrap:balance}
 .lead{margin:-8px 0 0;font-size:16px;font-weight:300;line-height:1.55;color:var(--soft);max-width:44ch}
 .fine{margin:0;font-size:13px;font-weight:300;color:var(--mute);line-height:1.5}
+/*tc-fine-phone*/@media(max-width:640px){.fine{font-size:15px;font-weight:400;line-height:1.55}}
 
 /* buttons */
 .actions{display:flex;align-items:center;gap:10px}
@@ -206,11 +207,29 @@ h1{margin:0;font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-1px;
 .pop{list-style:none;margin:0;padding:0}
 </style>
 
+<style id="tc-location">
+.chosen.place{align-items:center}
+.chosen.place .pin{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(23,195,200,.14);color:#17C3C8}
+.chosen.place .pin svg{width:26px;height:26px}
+.res .add.pinb{color:#17C3C8}
+.res .add.pinb svg{width:18px;height:18px}
+.summary .pk svg{flex:none}
+.prog .bars{grid-template-columns:repeat(5,1fr)!important}
+</style>
+<style id="tc-usebtn2">
+.res .userow{display:flex;align-items:center;gap:14px;width:100%}
+.res .userow .t{flex:1;min-width:0}
+.res .userow .t b{overflow-wrap:anywhere}
+.res .usebtn{flex:none;margin-left:auto;padding:9px 16px;border-radius:999px;background:#17C3C8;color:#0E1430;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}
+.res .userow:hover .usebtn,.res .userow:focus-visible .usebtn{background:#3ED6DA}
+.res .add.pinb{border:0!important;background:none!important;width:28px!important;min-width:28px}
+.res .add.pinb svg{width:22px!important;height:22px!important}
+</style>
 <div class="app">
-<header>
+<header><style id="tc-sitdown-logo">.sds{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;font-family:Sora,ui-sans-serif,system-ui,sans-serif;font-size:1.2em;vertical-align:middle}html body .sds b{font:inherit!important;font-weight:600!important;letter-spacing:-.024em!important;line-height:1!important}html body .sds i{font:inherit!important;font-style:normal!important;font-weight:300!important;font-size:.413em!important;line-height:1!important;margin:-.1em -.9678em 0 .1573em!important;letter-spacing:.9678em!important;white-space:nowrap}#tch .tch-logo .tch-wm .sds{font-size:23px}</style>
  <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="TimeCapsule">
-  <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#7C5CFF"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#7C5CFF"/><circle cx="75" cy="35" r="30" fill="#17C3C8"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#17C3C8"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#3B2A9E"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#3B2A9E"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
-  <span><b>time</b><i>capsule</i></span>
+  <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#534BFC"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#534BFC"/><circle cx="75" cy="35" r="30" fill="#00B0CB"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#00B0CB"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#0046AE"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#0046AE"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
+  <span><span class="sds"><b>sitdown</b><i>society</i></span></span>
  </a>
  <div class="hright"><span class="proto">Prototype</span><button class="restart" id="restart" type="button">Restart</button></div>
 </header>
@@ -285,8 +304,8 @@ B("My Neighbor Totoro","Hayao Miyazaki",1988,["Home"]),
 B("Schindler's List","Steven Spielberg",1993,["History"]),
 B("Koyaanisqatsi","Godfrey Reggio",1982,["Climate","Music"])];
 
-const STEPS=["welcome","name","topics","book","film","done"];
-const S={i:0,name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""};
+const STEPS=["welcome","name","topics","done","fill","book","film","place"];
+const S={i:0,city:"",country:"",name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
@@ -351,15 +370,16 @@ function drawUni(){
  const cap={
   welcome:["Everyone here carries a small universe","The books and films that moved you become stars around your name. Yours starts in a minute."],
   name:["This is you","Your name sits at the centre of your universe."],
+  place:["Your corner of the world","Tables happen everywhere. Your city tells people where you are joining from."],
   topics:["Your orbits","Each topic becomes an orbit around you."],
   book:[S.book?"Your first star":"Your first star goes here",S.book?"Your book now orbits you. Add more favourites anytime on your profile.":"Pick a book that moved you. It becomes a star around your name."],
   film:[S.film?"A second star":"Add a film",S.film?"Where your orbits cross someone else's, there's an opportunity for an exchange.":"A film that moved you joins the orbit."],
-  done:[`${S.name.trim()||"Your"}${S.name.trim()?"'s":""} universe`,"Add a few favourites anytime and meet people on your wavelength."]}[step];
+  done:[`${S.name.trim()||"Your"}${S.name.trim()?"'s":""} universe`,"Add a few favourites anytime and meet people on your wavelength."]}[step]||["",""];
  $("#ucapB").textContent=cap[0];$("#ucapS").textContent=cap[1];
 }
 
 /* ---------- screens ---------- */
-function prog(n){return `<div class="prog"><small>Step ${n} of 4</small><div class="bars">${[1,2,3,4].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`}
+function prog(n){return `<div class="prog"><small>Step ${n} of 5</small><div class="bars">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`}
 function bar(inner){return `<div class="actions bar">${inner}</div>`}
 const backBtn=`<button class="back" type="button" data-act="back" aria-label="Back">${ICON.back}</button>`;
 
@@ -372,7 +392,6 @@ function vWelcome(){return `<section class="step">
   <div class="or">or</div>
   <button class="a2" type="button" data-act="next">${ICON.mail}Continue with email</button>
  </div>
- <p class="fine">We never sell or mine your data. A first name is enough to join.</p>
  <p class="fine">Already have an account? <a href="../auth/timecapsule-signin.html" target="_top" style="color:var(--teal)">Sign in</a></p>
 </section>`}
 
@@ -395,7 +414,7 @@ function vPick(kind){
  if(sel){body=`<div class="chosen">${cover(sel,kind,"lg")}<div class="cinfo"><h2>${esc(sel.t)}</h2><p class="by">${esc(sel.a)}${sel.y?` · ${sel.y}`:""}</p><span class="added">${ICON.star}Added to your universe</span>
    <button class="change" type="button" data-act="clear">Choose another</button></div></div>`}
  else{body=`<div class="search">${ICON.search}<input class="inp" id="q" autocomplete="off" placeholder="${isB?"Search title or author":"Search title or director"}" value="${esc(S.q)}" aria-describedby="qh"></div><div id="results"></div>`}
- return `<section class="step">${prog(isB?3:4)}${head}${body}
+ return `<section class="step">${prog(isB?4:5)}${head}${body}
  ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${sel?"":"disabled"}>Continue</button>`)}
  </section>`;
 }
@@ -405,13 +424,13 @@ function results(kind){
   box.innerHTML=`<div class="tgroup"><p class="sub" id="qh">${hit?`Loved by people who talk about ${S.topics.slice(0,2).join(" and ")}`:isB?"Loved at TimeCapsule tables":"Often mentioned at tables"}</p><ul class="pop">${ranked.slice(0,10).map(([it,i])=>`<li><button type="button" data-pick="${i}" aria-label="${esc(it.t)} by ${esc(it.a)}">${cover(it,kind)}<small>${esc(it.t)}</small></button></li>`).join("")}</ul></div>`;return}
  const m=list.map((it,i)=>[it,i]).filter(([it])=>(it.t+" "+it.a).toLowerCase().includes(q)).slice(0,6);
  box.innerHTML=`<ul class="res">${m.map(([it,i])=>`<li><button type="button" data-pick="${i}">${cover(it,kind,"sm")}<span class="t"><b>${esc(it.t)}</b><small>${esc(it.a)} · ${it.y}</small></span></button></li>`).join("")}
-  <li><button type="button" data-custom="1"><span class="add">+</span><span class="t"><b>Add “${esc(S.q.trim())}”</b><small>Can’t find it? Add it yourself</small></span></button></li></ul>`;
+  <li><button type="button" class="userow" data-custom="1"><span class="t"><b>“${esc(S.q.trim())}”</b><small>Not in the list? Add it as you typed it.</small></span><span class="usebtn">${isB?"Add this book":"Add this film"}</span></button></li></ul>`;
 }
 
 function vTopics(){
  const all=Object.keys(TOPICS),full=S.topics.length>=5;
  const btn=t=>`<button type="button" data-topic="${t}" style="--c:${TOPICS[t]}" aria-pressed="${S.topics.includes(t)}" ${full&&!S.topics.includes(t)?"disabled":""}>${t}</button>`;
- return `<section class="step">${prog(2)}
+ return `<section class="step">${prog(3)}
  <h1>What do you love to talk about?</h1>
  <p class="lead">Pick up to five. We use them to suggest tables, and they show on your profile.</p>
  <div class="tgroup"><div class="pick">${all.map(btn).join("")}</div></div>
@@ -421,7 +440,7 @@ function vTopics(){
 
 function vDone(){
  const nm=S.name.trim()||"friend";
- const picks=[S.book&&`<span class="pk">${ICON.book}${esc(S.book.t)}</span>`,S.film&&`<span class="pk">${ICON.film}${esc(S.film.t)}</span>`].filter(Boolean);
+ const picks=[S.city&&`<span class="pk">${PIN}${esc(S.city)}</span>`,S.book&&`<span class="pk">${ICON.book}${esc(S.book.t)}</span>`,S.film&&`<span class="pk">${ICON.film}${esc(S.film.t)}</span>`].filter(Boolean);
  const tops=S.topics.map(t=>`<span><i style="--c:${TOPICS[t]}"></i>${t}</span>`);
  return `<section class="step">
  <h1>Welcome, ${esc(nm)}. Your universe has begun.</h1>
@@ -433,10 +452,10 @@ function vDone(){
 function render(focus=true){
  const step=STEPS[S.i];
  document.body.className="s-"+step;
- $("#flow").innerHTML={welcome:vWelcome,name:vName,book:()=>vPick("book"),film:()=>vPick("film"),topics:vTopics,done:vDone}[step]();
- if(step==="book"||step==="film")results(step);
+ $("#flow").innerHTML={welcome:vWelcome,name:vName,place:vPlace,book:()=>vPick("book"),film:()=>vPick("film"),topics:vTopics,done:vDone,fill:()=>vFill()}[step]();
+ if(step==="book"||step==="film")results(step);if(step==="place")placeRes();
  drawUni();
- if(focus){const f=$("#nm")||$("#q");if(f&&matchMedia("(min-width:901px)").matches)f.focus({preventScroll:true})}
+ if(focus){const f=$("#nm")||$("#q")||$("#cq");if(f&&matchMedia("(min-width:901px)").matches)f.focus({preventScroll:true})}
  try{if(location.hash.slice(1)!==step)history.replaceState(null,"","#"+step)}catch(e){}
 }
 function go(d){S.i=Math.max(0,Math.min(STEPS.length-1,S.i+d));S.q="";render();window.scrollTo({top:0})}
@@ -445,7 +464,7 @@ function toast(msg){return;/* the universe strip now shows each pick on mobile, 
 document.addEventListener("click",e=>{
  const a=e.target.closest("[data-act],[data-pick],[data-custom],[data-topic]");if(!a)return;
  const step=STEPS[S.i],kind=step==="book"?"book":"film";
- if(a.dataset.act==="next"||a.dataset.act==="skip"){if(a.dataset.act==="skip"){if(step==="book"){S.book=null}if(step==="film"){S.film=null}if(step==="topics")S.topics=[]}go(1)}
+ if(a.dataset.act==="next"||a.dataset.act==="skip"){if(a.dataset.act==="skip"){if(step==="book"){S.book=null}if(step==="film"){S.film=null}if(step==="topics")S.topics=[];if(step==="place"){S.city="";S.country=""}}go(1)}
  else if(a.dataset.act==="back")go(-1);
  else if(a.dataset.act==="clear"){S[kind]=null;render()}
  else if(a.dataset.pick){const it=(kind==="book"?BOOKS:FILMS)[+a.dataset.pick];S[kind]=it;S.q="";render(false);toast("Added to your universe")}
@@ -468,14 +487,224 @@ document.addEventListener("keydown",e=>{
  if(t.id==="nm"&&S.name.trim())go(1);
  if(t.id==="q"){const f=document.querySelector("#results [data-pick],#results [data-custom]");if(f)f.click()}
 });
-$("#restart").onclick=()=>{Object.assign(S,{i:0,name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""});render()};
-function fromHash(){const h=location.hash.slice(1),i=STEPS.indexOf(h);if(i>=0&&i!==S.i){S.i=i;if(i>0&&!S.name)S.name="Gabriele";render()}}
-window.addEventListener("hashchange",fromHash);
-const h0=STEPS.indexOf(location.hash.slice(1));if(h0>0){S.i=h0;S.name="Gabriele"}
-render(false);
+$("#restart").onclick=()=>{Object.assign(S,{i:0,city:"",country:"",name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""});render()};
+
+/* tc-location: optional step "Where are you based?" */
+const CITIES=[["Amsterdam", "Netherlands"], ["Athens", "Greece"], ["Austin", "United States"], ["Bangkok", "Thailand"], ["Barcelona", "Spain"], ["Beirut", "Lebanon"], ["Berlin", "Germany"], ["Bogotá", "Colombia"], ["Boston", "United States"], ["Buenos Aires", "Argentina"], ["Cairo", "Egypt"], ["Cape Town", "South Africa"], ["Chicago", "United States"], ["Copenhagen", "Denmark"], ["Dublin", "Ireland"], ["Istanbul", "Turkey"], ["Kyoto", "Japan"], ["Lagos", "Nigeria"], ["Lisbon", "Portugal"], ["London", "United Kingdom"], ["Los Angeles", "United States"], ["Lugano", "Switzerland"], ["Madrid", "Spain"], ["Melbourne", "Australia"], ["Mexico City", "Mexico"], ["Milan", "Italy"], ["Montreal", "Canada"], ["Mumbai", "India"], ["Nairobi", "Kenya"], ["Naples", "Italy"], ["New York", "United States"], ["Paris", "France"], ["Rabat", "Morocco"], ["Rome", "Italy"], ["San Francisco", "United States"], ["São Paulo", "Brazil"], ["Seoul", "South Korea"], ["Singapore", "Singapore"], ["Stockholm", "Sweden"], ["Sydney", "Australia"], ["Thessaloniki", "Greece"], ["Tokyo", "Japan"], ["Toronto", "Canada"], ["Vienna", "Austria"], ["Zurich", "Switzerland"]];
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+function vPlace(){
+ const body=S.city?`<div class="chosen place"><span class="pin">${PIN}</span><div class="cinfo"><h2>${esc(S.city)}</h2>${S.country?`<p class="by">${esc(S.country)}</p>`:""}<button class="change" type="button" data-act="clearcity">Choose another</button></div></div>`
+  :`<div class="search">${ICON.search}<input class="inp" id="cq" autocomplete="off" placeholder="Search your city" value="${esc(S.q)}" aria-label="Search your city"></div><div id="results"></div>`;
+ return `<section class="step">${prog(2)}
+ <h1>Where are you based?</h1>
+ <p class="lead">Your city shows on your profile and puts your tables on the map.</p>
+ ${body}
+ <p class="fine">You type it yourself. We never read your device's location. In Settings you can show only your country, or hide it.</p>
+ ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${S.city?"":"disabled"}>Continue</button>`)}
+ </section>`}
+function placeRes(){
+ const box=$("#results"),q=S.q.trim().toLowerCase();if(!box)return;
+ if(!q){box.innerHTML="";return}
+ const m=CITIES.map((c,i)=>[c,i]).filter(([c])=>(c[0]+" "+c[1]).toLowerCase().includes(q)).slice(0,6);
+ const exact=m.some(([c])=>c[0].toLowerCase()===q);
+ box.innerHTML=`<ul class="res">${m.map(([c,i])=>`<li><button type="button" data-city="${i}"><span class="add pinb">${PIN}</span><span class="t"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span></button></li>`).join("")}
+  ${exact?"":`<li><button type="button" class="userow" data-cityadd="1"><span class="t"><b>“${esc(S.q.trim())}”</b><small>Not in the list? Use it as you typed it.</small></span><span class="usebtn">Use this city</span></button></li>`}</ul>`;
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-city],[data-cityadd],[data-act=clearcity]");if(!a)return;
+ if(a.dataset.city){const c=CITIES[+a.dataset.city];S.city=c[0];S.country=c[1]}
+ else if(a.dataset.cityadd){S.city=S.q.trim();S.country=""}
+ else{S.city="";S.country=""}
+ S.q="";render(a.dataset.act==="clearcity")});
+document.addEventListener("input",e=>{if(e.target.id==="cq"){S.q=e.target.value;placeRes()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="cq"){const f=document.querySelector("#results [data-city],#results [data-cityadd]");if(f)f.click()}});
+/* the page starts in onboarding-2step/signup.js */
 </script>
 <style id="tc-colour-rule">#tch .tch-auth a.j{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}
 .tcp .tcpa a.ic svg{color:#17C3C8!important}
 .tcp .tcpa a.ic:hover{border-color:#17C3C8!important;background:rgba(23,195,200,.14)!important}
 .toast button{color:#17C3C8!important}
-.primary{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}</style>
+.primary{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}</style><script src="../places/places.js"></script><style id="tc-2step-css">/* two-step sign-up (Gabriele 2026-12-23) */
+.prog .bars{grid-template-columns:repeat(2,1fr)!important}
+.opt{color:var(--mute);font-weight:300}
+.city{position:relative}.city>svg{position:absolute;left:15px;top:16px;width:20px;height:20px;color:var(--teal);pointer-events:none}.city .inp{padding-left:46px}
+#ctres:empty,.cmsg:empty{display:none}#ctres{margin-top:6px}
+#ctres svg{width:22px;height:22px;flex:none;color:var(--teal)}#ctres span{display:grid;gap:2px;min-width:0}
+.cmsg{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--text)}
+.near{margin-top:-12px}
+.tb{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.tb a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3);color:var(--text);text-decoration:none;transition:background .15s}
+.tb a:hover{background:#272E58}
+.tb .m{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}.tb .m i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.tb .live{color:#3DDC84;font-weight:600;letter-spacing:.12em;font-size:12px}
+.tb b{font-size:17px;font-weight:500;line-height:1.3;text-wrap:balance}.tb small{font-size:13px;color:var(--mute)}
+.tb .b{grid-column:2;grid-row:1/4;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:14px;background:var(--teal);color:#0E1430}
+.tb .b.q{background:rgba(238,241,255,.1);color:var(--text)}
+.fine a{color:var(--teal);text-decoration:none}.fine a:hover{text-decoration:underline;text-underline-offset:3px}
+a.primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.fill{display:grid;margin:0;padding:0;list-style:none;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
+.fill li+li{border-top:1px solid var(--line)}
+.fill .r{all:unset;box-sizing:border-box;position:relative;width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:14px 18px;cursor:pointer;border-radius:16px}
+.fill .r:hover{background:rgba(238,241,255,.04)}.fill .r:focus-visible,.fill .r:focus-within{box-shadow:0 0 0 2px var(--teal)}
+.fill .r>svg{width:22px;height:22px;flex:none;color:var(--soft)}
+.fill .av{width:28px;height:28px;margin:0 -3px;border-radius:50%;object-fit:cover;flex:none}
+.fill .t{flex:1;min-width:0;display:grid;gap:2px}.fill b{font-weight:500;font-size:15px}.fill small{font-size:13px;color:var(--mute);line-height:1.4;overflow-wrap:anywhere}
+.fill input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.coin{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:600;font-size:14px;white-space:nowrap}.coin::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.ok,.go{color:var(--teal);font-size:14px;font-weight:500;white-space:nowrap}
+@media(max-width:900px){
+ body.s-name .uni{height:130px!important}
+ body.s-topics .uni,body.s-fill .uni{height:210px!important}
+ body.s-topics .stage,body.s-fill .stage{padding-top:14px;gap:16px}
+ body.s-done .uni{height:190px!important}body.s-done .uni svg{width:100%;height:100%;max-height:none!important}body.s-done .ucap{display:none!important}
+ .pop .cv{padding:8px 4px 8px 9px}.pop .cv b{font-size:10.5px;letter-spacing:-.2px}
+ .primary{white-space:nowrap;padding:0 16px}
+ .tb a{padding:14px 16px}.tb b{font-size:16px}.tb .m{font-size:12.5px;gap:6px}.tb .b{padding:0 14px}
+}
+</style><script id="tc-2step-js">/* tc-2step: two-step sign-up, 5 welcome TimeCoins, and "Who else is on your wavelength?" after the first table.
+   Replaces the name, topics and done screens of the page; the book, film and city screens are reused
+   as sub-screens of #fill. State is kept per browser: tc-ob (answers), tc-coins (balance to use). */
+const LSG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},LSD=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const PAY={book:2,film:2,photo:1};
+let OB={paid:{}};
+
+/* the same 15 topics as the tables */
+const MOVE={Climate:"Science",Design:"Craft",Memoir:"Books & Films",Repair:"Craft"};
+for(const k in TOPICS)delete TOPICS[k];
+Object.assign(TOPICS,{Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F",Science:"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Tech":"#A9B8D9",Languages:"#E8E4D8",Art:"#FF6F91",Music:"#9FA8FF"});
+[...BOOKS,...FILMS].forEach(b=>{b.tp=[...new Set(b.tp.map(t=>MOVE[t]||t))]});
+
+/* sample tables, the same ones as on the Tables page: min = minutes from now, day+h = later this week */
+const TBL=[
+ {id:16,title:"Who owns the past? Museums and stolen objects",theme:"History",host:"Omar",country:"Egypt",live:33,seats:8,people:["Omar","Sofia","David","Mia","Kofi"]},
+ {id:3,title:"Home batteries: are they worth it yet?",theme:"Energy",host:"Jonas",country:"United States",live:8,seats:6,people:["Jonas","Elif","Marco"]},
+ {id:18,title:"What makes a good question?",theme:"Science",host:"Sofia",country:"Italy",live:5,seats:8,people:["Sofia","Priya","Marco"]},
+ {id:19,title:"Learning a craft as an adult",theme:"Craft",host:"Ana",country:"Spain",min:10,seats:6,people:["Ana","Jonas","Lena"]},
+ {id:14,title:"Does travel still change us?",theme:"Travel",host:"Priya",country:"India",min:20,seats:8,people:["Priya","Lena","Jonas","Mia"]},
+ {id:20,title:"Is happiness a skill?",theme:"Philosophy",host:"Mia",country:"France",min:30,seats:8,people:["Mia","Kofi","Elif","Omar","Yuki"]},
+ {id:15,title:"Can we be good without God? A conversation for believers, doubters and everyone in between",theme:"Religion",host:"Elif",country:"Turkey",min:45,seats:6,people:["Elif","Omar","Ana"]},
+ {id:9,title:"Small homes, big lives",theme:"Home",host:"Yuki",country:"Japan",day:1,h:[19,0],seats:8,people:["Yuki","Sofia"]},
+ {id:30,title:"Can we still disagree without hating each other?",theme:"Society",host:"Lena",country:"Germany",day:1,h:[20,0],seats:8,people:["Lena","Omar","Priya"]},
+ {id:31,title:"Rest is not laziness",theme:"Wellbeing",host:"Yuki",country:"Japan",day:2,h:[9,0],seats:6,people:["Yuki","Mia"]},
+ {id:32,title:"The book that changed your mind",theme:"Books & Films",host:"Sofia",country:"Italy",day:2,h:[19,30],seats:8,people:["Sofia","David","Elif","Tom"]},
+ {id:34,title:"Slow Italian for beginners",theme:"Languages",host:"Marco",country:"Italy",day:3,h:[10,0],seats:6,people:["Marco","Ana","Yuki"]},
+ {id:33,title:"Will AI change what work means?",theme:"Work & Tech",host:"Jonas",country:"United States",day:3,h:[18,30],seats:8,people:["Jonas","Kofi"]},
+ {id:35,title:"Why do we keep making art?",theme:"Art",host:"Mia",country:"France",day:4,h:[19,0],seats:8,people:["Mia","Gabriele"]},
+ {id:36,title:"Songs that carry a place",theme:"Music",host:"Kofi",country:"Ghana",day:5,h:[20,0],seats:8,people:["Kofi","Sofia","Omar"]}];
+const TABLES_URL="../help/live-pages/agenda.html";
+function startOf(t){if(t.live)return null;const d=new Date();if(t.min)return new Date(Math.ceil((+d+t.min*6e4)/3e5)*3e5);d.setDate(d.getDate()+t.day);d.setHours(t.h[0],t.h[1],0,0);return d}
+function whenOf(t){if(t.live)return '<span class="live">LIVE</span>';if(t.min)return `In ${Math.round((startOf(t)-Date.now())/6e4)} min`;const d=startOf(t),hm=d.toTimeString().slice(0,5);return (t.day===1?"Tomorrow":d.toLocaleDateString("en-GB",{weekday:"long"}))+" · "+hm}
+function linkOf(t){const at=startOf(t),d={id:t.id,title:t.title,theme:t.theme,host:t.host,country:t.country,seats:t.seats,people:t.people,talk:null,live:t.live||0,at:at?+at:0,pic:null,in:0};
+ return "../table-detail/timecapsule-table.html#"+(t.live?"live&":"")+"tbd="+btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function forYou(){const mine=TBL.filter(t=>S.topics.includes(t.theme));return mine.concat(TBL.filter(t=>!mine.includes(t))).slice(0,3)}
+
+/* ---------- saved answers ---------- */
+const KEEP=["name","city","country","lat","lng","topics","book","film","photo"];
+function save(){if(!S.city)S.country=S.lat=S.lng="";KEEP.forEach(k=>OB[k]=S[k]);LSS("tc-ob",JSON.stringify(OB))}
+function fresh(){OB={paid:{}};LSD("tc-ob")}
+/* photos are kept small so they fit in the browser's storage */
+let shrinking=false;
+function shrink(){if(shrinking||!S.photo||S.photo.length<9e4)return;shrinking=true;const im=new Image();
+ im.onload=()=>{const c=document.createElement("canvas"),k=Math.max(256/im.width,256/im.height);c.width=c.height=256;c.getContext("2d").drawImage(im,(256-im.width*k)/2,(256-im.height*k)/2,im.width*k,im.height*k);S.photo=c.toDataURL("image/jpeg",.85);shrinking=false;render(false)};
+ im.onerror=()=>{shrinking=false};im.src=S.photo}
+/* reaching "These tables are for you" makes this browser a new member, once, with 5 TimeCoins to use.
+   The screen does not mention them (Gabriele 2026-12-23: too much new information); "Back it" on the Tables page does */
+function welcome(){if(OB.member)return;OB.member=1;LSS("tc-new","1");LSS("tc-new-name",S.name.trim().split(/\s+/)[0]||"");LSS("tc-coins","5");
+ ["tc-nut1","tc-nut1-n","tc-nut2","tc-first-table","tc-nut3","tc-nut3-n"].forEach(LSD)}
+/* a book, a film and a photo each give TimeCoins to use, once */
+function pay(){for(const k in PAY)if(S[k]&&!OB.paid[k]){OB.paid[k]=1;const n=LSG("tc-coins");LSS("tc-coins",String((n===null?42:+n||0)+PAY[k]))}}
+
+/* ---------- screens ---------- */
+prog=n=>n>2?"":`<div class="prog"><small>Step ${n} of 2</small><div class="bars">${[1,2].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`;
+const vWelcome0=vWelcome;
+vWelcome=()=>vWelcome0().replace("</section>",`<p class="fine">By continuing, you confirm you're 16 or older and accept our <a href="../legal/timecapsule-legal.html" target="_top">Terms &amp; Privacy</a>.</p></section>`);
+const cityText=()=>S.city?S.city+(S.country?", "+S.country:""):"";
+vName=()=>`<section class="step">${prog(1)}
+ <h1>What should we call you at the table?</h1>
+ <div class="who">
+  <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
+  <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>Optional. A friendly face helps people say hello.</small></div>
+ </div>
+ <div class="field"><label for="nm">First name</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
+ <p class="fine near">People see this name. A first name is enough.</p>
+ <div class="field"><label for="ct">City <span class="opt">· optional</span></label><div class="city">${PIN}<input class="inp" id="ct" maxlength="60" autocomplete="off" placeholder="Search your city" value="${esc(cityText()||typed)}"><ul class="res" id="ctres"></ul></div><p class="cmsg" id="ctmsg" role="status"></p></div>
+ <p class="fine near">Puts you on the globe. We never read your device's location, and you can hide your city anytime in Settings.</p>
+ ${bar(`${backBtn}<span class="spacer"></span><button class="primary" type="button" data-act="next" id="go" ${S.name.trim()?"":"disabled"}>Continue</button>`)}
+</section>`;
+vTopics=()=>{const full=S.topics.length>=5;
+ return `<section class="step">${prog(2)}
+ <h1>What do you love to talk about?</h1>
+ <p class="lead">Pick up to five. We'll show you tables about them first.</p>
+ <div class="tgroup"><div class="pick">${Object.keys(TOPICS).map(t=>`<button type="button" data-topic="${esc(t)}" style="--c:${TOPICS[t]}" aria-pressed="${S.topics.includes(t)}" ${full&&!S.topics.includes(t)?"disabled":""}>${esc(t)}</button>`).join("")}</div></div>
+ <span class="count">${S.topics.length} of 5 picked</span>
+ ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${S.topics.length?"":"disabled"}>See my tables</button>`)}
+</section>`};
+vDone=()=>`<section class="step">
+ <h1>Welcome, ${esc(S.name.trim()||"friend")}. ${S.topics.length?"These tables are for you.":"Here is what's coming up."}</h1>
+ <ul class="tb">${forYou().map(t=>`<li><a href="${linkOf(t)}" target="_top" style="--c:${TOPICS[t.theme]}"><span class="m"><i></i>${esc(t.theme)} · ${whenOf(t)}</span><b>${esc(t.title)}</b><small>${t.seats-t.people.length} chairs left</small><span class="b${t.live?"":" q"}">${t.live?"Join table":"Save chair"}</span></a></li>`).join("")}</ul>
+ ${bar(`<a class="primary" href="${TABLES_URL}" target="_top">See all tables</a>`)}
+</section>`;
+function vFill(){
+ const row=(k,ic,t,sub,has)=>`<li><button type="button" class="r" data-fill="${k}">${ic}<span class="t"><b>${t}</b><small>${has||sub}</small></span>${has?'<span class="ok">Added</span>':PAY[k]?`<span class="coin" aria-label="${PAY[k]} TimeCoins">+${PAY[k]}</span>`:'<span class="go">Add</span>'}</button></li>`;
+ const left=Object.keys(PAY).reduce((n,k)=>n+(OB.paid[k]?0:PAY[k]),0);
+ return `<section class="step"><h1>${LSG("tc-first-table")?"That was your first table. ":""}Who else is on your wavelength?</h1>
+ <p class="lead">Add what moves you to your profile. It helps the right people find you.</p>
+ <ul class="fill">
+ ${row("book",ICON.book,"A book that stayed with you","Becomes a star on one of your orbits",S.book&&esc(S.book.t))}
+ ${row("film",ICON.film,"A film you could watch again","Joins your book as a star",S.film&&esc(S.film.t))}
+ <li><label class="r">${S.photo?`<img class="av" src="${S.photo}" alt="">`:ICON.cam}<span class="t"><b>A photo</b><small>A friendly face helps people say hello</small></span>${S.photo?'<span class="ok">Added</span>':'<span class="coin" aria-label="1 TimeCoin">+1</span>'}<input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label></li>
+ ${row("place",PIN,"Your city","Puts you on the globe",esc(cityText()))}</ul>
+ <p class="fine">${left?`${left===5?"Complete your universe for 5 TimeCoins to use, enough to back a table you'd love to see.":`${left} more TimeCoin${left===1?"":"s"} to use when you complete your universe.`} They don't count toward your reputation.`:`Your universe has begun, and your 5 TimeCoins are ready to use. <a href="${TABLES_URL}#ideas" target="_top">Back a table you'd love to see</a>.`}</p>
+ ${bar(`<a class="primary" href="${TABLES_URL}" target="_top">${left?"Back to Tables":"See all tables"}</a>`)}</section>`}
+
+/* the book, film and city screens, opened from #fill: no step count, no Skip, and they come back to it */
+const SUB=["book","film","place"],bare=h=>h.replace(/<button class="skip"[^>]*>Skip<\/button>/,"").replace(">Continue<",">Done<");
+const vPick0=vPick,vPlace0=vPlace;
+vPick=k=>bare(vPick0(k));
+vPlace=()=>bare(vPlace0()).replace(/<div class="prog">.*?<\/div><\/div>/,"").replace('<div id="results"></div>','<div><ul class="res" id="ctres"></ul><p class="cmsg" id="ctmsg" role="status"></p></div>').replace("You type it yourself. We","We");
+const at=n=>STEPS.indexOf(n),here=()=>location.hash.slice(1).split("&")[0];
+go=d=>{const s=STEPS[S.i];if(s==="name"&&d>0&&CT&&!CT.ok())return;typed="";S.i=SUB.includes(s)?at("fill"):Math.max(0,Math.min(at("done"),S.i+d));S.q="";render();window.scrollTo({top:0})};
+
+/* topic names written along their orbits */
+const draw0=drawUni;
+drawUni=()=>{draw0();
+ const names=S.topics.slice(0,5),K=.38;[S.book,S.film].forEach(b=>{if(b&&b.tp&&b.tp.length&&!names.some(t=>b.tp.includes(t)))names.push(b.tp[0])});
+ const stp=names.length>4?Math.floor(100/(names.length-1)):28,spot=[[1,.56],[0,.33],[1,.70],[0,.42],[1,.34],[0,.6],[1,.5]],fs=innerWidth<901?12.5:11.5;
+ $("#u").insertAdjacentHTML("beforeend",names.map((t,i)=>{const rx=70+i*stp,ry=rx*K,[bot,o]=spot[i%7];
+  const tx=(fill,extra)=>`<text dy="3.8" font-size="${fs}" font-weight="500" letter-spacing=".5" text-anchor="middle" fill="${fill}" ${extra}><textPath href="#ob${i}" startOffset="${o*100}%">${esc(t)}</textPath></text>`;
+  return `<g transform="rotate(-14 200 200)" aria-hidden="true"><path id="ob${i}" d="M${200-rx} 200 A${rx} ${ry} 0 0 ${bot?0:1} ${200+rx} 200" fill="none"/>${tx("#222856",`stroke="#222856" stroke-width="${i?7:3}" stroke-linejoin="round"`)}${tx(TOPICS[t],"")}</g>`}).join(""));
+ const nm=S.name.trim(),cap={welcome:["Everyone here carries a small universe","The topics you love become orbits around your name. Yours starts in a minute."],
+  name:["This is you",S.city?`${S.city} is now your dot on the globe.`:"Your name sits at the centre of your universe."],
+  topics:["Your orbits","Each topic is an orbit. People who share one are close to you."],
+  done:[nm?nm+"'s universe":"Your universe","Where your orbits cross someone else's, there's a conversation waiting."],
+  fill:[nm?nm+"'s universe":"Your universe","Where your orbits cross someone else's, there's a conversation waiting."]}[STEPS[S.i]];
+ if(cap){$("#ucapB").textContent=cap[0];$("#ucapS").textContent=cap[1]}};
+
+const render0=render;
+render=(focus=true)=>{const s=STEPS[S.i];if(s==="done")welcome();if(s==="fill"){pay();shrink()}else if(s==="name")shrink();
+ render0(focus);cityField();if(S.i>0)save()};
+
+/* city field on step 1 and on the city screen of #fill: only a place picked from the list is kept (places/) */
+let CT=null,typed="";
+placeRes=()=>{};
+function cityField(){const f=$("#ct")||$("#cq");CT=null;if(!f)return;const step1=f.id==="ct";
+ CT=TCPlaces.attach(f,{list:$("#ctres"),msg:$("#ctmsg"),picked:!!S.city,
+  pick:p=>{S.city=p.city;S.country=p.country;S.lat=p.lat;S.lng=p.lng;typed=S.q="";save();if(step1)drawUni();else render(false)},
+  clear:()=>{typed=f.value;if(S.city){S.city="";drawUni()}save()}})}
+document.addEventListener("input",e=>{if(e.target.id==="nm")save()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ct"&&S.name.trim())go(1)});
+document.addEventListener("click",e=>{const f=e.target.closest("[data-fill]");
+ if(f){S.i=at(f.dataset.fill);S.q="";render();window.scrollTo({top:0})}});
+$("#restart").addEventListener("click",fresh);
+
+/* a reload or a link to a later screen keeps the answers; opening the page without one starts again */
+function load(){const i=at(here());
+ if(i>0){try{const o=JSON.parse(LSG("tc-ob"));if(o)OB=Object.assign({paid:{}},o)}catch(e){}
+  if(!OB.lat)OB.city=OB.country="";
+  KEEP.forEach(k=>{if(OB[k])S[k]=OB[k]});
+  if(!S.name){S.name="Gabriele";if(i>=at("done"))S.topics=["Philosophy","History","Home"]}
+  S.i=i}else fresh();
+ render(false)}
+window.addEventListener("hashchange",()=>{const i=at(here());if(i>=0&&i!==S.i){S.i=i;render()}});
+load();
+</script>
