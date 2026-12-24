@@ -7,13 +7,23 @@
 .cmsg{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--text)}
 .near{margin-top:-12px}
 .tb{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.tb a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3);color:var(--text);text-decoration:none;transition:background .15s}
-.tb a:hover{background:#272E58}
+.tb li{border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
+.tb .h{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 18px;border-radius:16px;color:var(--text);cursor:pointer;transition:background .15s}
+.tb .h:focus-visible{box-shadow:0 0 0 2px var(--teal)}
+.tb .h[aria-expanded=false]:hover{background:#272E58}
 .tb .m{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}.tb .m i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .tb .live{color:#3DDC84;font-weight:600;letter-spacing:.12em;font-size:12px}
 .tb b{font-size:17px;font-weight:500;line-height:1.3;text-wrap:balance}.tb small{font-size:13px;color:var(--mute)}
 .tb .b{grid-column:2;grid-row:1/4;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:14px;background:var(--teal);color:#0E1430}
 .tb .b.q{background:rgba(238,241,255,.1);color:var(--text)}
+.tb .more{display:grid;gap:14px;padding:4px 18px 18px;animation:tbin .22s ease-out}.tb .more[hidden]{display:none}@keyframes tbin{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.tb .more{animation:none}}
+.tb .more p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}.tb strong{font-weight:500;color:var(--text)}.tb .more .s{font-size:13px;line-height:1.45;color:var(--mute)}
+.ppl{display:grid;gap:10px}.fc{display:flex}.fc i{position:relative;width:38px;height:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#3A427A;box-shadow:0 0 0 2px var(--panel);font:500 14px/1 inherit;font-style:normal;color:var(--text)}.fc i+i{margin-left:-7px}.fc i:nth-child(1){z-index:5}.fc i:nth-child(2){z-index:4}.fc i:nth-child(3){z-index:3}.fc i:nth-child(4){z-index:2}.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tb .do{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.tb .do .b{border:0;font-family:inherit;cursor:pointer;text-decoration:none;padding:0 20px;font-size:15px}
+.tb .done{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--teal);font-weight:600;font-size:15px}.done svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tb .undo{all:unset;min-height:44px;display:inline-flex;align-items:center;padding:0 6px;color:var(--soft);font-size:14px;cursor:pointer}.tb .undo:hover{text-decoration:underline;text-underline-offset:3px}.tb .undo:focus-visible{box-shadow:0 0 0 2px var(--teal);border-radius:8px}
+/* one teal button at a time: the way in turns calm while a table is open */
+.step.opened:not(:has(.more:not([hidden]) .done)) .actions a.primary{background:#313860!important;color:var(--text)!important}
 .fine a{color:var(--teal);text-decoration:none}.fine a:hover{text-decoration:underline;text-underline-offset:3px}
 a.quiet{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--teal);font-size:15px;text-decoration:none;white-space:nowrap}a.quiet:hover{text-decoration:underline;text-underline-offset:3px}
 a.primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
@@ -34,7 +44,7 @@ a.primary{display:inline-flex;align-items:center;justify-content:center;text-dec
  body.s-done .uni{height:190px!important}body.s-done .uni svg{width:100%;height:100%;max-height:none!important}body.s-done .ucap{display:none!important}
  .pop .cv{padding:8px 4px 8px 9px}.pop .cv b{font-size:10.5px;letter-spacing:-.2px}
  .primary{white-space:nowrap;padding:0 16px}
- .tb a{padding:14px 16px}.tb b{font-size:16px}.tb .m{font-size:12.5px;gap:6px}.tb .b{padding:0 14px}
+ .tb .h{padding:14px 16px}.tb .more{padding:2px 16px 16px}.tb b{font-size:16px}.tb .m{font-size:12.5px;gap:6px}.tb .b{padding:0 14px}
 }
 /* a photo that is there shows clearly; the camera comes back over it with a mouse only */
 .ph:has(img) .cam{opacity:0}@media(hover:hover){.ph:has(img):hover .cam{opacity:1}}

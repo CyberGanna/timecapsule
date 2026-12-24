@@ -3352,4 +3352,8 @@ function start(){run();if(onTable){if(/[#&]bgreport=1\b/.test(location.hash||"")
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script><!--/tc-backed-guard-->
+<script id="tc-askjoin">(function(){if(!/[#&]ask=join\b/.test(location.hash))return;
+ try{history.replaceState(null,"",location.hash.replace(/&?ask=join\b/,""))}catch(e){}
+ function go(){if(isLive())openJoin()}
+ if(document.readyState==="complete")go();else addEventListener("load",go)})();</script>
 </body></html>
