@@ -772,7 +772,7 @@ vWelcome=()=>vWelcome0().replace(/<button class="a2"[^>]*>((?:(?!<\/button>).)*C
 const cityText=()=>S.city?S.city+(S.country?", "+S.country:""):"";
 vName=()=>`<section class="step">${prog(1)}
  <h1>What should we call you at the table?</h1>
- ${tcMail.pending()?`<p class="fine sent">We sent a link to <b>${esc(tcMail.pending())}</b>. Open it when you have a moment, there is no need to do it now. <button type="button" class="wrong" id="mailx">Wrong address?</button></p>`:""}
+ ${tcMail.pending()?`<p class="fine sent">We sent a link to <b>${esc(tcMail.pending())}</b>. You can confirm it later. <button type="button" class="wrong" id="mailx">Wrong address?</button></p>`:""}
  <div class="who">
   <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
   <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>${badPhoto?"This photo could not be opened. Try another one.":S.photo?"Tap the photo to change it.":"Optional. A friendly face helps people say hello."}</small></div>
