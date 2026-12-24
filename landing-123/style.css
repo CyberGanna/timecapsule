@@ -1,6 +1,7 @@
 /* What it is, in three lines, above How it works */
-.lp .lp-what{background:var(--pg);scroll-margin-top:64px;padding:88px 0 0;text-align:center}
-.lp-what .lp-w{max-width:940px}
+/* a screen of its own: the lighter shade, so it stands apart from How it works */
+.lp .lp-what{background:#1B2144;box-sizing:border-box;min-height:min(calc(100vh - 64px),780px);min-height:min(calc(100svh - 64px),780px);display:flex;align-items:center;scroll-margin-top:-8px;padding:104px 0;text-align:center}
+.lp-what .lp-w{max-width:940px;width:100%}
 .lp-what .lw-1{margin:20px 0 0;font-size:21px;line-height:1.45;color:var(--head)}
 .lp-what .lw-2{margin:44px auto 0;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:56px;font-size:16.5px;line-height:1.6;color:var(--mut)}
 .lp-what .lw-2 p{margin:16px 0 0;text-wrap:balance}
@@ -10,10 +11,10 @@
 .lw-joy svg{stroke:var(--tea)}
 .lw-joy .bb{fill:rgba(23,195,200,.1)}
 .lp-what .lw-joy p{color:var(--head)}
-.lp .lp-what+.lp-123{padding-top:64px;border-top:0}
-@media (max-width:900px){.lp .lp-what{padding-top:60px}.lp-what .lw-1{font-size:18.5px;text-wrap:balance}.lp-what .lw-2{font-size:15.5px;grid-template-columns:minmax(0,320px);justify-content:center;gap:32px;margin-top:36px}.lp-what .lw-2 p{margin-top:12px}.lp .lp-what+.lp-123{padding-top:48px}}
+@media (min-width:901px){.lp-what .lp-w h2{font-size:52px}.lp-what .lw-1{font-size:23px}.lp-what .lw-2{max-width:880px;margin-top:60px;gap:64px;font-size:19px}.lp-what .lw-2 svg{width:104px;height:104px}.lp-what .lw-2 p{margin-top:20px}}
+@media (max-width:900px){.lp .lp-what{padding:52px 0 60px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px}.lp-what .lw-1{font-size:18.5px;text-wrap:balance}.lp-what .lw-2{font-size:15.5px;grid-template-columns:minmax(0,320px);justify-content:center;gap:26px;margin-top:30px}.lp-what .lw-2 p{margin-top:12px}}
 /* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
-.lp-123{background:var(--pg);scroll-margin-top:64px;padding:96px 0 88px}
+.lp-123{background:var(--pg);scroll-margin-top:-8px;padding:96px 0 88px}
 .lp-123 h2{text-align:center}
 .lp-123 .lp-w{max-width:1360px}
 .l3{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}

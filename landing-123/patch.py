@@ -52,9 +52,9 @@ PRESS_HTML = (PMARK + '<div class="lp-press"><ul aria-label="TimeRepublik in the
 # new text: (EN, IT, ES)
 STR = [
  ("Talk", "Parla", "Habla"),
- ("Join a small group for a live video conversation.",
-  "Unisciti a un piccolo gruppo per una conversazione in video, dal vivo.",
-  "Únete a un grupo pequeño para una conversación por vídeo, en directo."),
+ ("Join or host a live video conversation.",
+  "Partecipa a una conversazione in video dal vivo, o ospitane una.",
+  "Únete a una conversación por vídeo en directo, u organiza la tuya."),
  ("Preserve", "Conserva", "Conserva"),
  ("Decide together whether the conversation is worth preserving.",
   "Decidete insieme se vale la pena conservare la conversazione.",
