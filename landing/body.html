@@ -654,10 +654,13 @@ html.lp-has-lang{scroll-padding-top:108px}
 body.out #tch.hj .tch-auth a.j{display:inline-flex!important;animation:hjin .25s ease}
 @keyframes hjin{from{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){body.out #tch.hj .tch-auth a.j{animation:none}}
-/* the line under The world, talking: one point larger, and always two whole sentences on two lines */
-body.out .hud>p{font-size:18px}
-body.out .hud>p .tl2{display:block}
+/* the line under The world, talking: one point larger; it breaks after "A world of", so the
+   lines get shorter towards the globe (the width leaves no room for "live" on the first line) */
+body.out .hud>p{font-size:18px;max-width:19.2em}
+body.out .hud>p .tl2{display:inline}
 @media (max-width:760px){body.out .hud>p{font-size:17.5px}}
+@media (max-width:374px){body.out .hud>p{font-size:17px}}
+@media (max-width:340px){body.out .hud>p{font-size:15px}}
 </style>
 <section class="lp-what" id="what" aria-labelledby="h-what">
 <div class="lp-w">
