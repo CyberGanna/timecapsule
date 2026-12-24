@@ -3,7 +3,8 @@
 
 1. Home page, chapter "How to use SitDownSociety": one list becomes two, "What you can do
    today" and "Where we are going" (talks, lectures and workshops, shared projects, AI tools).
-   Gregory's sentences are kept, only sorted. Page A (landing/timecapsule-home.html) is frozen
+   Gregory's sentences are kept, only sorted; "Return and meet again" is added (second review,
+   same day: it is one of the things that make the place different). Page A (landing/timecapsule-home.html) is frozen
    and is not touched.
 2. FAQ, "What if the table says no?": nobody can preserve only their own part.
 
@@ -36,6 +37,10 @@ STR = [
  ("Tools that help people follow conversations, discover relevant contributions, overcome language barriers, organise shared knowledge and prepare activities.",
   "Strumenti che aiutano le persone a seguire le conversazioni, scoprire i contributi rilevanti, superare le barriere linguistiche, organizzare la conoscenza condivisa e preparare le attività.",
   "Herramientas que ayudan a seguir las conversaciones, descubrir aportaciones relevantes, superar las barreras del idioma, organizar el conocimiento compartido y preparar actividades."),
+ ("Return and meet again", "Ritornare e ritrovarsi", "Volver y encontrarse de nuevo"),
+ ("Start a new round of a conversation, with the same people or new ones, and continue where you left off.",
+  "Iniziare un nuovo round di una conversazione, con le stesse persone o con altre, e riprendere da dove eravate rimasti.",
+  "Empezar una nueva ronda de una conversación, con las mismas personas u otras, y continuar donde lo dejasteis."),
 ]
 
 STYLE = ('<style id="tc-mantoday">.lp-pr .lp-when{margin:40px 0 20px;font-family:Sora,system-ui,sans-serif;'
@@ -48,6 +53,7 @@ NEW = ("        " + STYLE + '<h3 class="lp-when">What you can do today</h3>\n   
        + item("Host and participate", STR[1][0])
        + item("Preserve and pass on knowledge",
               "Return to conversations, add to them and pass them on, with authorship and original context intact.")
+       + item(STR[7][0], STR[8][0])
        + '        </dl>\n        <h3 class="lp-when">Where we are going</h3>\n        <dl class="lp-later">\n'
        + item(STR[3][0], STR[4][0])
        + item("Turn ideas into shared projects",
@@ -71,11 +77,14 @@ js = lambda x: json.dumps(x, ensure_ascii=False)
 
 for rel in LANDING:
     s = o = read(rel)
-    if 'id="tc-mantoday"' not in s:
+    if 'id="tc-mantoday"' in s:    # already there: write both lists again
+        a = s.rindex("\n", 0, s.index('<style id="tc-mantoday">')) + 1
+        b = s.index(CLOSE, s.index(CLOSE, a) + 1) + len(CLOSE)
+    else:
         assert s.count(OPEN) == 1, rel
         a = s.index(OPEN)
         b = s.index(CLOSE, a) + len(CLOSE)
-        s = s[:a] + NEW + s[b:]
+    s = s[:a] + NEW + s[b:]
     at = s.find('"Turn ideas into shared projects":[')
     if at >= 0:
         s = s[:at] + "".join("%s:[%s,%s,%s]," % (js(e), js(i), js(x), js(e)) for e, i, x in STR
