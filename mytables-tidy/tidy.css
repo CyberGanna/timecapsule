@@ -1,0 +1,43 @@
+/* mytables-tidy: My tables rows follow the list rows of the Tables page */
+.sh{margin-bottom:14px}
+.sh h2{font-size:24px}
+.sec .sh+.row{border-top:1px solid var(--line)}
+.row .tm:not(.past):not(.bkw):not(.lv) b{font-size:22px}
+.row .th{width:56px;height:56px;border-radius:14px;overflow:hidden}
+.row .th img{width:100%;height:100%;object-fit:cover;display:block}
+.row .et h3{font-size:16px;line-height:1.25;margin:0 0 3px}
+.row .meta{display:block;font-size:13.5px;line-height:1.5;color:#A9B0D6}
+.row .meta .topic{padding:0;border-radius:0;background:none;color:#C9CFF0;font-size:12px;font-weight:500}
+.row .meta b{color:#C9CFF0;font-weight:600}
+.row .meta .role{font-size:inherit;font-weight:600;letter-spacing:0;text-transform:none}
+.row .ppl small{line-height:1.5}
+.row .mt-free{color:var(--teal,#17C3C8);font-weight:600}
+.row .mt-full{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:#E6E9FA;font-size:12px;font-weight:600;line-height:1.5}
+.row .mt-wl{margin-left:8px}
+@media (min-width:901px){body .row{grid-template-columns:110px minmax(0,1fr) 270px 212px}}
+@media (max-width:640px){
+  .sh h2{font-size:21px}
+  .sec .sh+.row{border-top-color:rgba(255,255,255,.82)}
+  /* time in its own column on the left, as on Tables; the button line stays under the details (2026-12-09) */
+  body .row{grid-template-columns:58px minmax(0,1fr);grid-template-areas:"t i" "t p" "t a";gap:0 12px;padding:14px 0 16px}
+  body .row .tm{display:block;align-self:start;font-size:12px;padding-top:2px}
+  body .row .tm b{display:block;font-size:15px;font-weight:600;line-height:1.1;color:var(--fg,#EEF1FF);letter-spacing:-.01em}
+  body .row .tm span{display:block;margin-top:2px;font-size:12px;line-height:1.3;white-space:normal}
+  body .row .tm span::before{content:none}
+  body .row .tm.lv b{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--live,#4ADE80)}
+  body .row .tm.lv span{color:var(--mute)}
+  /* past tables and backed questions have a day or a wait, not an hour: that stays on a line of its own */
+  body .row:has(.tm.past),body .row:has(.tm.bkw){grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "i" "p" "a"}
+  body .row .tm.past,body .row .tm.bkw{display:flex;align-items:baseline;gap:6px;padding:0;margin-bottom:6px}
+  body .row .tm.past b,body .row .tm.bkw b{font-size:13px;font-weight:500;color:var(--soft);letter-spacing:0}
+  body .row .tm.past span,body .row .tm.bkw span{display:inline;margin:0;font-size:13px}
+  body .row .tm.past span::before,body .row .tm.bkw span::before{content:"·";margin-right:6px}
+  body .row .ei{margin-top:0}
+  body .row .et h3{font-size:15.5px;font-weight:500;line-height:1.35;margin:0}
+  body .row .meta{margin-top:5px;font-size:12.5px;color:#8F96C2}
+  body .row .meta .topic{font-size:14px;font-weight:400;color:#F1F3FC}
+  body .row .meta b{font-weight:500;color:#AEB4DA}
+  body .row .ppl{margin-top:6px}
+  body .row .ppl small{font-size:12.5px}
+  body .row .act{margin-top:12px}
+}
