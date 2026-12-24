@@ -13,7 +13,19 @@ window.tcMail=(function(){
   confirm:function(){var m=get();if(m){m.ok=1;put(m)}},
   pending:function(){var m=get();return m&&m.a&&!m.ok?m.a:""},
   valid:function(a){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)}};
- var D={"Open the link we sent to":["Apri il link che abbiamo mandato a","Abre el enlace que enviamos a"],"Send it again":["Mandalo di nuovo","Enviarlo otra vez"],
+ /* a likely typing mistake in the part after the @: the corrected address, or "" */
+ var BIG={gmail:1,hotmail:1,outlook:1,yahoo:1,icloud:1},REAL={ymail:1,email:1,mail:1,fmail:1,gmx:1},ENDS=/^(con|cmo|ocm|comm|coom|comn|comin|vom|xom|cpm|som)$/;
+ function near(a,b){ /* one letter wrong, missing, extra, or two swapped */
+  if(Math.abs(a.length-b.length)>1)return false;var i=0;while(i<a.length&&a[i]===b[i])i++;
+  return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))}
+ M.fix=function(v){var k=v.lastIndexOf("@"),who=v.slice(0,k+1),d=v.slice(k+1).toLowerCase(),c=d.indexOf("."),n=d.slice(0,c),end=d.slice(c+1),m=n,e=end,b;
+  if(!BIG[n]&&!REAL[n])for(b in BIG)if(near(n,b)){m=b;break}
+  if(ENDS.test(e))e="com";
+  if((m==="gmail"||m==="icloud")&&e!=="com")e="com";
+  else if(BIG[m]&&(!/^(com|[a-z]{2}|com?\.[a-z]{2})$/.test(e)||/^(co|cm|om)$/.test(e)))e="com";
+  return m+"."+e===d?"":who+m+"."+e};
+ var D={"Did you mean":["Volevi dire","¿Querías decir"],"Yes, use it":["Sì, usa questo","Sí, usar esta"],"No, keep mine":["No, tieni il mio","No, dejar la mía"],
+  "Open the link we sent to":["Apri il link che abbiamo mandato a","Abre el enlace que enviamos a"],"Send it again":["Mandalo di nuovo","Enviarlo otra vez"],
   "Sent. Look in your spam folder too.":["Inviato. Guarda anche nello spam.","Enviado. Mira también en el correo no deseado."],"Wrong address?":["Indirizzo sbagliato?","¿Dirección equivocada?"],
   "Your email":["La tua email","Tu correo"],"Send the link":["Manda il link","Enviar el enlace"],"This doesn't look like an email address.":["Non sembra un indirizzo email.","No parece una dirección de correo."],
   "Your email is confirmed. Go ahead.":["La tua email è confermata. Puoi continuare.","Tu correo está confirmado. Puedes continuar."]};
@@ -39,6 +51,10 @@ window.tcMail=(function(){
   if(p){p[0].insertAdjacentElement(p[1],el);var o=getComputedStyle(p[0]).order;if(o!=="0")el.style.order=o}else document.body.appendChild(el);
   draw(el);
   if(p){var r=el.getBoundingClientRect(),low=innerHeight-(innerWidth<901?110:20);if(r.bottom>low)window.scrollBy({top:r.bottom-low,behavior:"smooth"})}}
+ /* "Did you mean ...?" in place of the error line; done(address) runs with the choice */
+ M.ask=function(box,v,done){var f=M.fix(v);if(!f)return false;box.hidden=false;
+  box.innerHTML='<span class="dym">'+t("Did you mean")+' <b data-noi18n>'+esc(f)+'</b>?<span><button type="button">'+t("Yes, use it")+'</button><button type="button">'+t("No, keep mine")+'</button></span></span>';
+  var b=box.querySelectorAll("button");b[0].onclick=function(e){e.stopPropagation();done(f)};b[1].onclick=function(e){e.stopPropagation();done(v)};b[0].focus();return true};
  M.show=show;
  addEventListener("click",function(e){if(!e.target.closest)return;
   var k=e.target.closest("[data-tcm]");
@@ -46,7 +62,8 @@ window.tcMail=(function(){
    if(w==="again"){k.outerHTML='<span class="sent">'+t("Sent. Look in your spam folder too.")+'</span>'}
    if(w==="edit"){el.innerHTML='<form novalidate><input type="email" inputmode="email" autocomplete="email" aria-label="'+t("Your email")+'" value="'+esc(M.pending())+'"><button type="submit">'+t("Send the link")+'</button><small class="er" hidden>'+t("This doesn't look like an email address.")+'</small></form>';
     var f=el.querySelector("form"),i=f.querySelector("input");i.focus();
-    f.addEventListener("submit",function(ev){ev.preventDefault();ev.stopPropagation();var v=i.value.trim();if(!M.valid(v)){f.querySelector(".er").hidden=false;i.focus();return}M.send(v);draw(el)})}
+    f.addEventListener("submit",function(ev){ev.preventDefault();ev.stopPropagation();var v=i.value.trim();var er=f.querySelector(".er");if(!M.valid(v)){er.textContent=t("This doesn't look like an email address.");er.hidden=false;i.focus();return}
+     var ok=function(a){M.send(a);draw(el)};if(!M.ask(er,v,ok))ok(v)})}
    return}
   /* the strip at the bottom goes away with the next tap anywhere else */
   if(!e.target.closest(".tcmail"))document.querySelectorAll(".tcmail.strip").forEach(function(x){x.remove()});

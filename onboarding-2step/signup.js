@@ -169,7 +169,8 @@ document.addEventListener("click",e=>{const b=e.target.closest(".auth button");i
 document.addEventListener("click",e=>{if(e.target.id!=="mailx")return;mailOpen=true;S.i=at("welcome");render(false);window.scrollTo({top:0});$("#em").focus();$("#em").select()});
 document.addEventListener("submit",e=>{if(e.target.id!=="mailf")return;e.preventDefault();const v=$("#em").value.trim();
  if(!tcMail.valid(v)){$("#emh").textContent="This doesn't look like an email address.";$("#em").setAttribute("aria-invalid","true");$("#em").focus();return}
- if((tcMail.get()||{}).a!==v)tcMail.send(v);go(1)});
+ $("#em").removeAttribute("aria-invalid");const on=a=>{if((tcMail.get()||{}).a!==a)tcMail.send(a);go(1)};
+ if((tcMail.get()||{}).a===v||!tcMail.ask($("#emh"),v,on))on(v)});
 /* "Just enter" on the topics screen: straight to the Tables page, without the welcome screen */
 document.addEventListener("click",e=>{if(e.target.closest("[data-act=enter]")){welcome();const t=Date.now();(function leave(){if(shrinking&&Date.now()-t<3000)return setTimeout(leave,50);save();location.href=TABLES_URL})()}});
 document.addEventListener("click",e=>{const f=e.target.closest("[data-fill]");

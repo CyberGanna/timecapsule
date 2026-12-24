@@ -13,3 +13,6 @@
 .tcmail .er{flex:1 1 100%;color:#FFC9B8;font-size:13px}.tcmail .er[hidden]{display:none}
 .tcmail.strip{position:fixed;z-index:400;left:50%;transform:translateX(-50%);bottom:24px;width:min(480px,calc(100vw - 32px));margin:0;box-shadow:0 14px 34px rgba(5,7,20,.5);animation:none}
 @media(max-width:900px){.tcmail.strip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.dym{display:block;color:#EEF1FF;font-size:14px;line-height:1.45}.dym b{font-weight:600;overflow-wrap:anywhere}.dym>span{display:flex;flex-wrap:wrap;gap:0 18px}
+.dym button,.tcmail form .dym button{all:unset;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;color:#4FD9DD;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}.dym button+button,.tcmail form .dym button+button{color:#C3C9EC;font-weight:400}
+.dym button:hover{text-decoration:underline;text-underline-offset:3px}.dym button:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
