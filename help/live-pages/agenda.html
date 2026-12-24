@@ -1829,7 +1829,7 @@ function coverHTML(){
 }
 function setCover(file){
   if(!file||!/^image\//.test(file.type)) return;
-  const r=new FileReader(); r.onload=()=>tcShrink(r.result,u=>{/*tc-shrink*/tcSetPos();tcSetZoom(1);IMGS.push(u); nt.img=IMGS.length-1; document.getElementById("ntcover").innerHTML=coverHTML(); ntPreview()}); r.readAsDataURL(file);
+  const src=URL.createObjectURL(file);/*tc-shrink2: straight from the file, camera photos are large*/ tcShrink(src,u=>{/*tc-shrink*/tcSetPos();tcSetZoom(1);IMGS.push(u); nt.img=IMGS.length-1; document.getElementById("ntcover").innerHTML=coverHTML(); ntPreview()});
 }
 function openCreate(){
   const pg=document.getElementById("cpage");
