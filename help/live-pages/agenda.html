@@ -4040,4 +4040,219 @@ body.tp2 main#main .agenda.agenda .tc-waitg .ev.lc>.tm .lc-bars,body.tp2 main#ma
     f.appendChild(l)};
   var pg=document.getElementById("cpage");if(pg&&pg.querySelector(".hb-top"))tcFormExtra(pg);
 })();
-</script></body></html>
+</script><!--tc-backed-guard--><style>/* backed-guard: pictures from our set on backed tables, report by backers, hidden while reviewed */
+.bg-set{flex:0 0 100%;width:100%;box-sizing:border-box;padding:0 0 16px}
+html.tchost #cpage .hb-pic:has(.bg-set){flex-wrap:wrap}
+.bg-set>p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--mute,#A9B0D6)}
+.bg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bg-grid button{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:5/2;background:#1B2144;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s}
+.bg-grid button img{display:block;width:100%;height:100%;object-fit:cover}
+.bg-grid button:hover,.bg-grid button:focus-visible{outline-color:#17C3C8}
+.bg-grid button[aria-pressed=true]{outline-color:#17C3C8}
+@media (max-width:640px){.bg-grid{grid-template-columns:repeat(2,1fr)}}
+/* Edit table pop-up */
+.sheet.tedit .bg-own .te-pb{display:none!important}
+.sheet.tedit .bg-pk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--lamp,#17C3C8);cursor:pointer}
+.sheet.tedit .bg-set{padding:14px 0 0}
+.sheet.bg-lockq [data-te-tag]:not([aria-pressed=true]){display:none}
+.sheet.bg-lockq [data-te-tag]{pointer-events:none}
+.sheet.tedit .bg-ro{opacity:.85;cursor:default}
+.sheet.tedit .bg-qn{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mute,#A9B0D6)}
+html.tchost #cpage .hb-pic:has(.bg-set){padding-top:4px!important}
+/* backer's line and report, on the table page */
+.bg-you{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute,#A9B0D6)}
+.bg-you button,.bg-rep .bg-x{background:none;border:0;padding:0;font:inherit;color:var(--lamp,#17C3C8);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bg-rep{margin:14px 0 0;padding:16px;border-radius:14px;background:rgba(255,255,255,.045)}
+.bg-rep h4{margin:0 0 10px;font:600 15px/1.35 inherit;color:var(--text,#fff)}
+.bg-rep label{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14.5px;line-height:1.35;color:var(--text,#EEF1FF);cursor:pointer}
+.bg-rep input[type=radio]{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border-radius:50%;border:1.5px solid #6F78AE;background:none}
+.bg-rep input[type=radio]:checked{border-color:#17C3C8;background:radial-gradient(#17C3C8 0 45%,transparent 50%)}
+.bg-rep .bg-row{display:flex;align-items:center;gap:18px;margin-top:12px}
+.bg-rep .bg-send{border:0;border-radius:999px;padding:11px 20px;font:600 14.5px/1 inherit;color:#0B1030;background:#17C3C8;cursor:pointer}
+.bg-rep .bg-send:disabled{opacity:.45;cursor:default}
+.bg-rep>p{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--mute,#A9B0D6)}
+/* whole-page state while the table is hidden */
+#bg-state{max-width:560px;margin:0 auto;padding:56px 22px 72px;text-align:center}
+#bg-state .bg-ic{width:56px;height:56px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:rgba(23,195,200,.12);color:#17C3C8}
+#bg-state .bg-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#bg-state h1{margin:0 0 14px;font:500 30px/1.2 Literata,Georgia,serif;color:var(--text,#fff)}
+#bg-state p{margin:0 0 12px;font-size:15.5px;line-height:1.55;color:var(--mute,#A9B0D6)}
+#bg-state p b{color:var(--text,#fff);font-weight:600}
+#bg-state .bg-go{display:inline-block;margin-top:16px;padding:13px 24px;border-radius:999px;background:#17C3C8;color:#0B1030;font-weight:600;font-size:15px;text-decoration:none}
+</style><script>/* backed-guard (Gabriele 2026-12-24): a table people asked for and backed with TimeCoins cannot be used for advertising.
+   1. No uploaded picture on a backed table: the host picks one of our own pictures (Host a table, Edit table).
+   2. Backers can report the table before it starts. At 3 reports it is hidden until someone has looked at it.
+      Confirmed: the host can no longer host tables people asked for, the pledges stay on the question for the next host.
+   Prototype states on the table page: add &bg=review or &bg=spam to the address, or use the two buttons in the prototype bar. */
+(function(){
+var ASK=[["Why do we keep old letters?","History",12,140],["What would a four-day week change?","Work & Tech",15,160],["Can a city be built for walking?","Travel",7,65],["Is there music everyone understands?","Music",4,35],["Should we still learn languages when machines translate?","Languages",9,90]],BASE="../../backed-guard/",NEED=3,SAMPLE="Wind and the future of energy";
+var D=window.TCI18N_DICT,N={"Choose a picture": ["Scegli un'immagine", "Elige una imagen"], "Tables people asked for use one of our pictures.": ["I tavoli chiesti dalle persone usano una delle nostre immagini.", "Las mesas que la gente pidió usan una de nuestras imágenes."], "You backed this table.": ["Hai sostenuto questo tavolo.", "Apoyaste esta mesa."], "Something wrong with it?": ["Qualcosa non va?", "¿Algo no está bien?"], "Report it": ["Segnalalo", "Denúnciala"], "What is wrong with this table?": ["Cosa non va in questo tavolo?", "¿Qué pasa con esta mesa?"], "It's advertising or spam": ["È pubblicità o spam", "Es publicidad o spam"], "It isn't the conversation people asked for": ["Non è la conversazione che le persone hanno chiesto", "No es la conversación que la gente pidió"], "Something else": ["Altro", "Otra cosa"], "Send report": ["Invia segnalazione", "Enviar denuncia"], "Only people who backed this table can report it. The host is not told who did.": ["Solo chi ha sostenuto questo tavolo può segnalarlo. Chi ospita non sa chi è stato.", "Solo quien apoyó esta mesa puede denunciarla. Quien organiza no sabe quién fue."], "Thank you, we have your report.": ["Grazie, abbiamo ricevuto la tua segnalazione.", "Gracias, recibimos tu denuncia."], "When 3 backers report a table, it is hidden until we have looked at it. Your TimeCoins stay on hold.": ["Quando 3 sostenitori segnalano un tavolo, viene nascosto finché non l'abbiamo controllato. I tuoi TimeCoins restano in sospeso.", "Cuando 3 personas que la apoyaron denuncian una mesa, se oculta hasta que la revisemos. Tus TimeCoins quedan en espera."], "Undo": ["Annulla", "Deshacer"], "Your table is hidden for now": ["Il tuo tavolo è nascosto per ora", "Tu mesa está oculta por ahora"], "This table is hidden for now": ["Questo tavolo è nascosto per ora", "Esta mesa está oculta por ahora"], "This table was removed": ["Questo tavolo è stato rimosso", "Esta mesa fue retirada"], "Some of the people who backed it reported it. Until we have looked at it, nobody can see it or take a chair.": ["Alcune delle persone che l'hanno sostenuto lo hanno segnalato. Finché non l'abbiamo controllato, nessuno può vederlo o prendere una sedia.", "Algunas de las personas que la apoyaron la denunciaron. Hasta que la revisemos, nadie puede verla ni tomar una silla."], "If all is well it comes back just as it was, with every chair still saved. We will tell you either way.": ["Se è tutto a posto torna com'era, con ogni sedia ancora riservata. Te lo diremo in ogni caso.", "Si todo está bien vuelve tal como estaba, con cada silla guardada. Te avisaremos en cualquier caso."], "Some of the people who backed it reported it, so we are taking a look.": ["Alcune delle persone che l'hanno sostenuto lo hanno segnalato, quindi lo stiamo controllando.", "Algunas de las personas que la apoyaron la denunciaron, así que la estamos revisando."], "It was reported as advertising or spam, and we agreed.": ["È stato segnalato come pubblicità o spam, e siamo d'accordo.", "Fue denunciada como publicidad o spam, y estamos de acuerdo."], "You can no longer host tables people asked for. You can still host tables of your own.": ["Non puoi più ospitare tavoli chiesti dalle persone. Puoi ancora ospitare i tuoi tavoli.", "Ya no puedes organizar mesas que la gente pidió. Puedes seguir organizando tus propias mesas."], "The TimeCoins people pledged stay on the question for another host.": ["I TimeCoins impegnati restano sulla domanda per un altro host.", "Las TimeCoins comprometidas quedan en la pregunta para otro anfitrión."], "It was reported as advertising or spam, and we agreed. Thank you to those who told us.": ["È stato segnalato come pubblicità o spam, e siamo d'accordo. Grazie a chi ce l'ha detto.", "Fue denunciada como publicidad o spam, y estamos de acuerdo. Gracias a quienes nos avisaron."], "See other tables": ["Vedi altri tavoli", "Ver otras mesas"]};if(D)for(var k in N)if(!(k in D))D[k]=N[k];
+function asked(q){q=(q||"").trim();for(var i=0;i<ASK.length;i++)if(ASK[i][0]===q)return ASK[i];return null}
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---- our pictures, loaded only when someone opens the choice ---- */
+var waiting=null;
+function loadSet(cb){
+  if(window.TC_BSET)return cb(window.TC_BSET);
+  if(waiting){waiting.push(cb);return}
+  waiting=[cb];var s=document.createElement("script");s.src=BASE+"set.js";
+  s.onload=function(){var w=waiting;waiting=null;w.forEach(function(f){f(window.TC_BSET||[])})};
+  s.onerror=function(){waiting=null};
+  document.head.appendChild(s);
+}
+function gridHTML(set){
+  return '<p>Tables people asked for use one of our pictures.</p><div class="bg-grid">'+set.map(function(p,i){
+    return '<button type="button" data-bg-pic="'+i+'" aria-label="'+esc(p[0])+'"><img src="'+p[1]+'" alt=""></button>'}).join("")+'</div>';
+}
+function toggleGrid(after){
+  var g=after.parentNode.querySelector(".bg-set");if(g){g.remove();return}
+  g=document.createElement("div");g.className="bg-set";after.insertAdjacentElement("afterend",g);
+  loadSet(function(set){if(g.isConnected)g.innerHTML=gridHTML(set)});
+}
+
+/* ---- 1a. Host a table (Host a table page and the Tables page's own copy of the form) ---- */
+var ours={};
+var askedQ="";
+function formLocked(){return !!$("#cpage .tci-note")}
+/* the question of a backed table stays as people asked for it: another patch (round-lock/) was unlocking it */
+function keepQuestion(){
+  var q=$("#cpage #ntq");if(!q)return;
+  if(!formLocked()){askedQ="";return}
+  if(asked(q.value))askedQ=q.value.trim();
+  if(!askedQ)return;
+  if(q.value!==askedQ){q.value=askedQ;try{nt.title=askedQ;ntPreview()}catch(e){}}
+  if(!q.readOnly)q.readOnly=true;
+  if(!q.classList.contains("tci-locked"))q.classList.add("tci-locked");
+}
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="ntq"&&formLocked()){e.stopImmediatePropagation();keepQuestion()}},true);
+function formRun(){
+  keepQuestion();
+  var cv=$("#cpage #ntcover");if(!cv)return;
+  var lock=formLocked(),b=cv.querySelector(".cvdrop");
+  if(b){var tn=b.lastChild,want=lock?"Choose a picture":"Add a picture";
+    if(tn&&tn.nodeType===3&&tn.nodeValue!==want&&(tn.nodeValue==="Add a picture"||tn.nodeValue==="Choose a picture"))tn.nodeValue=want}
+  if(!lock){var g=cv.parentNode.querySelector(".bg-set");if(g)g.remove();return}
+  /* a picture uploaded before the question was locked does not stay */
+  try{if(nt.img!=null&&!ours[nt.img]){nt.img=null;cv.innerHTML=coverHTML();ntPreview()}}catch(e){}
+}
+function formPick(i){
+  loadSet(function(set){var p=set[i],cv=$("#cpage #ntcover");if(!p||!cv)return;
+    try{var at=IMGS.indexOf(p[1]);if(at<0){IMGS.push(p[1]);at=IMGS.length-1}ours[at]=1;
+      tcSetPos();tcSetZoom(1);nt.img=at;cv.innerHTML=coverHTML();ntPreview()}catch(e){}
+    var g=cv.parentNode.querySelector(".bg-set");if(g)g.remove()});
+}
+document.addEventListener("click",function(e){
+  var t=e.target;if(!t.closest)return;
+  var pk=t.closest('#cpage [data-cv="pick"]');
+  if(pk&&formLocked()){e.preventDefault();e.stopImmediatePropagation();toggleGrid($("#cpage #ntcover"));return}
+  var pc=t.closest("#cpage [data-bg-pic]");
+  if(pc){e.preventDefault();e.stopImmediatePropagation();formPick(+pc.dataset.bgPic);return}
+},true);
+["change","drop"].forEach(function(ev){document.addEventListener(ev,function(e){
+  var t=e.target;if(!t.closest||!formLocked())return;
+  if(ev==="change"&&t.id==="ntfile"){e.stopImmediatePropagation();t.value=""}
+  if(ev==="drop"&&t.closest("#cpage #ntcover")){e.preventDefault();e.stopImmediatePropagation()}
+},true)});
+
+/* ---- table page ---- */
+var onTable=!!document.getElementById("page")&&typeof st!=="undefined"&&typeof T==="function";
+function hashQ(){try{return new URLSearchParams((location.hash||"").slice(1)).get("q")}catch(e){return null}}
+function hostBacked(){return onTable&&st.kind==="host"&&asked(hashQ())}
+function backerHere(){return onTable&&st.kind==="open"&&st.auth!=="out"&&st.room&&st.room.title===SAMPLE&&st.time!=="live"}
+
+/* 1b. Edit table: the picture comes from our set too */
+function editRun(){
+  if(!hostBacked())return;
+  var sh=$("#sheet.tedit"),side=sh&&sh.querySelector(".te-side");if(!side||side.classList.contains("bg-own"))return;
+  side.classList.add("bg-own");
+  /* the question and topic stay as people asked for them, even while nobody has a chair yet */
+  var q=sh.querySelector("#te-q");
+  if(q){q.readOnly=true;q.classList.add("bg-ro");sh.classList.add("bg-lockq");
+    q.addEventListener("input",function(){q.value=T().title});
+    if(!sh.querySelector(".bg-qn"))q.insertAdjacentHTML("afterend",'<p class="bg-qn">The subject stays as people asked for it.</p>')}
+  var has=!!sh.querySelector("#te-th img");
+  side.insertAdjacentHTML("afterbegin",'<button type="button" class="bg-pk" data-bg-open>'+(has?"Change picture":"Choose a picture")+'</button>');
+}
+function editPick(i){
+  loadSet(function(set){var p=set[i],f=$("#sheet.tedit #te-f");if(!p||!f)return;
+    fetch(p[1]).then(function(r){return r.blob()}).then(function(b){
+      var dt=new DataTransfer();dt.items.add(new File([b],"picture.jpg",{type:"image/jpeg"}));f.files=dt.files;
+      f.dispatchEvent(new Event("change",{bubbles:true}));
+      var g=$("#sheet.tedit .bg-set");if(g)g.remove();var o=$("#sheet.tedit [data-bg-open]");if(o)o.textContent="Change picture"})});
+}
+
+/* 2. the backer's line, the report and the hidden states */
+var rep=null,open=false,why="";try{rep=sessionStorage.getItem("tc-bg-rep")}catch(e){}
+var WHY=[["ad","It's advertising or spam"],["off","It isn't the conversation people asked for"],["other","Something else"]];
+function backerHTML(){
+  if(rep)return '<p class="bg-you" data-bg-line><span>Thank you, we have your report.</span> <span>When '+NEED+' backers report a table, it is hidden until we have looked at it. Your TimeCoins stay on hold.</span> <button type="button" data-bg-undo>Undo</button></p>';
+  if(open)return '<div class="bg-rep" data-bg-line><h4>What is wrong with this table?</h4>'+WHY.map(function(w){
+      return '<label><input type="radio" name="bg-why" value="'+w[0]+'"'+(why===w[0]?" checked":"")+'><span>'+w[1]+'</span></label>'}).join("")+
+    '<div class="bg-row"><button type="button" class="bg-send" data-bg-send'+(why?"":" disabled")+'>Send report</button><button type="button" class="bg-x" data-bg-cancel>Cancel</button></div>'+
+    '<p>Only people who backed this table can report it. The host is not told who did.</p></div>';
+  return '<p class="bg-you" data-bg-line><span>You backed this table.</span> <span>Something wrong with it?</span> <button type="button" data-bg-report>Report it</button></p>';
+}
+function backerRun(force){
+  if(!backerHere())return;
+  var a=$("#page .tda");if(!a)return;
+  var cur=a.querySelector("[data-bg-line]");
+  if(cur&&!force)return;
+  if(cur)cur.remove();
+  a.insertAdjacentHTML("beforeend",backerHTML());
+}
+var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M12 8.5v4.5M12 16.2v.1"/></svg>';
+function stateHTML(s){
+  var host=st.kind==="host",h,p,go='<a class="bg-go" href="../help/live-pages/agenda.html" target="_top">See other tables</a>';
+  if(s==="review"){
+    if(host){h="Your table is hidden for now";p=["Some of the people who backed it reported it. Until we have looked at it, nobody can see it or take a chair.","If all is well it comes back just as it was, with every chair still saved. We will tell you either way."];go=""}
+    else{h="This table is hidden for now";p=["Some of the people who backed it reported it, so we are taking a look.","<b>Your TimeCoins stay on hold</b> and nobody receives them in the meantime. We will tell you what happens next."]}
+  }else{
+    if(host){h="This table was removed";p=["It was reported as advertising or spam, and we agreed.","You can no longer host tables people asked for. You can still host tables of your own.","The TimeCoins people pledged stay on the question for another host."]}
+    else{h="This table was removed";p=["It was reported as advertising or spam, and we agreed. Thank you to those who told us.","<b>Your TimeCoins are still on the question</b>, waiting for another host. You can take them back any time from the Tables page."]}
+  }
+  return '<div class="bg-ic">'+ICON+'</div><h1>'+h+'</h1>'+p.map(function(x){return "<p>"+x+"</p>"}).join("")+go;
+}
+var state="";
+function setState(s){
+  state=s||"";var pg=document.getElementById("page"),box=document.getElementById("bg-state");
+  if(!state){if(box)box.remove();if(pg)pg.style.removeProperty("display");sync();return}
+  if(!box){box=document.createElement("div");box.id="bg-state";pg.parentNode.insertBefore(box,pg)}
+  pg.style.setProperty("display","none","important");box.innerHTML=stateHTML(state);sync();scrollTo(0,0);
+}
+function sync(){document.querySelectorAll("[data-bgs]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.bgs===state))})}
+function protoRun(){
+  if(!(hostBacked()||(onTable&&st.room&&st.room.title===SAMPLE)))return;
+  var w=$(".proto .wrap");if(!w||w.querySelector("[data-bgs]"))return;
+  w.insertAdjacentHTML("beforeend",'<span class="pg" role="group" aria-label="Reports"><button type="button" data-bgs="review" aria-pressed="false">Reported, hidden</button><button type="button" data-bgs="spam" aria-pressed="false">Removed as spam</button></span>');
+}
+if(onTable){
+  document.addEventListener("click",function(e){
+    var t=e.target;if(!t.closest)return;
+    if(t.closest("#sheet.bg-lockq [data-te-tag]")){e.preventDefault();e.stopImmediatePropagation();return}
+    if(t.closest("#sheet [data-bg-open]")){e.stopPropagation();toggleGrid($("#sheet.tedit .te-pic"));return}
+    var pc=t.closest("#sheet [data-bg-pic]");if(pc){e.stopPropagation();editPick(+pc.dataset.bgPic);return}
+    var s=t.closest("[data-bgs]");if(s){e.preventDefault();setState(state===s.dataset.bgs?"":s.dataset.bgs);return}
+    if(state&&t.closest(".proto button"))setState("");
+    if(t.closest("[data-bg-report]")){open=true;backerRun(true);return}
+    if(t.closest("[data-bg-cancel]")){open=false;why="";backerRun(true);return}
+    if(t.closest("[data-bg-undo]")){rep=null;open=false;why="";try{sessionStorage.removeItem("tc-bg-rep")}catch(x){}backerRun(true);return}
+    if(t.closest("[data-bg-send]")&&why){rep=why;open=false;try{sessionStorage.setItem("tc-bg-rep",rep)}catch(x){}backerRun(true);return}
+  },true);
+  document.addEventListener("change",function(e){
+    if(e.target&&e.target.name==="bg-why"){why=e.target.value;var b=$("[data-bg-send]");if(b)b.disabled=false}
+  },true);
+}
+
+var busy=false;
+function run(){
+  if(busy)return;busy=true;
+  try{formRun();if(onTable){editRun();backerRun();protoRun()}}catch(e){}
+  busy=false;
+}
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+function start(){run();if(onTable){var m=(location.hash||"").match(/[#&]bg=(review|spam)\b/);if(m&&(hostBacked()||(st.room&&st.room.title===SAMPLE)))setState(m[1])}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script><!--/tc-backed-guard-->
+</body></html>
