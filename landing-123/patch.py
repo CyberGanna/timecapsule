@@ -18,7 +18,9 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
   (Gabriele, 2026-12-24; until then the header had no Join on purpose).
 - Taken off the page: What it is, the old How it works (four steps and the Live Table picture),
   Conversations, My universe. Their thinking stays in the long read.
-- Our roots: one sentence. Go deeper: the five chapter cards become one link into the long read.
+- Our roots: one sentence. Go deeper (deeper.html): built like Our roots, a picture and one sentence,
+  then the five questions the chapters answer, each opens its chapter (Gabriele, 2026-12-24:
+  "needs a nice design like roots"; before that it was one link, Start reading).
 - Header: How it works, Go deeper, Tables.
 - What we promise: three boxes instead of four (Gabriele, 2026-12-22: "shall we reduce this
   into 3 boxes?"). "A first name is enough" is folded into "Your conversations are yours".
@@ -57,6 +59,13 @@ PRESS = [("time", "TIME", 25, 22), ("wired", "WIRED", 19, 17), ("fast-company", 
 PRESS_HTML = (PMARK + '<div class="lp-press"><ul aria-label="TimeRepublik in the press">' + "".join(
     '<li class="p-%s"><img src="%s" alt="%s" style="--h:%d;--m:%d"></li>' % (f, b64("press/%s.svg" % f, "svg+xml"), n, h, m)
     for f, n, h, m in PRESS) + "</ul></div>")
+
+# Go deeper: the chapter keys of the long read, and the question at the top of each chapter
+CHAPTERS = [("what", "What are we building?"), ("how-use", "What can people do here?"), ("why", "Why does this matter now?"),
+            ("exists", "What are we protecting?"), ("believe", "What do we believe?")]
+DEEP = rd("deeper.html").replace("{{CHAPTERS}}", "".join(
+    '<li><a href="#read=%s" data-go="%s"><span>%s</span><svg viewBox="0 0 24 24" aria-hidden="true">'
+    '<path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li>' % (k, k, q) for k, q in CHAPTERS))
 
 # new text: (EN, IT, ES)
 STR = [
@@ -109,20 +118,18 @@ STR = [
  ("TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.",
   "TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.",
   "TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo."),
- ("The thinking behind TimeCapsule, in five short chapters.", "Il pensiero dietro TimeCapsule, in cinque brevi capitoli.",
-  "El pensamiento detrás de TimeCapsule, en cinco capítulos breves."),
+ ("We have more ways to communicate than ever, and fewer places to really think together. Here is why we are building one, in five short chapters.",
+  "Abbiamo più modi che mai per comunicare, e meno luoghi per pensare davvero insieme. Ecco perché ne stiamo costruendo uno, in cinque brevi capitoli.",
+  "Tenemos más formas que nunca de comunicarnos, y menos lugares para pensar de verdad juntos. Aquí te contamos por qué estamos construyendo uno, en cinco capítulos breves."),
  ("Some questions are too good to think about alone. Find yours, and see where other people take it.",
   "Alcune domande sono troppo belle per pensarci da soli. Trova la tua e scopri dove la portano gli altri.",
   "Algunas preguntas son demasiado buenas para pensarlas a solas. Encuentra la tuya y descubre adónde la llevan los demás."),
- ("Start reading", "Inizia a leggere", "Empieza a leer"),
 ]
 SWAP = [
  ('class="lp-down" href="#find"><span>Find a table</span>', 'class="lp-down" href="#what"><span>What it is</span>'),
  ('<span class="tl2">A world of conversations.</span>', '<span class="tl2">A world of live video conversations.</span>'),
  (" around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.</p>",
   " around a simple belief: everyone's time has equal value.</p>"),
- ('<p class="sub">The thinking behind TimeCapsule, in five short chapters. Start anywhere.</p>',
-  '<p class="sub">The thinking behind TimeCapsule, in five short chapters.</p>'),
  # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
@@ -179,11 +186,12 @@ for rel in FILES:
     s = s.replace('class="lp-down" href="#how"><span>How it works</span>', 'class="lp-down" href="#what"><span>What it is</span>')
     for x, y in SWAP:
         s = s.replace(x, y)
-    m = re.search(r'<ol class="lp-chl">.*?</ol>', s, flags=re.S)
-    if m:
-        ar = re.search(r'<a class="lp-more"[^>]*>[^<]*(<svg.*?</svg>)</a>', s, flags=re.S)
-        s = (s[:m.start()] + '<a class="lp-more lp-deep-go" href="#read=what" data-go="what">Start reading' +
-             (ar.group(1) if ar else "") + "</a>" + s[m.end():])
+    # Go deeper: a picture and one sentence like Our roots, then the question each chapter answers
+    d = s.find('<section class="lp-deep"')
+    h = s.find("</h2>", d) + 5
+    e = s.find("</div>\n</section>", h)
+    assert 0 <= d < h < e, rel
+    s = s[:h] + "\n" + DEEP + "\n" + s[e:]
     k = s.find(DICTAT)
     if k >= 0:
         s = s[:k] + "".join("%s:[%s,%s,%s]," % (js(e), js(i), js(x), js(e)) for e, i, x in STR
