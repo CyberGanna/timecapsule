@@ -183,16 +183,13 @@
   .p-fast-company,.p-huffpost{order:3}.lp-press ul::after{order:4}
   .p-al-jazeera-america,.p-daily-news{order:5}
 }
-/* one night sky from the globe to the footer: no stripes and no lines between sections, only soft
-   teal and violet glows, placed along the height of the page (Gabriele, 2026-12-24) */
-.lp{background:
-  radial-gradient(min(900px,130vw) 620px at 88% 23%,rgba(23,195,200,.15),transparent 70%),
-  radial-gradient(min(1000px,140vw) 760px at 6% 41%,rgba(106,92,255,.22),transparent 70%),
-  radial-gradient(min(900px,130vw) 700px at 95% 61%,rgba(23,195,200,.14),transparent 70%),
-  radial-gradient(min(1000px,140vw) 700px at 10% 76%,rgba(106,92,255,.2),transparent 70%),
-  radial-gradient(min(900px,130vw) 520px at 50% 95.5%,rgba(23,195,200,.2),transparent 70%),
-  linear-gradient(#010208,#0B0F26 420px)!important}
-.lp section.lp-what,.lp section.lp-123,.lp section.lp-find,.lp section.lp-prs,.lp section.lp-roots,.lp section.lp-deep,.lp section.lp-end,.lp footer.tcf{background:none!important;border-top:0!important}
+/* backgrounds alternate, one dark, one lighter, from the globe to the footer, with no lines between
+   them (Gabriele, 2026-12-24). Dark: What it is, tables, Our roots, closing. Lighter: How it works,
+   What we promise, Go deeper, footer */
+.lp{--bgd:#0B0F26;--bgl:#171D42;background:var(--bgd)!important}
+.lp section.lp-what{background:linear-gradient(#010208,var(--bgd) 78%)!important}
+.lp section.lp-find,.lp section.lp-roots,.lp section.lp-end{background:var(--bgd)!important;border-top:0!important}
+.lp section.lp-123,.lp section.lp-prs,.lp section.lp-deep,.lp footer.tcf{background:var(--bgl)!important;border-top:0!important}
 /* Go deeper: the question each chapter answers, in one row under a thin line; a list on phones */
 .lp-chq{list-style:none;margin:38px 0 0;padding:30px 0 0;border-top:1px solid var(--line,#2A3060);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
 .lp-chq a{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;color:var(--head);font-size:17px;line-height:1.45;text-decoration:none}
