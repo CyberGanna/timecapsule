@@ -42,6 +42,7 @@ if '<meta charset' not in s: s = '<meta charset="utf-8">' + s
 s = rep(s, 'const STEPS=["welcome","name","place","topics","book","film","done"];', 'const STEPS=["welcome","name","topics","done","fill","book","film","place"];')
 s = rep(s, "topics:vTopics,done:vDone}[step]()", "topics:vTopics,done:vDone,fill:()=>vFill()}[step]()")
 s = rep(s, "meet people on your wavelength.\"]}[step];", "meet people on your wavelength.\"]}[step]||[\"\",\"\"];")
+s = s.replace(' <p class="fine">We never sell or mine your data. A first name is enough to join.</p>\n', "")  # said on the next screen and on the home page
 a = s.find("function fromHash()")
 if a >= 0:
     b = s.index("render(false);\n</script>", a)
