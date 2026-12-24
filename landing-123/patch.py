@@ -6,7 +6,7 @@ what it is; "we need a 1, 2, 3"; mostly animation, very little text).
 - New section #how, second on the page, before Find a table (Gabriele, 2026-12-22, from a
   review: hero, How it works, live tables, promises, go deeper; for twenty minutes it stood
   after Find a table). The arrow under the globe says "How it works". The pictures are large
-  and grow with their column (drawn on a 334 x 272 grid, see style.css): 01 Talk (four faces, the speaker changes), 02 Preserve (the table
+  and grow with their column (drawn on a 334 x 272 grid, see style.css): 01 Talk (six faces, the speaker changes; the chat is opened and three messages arrive), 02 Preserve (the table
   ends, "Is this conversation worth preserving?", Yes / No, "Preserved", then the REAL big
   Conversations card), 03 Return (the REAL small Conversations cards, one is opened, then a
   chair is saved for the next round). One Join button under it (the page keeps exactly three).
@@ -62,6 +62,9 @@ STR = [
  ("Join or host a live video conversation.",
   "Partecipa a una conversazione in video dal vivo, o ospitane una.",
   "Únete a una conversación por vídeo en directo, u organiza la tuya."),
+ ("This is the book I mentioned", "Ecco il libro di cui parlavo", "Este es el libro que mencioné"),
+ ("Adding it to my list!", "Lo aggiungo alla mia lista!", "¡Lo añado a mi lista!"),
+ ("Shall we talk about it next time?", "Ne parliamo la prossima volta?", "¿Lo hablamos la próxima vez?"),
  ("Preserve", "Conserva", "Conserva"),
  ("Decide together whether the conversation is worth preserving.",
   "Decidete insieme se vale la pena conservare la conversazione.",
