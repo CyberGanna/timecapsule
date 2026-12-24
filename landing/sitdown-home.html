@@ -1866,36 +1866,39 @@ html.lp-has-lang{scroll-padding-top:108px}
 
 <!--tc-land123--><style id="tc-land123">
 /* What it is, in three lines, above How it works */
-/* a screen of its own: the lighter shade, so it stands apart from How it works */
-.lp .lp-what{background:#1B2144;box-sizing:border-box;min-height:min(calc(100vh - 64px),780px);min-height:min(calc(100svh - 64px),780px);display:flex;align-items:center;scroll-margin-top:-8px;padding:104px 0;text-align:center}
+/* a section of its own, kept quiet: the black of the globe fades into the page blue */
+.lp .lp-what{background:linear-gradient(#010208,var(--pg) 78%);scroll-margin-top:-8px;padding:84px 0 88px;text-align:center}
+/* the globe melts into the section instead of being cut by its edge */
+.lp-hero-spacer{position:relative;z-index:1;pointer-events:none}
+.lp-hero-spacer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(1,2,8,0),#010208);pointer-events:none}
 .lp-what .lp-w{max-width:940px;width:100%}
-.lp-what .lw-1{margin:20px 0 0;font-size:21px;line-height:1.45;color:var(--head)}
-.lp-what .lw-2{margin:44px auto 0;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:56px;font-size:16.5px;line-height:1.6;color:var(--mut)}
+.lp-what .lw-1{margin:16px 0 0;font-size:18px;line-height:1.45;color:var(--head)}
+.lp-what .lw-2{margin:40px auto 0;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:56px;font-size:15.5px;line-height:1.6;color:var(--mut)}
 .lp-what .lw-2 p{margin:16px 0 0;text-wrap:balance}
-.lp-what .lw-2 svg{display:block;margin:0 auto;width:76px;height:76px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lp-what .lw-2 svg{display:block;margin:0 auto;width:60px;height:60px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .lw-sad svg{stroke:#7F88B8}
 .lw-sad .bb{stroke-dasharray:1.5 5.5}
 .lw-joy svg{stroke:var(--tea)}
 .lw-joy .bb{fill:rgba(23,195,200,.1)}
 .lp-what .lw-joy p{color:var(--head)}
-@media (min-width:901px){.lp-what .lp-w h2{font-size:52px}.lp-what .lw-1{font-size:23px}.lp-what .lw-2{max-width:880px;margin-top:60px;gap:64px;font-size:19px}.lp-what .lw-2 svg{width:104px;height:104px}.lp-what .lw-2 p{margin-top:20px}}
-@media (max-width:900px){.lp .lp-what{padding:52px 0 60px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px}.lp-what .lw-1{font-size:18.5px;text-wrap:balance}.lp-what .lw-2{font-size:15.5px;grid-template-columns:minmax(0,320px);justify-content:center;gap:26px;margin-top:30px}.lp-what .lw-2 p{margin-top:12px}}
+@media (min-width:901px){.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:34px}.lp .lp-123{padding:80px 0 84px}}
+@media (max-width:900px){.lp .lp-what{padding:52px 0 60px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px;padding:56px 0 60px}.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:27px}.lp-what .lw-1{font-size:16.5px;text-wrap:balance}.lp-what .lw-2{font-size:15px;grid-template-columns:minmax(0,320px);justify-content:center;gap:26px;margin-top:30px}.lp-what .lw-2 p{margin-top:12px}}
 /* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
 .lp-123{background:var(--pg);scroll-margin-top:-8px;padding:96px 0 88px}
 .lp-123 h2{text-align:center}
-.lp-123 .lp-w{max-width:1360px}
-.l3{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.lp-123 .lp-w{max-width:1080px}
+.l3{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 /* the pictures are drawn on a 334 x 272 grid; --u is one grid unit, so they grow with their column */
 .l3-s{min-width:0;position:relative;container-type:inline-size}
 .l3-st{--u:1px}
 @supports (width:1cqw){.l3-st{--u:calc(100cqw/334)}}
 .l3-st{position:relative;height:calc(272*var(--u));border-radius:calc(18*var(--u));background:#20264A;box-shadow:0 calc(14*var(--u)) calc(28*var(--u)) rgba(4,6,20,.5);overflow:hidden;font-family:Sora,system-ui,sans-serif;color:#EEF1FF}
 .l3-n{margin:26px 0 0;font-size:15px;font-weight:500;letter-spacing:.04em;color:var(--tea)}
-.l3-s h3{margin:6px 0 0;font-size:30px;font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--head)}
-.l3-p{margin:10px 0 0;font-size:17px;line-height:1.55;color:var(--mut);max-width:360px;text-wrap:pretty}
+.l3-s h3{margin:6px 0 0;font-size:24px;font-weight:400;letter-spacing:-.02em;line-height:1.15;color:var(--head)}
+.l3-p{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--mut);max-width:360px;text-wrap:pretty}
 /* an arrow leads from one step to the next */
 .l3-s+.l3-s::before{content:"";position:absolute;left:-21px;top:calc(40.7cqw - 6px);width:10px;height:10px;border-top:1.6px solid #5A6299;border-right:1.6px solid #5A6299;transform:rotate(45deg)}
-.lp-123 .lp-joinrow{margin-top:56px;text-align:center}
+.lp-123 .lp-joinrow{margin-top:44px;text-align:center}
 .l3-st .fb{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;color:rgba(255,255,255,.7)}
 .l3-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
@@ -1985,7 +1988,7 @@ html.lp-has-lang{scroll-padding-top:108px}
   /* single column: the number and title come first, then the picture, then the line */
   .l3-s{display:flex;flex-direction:column}
   .l3-n{order:1;margin-top:0}
-  .l3-s h3{order:2;font-size:27px;margin:4px 0 16px}
+  .l3-s h3{order:2;font-size:24px;margin:4px 0 16px}
   .l3-st{order:3}
   .l3-p{order:4;margin-top:16px;max-width:none}
   .lp-123 .lp-joinrow{margin-top:44px}
