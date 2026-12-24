@@ -7,6 +7,7 @@
 .lp-what .lp-w{max-width:940px;width:100%}
 .lp-what .lw-1{margin:18px 0 0;font-size:20px;line-height:1.45;color:var(--head)}
 .lp-what .lw-ex{margin:12px auto 0;max-width:34em;font-size:18px;line-height:1.6;color:var(--mut);text-wrap:balance}
+.lp-what .lw-ex b{font-weight:600;color:var(--head)}
 .lp-what .lw-2{margin:56px auto 0;max-width:840px;display:grid;grid-template-columns:1fr 1fr;gap:64px;font-size:18px;line-height:1.6;color:var(--mut)}
 .lp-what .lw-2 p{margin:20px 0 0;text-wrap:balance}
 .lp-what .lw-2 svg{display:block;margin:0 auto;width:76px;height:76px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
