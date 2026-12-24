@@ -2778,4 +2778,33 @@ body.tp2 main#main .agenda.agenda .tc-waitg .ev.lc>.tm .lc-bars,body.tp2 main#ma
     f.appendChild(l)};
   var pg=document.getElementById("cpage");if(pg&&pg.querySelector(".hb-top"))tcFormExtra(pg);
 })();
-</script></body></html>
+</script><style id="tc-hl">@media (min-width:641px){
+.wrap>.hero .hl-cta{color:#EEF1FF}
+.wrap>.hero .hl-cta a{color:var(--teal,#17C3C8);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(23,195,200,.5);cursor:pointer;border-radius:4px}
+.wrap>.hero .hl-cta a:hover{text-decoration-color:#17C3C8}
+.wrap>.hero .hl-cta a:focus-visible{outline:2px solid #17C3C8;outline-offset:3px}
+#tc-ideas{scroll-margin-top:84px}
+}
+@media (max-width:640px){.hl-cta,.hl-br{display:none!important}}</style><script id="tc-hl-js">(function(){
+if(window.matchMedia("(max-width:640px)").matches)return;
+var G=function(n){try{return(0,eval)(n)}catch(e){return undefined}};
+var L=(window.TCI18N&&TCI18N.lang)||"en",LI={it:0,es:1,el:2}[L];
+var D={"Host your table today":["Ospita il tuo tavolo oggi","Organiza tu mesa hoy","Φιλοξένησε το τραπέζι σου σήμερα"],
+", or ":[", oppure ",", o ",", ή "],
+"suggest a table":["suggerisci un tavolo","sugiere una mesa","πρότεινε ένα τραπέζι"]};
+function t(s){return LI==null?s:((D[s]||[])[LI]||s)}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var hp=document.querySelector(".wrap>.hero p");
+if(!hp||hp.querySelector(".hl-cta,.tp2-cta"))return;
+var br=document.createElement("br");br.className="hl-br";
+var c=document.createElement("span");c.className="hl-cta";c.setAttribute("data-noi18n","");
+c.innerHTML='<a role="button" tabindex="0" data-hl="host">'+E(t("Host your table today"))+'</a>'+E(t(", or "))+'<a role="button" tabindex="0" data-hl="suggest">'+E(t("suggest a table"))+'</a>.';
+hp.appendChild(br);hp.appendChild(c);
+function ideas(){return document.getElementById("tc-ideas")}
+function act(w){
+ if(w==="host"){var b=document.getElementById("create2");if(b)b.click();else{var f=G("openCreate");if(f)f()}return}
+ if(!ideas()){var S=G("S"),r=G("render");if(S&&r){S.day="all";try{r()}catch(e){}}}
+ var s=ideas();if(s)s.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-hl]");if(a){e.preventDefault();act(a.dataset.hl)}});
+document.addEventListener("keydown",function(e){var a=e.target.closest&&e.target.closest("[data-hl]");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act(a.dataset.hl)}});
+})();</script></body></html>
