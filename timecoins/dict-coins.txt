@@ -16,7 +16,7 @@ Later you may also buy coins for extras. Bought coins never count as reputation.
 From “Road trips that changed us”|Da “Road trips that changed us”|De “Road trips that changed us”
 They expire on Tue 10 Nov|Scadono mar 10 nov|Caducan el mar 10 nov
 Award them|Assegnali|Dalos
-Sit at a table, and when it ends you get 8 TimeCoins to award to the people who made it worth it. They award you too.|Siediti a un tavolo: alla fine ricevi 8 TimeCoins da assegnare a chi l'ha reso speciale. Anche gli altri li assegnano a te.|Siéntate a una mesa y, al terminar, recibes 8 TimeCoins para dar a quienes hicieron que valiera la pena. Los demás también te los dan a ti.
+Sit at a table, and when it ends you get one TimeCoin per person at the table to award to the people who made it worth it. They award you too.|Siediti a un tavolo: alla fine ricevi un TimeCoin per ogni persona al tavolo da assegnare a chi l'ha reso speciale. Anche gli altri li assegnano a te.|Siéntate a una mesa y, al terminar, recibes un TimeCoin por cada persona de la mesa para dar a quienes hicieron que valiera la pena. Los demás también te los dan a ti.
 Find a table|Trova un tavolo|Busca una mesa
 Use your coins|Usa le tue monete|Usa tus monedas
 How it works|Come funziona|Cómo funciona
@@ -131,7 +131,7 @@ They can't buy a place in line, a better spot on the Tables page, or the Trusted
 No leaderboards and no ranking by coins.|Niente classifiche e niente graduatorie per monete.|Sin clasificaciones ni rankings por monedas.
 Keeping it balanced|Tenerla in equilibrio|Mantener el equilibrio
 Prices are set by us, and there is no market, so hoarding can't push prices up. That is why To use coins can safely never expire.|I prezzi li fissiamo noi e non c'è un mercato, quindi accumulare non fa salire i prezzi. Per questo le monete Da usare possono non scadere mai.|Los precios los fijamos nosotros y no hay mercado, así que acumular no sube los precios. Por eso las monedas Para usar pueden no caducar nunca.
-Each table finished creates 8 coins per person, and extras take coins back out. If balances pile up during the pilot, add extras rather than raise prices.|Ogni tavolo concluso crea 8 monete a persona e gli extra le tolgono di nuovo. Se nel pilota i saldi si accumulano, meglio aggiungere extra che alzare i prezzi.|Cada mesa terminada crea 8 monedas por persona y los extras las retiran. Si en el piloto los saldos se acumulan, mejor añadir extras que subir precios.
+Each table finished gives everyone one coin per person at the table, and extras take coins back out. If balances pile up during the pilot, add extras rather than raise prices.|Ogni tavolo concluso dà a ciascuno una moneta per ogni persona al tavolo e gli extra le tolgono di nuovo. Se nel pilota i saldi si accumulano, meglio aggiungere extra che alzare i prezzi.|Cada mesa terminada da a cada uno una moneda por cada persona de la mesa y los extras las retiran. Si en el piloto los saldos se acumulan, mejor añadir extras que subir precios.
 Caps keep tables small: at most 12 chairs and one extra half hour per table.|I limiti tengono i tavoli piccoli: al massimo 12 posti e una mezz'ora in più per tavolo.|Los límites mantienen las mesas pequeñas: como máximo 12 sillas y media hora extra por mesa.
 Coins people pledge to a topic go back to them if nobody hosts it within 30 days.|Le monete promesse a un tema tornano a chi le ha date se nessuno lo ospita entro 30 giorni.|Las monedas prometidas a un tema vuelven a quien las dio si nadie lo organiza en 30 días.
 Open questions|Domande aperte|Preguntas abiertas
