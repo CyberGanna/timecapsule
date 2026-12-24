@@ -3894,7 +3894,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   function put(v){try{v?sessionStorage.setItem(K,JSON.stringify(v)):sessionStorage.removeItem(K)}catch(e){}}
   var D=window.TCI18N_DICT||{},N={
     "Your table is still open":["Il tuo tavolo è ancora aperto","Tu mesa sigue abierta"],
-    "People can join while you're away. It closes in {n} min if nobody does.":["Le persone possono entrare mentre non ci sei. Se non entra nessuno, chiude tra {n} min.","La gente puede unirse mientras no estás. Si nadie lo hace, se cierra en {n} min."],
+    "People can join while you're away. It closes in {n} min if you're not back.":["Le persone possono entrare mentre non ci sei. Se non torni, chiude tra {n} min.","La gente puede unirse mientras no estás. Si no vuelves, se cierra en {n} min."],
     "Go back in":["Rientra","Volver a entrar"],"Edit table":["Modifica tavolo","Editar mesa"],
     "Your table is closed. Nobody joined, so nothing was saved.":["Il tuo tavolo è chiuso. Non è entrato nessuno, quindi non è stato salvato nulla.","Tu mesa está cerrada. Nadie se unió, así que no se guardó nada."],
     "Your table closed after 10 minutes. Nobody joined, so nothing was saved.":["Il tuo tavolo si è chiuso dopo 10 minuti. Non è entrato nessuno, quindi non è stato salvato nulla.","Tu mesa se cerró después de 10 minutos. Nadie se unió, así que no se guardó nada."],
@@ -3956,7 +3956,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       d.querySelector("small span").textContent=T("Your table is still open");d.querySelector("b").textContent=u.get("q")||"";
       var a=d.querySelector(".ed"),g=d.querySelector(".go");a.textContent=T("Edit table");g.textContent=T("Go back in");
       a.href="../../table-detail/timecapsule-table.html#"+s.q+"&edit=1";g.href="../../"+liveUrl(s.q)}
-    d.querySelector("p").textContent=T("People can join while you're away. It closes in {n} min if nobody does.").replace("{n}",Math.max(1,Math.ceil(left/60000)));
+    d.querySelector("p").textContent=T("People can join while you're away. It closes in {n} min if you're not back.").replace("{n}",Math.max(1,Math.ceil(left/60000)));
   }
   paint();iv=setInterval(paint,5000);addEventListener("pageshow",function(e){if(e.persisted){clearInterval(iv);paint();iv=setInterval(paint,5000)}});
 })();
