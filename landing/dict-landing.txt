@@ -337,3 +337,7 @@ We have more ways to communicate than ever, and fewer places to really think tog
 Here, conversations can live beyond the moment. Return to the ideas, and to the people you met.|Qui le conversazioni possono vivere oltre il momento. Ritorna alle idee, e alle persone che hai incontrato.|Aquí las conversaciones pueden vivir más allá del momento. Vuelve a las ideas, y a las personas que conociste.
 Return and meet again|Ritornare e ritrovarsi|Volver y encontrarse de nuevo
 Start a new round of a conversation, with the same people or new ones, and continue where you left off.|Iniziare un nuovo round di una conversazione, con le stesse persone o con altre, e riprendere da dove eravate rimasti.|Empezar una nueva ronda de una conversación, con las mismas personas u otras, y continuar donde lo dejasteis.
+Explore a philosophical question|Esplora una domanda filosofica|Explora una pregunta filosófica
+Discuss a scientific discovery|Parla di una scoperta scientifica|Comenta un descubrimiento científico
+Build a project together|Costruisci un progetto insieme ad altri|Construye un proyecto con otros
+Share a life experience|Condividi un'esperienza di vita|Comparte una experiencia de vida
