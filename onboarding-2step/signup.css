@@ -36,3 +36,5 @@ a.primary{display:inline-flex;align-items:center;justify-content:center;text-dec
  .primary{white-space:nowrap;padding:0 16px}
  .tb a{padding:14px 16px}.tb b{font-size:16px}.tb .m{font-size:12.5px;gap:6px}.tb .b{padding:0 14px}
 }
+/* phones: the last button is a sentence, so it has its own line above back and Skip */
+@media(max-width:480px){.actions.bar:has(.skip){flex-wrap:wrap;row-gap:6px}.actions.bar:has(.skip) .primary{order:-1;flex:1 0 100%}.step:has(.actions.bar .skip){padding-bottom:64px}}

@@ -562,6 +562,8 @@ a.primary{display:inline-flex;align-items:center;justify-content:center;text-dec
  .primary{white-space:nowrap;padding:0 16px}
  .tb a{padding:14px 16px}.tb b{font-size:16px}.tb .m{font-size:12.5px;gap:6px}.tb .b{padding:0 14px}
 }
+/* phones: the last button is a sentence, so it has its own line above back and Skip */
+@media(max-width:480px){.actions.bar:has(.skip){flex-wrap:wrap;row-gap:6px}.actions.bar:has(.skip) .primary{order:-1;flex:1 0 100%}.step:has(.actions.bar .skip){padding-bottom:64px}}
 </style><script id="tc-2step-js">/* tc-2step: two-step sign-up, 5 welcome TimeCoins, and "Who else is on your wavelength?" after the first table.
    Replaces the name, topics and done screens of the page; the book, film and city screens are reused
    as sub-screens of #fill. State is kept per browser: tc-ob (answers), tc-coins (balance to use). */
@@ -638,7 +640,7 @@ vTopics=()=>{const full=S.topics.length>=5;
  <p class="lead">Pick up to five. We'll show you tables about them first.</p>
  <div class="tgroup"><div class="pick">${Object.keys(TOPICS).map(t=>`<button type="button" data-topic="${esc(t)}" style="--c:${TOPICS[t]}" aria-pressed="${S.topics.includes(t)}" ${full&&!S.topics.includes(t)?"disabled":""}>${esc(t)}</button>`).join("")}</div></div>
  <span class="count">${S.topics.length} of 5 picked</span>
- ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${S.topics.length?"":"disabled"}>See my tables</button>`)}
+ ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${S.topics.length?"":"disabled"}>See tables picked for me</button>`)}
 </section>`};
 vDone=()=>`<section class="step">
  <h1>Welcome, ${esc(S.name.trim()||"friend")}. ${S.topics.length?"These tables are for you.":"Here is what's coming up."}</h1>
@@ -739,7 +741,7 @@ window.tcPick=(function(){var K="tc-pick",S=function(){try{return sessionStorage
   THEN={join:"then you join",save:"then your chair is saved at",listen:"then you listen in on"};
  const w0=vWelcome,t0=vTopics,r0=render;
  vWelcome=()=>{const p=P(),h=w0();return p?h.replace(/<p class="lead">[^<]*<\/p>/,`<p class="lead">Setting up takes about a minute, ${THEN[p.act]} <b style="font-weight:500;color:var(--fg,#EEF1FF)">“${esc(p.d.title)}”</b>.</p>`):h};
- vTopics=()=>{const p=P(),h=t0();return p?h.replace(">See my tables<",">"+DO[p.act]+"<"):h};
+ vTopics=()=>{const p=P(),h=t0();return p?h.replace(">See tables picked for me<",">"+DO[p.act]+"<"):h};
  render=(focus=true)=>{const p=P();
   if(p&&STEPS[S.i]==="done"){welcome();save();tcPick.clear();location.replace(tcPick.link(p));return}
   r0(focus)};

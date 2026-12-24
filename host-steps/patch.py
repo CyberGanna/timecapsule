@@ -31,7 +31,8 @@ DICT = {
 }
 for rel in ["help/live-pages/create.html", "invite/pages/create.html", "help/live-pages/agenda.html", "invite/pages/agenda.html"]:
     p = os.path.join(ROOT, rel); s = open(p, encoding="utf8").read()
-    s = re.sub(r'<style id="tc-host-steps-css">.*?</style><script id="tc-host-steps-js">.*?</script>', "", s, flags=re.S)
+    # a page that has the block keeps it in its place: later patches come after it
+    s, had = re.subn(r'<style id="tc-host-steps-css">.*?</style><script id="tc-host-steps-js">.*?</script>', lambda m: BLOCK, s, flags=re.S)
     add = "".join(json.dumps(k, ensure_ascii=False) + ":" + json.dumps(v + [k], ensure_ascii=False) + ","
                   for k, v in DICT.items() if json.dumps(k, ensure_ascii=False) + ":[" not in s)
     if add:
@@ -45,15 +46,17 @@ for rel in ["help/live-pages/create.html", "invite/pages/create.html", "help/liv
         s, n = re.subn(r'"table-detail/timecapsule-table\.html#"\+window\.tcNewTable(\+\(window\.tcNewExtra\|\|""\))?\+"&made=1"',
                        lambda m: "(window.tcHostDest?tcHostDest():" + m.group(0) + ")", s)
         assert n == 1, (rel, n)
-    i = s.rfind("</body>")
-    s = s[:i] + BLOCK + s[i:] if i >= 0 else s + BLOCK
+    if not had:
+        i = s.rfind("</body>")
+        s = s[:i] + BLOCK + s[i:] if i >= 0 else s + BLOCK
     open(p, "w", encoding="utf8").write(s); print("patched", rel)
 
 # the live table: one quiet line for a host who has just opened a table with Now
 LW = ('<style id="tc-live-wait-css">' + open(os.path.join(HERE, "live-wait.css"), encoding="utf8").read() + '</style><script id="tc-live-wait-js">'
       + open(os.path.join(HERE, "live-wait.js"), encoding="utf8").read().replace("</", "<\\/") + "</script>")
 p = os.path.join(ROOT, "live-table/timecapsule-live-table.html"); s = open(p, encoding="utf8").read()
-s = re.sub(r'<style id="tc-live-wait-css">.*?</style><script id="tc-live-wait-js">.*?</script>', "", s, flags=re.S)
-i = s.rfind("</body>")
-s = s[:i] + LW + s[i:] if i >= 0 else s + LW
+s, had = re.subn(r'<style id="tc-live-wait-css">.*?</style><script id="tc-live-wait-js">.*?</script>', lambda m: LW, s, flags=re.S)
+if not had:
+    i = s.rfind("</body>")
+    s = s[:i] + LW + s[i:] if i >= 0 else s + LW
 open(p, "w", encoding="utf8").write(s); print("patched live table")

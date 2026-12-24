@@ -2333,6 +2333,14 @@ html.tchost #cpage .hb-more[hidden]{display:none}
 html.tchost #cpage .hb-when.hb-now:not(.open) .hb-plan{display:inline;margin-left:4px;padding-left:12px;border-left:1px solid #3A4278;color:#17C3C8;font-size:14px;font-weight:500;white-space:nowrap}
 html.tchost #cpage .hb-when.hb-now:not(.open) .hb-row svg{display:none}
 html.tchost #cpage .hb-when.hb-now:not(.open) .hb-row{padding-right:18px}
+/* the question: a small quiet label, then the person's own words large (Gabriele 2026-12-24: "the font of the
+   description is too similar to the question"); the field grows with the text where the browser can */
+html.tchost #cpage .hb-q>label.l{font-size:14px!important;font-weight:400!important;color:#AEB6DC!important;margin:0 0 6px}
+html.tchost #cpage .hb-q textarea,html.tchost:not(.tcph) #cpage .hb-q textarea{font-size:22px!important;font-weight:500;line-height:1.32;min-height:58px;field-sizing:content}
+html.tcph #cpage .hb-q textarea{font-size:20px!important;min-height:80px}
+html.tchost #cpage .hb-q textarea::placeholder{font-weight:400;color:#7F88B8}
+/* the letter counter sits on the label's line, never on the words */
+html.tchost #cpage .hb-q .qwrap #ntcount{top:-28px;right:0;font-size:12.5px}
 </style><script id="tc-host-steps-js">/* tc-host-steps v3: Host a table as blocks, one per section, on every screen width. The form, its fields
    and its Host button are the same ones as on desktop; this only lays them out and folds three of them. */
 (function(){
