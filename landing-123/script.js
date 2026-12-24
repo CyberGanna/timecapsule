@@ -30,7 +30,10 @@ function f(){t=0;var c=C.getBoundingClientRect(),w=W.getBoundingClientRect();H.c
  var j=H.querySelector(".tch-auth a.j");if(j&&!j.querySelector("span"))j.innerHTML='Join <span aria-hidden="true">→</span>'}
 function q(){if(!t)t=requestAnimationFrame(f)}
 document.addEventListener("scroll",q,{passive:true,capture:true});addEventListener("resize",q);addEventListener("load",q);q()})();
-/* What it is: the four examples take turns on one line; they wait while the line is out of sight or under the mouse */
-(function(){var u=document.querySelector("#what .lw-ex");if(!u||!("IntersectionObserver" in window))return;
-u.classList.add("lx-off");
-new IntersectionObserver(function(es){u.classList.toggle("lx-off",!es[es.length-1].isIntersecting)},{threshold:.5}).observe(u)})();
+/* What it is: the four examples fade in one after the other, once, when the reader gets to them; then they stay */
+(function(){var u=document.querySelector("#what .lw-ex");
+if(!u||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+u.classList.add("lx-w");
+var io=new IntersectionObserver(function(es){var e=es[es.length-1];
+ if(e.isIntersecting||e.boundingClientRect.bottom<0){io.disconnect();u.classList.add("lx-on")}},{threshold:.6,rootMargin:"0px 0px -10% 0px"});
+io.observe(u)})();
