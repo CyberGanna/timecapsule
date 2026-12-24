@@ -1,4 +1,4 @@
-/* tc-host-steps v2: Host a table on phones as one screen with a block per section. The form, its fields
+/* tc-host-steps v3: Host a table as blocks, one per section, on every screen width. The form, its fields
    and its Host button are the same ones as on desktop; this only lays them out and folds three of them. */
 (function(){
 var mq=window.matchMedia("(max-width:640px)"),H=document.documentElement,otherOpen=false;
@@ -20,8 +20,8 @@ function build(){
   var c=opt(p,"#nts");if(c)c.classList.add("hb-b","hb-chairs");
   var pc=opt(p,"#ntcover");if(pc)pc.classList.add("hb-b","hb-pic");
   var as=p.querySelector("#tcasked");if(as)as.classList.add("hb-b");
-  ["#ntl"].forEach(function(s){var n=opt(p,s);if(n)n.classList.add("hb-off")});
-  [".cform>.acts","#nthint",".cprev"].forEach(function(s){var n=p.querySelector(s);if(n)n.classList.add("hb-off")});
+  var lg=opt(p,"#ntl");if(lg)lg.classList.add("hb-b","hb-lang","hb-offp");
+  [".cform>.acts","#nthint",".cprev"].forEach(function(s){var n=p.querySelector(s);if(n)n.classList.add("hb-offp")});
   var top=el("div","hb-top"),x=el("button","hb-close","✕ "+T("Close"));x.type="button";x.setAttribute("data-close","");
   top.appendChild(x);top.appendChild(el("h2","hb-h",T("Host a table")));top.appendChild(el("span"));
   grid.parentNode.insertBefore(top,grid);
@@ -65,8 +65,29 @@ function times(p){
   when.classList.toggle("hs-other",show);
 }
 function txt(n){return n?n.textContent.replace(/\s+/g," ").trim():""}
+/* Suggestions come from the person's books and films. My universe saves them in localStorage
+   "tc-myuni-readings-v4" as [{n,c,b:[{t,a,k}]}]; with nothing saved the sample person has the sample
+   shelf, and a member who has just signed up ("tc-new") has none. Only suggestions whose book or film is
+   still there are offered; with none left there is no button at all, unless there are tables people are
+   asking for to offer. ?nouniverse shows the empty case. */
+function shelf(){
+  try{if(/[?&]nouniverse\b/.test(location.search))return [];
+    var raw=localStorage.getItem("tc-myuni-readings-v4");
+    if(raw){var out=[];(JSON.parse(raw)||[]).forEach(function(g){(g&&g.b||[]).forEach(function(x){if(x&&x.t)out.push(String(x.t).trim().toLowerCase())})});return out}
+    if(localStorage.getItem("tc-new")==="1")return []}catch(e){}
+  return null;
+}
+function sugg(p){
+  var box=p.querySelector(".hb-q .sparks");if(!box)return;var have=shelf(),left=0;
+  [].forEach.call(box.querySelectorAll(".sgl>[data-spark]"),function(n){
+    var sm=n.querySelector("small"),t=sm?sm.textContent.split(" · ")[0].trim().toLowerCase():"",keep=!have||have.indexOf(t)>=0;
+    n.classList.toggle("hb-nouni",!keep);if(keep)left++});
+  var h=box.querySelector(".sgl>.tcu-h");if(h)h.classList.toggle("hb-nouni",!left);
+  var asked=box.querySelector("[data-tci-askedgrp]");
+  box.classList.toggle("hb-nosug",!left&&!(asked&&!asked.hidden));
+}
 function refresh(){
-  var p=pg();if(!p||!p.querySelector(".hb-top"))return;
+  var p=pg();if(!p||!p.querySelector(".hb-top"))return;sugg(p);
   [].forEach.call(p.querySelectorAll(".hb-fold"),function(o){
     var lab=o.querySelector(":scope>label.l"),l=o.querySelector(".hb-l"),v=o.querySelector(".hb-v");if(!l||!v)return;
     l.textContent=txt(lab);
@@ -80,19 +101,19 @@ function refresh(){
   times(p);
 }
 function apply(){
-  var p=pg(),phone=!!(p&&!p.hidden&&mq.matches&&build()),was=H.classList.contains("tchost");
-  H.classList.toggle("tchost",phone);
+  var p=pg(),show=!!(p&&!p.hidden&&build()),phone=show&&mq.matches,was=H.classList.contains("tchost");
+  H.classList.toggle("tchost",show);H.classList.toggle("tcph",phone);
   if(!p)return;var cr=p.querySelector("#create"),foot=p.querySelector(".hb-foot"),acts=p.querySelector(".cform>.acts"),moved=false;
   if(phone){if(cr&&foot&&cr.parentNode!==foot){foot.appendChild(cr);moved=true}}
   else if(cr&&acts&&cr.parentNode!==acts)acts.appendChild(cr);
-  if(phone&&(!was||moved)){refresh();setTimeout(refresh,400)}
+  if(show&&(!was||moved)){refresh();setTimeout(refresh,400)}
 }
 function start(){
   apply();
   if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);
   var p=pg();
   if(p&&window.MutationObserver)new MutationObserver(function(){
-    var want=!p.hidden&&mq.matches;
+    var want=!p.hidden;
     if(want!==H.classList.contains("tchost")||(want&&!p.querySelector(".hb-top")))apply();
   }).observe(p,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   window.addEventListener("pageshow",function(e){if(e.persisted)apply()});

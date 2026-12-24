@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Host a table on phones: one screen, one block per section, one button
-(Gabriele, 2026-12-24: he likes how Clubhouse hosts a room on a phone, "each
-section has its own space"; ours read as "a page full of info without a real
-flow". This replaces the three steps of 2026-12-14, PR #536.)
+"""Host a table: one block per section, on phones and on desktop
+(Gabriele, 2026-12-24: he likes how Clubhouse hosts a room, "each section has
+its own space"; after the phone version he asked to adapt it for desktop too.
+This replaces the three steps of 2026-12-14, PR #536.)
 
-- Phones (640px and below) only. Desktop keeps the single page.
 - Blocks, top to bottom: the question (with Suggestions), Topic, When,
   Who can join, Chairs, Picture. Topic, When and Who can join show their value
   on one line and open in place when tapped (one at a time, no pop-up).
   Quick time choices replace the long time list ("Other" brings it back).
-- Top: "Close" and a small "Host a table". Bottom: the violet Host button,
-  always in view. The header, bottom bar and footer are hidden meanwhile.
-- No preview card on phones: after hosting you land on the table page itself.
-- Language is left out on phones.
+- Phones (640px and below): full screen, "Close" and a small "Host a table"
+  at the top, the violet Host button always in view at the bottom, header,
+  bottom bar and footer hidden, no preview card, no language.
+- Wider screens: the blocks sit in the left column, the preview card stays on
+  the right, Cancel and Host stay under the blocks; a language block shows only
+  where the page still shows the language field.
 - Also on the Tables page, whose Host button opens its own copy of the form.
 - Same form, same fields, same Host button: nothing about what gets saved changes.
 
@@ -34,6 +35,9 @@ for rel in ["help/live-pages/create.html", "invite/pages/create.html", "help/liv
     if add:
         assert "window.TCI18N_DICT={" in s, rel
         s = s.replace("window.TCI18N_DICT={", "window.TCI18N_DICT={" + add, 1)
+    # the Tables page copy of the form said "Seats"; the wording everywhere else is "Chairs"
+    if s.count(">Seats</label>") == 1:
+        s = s.replace(">Seats</label>", "><!--tc-chairslbl-->Chairs</label>")
     i = s.rfind("</body>")
     s = s[:i] + BLOCK + s[i:] if i >= 0 else s + BLOCK
     open(p, "w", encoding="utf8").write(s); print("patched", rel)
