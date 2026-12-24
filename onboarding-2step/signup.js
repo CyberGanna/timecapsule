@@ -110,9 +110,10 @@ drawUni=()=>{draw0();
  $("#u").insertAdjacentHTML("beforeend",names.map((t,i)=>{const rx=70+i*stp,ry=rx*K,[bot,o]=spot[i%7];
   const tx=(fill,extra)=>`<text dy="3.8" font-size="${fs}" font-weight="500" letter-spacing=".5" text-anchor="middle" fill="${fill}" ${extra}><textPath href="#ob${i}" startOffset="${o*100}%">${esc(t)}</textPath></text>`;
   return `<g transform="rotate(-14 200 200)" aria-hidden="true"><path id="ob${i}" d="M${200-rx} 200 A${rx} ${ry} 0 0 ${bot?0:1} ${200+rx} 200" fill="none"/>${tx("#222856",`stroke="#222856" stroke-width="${i?7:3}" stroke-linejoin="round"`)}${tx(TOPICS[t],"")}</g>`}).join(""));
- const nm=S.name.trim(),cap={name:["This is you",S.city&&(S.country||(document.activeElement||{}).id!=="ct")?`${S.city} is now your dot on the globe.`:"Your name sits at the centre of your universe."],
+ const nm=S.name.trim(),cap={welcome:["Everyone here carries a small universe","The topics you love become orbits around your name. Yours starts in a minute."],
+  name:["This is you",S.city&&(S.country||(document.activeElement||{}).id!=="ct")?`${S.city} is now your dot on the globe.`:"Your name sits at the centre of your universe."],
   topics:["Your orbits","Each topic is an orbit. People who share one are close to you."],
-  done:[nm?nm+"'s universe":"Your universe","It grows as you add the books and films you love."],
+  done:[nm?nm+"'s universe":"Your universe","Where your orbits cross someone else's, there's a conversation waiting."],
   fill:[nm?nm+"'s universe":"Your universe","Where your orbits cross someone else's, there's a conversation waiting."]}[STEPS[S.i]];
  if(cap){$("#ucapB").textContent=cap[0];$("#ucapS").textContent=cap[1]}};
 
