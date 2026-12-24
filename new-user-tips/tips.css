@@ -6,7 +6,6 @@
 .nut.up:before{top:-6px;right:16px}
 .nut.out{opacity:0;transform:translateY(-4px)}
 .nut b{color:#5EDAD3;font-weight:500}
-.nut3{position:absolute;z-index:29;margin:0;width:min(286px,calc(100vw - 24px))}
 body.tp2 .tp2-tip.nut1{align-items:flex-start;line-height:1.4;font-size:14px}
 body.tp2 .tp2-tip.nut1 .tp2-bars{margin-top:3px;flex:none}
 body.tp2 .tp2-tip.nut1 em{align-self:center}
