@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Host a table as three steps on phones (Gabriele, 2026-12-14: the page felt
-overwhelming on a phone and hard to follow; he chose option A of three mock-ups).
+"""Host a table: one block per section, on phones and on desktop
+(Gabriele, 2026-12-24: he likes how Clubhouse hosts a room, "each section has
+its own space"; after the phone version he asked to adapt it for desktop too.
+This replaces the three steps of 2026-12-14, PR #536.)
 
-- Phones (640px and below) only. Desktop keeps the single page.
-- 1 What: the question first, then the topic. 2 When and who: Today, Open and
-  6 chairs are already chosen; quick time choices replace the long time list
-  ("Other" brings it back). 3 Here is your table: the card as others will see
-  it, a quiet "Add a picture" line and the violet Host button.
-- Top: "Close", "Step 1 of 3" and three segments. Bottom: teal Next, a Back link.
-  The site header, the bottom bar and the footer are hidden during the steps.
-- Language is left out of the phone steps for now (Gabriele 2026-12-14); the
-  table keeps the default. To bring it back, mark #ntl as step 3 in steps.js.
+- Blocks, top to bottom: the question (with Suggestions), Topic, When,
+  Who can join, Chairs, Picture. Topic, When and Who can join show their value
+  on one line and open in place when tapped (one at a time, no pop-up).
+  Quick time choices replace the long time list ("Other" brings it back).
+- Phones (640px and below): full screen, "Close" and a small "Host a table"
+  at the top, the violet Host button always in view at the bottom, header,
+  bottom bar and footer hidden, no preview card, no language.
+- Wider screens: the blocks sit in the left column, the preview card stays on
+  the right, Cancel and Host stay under the blocks; a language block shows only
+  where the page still shows the language field.
+- Also on the Tables page, whose Host button opens its own copy of the form.
 - Same form, same fields, same Host button: nothing about what gets saved changes.
 
 Idempotent (block is replaced). Run after the other create patches, before fouc/.
@@ -21,16 +25,11 @@ rd = lambda n: open(os.path.join(HERE, n), encoding="utf8").read()
 BLOCK = '<style id="tc-host-steps-css">' + rd("steps.css") + '</style><script id="tc-host-steps-js">' + rd("steps.js") + '</script>'
 # EN: [IT, ES, EL]. Greek is paused for new strings, so it stays English there.
 DICT = {
- "Next": ["Avanti", "Siguiente"],
  "Other": ["Altro", "Otra"],
- "Step 1 of 3": ["Passo 1 di 3", "Paso 1 de 3"],
- "Step 2 of 3": ["Passo 2 di 3", "Paso 2 de 3"],
- "Step 3 of 3": ["Passo 3 di 3", "Paso 3 de 3"],
- "A question or a subject is enough.": ["Basta una domanda o un argomento.", "Basta con una pregunta o un tema."],
- "When, and who can join?": ["Quando, e chi può partecipare?", "¿Cuándo, y quién puede unirse?"],
- "Here is your table": ["Ecco il tuo tavolo", "Aquí está tu mesa"],
+ "Plan it for later": ["Programmalo per dopo", "Planéala para más tarde"],
+ "Need more? You can add chairs from your table page.": ["Ne servono di più? Puoi aggiungere posti dalla pagina del tuo tavolo.", "¿Necesitas más? Puedes añadir sitios desde la página de tu mesa."],
 }
-for rel in ["help/live-pages/create.html", "invite/pages/create.html"]:
+for rel in ["help/live-pages/create.html", "invite/pages/create.html", "help/live-pages/agenda.html", "invite/pages/agenda.html"]:
     p = os.path.join(ROOT, rel); s = open(p, encoding="utf8").read()
     s = re.sub(r'<style id="tc-host-steps-css">.*?</style><script id="tc-host-steps-js">.*?</script>', "", s, flags=re.S)
     add = "".join(json.dumps(k, ensure_ascii=False) + ":" + json.dumps(v + [k], ensure_ascii=False) + ","
@@ -38,6 +37,23 @@ for rel in ["help/live-pages/create.html", "invite/pages/create.html"]:
     if add:
         assert "window.TCI18N_DICT={" in s, rel
         s = s.replace("window.TCI18N_DICT={", "window.TCI18N_DICT={" + add, 1)
+    # the Tables page copy of the form said "Seats"; the wording everywhere else is "Chairs"
+    if s.count(">Seats</label>") == 1:
+        s = s.replace(">Seats</label>", "><!--tc-chairslbl-->Chairs</label>")
+    # hosting leads where steps.js says: straight into the live table for Now, the table page for a planned table
+    if "tcHostDest?" not in s:
+        s, n = re.subn(r'"table-detail/timecapsule-table\.html#"\+window\.tcNewTable(\+\(window\.tcNewExtra\|\|""\))?\+"&made=1"',
+                       lambda m: "(window.tcHostDest?tcHostDest():" + m.group(0) + ")", s)
+        assert n == 1, (rel, n)
     i = s.rfind("</body>")
     s = s[:i] + BLOCK + s[i:] if i >= 0 else s + BLOCK
     open(p, "w", encoding="utf8").write(s); print("patched", rel)
+
+# the live table: one quiet line for a host who has just opened a table with Now
+LW = ('<style id="tc-live-wait-css">' + open(os.path.join(HERE, "live-wait.css"), encoding="utf8").read() + '</style><script id="tc-live-wait-js">'
+      + open(os.path.join(HERE, "live-wait.js"), encoding="utf8").read().replace("</", "<\\/") + "</script>")
+p = os.path.join(ROOT, "live-table/timecapsule-live-table.html"); s = open(p, encoding="utf8").read()
+s = re.sub(r'<style id="tc-live-wait-css">.*?</style><script id="tc-live-wait-js">.*?</script>', "", s, flags=re.S)
+i = s.rfind("</body>")
+s = s[:i] + LW + s[i:] if i >= 0 else s + LW
+open(p, "w", encoding="utf8").write(s); print("patched live table")

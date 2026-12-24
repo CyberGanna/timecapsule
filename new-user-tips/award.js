@@ -1,4 +1,5 @@
-/* tc-nut: tip 2, the first time someone reaches the award step; finishing marks the first table as done.
+/* tc-nut: tip 2, the first time someone reaches the award step; opening this page (only possible after
+   10 minutes at a table) marks the first table as done.
    Prototype: ?tips shows it again. */
 (function(){
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -9,7 +10,6 @@ var T=["Tocca + per ringraziare chi ti ha fatto pensare.","Toca + para dar las g
 var tip=null;
 function end(){if(!tip)return;LS.set("tc-nut2","1");var o=tip;tip=null;o.classList.add("out");setTimeout(function(){o.remove()},300)}
 function check(){
-  if(!s3.hidden)LS.set("tc-first-table","1");
   if(!s2.hidden&&!tip&&!LS.get("tc-nut2")){var sub=s2.querySelector(".sub2");if(!sub)return;
     tip=document.createElement("div");tip.className="nut dnr";tip.setAttribute("role","note");tip.setAttribute("data-noi18n","");tip.textContent=T;tip.style.maxWidth="none";
     sub.insertAdjacentElement("afterend",tip);tip.addEventListener("click",end)}
@@ -17,5 +17,5 @@ function check(){
 new MutationObserver(check).observe(s2,{attributes:true,attributeFilter:["hidden"]});
 new MutationObserver(check).observe(s3,{attributes:true,attributeFilter:["hidden"]});
 var ppl=document.getElementById("people");if(ppl)ppl.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button"))end()},true);
-check();
+LS.set("tc-first-table","1");check();
 })();
