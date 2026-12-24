@@ -89,7 +89,15 @@ html #stage.tc-tr .tile.tc-hid{display:none!important}
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
  setTimeout(soon,300);setTimeout(soon,1200);setTimeout(soon,3000);fit();
 }catch(e){}})();</script>'''
+# Gabriele 2026-12-21, with a screen recording: "Why this wiggle when I scroll up?" On iPhone the page
+# rubber-bands when dragged past its end (and it can only move by the Prototype strip's height anyway).
+# No bounce on phones: the room stays still under the finger. Marker "tc-nobounce".
+TAIL2 = '''<style id="tc-nobounce">@media (max-width:640px){html,body{overscroll-behavior:none}}</style>'''
 for name in ('timecapsule-live-table.html', 'timecapsule-live-table-real.html'):
-    P = os.path.join(R, name); t = open(P, encoding='utf-8').read()
-    if 'tc-tilerules' in t: print(name, 'already patched'); continue
-    b = t.rindex('</body>'); open(P, 'w', encoding='utf-8').write(t[:b] + TAIL + t[b:]); print(name, 'patched')
+    P = os.path.join(R, name); t = open(P, encoding='utf-8').read(); did = []
+    if 'tc-tilerules' not in t:
+        b = t.rindex('</body>'); t = t[:b] + TAIL + t[b:]; did.append('patched')
+    if 'tc-nobounce' not in t:
+        b = t.rindex('</body>'); t = t[:b] + TAIL2 + t[b:]; did.append('no bounce')
+    if did: open(P, 'w', encoding='utf-8').write(t)
+    print(name, ', '.join(did) or 'already patched')

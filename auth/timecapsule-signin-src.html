@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><style id="tc-sitdown-logo">.sds{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;font-family:Sora,ui-sans-serif,system-ui,sans-serif;font-size:1.2em;vertical-align:middle}html body .sds b{font:inherit!important;font-weight:600!important;letter-spacing:-.024em!important;line-height:1!important}html body .sds i{font:inherit!important;font-style:normal!important;font-weight:300!important;font-size:.413em!important;line-height:1!important;margin:-.1em -.9678em 0 .1573em!important;letter-spacing:.9678em!important;white-space:nowrap}#tch .tch-logo .tch-wm .sds{font-size:23px}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TimeCapsule Sign in</title>
@@ -159,8 +159,8 @@ form{display:grid;gap:16px;margin:0}
 <div class="app">
 <header>
  <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="TimeCapsule">
-  <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#7C5CFF"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#7C5CFF"/><circle cx="75" cy="35" r="30" fill="#17C3C8"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#17C3C8"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#3B2A9E"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#3B2A9E"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
-  <span data-noi18n><b>time</b><i>capsule</i></span>
+  <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#534BFC"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#534BFC"/><circle cx="75" cy="35" r="30" fill="#00B0CB"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#00B0CB"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#0046AE"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#0046AE"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
+  <span data-noi18n><span class="sds"><b>sitdown</b><i>society</i></span></span>
  </a>
 </header>
 
@@ -223,7 +223,7 @@ const ICON={
  pause:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>',
  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>',
- logo:'<svg viewBox="0 -6 110 82" aria-hidden="true"><circle cx="35" cy="35" r="30" fill="#7C5CFF"/><circle cx="75" cy="35" r="30" fill="#17C3C8"/><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>'
+ logo:'<svg viewBox="0 -6 110 82" aria-hidden="true"><circle cx="35" cy="35" r="30" fill="#534BFC"/><circle cx="75" cy="35" r="30" fill="#00B0CB"/><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>'
 };
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
