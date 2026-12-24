@@ -3610,7 +3610,7 @@ html.tcph #cpage .cgrid{display:block!important;margin-top:14px!important}
 html.tchost #cpage .cform{display:flex;flex-direction:column;gap:8px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 html.tchost #cpage .cform .ntgrid{display:contents!important;border:0!important;margin:0!important;padding:0!important}
 /* a block */
-html.tchost #cpage .hb-b{order:8;margin:0!important;border:0!important;background:#252C58;border-radius:20px;padding:14px 18px!important;box-sizing:border-box;width:100%;overflow:hidden}
+html.tchost #cpage .hb-b{order:8;margin:0!important;border:0!important;background:#252C58;border-radius:20px;padding:14px 18px!important;box-sizing:border-box;width:100%}
 html.tchost #cpage .hb-b>label.l{margin:0 0 8px;font-size:15px;font-weight:500}
 /* the question */
 html.tchost #cpage .hb-q{order:1}
@@ -3686,6 +3686,14 @@ html.tchost:not(.tcph) #cpage .hb-row:hover .hb-v{color:#EEF1FF}
 html.tchost:not(.tcph) #cpage .hb-row:focus-visible{outline:2px solid #17C3C8;outline-offset:-2px}
 /* the Host button is violet wherever this form shows (the Tables page copy was teal) */
 html.tchost #cpage #create.cta.go{background:#7C5CFF!important;border-color:#7C5CFF!important;color:#fff!important}
+/* the Suggestions list opens in place, inside the question block (it was cut off at the block's edge) */
+html.tchost #cpage .hb-pic{overflow:hidden}
+html.tchost #cpage .hb-q .sgl{position:static!important;margin:10px 0 0!important;width:auto!important;min-width:0!important;max-width:none!important;max-height:none!important;box-shadow:none!important;transform:none!important}
+/* nothing in My universe yet: no suggestions to offer */
+html.tchost #cpage .sparks.hb-nosug,html.tchost #cpage .sgl .hb-nouni{display:none!important}
+/* phones: each suggestion on two lines, the book or film under the question */
+html.tcph #cpage .hb-q .sgl>[data-spark],html.tcph #cpage .hb-q .sgl [data-tci-askedgrp]>[data-spark]{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:baseline;text-align:left}
+html.tcph #cpage .hb-q .sgl [data-spark]>small{grid-column:2;white-space:normal}
 </style><script id="tc-host-steps-js">/* tc-host-steps v3: Host a table as blocks, one per section, on every screen width. The form, its fields
    and its Host button are the same ones as on desktop; this only lays them out and folds three of them. */
 (function(){
@@ -3753,8 +3761,29 @@ function times(p){
   when.classList.toggle("hs-other",show);
 }
 function txt(n){return n?n.textContent.replace(/\s+/g," ").trim():""}
+/* Suggestions come from the person's books and films. My universe saves them in localStorage
+   "tc-myuni-readings-v4" as [{n,c,b:[{t,a,k}]}]; with nothing saved the sample person has the sample
+   shelf, and a member who has just signed up ("tc-new") has none. Only suggestions whose book or film is
+   still there are offered; with none left there is no button at all, unless there are tables people are
+   asking for to offer. ?nouniverse shows the empty case. */
+function shelf(){
+  try{if(/[?&]nouniverse\b/.test(location.search))return [];
+    var raw=localStorage.getItem("tc-myuni-readings-v4");
+    if(raw){var out=[];(JSON.parse(raw)||[]).forEach(function(g){(g&&g.b||[]).forEach(function(x){if(x&&x.t)out.push(String(x.t).trim().toLowerCase())})});return out}
+    if(localStorage.getItem("tc-new")==="1")return []}catch(e){}
+  return null;
+}
+function sugg(p){
+  var box=p.querySelector(".hb-q .sparks");if(!box)return;var have=shelf(),left=0;
+  [].forEach.call(box.querySelectorAll(".sgl>[data-spark]"),function(n){
+    var sm=n.querySelector("small"),t=sm?sm.textContent.split(" · ")[0].trim().toLowerCase():"",keep=!have||have.indexOf(t)>=0;
+    n.classList.toggle("hb-nouni",!keep);if(keep)left++});
+  var h=box.querySelector(".sgl>.tcu-h");if(h)h.classList.toggle("hb-nouni",!left);
+  var asked=box.querySelector("[data-tci-askedgrp]");
+  box.classList.toggle("hb-nosug",!left&&!(asked&&!asked.hidden));
+}
 function refresh(){
-  var p=pg();if(!p||!p.querySelector(".hb-top"))return;
+  var p=pg();if(!p||!p.querySelector(".hb-top"))return;sugg(p);
   [].forEach.call(p.querySelectorAll(".hb-fold"),function(o){
     var lab=o.querySelector(":scope>label.l"),l=o.querySelector(".hb-l"),v=o.querySelector(".hb-v");if(!l||!v)return;
     l.textContent=txt(lab);

@@ -13,7 +13,7 @@ html.tcph #cpage .cgrid{display:block!important;margin-top:14px!important}
 html.tchost #cpage .cform{display:flex;flex-direction:column;gap:8px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 html.tchost #cpage .cform .ntgrid{display:contents!important;border:0!important;margin:0!important;padding:0!important}
 /* a block */
-html.tchost #cpage .hb-b{order:8;margin:0!important;border:0!important;background:#252C58;border-radius:20px;padding:14px 18px!important;box-sizing:border-box;width:100%;overflow:hidden}
+html.tchost #cpage .hb-b{order:8;margin:0!important;border:0!important;background:#252C58;border-radius:20px;padding:14px 18px!important;box-sizing:border-box;width:100%}
 html.tchost #cpage .hb-b>label.l{margin:0 0 8px;font-size:15px;font-weight:500}
 /* the question */
 html.tchost #cpage .hb-q{order:1}
@@ -89,3 +89,11 @@ html.tchost:not(.tcph) #cpage .hb-row:hover .hb-v{color:#EEF1FF}
 html.tchost:not(.tcph) #cpage .hb-row:focus-visible{outline:2px solid #17C3C8;outline-offset:-2px}
 /* the Host button is violet wherever this form shows (the Tables page copy was teal) */
 html.tchost #cpage #create.cta.go{background:#7C5CFF!important;border-color:#7C5CFF!important;color:#fff!important}
+/* the Suggestions list opens in place, inside the question block (it was cut off at the block's edge) */
+html.tchost #cpage .hb-pic{overflow:hidden}
+html.tchost #cpage .hb-q .sgl{position:static!important;margin:10px 0 0!important;width:auto!important;min-width:0!important;max-width:none!important;max-height:none!important;box-shadow:none!important;transform:none!important}
+/* nothing in My universe yet: no suggestions to offer */
+html.tchost #cpage .sparks.hb-nosug,html.tchost #cpage .sgl .hb-nouni{display:none!important}
+/* phones: each suggestion on two lines, the book or film under the question */
+html.tcph #cpage .hb-q .sgl>[data-spark],html.tcph #cpage .hb-q .sgl [data-tci-askedgrp]>[data-spark]{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:baseline;text-align:left}
+html.tcph #cpage .hb-q .sgl [data-spark]>small{grid-column:2;white-space:normal}

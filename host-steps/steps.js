@@ -65,8 +65,29 @@ function times(p){
   when.classList.toggle("hs-other",show);
 }
 function txt(n){return n?n.textContent.replace(/\s+/g," ").trim():""}
+/* Suggestions come from the person's books and films. My universe saves them in localStorage
+   "tc-myuni-readings-v4" as [{n,c,b:[{t,a,k}]}]; with nothing saved the sample person has the sample
+   shelf, and a member who has just signed up ("tc-new") has none. Only suggestions whose book or film is
+   still there are offered; with none left there is no button at all, unless there are tables people are
+   asking for to offer. ?nouniverse shows the empty case. */
+function shelf(){
+  try{if(/[?&]nouniverse\b/.test(location.search))return [];
+    var raw=localStorage.getItem("tc-myuni-readings-v4");
+    if(raw){var out=[];(JSON.parse(raw)||[]).forEach(function(g){(g&&g.b||[]).forEach(function(x){if(x&&x.t)out.push(String(x.t).trim().toLowerCase())})});return out}
+    if(localStorage.getItem("tc-new")==="1")return []}catch(e){}
+  return null;
+}
+function sugg(p){
+  var box=p.querySelector(".hb-q .sparks");if(!box)return;var have=shelf(),left=0;
+  [].forEach.call(box.querySelectorAll(".sgl>[data-spark]"),function(n){
+    var sm=n.querySelector("small"),t=sm?sm.textContent.split(" · ")[0].trim().toLowerCase():"",keep=!have||have.indexOf(t)>=0;
+    n.classList.toggle("hb-nouni",!keep);if(keep)left++});
+  var h=box.querySelector(".sgl>.tcu-h");if(h)h.classList.toggle("hb-nouni",!left);
+  var asked=box.querySelector("[data-tci-askedgrp]");
+  box.classList.toggle("hb-nosug",!left&&!(asked&&!asked.hidden));
+}
 function refresh(){
-  var p=pg();if(!p||!p.querySelector(".hb-top"))return;
+  var p=pg();if(!p||!p.querySelector(".hb-top"))return;sugg(p);
   [].forEach.call(p.querySelectorAll(".hb-fold"),function(o){
     var lab=o.querySelector(":scope>label.l"),l=o.querySelector(".hb-l"),v=o.querySelector(".hb-v");if(!l||!v)return;
     l.textContent=txt(lab);
