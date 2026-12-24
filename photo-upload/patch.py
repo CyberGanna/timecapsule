@@ -18,3 +18,13 @@ for rel in FILES:
     s = s[:i] + NEW + s[i+len(OLD):j] + '});' + s[j+2:]
     k = s.rindex('</body>'); s = s[:k] + FN + s[k:]
     open(p, 'w', encoding='utf8').write(s); print(rel)
+
+# 2026-12-24: camera photos are 5 to 20 MB; read them straight from the file, not as text first
+A = 'const r=new FileReader(); r.onload=()=>tcShrink(r.result,u=>{'
+B = 'const src=URL.createObjectURL(file);/*tc-shrink2: straight from the file, camera photos are large*/ tcShrink(src,u=>{'
+for rel in FILES:
+    p = os.path.join(ROOT, rel); s = open(p, encoding='utf8').read()
+    if A not in s: continue
+    i = s.index(A); j = s.index(' r.readAsDataURL(file);', i)
+    s = s[:i] + B + s[i+len(A):j] + s[j+len(' r.readAsDataURL(file);'):]
+    open(p, 'w', encoding='utf8').write(s); print(rel, 'tc-shrink2')

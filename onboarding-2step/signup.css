@@ -36,6 +36,9 @@ a.primary{display:inline-flex;align-items:center;justify-content:center;text-dec
  .primary{white-space:nowrap;padding:0 16px}
  .tb a{padding:14px 16px}.tb b{font-size:16px}.tb .m{font-size:12.5px;gap:6px}.tb .b{padding:0 14px}
 }
+/* a photo that is there shows clearly; the camera comes back over it with a mouse only */
+.ph:has(img) .cam{opacity:0}@media(hover:hover){.ph:has(img):hover .cam{opacity:1}}
+.ph:focus-within{outline:2px solid var(--teal);outline-offset:3px}
 /* the calm way in, instead of Skip */
 .skip.enter{min-height:50px;padding:0 14px;border-radius:12px;background:rgba(238,241,255,.06);color:var(--soft);white-space:nowrap}.actions.bar .enter+.primary{white-space:nowrap;padding:0 16px}.skip.enter:hover{background:rgba(238,241,255,.13);color:var(--text)}
 /* narrow phones: the last button has its own line above back and the calm button */

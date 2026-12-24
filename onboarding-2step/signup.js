@@ -37,14 +37,18 @@ function forYou(){const mine=TBL.filter(t=>S.topics.includes(t.theme));return mi
 
 /* ---------- saved answers ---------- */
 const KEEP=["name","city","country","lat","lng","topics","book","film","photo"];
-function save(){if(!S.city)S.country=S.lat=S.lng="";KEEP.forEach(k=>OB[k]=S[k]);if((OB.photo||"").length>4e5)OB.photo=""; /* still being made smaller: a full-size photo does not fit */LSS("tc-ob",JSON.stringify(OB))}
+function save(){if(!S.city)S.country=S.lat=S.lng="";KEEP.forEach(k=>OB[k]=S[k]);LSS("tc-ob",JSON.stringify(OB))}
 function fresh(){OB={paid:{}};LSD("tc-ob")}
-/* photos are kept small so they fit in the browser's storage */
-let shrinking=false;
-function shrink(){if(shrinking||!S.photo||S.photo.length<9e4)return;shrinking=true;const im=new Image();
- im.onload=()=>{const c=document.createElement("canvas"),k=Math.max(256/im.width,256/im.height);c.width=c.height=256;c.getContext("2d").drawImage(im,(256-im.width*k)/2,(256-im.height*k)/2,im.width*k,im.height*k);S.photo=c.toDataURL("image/jpeg",.85);shrinking=false;save();render(false)};
- im.onerror=()=>{shrinking=false;S.photo="";badPhoto=true;render(false);badPhoto=false};im.src=S.photo}
-let badPhoto=false;
+/* A photo is made small (256 x 256) straight from the file, before it is shown or saved. Phone cameras make files of
+   5 to 20 MB: putting one of those in the page as text first is what failed on phones (Gabriele 2026-12-24).
+   The listener sits on the field itself, so it still answers if the page was redrawn while the camera was open. */
+let shrinking=false,badPhoto=false;
+function takePhoto(file){if(!file)return;const url=URL.createObjectURL(file),im=new Image(),turn=takePhoto.n=(takePhoto.n||0)+1;
+ const done=ok=>{URL.revokeObjectURL(url);if(turn!==takePhoto.n)return;shrinking=false;badPhoto=!ok;if(ok)save();render(false);badPhoto=false};
+ shrinking=true;const say=$(".phl small");if(say)say.textContent="Adding your photo…";
+ im.onload=()=>{let ok=false;try{const c=document.createElement("canvas"),k=Math.max(256/im.naturalWidth,256/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;c.width=c.height=256;c.getContext("2d").drawImage(im,(256-w)/2,(256-h)/2,w,h);const u=c.toDataURL("image/jpeg",.85);if(u.length>1000){S.photo=u;ok=true}}catch(e){}done(ok)};
+ im.onerror=()=>done(false);im.src=url}
+function photoField(){const f=$("#photo");if(f)f.onchange=e=>{e.stopPropagation();takePhoto(f.files[0])}}
 /* reaching "These tables are for you" makes this browser a new member, once, with 5 TimeCoins to use.
    The screen does not mention them (Gabriele 2026-12-23: too much new information); "Back it" on the Tables page does */
 function welcome(){if(OB.member)return;OB.member=1;LSS("tc-new","1");LSS("tc-new-name",S.name.trim().split(/\s+/)[0]||"");LSS("tc-coins","5");
@@ -61,7 +65,7 @@ vName=()=>`<section class="step">${prog(1)}
  <h1>What should we call you at the table?</h1>
  <div class="who">
   <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
-  <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>${badPhoto?"This photo could not be opened. Try another one.":"Optional. A friendly face helps people say hello."}</small></div>
+  <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>${badPhoto?"This photo could not be opened. Try another one.":S.photo?"Tap the photo to change it.":"Optional. A friendly face helps people say hello."}</small></div>
  </div>
  <div class="field"><label for="nm">First name</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
  <p class="fine near">People see this name. A first name is enough.</p>
@@ -121,8 +125,8 @@ drawUni=()=>{draw0();
  if(cap){$("#ucapB").textContent=cap[0];$("#ucapS").textContent=cap[1]}};
 
 const render0=render;
-render=(focus=true)=>{const s=STEPS[S.i];if(s==="done")welcome();if(s==="fill"){if(!OB.had)OB.had={photo:!!S.photo,city:!!S.city};pay();shrink()}else if(s==="name")shrink();
- render0(focus);cityField();if(s==="fill")LSS("tc-uni",$("#u").outerHTML);if(S.i>0)save()};
+render=(focus=true)=>{const s=STEPS[S.i];if(s==="done")welcome();if(s==="fill"){if(!OB.had)OB.had={photo:!!S.photo,city:!!S.city};pay()}
+ render0(focus);cityField();photoField();if(s==="fill")LSS("tc-uni",$("#u").outerHTML);if(S.i>0)save()};
 
 /* city field on step 1 and on the city screen of #fill: only a place picked from the list is kept (places/) */
 let CT=null,typed="";
