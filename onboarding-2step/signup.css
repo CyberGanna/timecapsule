@@ -15,6 +15,7 @@
 .tb .b{grid-column:2;grid-row:1/4;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:14px;background:var(--teal);color:#0E1430}
 .tb .b.q{background:rgba(238,241,255,.1);color:var(--text)}
 .fine a{color:var(--teal);text-decoration:none}.fine a:hover{text-decoration:underline;text-underline-offset:3px}
+a.quiet{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--teal);font-size:15px;text-decoration:none;white-space:nowrap}a.quiet:hover{text-decoration:underline;text-underline-offset:3px}
 a.primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .fill{display:grid;margin:0;padding:0;list-style:none;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
 .fill li+li{border-top:1px solid var(--line)}

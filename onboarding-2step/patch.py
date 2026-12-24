@@ -43,6 +43,7 @@ s = rep(s, 'const STEPS=["welcome","name","place","topics","book","film","done"]
 s = rep(s, "topics:vTopics,done:vDone}[step]()", "topics:vTopics,done:vDone,fill:()=>vFill()}[step]()")
 s = rep(s, "meet people on your wavelength.\"]}[step];", "meet people on your wavelength.\"]}[step]||[\"\",\"\"];")
 s = s.replace(' <p class="fine">We never sell or mine your data. A first name is enough to join.</p>\n', "")  # said on the next screen and on the home page
+s = rep(s, 'font-size="9.5">${kind} · ${it.y}</text>', 'font-size="9.5">${kind}${it.y?` · ${it.y}`:""}</text>')  # typed by hand: no year
 a = s.find("function fromHash()")
 if a >= 0:
     b = s.index("render(false);\n</script>", a)
@@ -149,3 +150,10 @@ s = before_step(s, "8 coins after every table", li(
      "Empiezas con 5 TimeCoins para usar, suficientes para apoyar una mesa que te encantaría ver. Después de tu primera mesa, un libro, una película y una foto en tu universo te dan 5 más, una sola vez. Estos TimeCoins nunca cuentan para tu reputación."),
     '<div class="aw"><div><span>' + t("Book", "Libro", "Libro") + '</span><span>+2</span></div><div><span>' + t("Film", "Film", "Película") + '</span><span>+2</span></div><div><span>' + t("Photo", "Foto", "Foto") + "</span><span>+1</span></div></div>"))
 put(P, add_dict(s, N))
+
+# ---------------- Profile: "See my profile" shows what the person added ----------------
+P = "profile/timecapsule-profile-v2.html"
+s = load(P)
+s = re.sub(r'<script id="tc-2step-pf">.*?</script>\n?', "", s, flags=re.S)
+i = s.rindex("</body>")
+put(P, s[:i] + '<script id="tc-2step-pf">' + rd("profile.js") + "</script>\n" + s[i:])
