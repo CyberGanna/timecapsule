@@ -1126,4 +1126,8 @@ u.addEventListener("focusin",stay);u.addEventListener("focusout",go);
 new MutationObserver(function(){if(u.hidden&&u.dataset.stay&&t.querySelector("b")){u.hidden=false}}).observe(u,{attributes:true,attributeFilter:["hidden"]});
 document.getElementById("undoB").addEventListener("click",function(){go()},true);
 })();
-</script></body></html>
+</script><script id="tc-2step-mu">/* after the first table, until book, film and photo are in: a line that opens the same screen */
+(function(){try{var L=localStorage;if(!L.getItem("tc-new")||!L.getItem("tc-first-table"))return;var p=(JSON.parse(L.getItem("tc-ob")||"{}")||{}).paid||{},n=(p.book?0:2)+(p.film?0:2)+(p.photo?0:1);if(!n)return;
+var h=document.getElementById("addForm");if(!h)return;var I={it:0,es:1}[(window.TCI18N&&TCI18N.lang)||"en"],a=document.createElement("a");
+a.href="../../onboarding/timecapsule-onboarding.html#fill";a.target="_top";a.setAttribute("data-noi18n","");a.style.cssText="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:44px;margin:4px 0 12px;color:#17C3C8;font-size:15px;text-decoration:none";
+a.innerHTML=(["Completa il tuo universo","Completa tu universo"][I]||"Complete your universe")+' <span style="color:#F0C858;font-weight:500">+'+n+" TimeCoin"+(n===1?"":"s")+"</span>";h.parentNode.insertBefore(a,h)}catch(e){}})();</script></body></html>
