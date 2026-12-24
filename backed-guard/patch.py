@@ -19,7 +19,12 @@ exploit it? Let's say that he hosts it and in the picture he adds some advertisi
    tables only). The backer's view is the sample table "Wind and the future of energy" opened from the Tables page.
    FAQ gets one question under "Tables people are asking for".
 
-Not built: the review itself (Admin is on hold), a notification to backers, My tables (no backed table there).
+3. My tables (Gabriele 2026-12-24: "How can I see the tables I backed in general?", then "yes"): a fourth filter,
+   Backed, lists what the person backed: with a host (Open table, three dots: Report this table), waiting for a host
+   (days left, Take my TimeCoins back), and under Past the ones that happened. Not counted in All.
+   The report link opens the table page with &bgreport=1, which opens the report form there.
+
+Not built: the review itself (Admin is on hold), a notification to backers.
 Idempotent. Re-run after rebuilding these pages, after table-ideas/, host-steps/, edit-table/, edit-blocks/,
 before lang-dormant/ and fouc/. New strings EN/IT/ES (Greek paused).
 """
@@ -91,6 +96,32 @@ for rel, base in [("help/live-pages/create.html", "../../backed-guard/"),
     f = ROOT / rel; s = strip(f.read_text(encoding="utf8"))
     i = s.rindex("</body>"); s = s[:i] + block(base) + s[i:]
     f.write_text(s, encoding="utf8"); print("patched", rel)
+
+# My tables: the Backed filter (mine.js + mine.css). Only the copy that knows asked-for tables.
+MA, MB = "<!--tc-backed-mine-->", "<!--/tc-backed-mine-->"
+MINE_DICT = {
+ "Backed": ["Sostenuti", "Apoyadas"], "You backed it": ["L'hai sostenuto", "Lo apoyaste"],
+ "TimeCoins on hold": ["TimeCoins in sospeso", "TimeCoins en espera"], "Backed by": ["Sostenuto da", "Apoyada por"],
+ "people": ["persone", "personas"], "hosted": ["ha ospitato", "organizó"], "hosts": ["ospita", "organiza"],
+ "Your": ["I tuoi", "Tus"], "TimeCoins went to the host": ["TimeCoins sono andati a chi ha ospitato", "TimeCoins fueron para el anfitrión"],
+ "No host yet": ["Ancora nessun host", "Aún sin anfitrión"], "21 days left": ["21 giorni rimasti", "Quedan 21 días"],
+ "See it on Tables": ["Vedilo in Tavoli", "Verla en Mesas"], "Open table": ["Apri il tavolo", "Abrir la mesa"],
+ "Take my TimeCoins back": ["Riprendi i miei TimeCoins", "Recuperar mis TimeCoins"], "Report this table": ["Segnala questo tavolo", "Denunciar esta mesa"],
+ "With a host": ["Con un host", "Con anfitrión"], "Waiting for a host": ["In attesa di un host", "Esperando anfitrión"],
+ "Tables that happened": ["Tavoli che si sono tenuti", "Mesas que se celebraron"],
+ "Nothing backed right now": ["Niente di sostenuto al momento", "Nada apoyado por ahora"],
+ "No backed tables yet": ["Ancora nessun tavolo sostenuto", "Aún no hay mesas apoyadas"],
+ "See what people are asking for": ["Vedi cosa chiedono le persone", "Ver lo que pide la gente"],
+}
+f = ROOT / "help/live-pages/mytables.html"; s = f.read_text(encoding="utf8")
+while MA in s:
+    e = s.index(MB) + len(MB)
+    if s[e:e+1] == "\n": e += 1
+    s = s[:s.index(MA)] + s[e:]
+mjs = (HERE / "mine.js").read_text(encoding="utf8").replace("__DICT__", json.dumps(MINE_DICT, ensure_ascii=False).replace("</", "<\\/"))
+i = s.rindex("</body>")  # the page's own </body>: the Rate and tip template closes before it
+s = s[:i] + MA + "<style>" + (HERE / "mine.css").read_text(encoding="utf8") + "</style><script>" + mjs + "</script>" + MB + "\n" + s[i:]
+f.write_text(s, encoding="utf8"); print("patched help/live-pages/mytables.html")
 
 # FAQ: one question under "Tables people are asking for"
 f = ROOT / "help/timecapsule-faq.html"; s = f.read_text(encoding="utf8")

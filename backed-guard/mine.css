@@ -1,0 +1,11 @@
+/* backed-guard/mine: the Backed filter of My tables */
+.row .role.bk{color:var(--teal)}
+.row .tm.bkw b{font-size:15px;line-height:1.25}
+.row .bk-coins{color:var(--gold)}
+.row .bk-nofc{display:none}
+.row.bk-done .act{visibility:hidden}
+@media (max-width:640px){
+  .roles{grid-template-columns:repeat(4,1fr)!important}
+  .roles button{padding-left:4px;padding-right:4px;font-size:13px}
+  .row.bk-done .act{display:none}
+}
