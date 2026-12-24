@@ -18,8 +18,8 @@
 @media (max-width:900px){.lp .lp-what{padding:68px 0 76px;scroll-margin-top:-16px}.lp .lp-123{scroll-margin-top:-16px;padding:56px 0 60px}.lp-what .lp-w h2,.lp-123 .lp-w h2{font-size:28px}.lp-what .lw-1{font-size:17.5px;text-wrap:balance}.lp-what .lw-2{font-size:16.5px;grid-template-columns:minmax(0,356px);justify-content:center;gap:34px;margin-top:38px}.lp-what .lw-2 svg{width:68px;height:68px}.lp-what .lw-2 p{margin-top:12px}}
 /* Home page: "How it works" as three animated steps (Talk, Preserve, Return) */
 .lp-123{background:var(--pg);scroll-margin-top:-8px;padding:96px 0 88px}
-.lp-123 h2{text-align:center}
-.lp-123 .lp-w{max-width:1080px}
+.lp-123 h2{text-align:left}
+.lp-123 .lp-w{max-width:1120px}
 .l3{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 /* the pictures are drawn on a 334 x 272 grid; --u is one grid unit, so they grow with their column */
 .l3-s{min-width:0;position:relative;container-type:inline-size}
@@ -30,7 +30,7 @@
 .l3-p{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--mut);max-width:360px;text-wrap:pretty}
 /* an arrow leads from one step to the next */
 .l3-s+.l3-s::before{content:"";position:absolute;left:-21px;top:calc(40.7cqw - 6px);width:10px;height:10px;border-top:1.6px solid #5A6299;border-right:1.6px solid #5A6299;transform:rotate(45deg)}
-.lp-123 .lp-joinrow{margin-top:44px;text-align:center}
+.lp .lp-123 .lp-joinrow{margin-top:44px;justify-content:flex-start;text-align:left}
 .l3-st .fb{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;color:rgba(255,255,255,.7)}
 .l3-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
@@ -142,10 +142,11 @@
 body.out #tch.hj .tch-auth a.j{display:inline-flex!important;animation:hjin .25s ease}
 @keyframes hjin{from{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){body.out #tch.hj .tch-auth a.j{animation:none}}
-/* the line under The world, talking: one point larger; it breaks after "A world of", so the
-   lines get shorter towards the globe (the width leaves no room for "live" on the first line) */
-body.out .hud>p{font-size:18px;max-width:19.2em}
+/* the line under The world, talking: it breaks after "A world of live", so the lines get shorter
+   towards the globe (the width leaves no room for "video" on the first line); on phones narrower
+   than 385px "live" does not fit and starts the second line */
+body.out .hud>p{font-size:18px;max-width:21.2em}
 body.out .hud>p .tl2{display:inline}
 @media (max-width:760px){body.out .hud>p{font-size:17.5px}}
-@media (max-width:374px){body.out .hud>p{font-size:17px}}
+@media (max-width:408px){body.out .hud>p{font-size:17px}}
 @media (max-width:340px){body.out .hud>p{font-size:15px}}
