@@ -2241,7 +2241,28 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 .toast.tsn{pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;text-align:center}
 @media (max-width:760px){.toast.tsn{left:16px;right:16px;max-width:none;transform:translate(0,20px);justify-content:flex-start;text-align:left;line-height:1.4}.toast.tsn.on{transform:translate(0,0)}.toast.tsn .tsn-undo{margin-left:auto}}
 .toast .tsn-undo{appearance:none;background:none;border:0;padding:4px 2px 4px 8px;margin:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-</style><style id="tc-nut-css">/* tc-nut: one-time tips for new members (same look as the swipe tip and the universe tip) */
+</style><style id="tc-serifrule">
+/* table titles on Tables cards */
+html body main .live .tbl.cc h3,html body main .live .tbl.cc h3 a,html body .tbl.cc h3{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:500!important;font-size:19.5px!important;line-height:1.32!important;letter-spacing:-.012em!important}
+@media(max-width:1100px){html body main .live .tbl.cc h3,html body main .live .tbl.cc h3 a,html body .tbl.cc h3{font-size:18px!important}}
+/* table page title */
+html body .tdm h1,html body .e-td h1{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:500!important;font-size:30px!important;line-height:1.22!important;letter-spacing:-.02em!important}
+@media(max-width:640px){html body .tdm h1,html body .e-td h1{font-size:22px!important;line-height:1.26!important}}
+/* preview card, made-it title, summary, pop-up and join sheet titles */
+html body .pvc h3,html body .cok .cktitle,html body .sum b,html body #tclb .lbtt,html body #sheet .tc-jv .jc-t{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.012em!important}
+html body .pvc h3{font-size:19px!important;line-height:1.32!important}
+/* page headings */
+html body.tp2 .wrap>.hero h1{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:400!important;font-size:32px!important;line-height:1.12!important;letter-spacing:-.03em!important}
+html.tcsteps body #cpage .hs-title{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:400!important;font-size:24px!important;line-height:1.2!important;letter-spacing:-.025em!important}
+</style><style id="tc-principles">.jc-pr{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.6;color:#A9B0D6;text-align:center}</style>
+<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Listen with curiosity. Make room for others. Disagreement is welcome.":["Ascolta con curiosità. Lascia spazio agli altri. Il disaccordo è benvenuto.","Escucha con curiosidad. Deja espacio a los demás. El desacuerdo es bienvenido."]});
+(function(){try{
+ var S0="Listen with curiosity. Make room for others. Disagreement is welcome.";
+ function T(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}}
+ function add(){var jc=document.querySelector("#sheet.join .jc");if(!jc||jc.querySelector(".jc-pr"))return;
+  var p=document.createElement("p");p.className="jc-pr";p.textContent=T(S0);jc.appendChild(p)}
+ new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add();
+}catch(e){}})();</script><style id="tc-nut-css">/* tc-nut: one-time tips for new members (same look as the swipe tip and the universe tip) */
 .nut{position:relative;display:block;margin:10px 0 16px;padding:11px 16px;border-radius:12px;background:#2A3270;color:#EEF1FF;font-size:14px;line-height:1.4;font-weight:400;text-align:left;cursor:pointer;max-width:460px;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .3s,transform .3s}
 .nut:before{content:"";position:absolute;width:12px;height:12px;background:#2A3270;transform:rotate(45deg)}
 .nut.dn:before{bottom:-6px;left:28px}
@@ -2249,25 +2270,36 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 .nut.up:before{top:-6px;right:16px}
 .nut.out{opacity:0;transform:translateY(-4px)}
 .nut b{color:#5EDAD3;font-weight:500}
-.nut3{position:absolute;z-index:29;margin:0;width:min(286px,calc(100vw - 24px))}
 body.tp2 .tp2-tip.nut1{align-items:flex-start;line-height:1.4;font-size:14px}
 body.tp2 .tp2-tip.nut1 .tp2-bars{margin-top:3px;flex:none}
 body.tp2 .tp2-tip.nut1 em{align-self:center}
 @media (prefers-reduced-motion:reduce){.nut{transition:none}}
+/* tc-ucard: after the first table, one quiet card at the top of the Tables page */
+.ucd{position:relative;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin:4px 0 26px;padding:18px 56px 18px 20px;border-radius:16px;background:#20264A;box-shadow:0 8px 22px rgba(5,7,20,.3);color:#EEF1FF;transition:opacity .3s}
+.ucd p{margin:0;flex:1 1 320px;font-size:15px;line-height:1.5;text-wrap:pretty}
+.ucd .ucoin{color:#F0C858;font-weight:500;white-space:nowrap}
+.ucd a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#17C3C8;color:#0E1430;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.ucd button{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:10px;background:none;color:#A9B0D6;display:grid;place-items:center;cursor:pointer}
+.ucd button:hover{color:#EEF1FF}.ucd button svg{width:18px;height:18px}
+.ucd a:focus-visible,.ucd button:focus-visible{outline:2px solid #17C3C8;outline-offset:2px}
+.ucd.out{opacity:0}
+@media(max-width:640px){.ucd{padding:16px 52px 16px 16px;margin-bottom:22px}}
 </style><script id="tc-nut-js">/* tc-nut: tips for a new member on the Tables page.
-   1 = welcome, first visits after sign-up.  3 = after their first table, under the avatar.
+   1 = welcome, first visits after sign-up.  3 = after their first table, a card at the top.
    Prototype: ?tips=1 or ?tips=3 shows that tip again. */
 (function(){
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var q=null;try{q=new URLSearchParams(location.search).get("tips")}catch(e){}
 if(q==="1"){LS.set("tc-new","1");["tc-nut1","tc-nut1-n","tc-first-table","tc-nut3","tc-nut3-n"].forEach(LS.del)}
-if(q==="3"){LS.set("tc-new","1");LS.set("tc-first-table","1");LS.set("tc-nut1","1");["tc-nut3","tc-nut3-n"].forEach(LS.del)}
+if(q==="3"){LS.set("tc-new","1");LS.set("tc-first-table","1");LS.set("tc-nut1","1");["tc-nut3","tc-nut3-n","tc-ob"].forEach(LS.del)}
 if(!LS.get("tc-new"))return;
 var L=(window.TCI18N&&TCI18N.lang)||"en",I={it:0,es:1}[L];
 var D={"Welcome, {n}. ":["Ciao, {n}. ","Hola, {n}. "],"Welcome. ":["Ciao. ","Hola. "],
 "Swipe a live table left to listen in. Join when you feel like talking.":["Scorri a sinistra un tavolo live per ascoltare. Entra quando hai voglia di parlare.","Desliza a la izquierda una mesa en directo para escuchar. Únete cuando te apetezca hablar."],
 "Listen in to a live table. Join when you feel like talking.":["Ascolta un tavolo live. Entra quando hai voglia di parlare.","Escucha una mesa en directo. Únete cuando te apetezca hablar."],
-"The people you just met can see your universe. Add a book or a film you love in ":["Le persone che hai appena incontrato possono vedere il tuo universo. Aggiungi un libro o un film che ami in ","Las personas que acabas de conocer pueden ver tu universo. Añade un libro o una película que te guste en "],
+"The people you just met can see your universe. Add a book or a film you love.":["Le persone che hai appena incontrato possono vedere il tuo universo. Aggiungi un libro o un film che ami.","Las personas que acabas de conocer pueden ver tu universo. Añade un libro o una película que te guste."],
+"{n} TimeCoins to use":["{n} TimeCoins da usare","{n} TimeCoins para usar"],"1 TimeCoin to use":["1 TimeCoin da usare","1 TimeCoin para usar"],
+"Add to my universe":["Aggiungi al mio universo","Añadir a mi universo"],"Not now":["Non ora","Ahora no"],
 "My universe":["Il mio universo","Mi universo"]};
 function t(s){return I==null?s:((D[s]||[])[I]||s)}
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -2299,40 +2331,16 @@ if(show1&&main){
   },true);
 }
 
-/* ---- tip 3: after the first table, add to your universe ---- */
-if(!show1&&LS.get("tc-first-table")&&!LS.get("tc-nut3")&&bump("tc-nut3-n")<3){
-  var me=document.querySelector(".tch-me");
-  if(me){
-    var a=document.createElement("a");a.className="nut nut3 up";a.href="myuniverse.html"+(location.hash||"");a.setAttribute("data-noi18n","");
-    a.innerHTML=E(t("The people you just met can see your universe. Add a book or a film you love in "))+"<b>"+E(t("My universe"))+"</b>.";
-    a.style.textDecoration="none";
-    var place=function(){var r=me.getBoundingClientRect(),hd=me.closest("header"),hb=hd?hd.getBoundingClientRect().bottom:0;a.style.top=(Math.max(r.bottom+12,hb+12)+window.scrollY)+"px";a.style.right=Math.max(12,document.documentElement.clientWidth-r.right-4)+"px"};
-    document.body.appendChild(a);place();window.addEventListener("resize",place);
-    var end3=function(){LS.set("tc-nut3","1")};
-    a.addEventListener("click",end3);
-    me.addEventListener("click",function(){end3();a.classList.add("out");setTimeout(function(){a.remove()},300)});
-  }
+/* ---- after the first table: one quiet card at the top of the page (onboarding-2step/, 2026-12-23).
+   Shown until it is used or closed, on three visits at most; it opens the "Who else is on your wavelength?" screen ---- */
+var ob={};try{ob=JSON.parse(LS.get("tc-ob")||"{}")||{}}catch(e){}
+var paid=ob.paid||{},left=(paid.book?0:2)+(paid.film?0:2)+(paid.photo?0:1);
+if(!show1&&main&&left&&LS.get("tc-first-table")&&!LS.get("tc-nut3")&&bump("tc-nut3-n")<3){
+  var cd=document.createElement("section");cd.className="ucd";cd.setAttribute("data-noi18n","");cd.setAttribute("aria-label",t("My universe"));
+  cd.innerHTML="<p>"+E(t("The people you just met can see your universe. Add a book or a film you love."))+' <span class="ucoin">'+E(t(left===1?"1 TimeCoin to use":"{n} TimeCoins to use").replace("{n}",left))+'</span></p><a href="../../onboarding/timecapsule-onboarding.html#fill" target="_top">'+E(t("Add to my universe"))+'</a><button type="button" aria-label="'+E(t("Not now"))+'" title="'+E(t("Not now"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  var on3=true,put=function(){if(on3&&main.firstChild!==cd)main.insertBefore(cd,main.firstChild)};
+  put();new MutationObserver(put).observe(main,{childList:true});
+  cd.querySelector("button").addEventListener("click",function(){on3=false;LS.set("tc-nut3","1");cd.classList.add("out");setTimeout(function(){cd.remove()},300)});
 }
 })();
-</script><style id="tc-serifrule">
-/* table titles on Tables cards */
-html body main .live .tbl.cc h3,html body main .live .tbl.cc h3 a,html body .tbl.cc h3{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:500!important;font-size:19.5px!important;line-height:1.32!important;letter-spacing:-.012em!important}
-@media(max-width:1100px){html body main .live .tbl.cc h3,html body main .live .tbl.cc h3 a,html body .tbl.cc h3{font-size:18px!important}}
-/* table page title */
-html body .tdm h1,html body .e-td h1{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:500!important;font-size:30px!important;line-height:1.22!important;letter-spacing:-.02em!important}
-@media(max-width:640px){html body .tdm h1,html body .e-td h1{font-size:22px!important;line-height:1.26!important}}
-/* preview card, made-it title, summary, pop-up and join sheet titles */
-html body .pvc h3,html body .cok .cktitle,html body .sum b,html body #tclb .lbtt,html body #sheet .tc-jv .jc-t{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.012em!important}
-html body .pvc h3{font-size:19px!important;line-height:1.32!important}
-/* page headings */
-html body.tp2 .wrap>.hero h1{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:400!important;font-size:32px!important;line-height:1.12!important;letter-spacing:-.03em!important}
-html.tcsteps body #cpage .hs-title{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:400!important;font-size:24px!important;line-height:1.2!important;letter-spacing:-.025em!important}
-</style><style id="tc-principles">.jc-pr{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.6;color:#A9B0D6;text-align:center}</style>
-<script>(function(D,N){if(!D)return;for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Listen with curiosity. Make room for others. Disagreement is welcome.":["Ascolta con curiosità. Lascia spazio agli altri. Il disaccordo è benvenuto.","Escucha con curiosidad. Deja espacio a los demás. El desacuerdo es bienvenido."]});
-(function(){try{
- var S0="Listen with curiosity. Make room for others. Disagreement is welcome.";
- function T(s){try{return typeof window.tr==="function"?window.tr(s):s}catch(e){return s}}
- function add(){var jc=document.querySelector("#sheet.join .jc");if(!jc||jc.querySelector(".jc-pr"))return;
-  var p=document.createElement("p");p.className="jc-pr";p.textContent=T(S0);jc.appendChild(p)}
- new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add();
-}catch(e){}})();</script></body></html>
+</script></body></html>

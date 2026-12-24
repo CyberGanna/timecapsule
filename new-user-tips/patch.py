@@ -8,12 +8,13 @@ bubbles in the look of the swipe tip, each shown at one moment and gone after a 
    "Listen in to a live table...".
 2. Award step after a table, the first time: "Tap + to thank someone who made
    you think." Finishing the award flow marks the first table as done.
-3. Back on the Tables page after that first table: a bubble under the avatar,
-   "The people you just met can see your universe. Add a book or a film you
-   love in My universe." A tap opens My universe.
+3. Back on the Tables page after that first table: one card at the top of the
+   page, "The people you just met can see your universe. Add a book or a film
+   you love. 5 TimeCoins to use" (2026-12-23, replaces the bubble under the
+   avatar). It opens onboarding/#fill, see onboarding-2step/.
 
 State is kept per browser (localStorage tc-new, tc-new-name, tc-nut1, tc-nut2,
-tc-nut3, tc-first-table); sign-up sets tc-new. Prototype: add ?tips=1 or ?tips=3
+tc-nut3, tc-first-table); sign-up sets tc-new (onboarding-2step/signup.js). Prototype: add ?tips=1 or ?tips=3
 to the Tables page address, or ?tips to the award page, to see a tip again.
 
 Idempotent (blocks are replaced). Run after tables-phone-v2/ and the other
@@ -22,11 +23,11 @@ page patches, before fouc/.
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 rd = lambda n: open(os.path.join(HERE, n), encoding="utf8").read()
+CARD = open(os.path.join(ROOT, "onboarding-2step", "tables.css"), encoding="utf8").read()
 CSS = '<style id="tc-nut-css">' + rd("tips.css") + '</style>'
 JOBS = [
- (["help/live-pages/agenda.html", "invite/pages/agenda.html"], CSS + '<script id="tc-nut-js">' + rd("tables.js") + '</script>'),
+ (["help/live-pages/agenda.html", "invite/pages/agenda.html"], CSS.replace("</style>", CARD + "</style>") + '<script id="tc-nut-js">' + rd("tables.js") + '</script>'),
  (["rate-tip/timecapsule-rate-tip.html"], CSS + '<script id="tc-nut-js">' + rd("award.js") + '</script>'),
- (["onboarding/timecapsule-onboarding.html"], '<script id="tc-nut-js">' + rd("signup.js") + '</script>'),
 ]
 OLD = re.compile(r'(<style id="tc-nut-css">.*?</style>)?<script id="tc-nut-js">.*?</script>', re.S)
 for files, block in JOBS:

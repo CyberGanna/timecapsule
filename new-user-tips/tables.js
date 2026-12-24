@@ -1,17 +1,19 @@
 /* tc-nut: tips for a new member on the Tables page.
-   1 = welcome, first visits after sign-up.  3 = after their first table, under the avatar.
+   1 = welcome, first visits after sign-up.  3 = after their first table, a card at the top.
    Prototype: ?tips=1 or ?tips=3 shows that tip again. */
 (function(){
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var q=null;try{q=new URLSearchParams(location.search).get("tips")}catch(e){}
 if(q==="1"){LS.set("tc-new","1");["tc-nut1","tc-nut1-n","tc-first-table","tc-nut3","tc-nut3-n"].forEach(LS.del)}
-if(q==="3"){LS.set("tc-new","1");LS.set("tc-first-table","1");LS.set("tc-nut1","1");["tc-nut3","tc-nut3-n"].forEach(LS.del)}
+if(q==="3"){LS.set("tc-new","1");LS.set("tc-first-table","1");LS.set("tc-nut1","1");["tc-nut3","tc-nut3-n","tc-ob"].forEach(LS.del)}
 if(!LS.get("tc-new"))return;
 var L=(window.TCI18N&&TCI18N.lang)||"en",I={it:0,es:1}[L];
 var D={"Welcome, {n}. ":["Ciao, {n}. ","Hola, {n}. "],"Welcome. ":["Ciao. ","Hola. "],
 "Swipe a live table left to listen in. Join when you feel like talking.":["Scorri a sinistra un tavolo live per ascoltare. Entra quando hai voglia di parlare.","Desliza a la izquierda una mesa en directo para escuchar. Únete cuando te apetezca hablar."],
 "Listen in to a live table. Join when you feel like talking.":["Ascolta un tavolo live. Entra quando hai voglia di parlare.","Escucha una mesa en directo. Únete cuando te apetezca hablar."],
-"The people you just met can see your universe. Add a book or a film you love in ":["Le persone che hai appena incontrato possono vedere il tuo universo. Aggiungi un libro o un film che ami in ","Las personas que acabas de conocer pueden ver tu universo. Añade un libro o una película que te guste en "],
+"The people you just met can see your universe. Add a book or a film you love.":["Le persone che hai appena incontrato possono vedere il tuo universo. Aggiungi un libro o un film che ami.","Las personas que acabas de conocer pueden ver tu universo. Añade un libro o una película que te guste."],
+"{n} TimeCoins to use":["{n} TimeCoins da usare","{n} TimeCoins para usar"],"1 TimeCoin to use":["1 TimeCoin da usare","1 TimeCoin para usar"],
+"Add to my universe":["Aggiungi al mio universo","Añadir a mi universo"],"Not now":["Non ora","Ahora no"],
 "My universe":["Il mio universo","Mi universo"]};
 function t(s){return I==null?s:((D[s]||[])[I]||s)}
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -43,18 +45,15 @@ if(show1&&main){
   },true);
 }
 
-/* ---- tip 3: after the first table, add to your universe ---- */
-if(!show1&&LS.get("tc-first-table")&&!LS.get("tc-nut3")&&bump("tc-nut3-n")<3){
-  var me=document.querySelector(".tch-me");
-  if(me){
-    var a=document.createElement("a");a.className="nut nut3 up";a.href="myuniverse.html"+(location.hash||"");a.setAttribute("data-noi18n","");
-    a.innerHTML=E(t("The people you just met can see your universe. Add a book or a film you love in "))+"<b>"+E(t("My universe"))+"</b>.";
-    a.style.textDecoration="none";
-    var place=function(){var r=me.getBoundingClientRect(),hd=me.closest("header"),hb=hd?hd.getBoundingClientRect().bottom:0;a.style.top=(Math.max(r.bottom+12,hb+12)+window.scrollY)+"px";a.style.right=Math.max(12,document.documentElement.clientWidth-r.right-4)+"px"};
-    document.body.appendChild(a);place();window.addEventListener("resize",place);
-    var end3=function(){LS.set("tc-nut3","1")};
-    a.addEventListener("click",end3);
-    me.addEventListener("click",function(){end3();a.classList.add("out");setTimeout(function(){a.remove()},300)});
-  }
+/* ---- after the first table: one quiet card at the top of the page (onboarding-2step/, 2026-12-23).
+   Shown until it is used or closed, on three visits at most; it opens the "Who else is on your wavelength?" screen ---- */
+var ob={};try{ob=JSON.parse(LS.get("tc-ob")||"{}")||{}}catch(e){}
+var paid=ob.paid||{},left=(paid.book?0:2)+(paid.film?0:2)+(paid.photo?0:1);
+if(!show1&&main&&left&&LS.get("tc-first-table")&&!LS.get("tc-nut3")&&bump("tc-nut3-n")<3){
+  var cd=document.createElement("section");cd.className="ucd";cd.setAttribute("data-noi18n","");cd.setAttribute("aria-label",t("My universe"));
+  cd.innerHTML="<p>"+E(t("The people you just met can see your universe. Add a book or a film you love."))+' <span class="ucoin">'+E(t(left===1?"1 TimeCoin to use":"{n} TimeCoins to use").replace("{n}",left))+'</span></p><a href="../../onboarding/timecapsule-onboarding.html#fill" target="_top">'+E(t("Add to my universe"))+'</a><button type="button" aria-label="'+E(t("Not now"))+'" title="'+E(t("Not now"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  var on3=true,put=function(){if(on3&&main.firstChild!==cd)main.insertBefore(cd,main.firstChild)};
+  put();new MutationObserver(put).observe(main,{childList:true});
+  cd.querySelector("button").addEventListener("click",function(){on3=false;LS.set("tc-nut3","1");cd.classList.add("out");setTimeout(function(){cd.remove()},300)});
 }
 })();
