@@ -163,10 +163,32 @@ if(onTable){
   },true);
 }
 
+/* 3. "Backed by N people" wherever a backed table shows (Gabriele 2026-12-24): the list rows had it, the cards and the
+   table's own page did not. */
+var BACKED={};BACKED[SAMPLE]=12;
+function cardsRun(){
+  if(onTable||typeof T==="undefined"||!Array.isArray(T))return;
+  var m={},any=false;T.forEach(function(t){if(t&&t.asked){m[t.title]=t.asked;any=true}});if(!any)return;
+  document.querySelectorAll("article.tbl").forEach(function(a){
+    if(a.querySelector(".tci-asked"))return;
+    var h=a.querySelector("h3"),n=h&&m[h.textContent.trim()];if(!n)return;
+    var at=a.querySelector(".cc-host")||a.querySelector(".meta")||h;
+    at.insertAdjacentHTML("afterend",'<div class="tci-asked bg-card"><span>Backed by</span> <b>'+n+'</b> <span>people</span></div>');
+  });
+}
+function pageLineRun(){
+  if(!onTable||st.kind!=="open"||!st.room)return;
+  var n=BACKED[st.room.title];if(!n)return;
+  var h=$("#page .tdm .cc-host");
+  if(h&&!$("#page .tdm .bg-by"))h.insertAdjacentHTML("afterend",'<div class="bg-by"><span>Backed by</span> <b>'+n+'</b> <span>people</span></div>');
+  /* no tips at a backed table: the guest's Details said "8 to give" */
+  document.querySelectorAll("#page dt").forEach(function(t){var d=t.nextElementSibling,x=d&&d.querySelector("span");
+    if(/TimeCoin/.test(t.textContent)&&x&&!d.hasAttribute("data-bg-nt")){d.setAttribute("data-bg-nt","");d.innerHTML='No tips<span>This table was backed. The backers\' TimeCoins go to the host after the table.</span>'}});
+}
 var busy=false;
 function run(){
   if(busy)return;busy=true;
-  try{formRun();if(onTable){editRun();backerRun();protoRun()}}catch(e){}
+  try{formRun();cardsRun();if(onTable){editRun();backerRun();protoRun();pageLineRun()}}catch(e){}
   busy=false;
 }
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
