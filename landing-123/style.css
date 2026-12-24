@@ -30,7 +30,7 @@
 .l3-p{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--mut);max-width:360px;text-wrap:pretty}
 /* an arrow leads from one step to the next */
 .l3-s+.l3-s::before{content:"";position:absolute;left:-21px;top:calc(40.7cqw - 6px);width:10px;height:10px;border-top:1.6px solid #5A6299;border-right:1.6px solid #5A6299;transform:rotate(45deg)}
-.lp .lp-123 .lp-joinrow{margin-top:44px;justify-content:flex-start;text-align:left}
+.lp .lp-123 .lp-joinrow{margin-top:44px;justify-content:flex-end;text-align:right}
 .l3-st .fb{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;color:rgba(255,255,255,.7)}
 .l3-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
@@ -139,7 +139,7 @@
   .p-al-jazeera-america,.p-daily-news{order:5}
 }
 /* header: Join next to Sign in, once the Join under the globe is out of sight */
-body.out #tch.hj .tch-auth a.j{display:inline-flex!important;animation:hjin .25s ease}
+body.out #tch.hj .tch-auth a.j{display:inline-flex!important;gap:7px;animation:hjin .25s ease}
 @keyframes hjin{from{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){body.out #tch.hj .tch-auth a.j{animation:none}}
 /* the line under The world, talking: it breaks after "A world of live", so the lines get shorter
