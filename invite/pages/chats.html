@@ -402,7 +402,21 @@ svg{display:block}
 @media (max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.list,.chat{min-width:0}}
 @media (max-width:640px){.app{height:calc(100vh - 56px)}}
 </style>
-<style id="tc-coins-link">#tch .tch-who small a.tch-coins,.tch-who small a.tch-coins{display:inline;min-height:0;padding:0;border-radius:0;font-size:inherit;line-height:inherit;color:var(--tch-gold,#E8C468)!important;background:none!important;box-shadow:none;text-decoration:none}#tch .tch-who small a.tch-coins:hover,#tch .tch-who small a.tch-coins:focus-visible{text-decoration:underline;text-underline-offset:3px}</style><script id="tc-coins-sync">(function(){var K="tc-coins",D=42;try{var m=/[#&]coins=(\d+)/.exec(location.hash);if(m)localStorage.setItem(K,m[1])}catch(e){}window.tcCoinsGet=function(){try{var v=localStorage.getItem(K);return v===null?D:Math.max(0,parseInt(v,10)||0)}catch(e){return D}};function show(){var n=tcCoinsGet();document.querySelectorAll(".tch-coins").forEach(function(a){a.textContent="● "+n+" TimeCoins"})}window.tcCoinsSet=function(n){try{localStorage.setItem(K,String(n))}catch(e){}show()};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();addEventListener("pageshow",show);addEventListener("storage",function(e){if(e.key===K)show()});new MutationObserver(function(){var n="● "+tcCoinsGet()+" TimeCoins";document.querySelectorAll(".tch-coins").forEach(function(a){if(a.textContent!==n)a.textContent=n})}).observe(document.documentElement,{childList:true,subtree:true})})();</script></head>
+<style id="tc-coins-link">#tch .tch-who small a.tch-coins,.tch-who small a.tch-coins{display:inline;min-height:0;padding:0;border-radius:0;font-size:inherit;line-height:inherit;color:var(--tch-gold,#E8C468)!important;background:none!important;box-shadow:none;text-decoration:none}#tch .tch-who small a.tch-coins:hover,#tch .tch-who small a.tch-coins:focus-visible{text-decoration:underline;text-underline-offset:3px}</style><script id="tc-myphoto">/* tc-myphoto: the photo picked at sign-up is the member's picture in the header and in its menu, on every page,
+   and "My profile" then opens the profile with that photo. Without a photo nothing changes. */
+(function(){
+ var o,on;try{on=localStorage.getItem("tc-new");o=JSON.parse(localStorage.getItem("tc-ob"))}catch(e){}
+ if(!on||!o||!/^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/.test(o.photo||""))return;
+ var s=document.createElement("style");
+ s.textContent="#tch .tch-me>span,#tch .tch-mav{background:url("+o.photo+") center/cover no-repeat!important;border-radius:50%}#tch .tch-me>span>*,#tch .tch-mav>*{visibility:hidden!important}";
+ (document.head||document.documentElement).appendChild(s);
+ document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('.tch-menu a[href*="timecapsule-profile-v2.html"]');if(!a||e.metaKey||e.ctrlKey)return;
+  e.preventDefault();e.stopPropagation();
+  var u=new URL(a.href);u.hash="new&me";var same=u.pathname.replace(/\.html$/,"")===location.pathname.replace(/\.html$/,"");
+  location.href=u.href;if(same)location.reload()},true);
+})();
+</script><script id="tc-coins-sync">(function(){var K="tc-coins",D=42;try{var m=/[#&]coins=(\d+)/.exec(location.hash);if(m)localStorage.setItem(K,m[1])}catch(e){}window.tcCoinsGet=function(){try{var v=localStorage.getItem(K);return v===null?D:Math.max(0,parseInt(v,10)||0)}catch(e){return D}};function show(){var n=tcCoinsGet();document.querySelectorAll(".tch-coins").forEach(function(a){a.textContent="● "+n+" TimeCoins"})}window.tcCoinsSet=function(n){try{localStorage.setItem(K,String(n))}catch(e){}show()};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();addEventListener("pageshow",show);addEventListener("storage",function(e){if(e.key===K)show()});new MutationObserver(function(){var n="● "+tcCoinsGet()+" TimeCoins";document.querySelectorAll(".tch-coins").forEach(function(a){if(a.textContent!==n)a.textContent=n})}).observe(document.documentElement,{childList:true,subtree:true})})();</script></head>
 <body>
 
 <style>

@@ -605,13 +605,14 @@ function forYou(){const mine=TBL.filter(t=>S.topics.includes(t.theme));return mi
 
 /* ---------- saved answers ---------- */
 const KEEP=["name","city","country","lat","lng","topics","book","film","photo"];
-function save(){if(!S.city)S.country=S.lat=S.lng="";KEEP.forEach(k=>OB[k]=S[k]);LSS("tc-ob",JSON.stringify(OB))}
+function save(){if(!S.city)S.country=S.lat=S.lng="";KEEP.forEach(k=>OB[k]=S[k]);if((OB.photo||"").length>4e5)OB.photo=""; /* still being made smaller: a full-size photo does not fit */LSS("tc-ob",JSON.stringify(OB))}
 function fresh(){OB={paid:{}};LSD("tc-ob")}
 /* photos are kept small so they fit in the browser's storage */
 let shrinking=false;
 function shrink(){if(shrinking||!S.photo||S.photo.length<9e4)return;shrinking=true;const im=new Image();
- im.onload=()=>{const c=document.createElement("canvas"),k=Math.max(256/im.width,256/im.height);c.width=c.height=256;c.getContext("2d").drawImage(im,(256-im.width*k)/2,(256-im.height*k)/2,im.width*k,im.height*k);S.photo=c.toDataURL("image/jpeg",.85);shrinking=false;render(false)};
- im.onerror=()=>{shrinking=false};im.src=S.photo}
+ im.onload=()=>{const c=document.createElement("canvas"),k=Math.max(256/im.width,256/im.height);c.width=c.height=256;c.getContext("2d").drawImage(im,(256-im.width*k)/2,(256-im.height*k)/2,im.width*k,im.height*k);S.photo=c.toDataURL("image/jpeg",.85);shrinking=false;save();render(false)};
+ im.onerror=()=>{shrinking=false;S.photo="";badPhoto=true;render(false);badPhoto=false};im.src=S.photo}
+let badPhoto=false;
 /* reaching "These tables are for you" makes this browser a new member, once, with 5 TimeCoins to use.
    The screen does not mention them (Gabriele 2026-12-23: too much new information); "Back it" on the Tables page does */
 function welcome(){if(OB.member)return;OB.member=1;LSS("tc-new","1");LSS("tc-new-name",S.name.trim().split(/\s+/)[0]||"");LSS("tc-coins","5");
@@ -628,7 +629,7 @@ vName=()=>`<section class="step">${prog(1)}
  <h1>What should we call you at the table?</h1>
  <div class="who">
   <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
-  <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>Optional. A friendly face helps people say hello.</small></div>
+  <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>${badPhoto?"This photo could not be opened. Try another one.":"Optional. A friendly face helps people say hello."}</small></div>
  </div>
  <div class="field"><label for="nm">First name</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
  <p class="fine near">People see this name. A first name is enough.</p>
@@ -701,7 +702,7 @@ function cityField(){const f=$("#ct")||$("#cq");CT=null;if(!f)return;const step1
 document.addEventListener("input",e=>{if(e.target.id==="nm")save()});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ct"&&S.name.trim())go(1)});
 /* "Just enter" on the topics screen: straight to the Tables page, without the welcome screen */
-document.addEventListener("click",e=>{if(e.target.closest("[data-act=enter]")){welcome();save();location.href=TABLES_URL}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-act=enter]")){welcome();const t=Date.now();(function leave(){if(shrinking&&Date.now()-t<3000)return setTimeout(leave,50);save();location.href=TABLES_URL})()}});
 document.addEventListener("click",e=>{const f=e.target.closest("[data-fill]");
  if(f){S.i=at(f.dataset.fill);S.q="";render();window.scrollTo({top:0})}});
 $("#restart").addEventListener("click",fresh);
