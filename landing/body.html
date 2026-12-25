@@ -666,10 +666,11 @@ html.lp-has-lang{scroll-padding-top:108px}
 
 /* only the picture whose turn it is moves (script.js); the others stand still at their first frame */
 .lp-123.l3-js .l3-st:not(.l3-run),.lp-123.l3-js .l3-st:not(.l3-run) *,.lp-123.l3-js .l3-st:not(.l3-run) *::after{animation-play-state:paused}
+/* title and line always lie above the shadow of the picture, on touch screens too (it used to cover the line there) */
+.lp-123 .l3-s h3,.lp-123 .l3-p{position:relative;z-index:1}
 /* the mouse is on a step: its picture rises softly and stays up, to show that this is the one playing */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
 .lp-123 .l3-st{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
-.lp-123 .l3-s h3,.lp-123 .l3-p{position:relative;z-index:1}
 .lp-123.l3-free .l3-s:hover .l3-st{transform:translateY(-8px) scale(1.025);box-shadow:0 calc(24*var(--u)) calc(44*var(--u)) rgba(4,6,20,.7)}}
 @media (prefers-reduced-motion:reduce){.lp-123 .l3-st,.lp-123 .l3-st *,.lp-123 .l3-st *::after{animation:none!important}}
 @media (max-width:900px){
@@ -680,7 +681,8 @@ html.lp-has-lang{scroll-padding-top:108px}
   .l3-s{display:flex;flex-direction:column}
   .l3-s h3{order:2;font-size:24px;margin:0 0 16px}
   .l3-st{order:3}
-  .l3-p{order:4;margin-top:16px;max-width:none}
+  .l3-p{order:4;margin-top:20px;max-width:none;color:#C9CEEA}
+  .l3-st{box-shadow:0 5px 12px rgba(4,6,20,.26)}
   .lp-123 .lp-joinrow{margin-top:44px}
 }
 /* one title size for every section of the page */
