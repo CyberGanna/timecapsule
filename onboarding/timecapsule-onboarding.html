@@ -684,6 +684,16 @@ a.primary{display:inline-flex;align-items:center;justify-content:center;text-dec
 .skip.enter{min-height:50px;padding:0 14px;border-radius:12px;background:rgba(238,241,255,.06);color:var(--soft);white-space:nowrap}.actions.bar .enter+.primary{white-space:nowrap;padding:0 16px}.skip.enter:hover{background:rgba(238,241,255,.13);color:var(--text)}
 /* narrow phones: the last button has its own line above back and the calm button */
 @media(max-width:389px){.actions.bar:has(.skip){flex-wrap:wrap;row-gap:6px}.actions.bar:has(.skip) .primary{order:-1;flex:1 0 100%}.step:has(.actions.bar .skip){padding-bottom:64px}.actions.bar .enter{min-height:44px}}
+/* phones: the buttons are part of the page, at the bottom of the screen, not fixed over it. On an iPhone a fixed bar
+   can stay out of sight after the keyboard closes (Gabriele 2026-12-25: Continue disappeared after choosing a city) */
+@media(max-width:900px){
+ .app{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+ .stage{flex:1 0 auto;display:flex;flex-direction:column;align-items:stretch;padding-bottom:0}
+ .flow{flex:1 0 auto;display:flex;flex-direction:column}
+ .step{flex:1 0 auto;display:flex;flex-direction:column;padding-bottom:0!important}
+ .step>*{min-width:0}
+ .actions.bar{position:sticky;left:auto;right:auto;bottom:0;margin:auto -16px 0;padding-left:16px;padding-right:16px}
+}
 </style><script id="tc-2step-js">/* tc-2step: two-step sign-up, 5 welcome TimeCoins, and "Who else is on your wavelength?" after the first table.
    Replaces the name, topics and done screens of the page; the book, film and city screens are reused
    as sub-screens of #fill. State is kept per browser: tc-ob (answers), tc-coins (balance to use). */
