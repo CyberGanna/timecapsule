@@ -118,6 +118,11 @@ STR = [
   "Únete solo con tu nombre. Nunca vendemos tus datos personales ni usamos tus conversaciones para entrenar IA."),
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
+ ("Starting soon", "Tra poco", "Empieza pronto"),
+ ("within the next hour", "entro la prossima ora", "en la próxima hora"),
+ ("Host", "Host", "Anfitrión"),
+ ("Save", "Salva", "Guardar"),
+ ("chairs free", "sedie libere", "sillas libres"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),
  ("In 2012, we founded TimeRepublik, which grew into the world's largest time bank. That experience taught us that when people come together with a purpose, something magical happens.",
   "Nel 2012 abbiamo fondato TimeRepublik, che è diventata la più grande banca del tempo al mondo. Quell'esperienza ci ha insegnato che quando le persone si riuniscono con uno scopo, succede qualcosa di magico.",
@@ -152,6 +157,9 @@ SWAP = [
  # what a table is stands in How it works already; here, why you would sit down (Gabriele, 2026-12-24)
  ("Each table is a small group of people having a live, face-to-face video conversation about one topic. Pick a topic, see who's talking right now, or save a chair for later.",
   "Some questions are too good to think about alone. Find yours, and see where other people take it."),
+ # phones: the tables that are not live are the "Starting soon" rows of the Tables page (Gabriele, 2026-12-25)
+ ("list.className='lf-grid';list.innerHTML=lv.concat(up).map(function(r,i){return row(r,i)}).join('');", rd("soon.js").rstrip("\n")),
+ ("' '+(free===1?'chair':'chairs')+' left</span>", "' '+(free===1?'chair':'chairs')+(render.q&&render.q.matches?' free':' left')+'</span>"),
  ('<a href="#about">About</a>', ""),
  ('<a href="#conversations" data-tc-landconv>Conversations</a>', ""),
 
