@@ -3096,12 +3096,12 @@ body.tp2 main#main .agenda .ev.lc+.tp2-tip,body.tp2 main#main .agenda .tp2-tip{m
 }
 @media (max-width:640px) and (prefers-reduced-motion:reduce){body.tp2 main#main .agenda .ev.lc .lc-bars i{animation:none}}</style><script id="tc-livecards-js">(function(){
 var main=document.getElementById("main");if(!main)return;
-var mq=window.matchMedia("(max-width:640px)"),BH=[7,14,9,16,11,5],busy=false;
+var mq=window.matchMedia("(max-width:640px)"),BH=[7,14,9,16,11,5];
 var LCW={"Table full":["Tavolo pieno","Mesa llena"],"Enter as listener":["Entra in ascolto","Entra a escuchar"]};
 function lt(k){var i={it:0,es:1}[window.TCI18N&&TCI18N.lang];return i!=null&&LCW[k]?LCW[k][i]:k}
 function listOnly(){if(!mq.matches)return;try{if(typeof S!=="undefined"&&S.view!=="list"){S.view="list";render()}}catch(e){}}
 function deco(){
- if(!mq.matches)return;busy=true;
+ if(!mq.matches)return;
  [].forEach.call(main.querySelectorAll(".agenda"),function(ag){
   var rows=ag.querySelectorAll(".ev"),n=0;
   [].forEach.call(rows,function(r){
@@ -3121,7 +3121,6 @@ function deco(){
   ag.classList.toggle("lc-ag",n>0&&n===rows.length);
   [].forEach.call(ag.querySelectorAll(".ev.lc"),strip);
  });
- setTimeout(function(){busy=false},0);
 }
 function strip(r){
  var nx=r.nextElementSibling;if(!nx||!nx.classList.contains("tp2-faces"))return;
@@ -3142,7 +3141,9 @@ window.addEventListener("click",function(e){
  var u=a.getAttribute("href");top.location.href=(window.TCI18N&&TCI18N.u?TCI18N.u:function(x){return x})(u);
 },true);
 listOnly();deco();
-new MutationObserver(function(m){if(busy)return;if(m.some(function(x){return x.target===main||(x.target.classList&&x.target.classList.contains("agenda"))}))deco()}).observe(main,{childList:true,subtree:true});
+/* every redraw counts, also two right after each other: a redraw missed here left plain rows whose "Listen in" did not go in
+   (Gabriele 2026-12-24). deco() leaves finished cards alone, so it cannot call itself again and again. */
+new MutationObserver(function(m){if(m.some(function(x){return x.target===main||(x.target.classList&&x.target.classList.contains("agenda"))}))deco()}).observe(main,{childList:true,subtree:true});
 if(mq.addEventListener)mq.addEventListener("change",function(){listOnly();deco()});
 if(!(window.matchMedia("(prefers-reduced-motion:reduce)").matches))setInterval(speak,2600);
 })();</script><style id="tc-wsw-css">@media (min-width:641px){
@@ -3606,6 +3607,7 @@ function apply1(){
 }
 /* the arrow stands over the first "Listen in" button; the bubble slides along the row with it */
 function place(d){
+  if(phone){d.style.setProperty("--ar","28px");return} /* phones: it is about swiping the card, so it points at the left of the card, like the swipe tip (Gabriele 2026-12-24) */
   var b=[].filter.call(main.querySelectorAll(".lsn"),function(x){return x.offsetWidth})[0],sec=d.parentNode.getBoundingClientRect();
   if(!b||!sec.width)return;
   var r=b.getBoundingClientRect(),w=d.offsetWidth,x=r.left+r.width/2-sec.left,
@@ -4398,7 +4400,9 @@ html body.tp2 main#main .agenda .ev.lc>.jbtn,html body.tp2 main#main .agenda .ev
 html body.tp2 main#main .agenda .ev.lc>.jbtn,html body.tp2 main#main .agenda .ev.lc>.lsw .jbtn{height:36px!important;min-height:36px!important;min-width:92px!important;padding:0 18px!important}
 html body.tp2 main#main .agenda .ev.lc>.jbtn.on{color:#5FE0DE!important;border:1px solid rgba(95,224,222,.55)!important;background:none!important;box-shadow:none!important}
 html body.tp2 main#main .agenda .tp2-tip{margin:2px 0 18px!important}
-}</style><script id="tc-calm-js">(function(){
+}
+/* small phones: room for the "Enter as listener" link of a full table */
+@media (max-width:359px){html body.tp2 main#main .agenda .ev.lc:has(>.lsw a.lsn.solo) .lc-faces .f:nth-child(3),html body.tp2 main#main .agenda .ev.lc:has(>.lsw a.lsn.solo) .lc-faces .more{display:none!important}}</style><script id="tc-calm-js">(function(){
 var hp=document.querySelector(".wrap>.hero p");
 function intro(){if(!hp)return;var seen=false;
  Array.prototype.slice.call(hp.childNodes).forEach(function(n){
@@ -4427,11 +4431,11 @@ if(mq.addEventListener)mq.addEventListener("change",tidy);
 .tcmail p{margin:0!important;color:#EEF1FF!important;font-size:14px!important;overflow-wrap:anywhere;flex:1 1 100%}.tcmail b{font-weight:600;font-size:inherit!important}
 .tcmail .lk{display:inline-flex;flex-wrap:wrap;gap:0 18px}
 .tcmail .lk button{all:unset;box-sizing:border-box;min-height:40px;display:inline-flex;align-items:center;color:#4FD9DD;font-size:14px;font-weight:500;cursor:pointer}.tcmail .lk button+button,.tcmail .sent+button{color:#C3C9EC;font-weight:400}
-.tcmail .lk button:hover,.tcmail .pr:hover{text-decoration:underline;text-underline-offset:3px}.tcmail :is(button,a):focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:6px}
+.tcmail .lk button:hover,.tcmail .pr :is(button,a):hover{text-decoration:underline;text-underline-offset:3px}.tcmail :is(button,a):focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:6px}
 .tcmail .sent{min-height:40px;display:inline-flex;align-items:center;color:#C3C9EC}
-.tcmail .pr{color:#A9B0D6;font-size:12.5px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;margin-left:auto}
+.tcmail .pr{color:#A9B0D6;font-size:12.5px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin-left:auto;min-width:0}.tcmail .pr button,.tcmail .pr a{all:unset;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;color:#4FD9DD;font-size:14px;font-weight:600}.tcmail .pr a{color:#A9B0D6;font-size:12.5px;font-weight:400}
 .tcmail .ok{color:#4FD9DD!important;font-weight:500}
-.hb-foot .tcmail{margin:0 0 12px}@media(max-width:480px){.tcmail .pr{margin:0;min-height:30px}}
+.hb-foot .tcmail{margin:0 0 12px}@media(max-width:480px){.tcmail .pr{margin:0;gap:0 12px}}
 .tcmail .ok{margin-bottom:6px!important}.tcmail form{padding-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;margin:0}.tcmail input{flex:1 1 180px;min-width:0;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(238,241,255,.28);background:#1B2144;color:#EEF1FF;font:400 16px/1.2 inherit;font-family:inherit}
 .tcmail input:focus{outline:none;border-color:#17C3C8}.tcmail form button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#17C3C8;color:#0E1430;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
 .tcmail .er{flex:1 1 100%;color:#FFC9B8;font-size:13px}.tcmail .er[hidden]{display:none}
@@ -4483,12 +4487,12 @@ window.tcMail=(function(){
   if(b.id==="create")return b.closest(".hb-foot")?[b,"beforebegin"]:[b.closest(".acts")||b,"afterend"];
   return null}
  function draw(el){var a=M.pending();
-  el.innerHTML=a?'<p>'+t("Open the link we sent to")+' <b data-noi18n>'+esc(a)+'</b>.</p><span class="lk"><button type="button" data-tcm="again">'+t("Send it again")+'</button><button type="button" data-tcm="edit">'+t("Wrong address?")+'</button></span><a class="pr" href="'+AUTH+'#mail" target="_blank" rel="opener">Prototype: see the email</a>'
+  el.innerHTML=a?'<p>'+t("Open the link we sent to")+' <b data-noi18n>'+esc(a)+'</b>.</p><span class="lk"><button type="button" data-tcm="again">'+t("Send it again")+'</button><button type="button" data-tcm="edit">'+t("Wrong address?")+'</button></span><span class="pr">Prototype: <button type="button" data-tcm="skip">Skip this</button><a href="'+AUTH+'#mail" target="_blank" rel="opener">See the email</a></span>'
    :'<p class="ok">'+t("Your email is confirmed. Go ahead.")+'</p>'}
  var AUTH="../auth/timecapsule-signin.html";if(/\/(help\/live-pages|invite\/pages)\//.test(location.pathname))AUTH="../"+AUTH;
  function show(b){
   document.querySelectorAll(".tcmail").forEach(function(e){e.remove()});
-  var el=document.createElement("div"),p=place(b);el.className="tcmail"+(p?"":" strip");el.setAttribute("role","status");
+  var el=document.createElement("div"),p=place(b);el.className="tcmail"+(p?"":" strip");el._for=b;el.setAttribute("role","status");
   if(p){p[0].insertAdjacentElement(p[1],el);var o=getComputedStyle(p[0]).order;if(o!=="0")el.style.order=o}else document.body.appendChild(el);
   draw(el);
   if(p){var r=el.getBoundingClientRect(),low=innerHeight-(innerWidth<901?110:20);if(r.bottom>low)window.scrollBy({top:r.bottom-low,behavior:"smooth"})}}
@@ -4500,6 +4504,8 @@ window.tcMail=(function(){
  addEventListener("click",function(e){if(!e.target.closest)return;
   var k=e.target.closest("[data-tcm]");
   if(k){e.preventDefault();e.stopPropagation();var el=k.closest(".tcmail"),w=k.dataset.tcm;
+   /* only while this is a prototype: confirmed without the email, and the button they tapped goes on */
+   if(w==="skip"){var go=el._for;M.confirm();if(go&&go.isConnected){el.remove();go.click()}else draw(el);return}
    if(w==="again"){k.outerHTML='<span class="sent">'+t("Sent. Look in your spam folder too.")+'</span>'}
    if(w==="edit"){el.innerHTML='<form novalidate><input type="email" inputmode="email" autocomplete="email" aria-label="'+t("Your email")+'" value="'+esc(M.pending())+'"><button type="submit">'+t("Send the link")+'</button><small class="er" hidden>'+t("This doesn't look like an email address.")+'</small></form>';
     var f=el.querySelector("form"),i=f.querySelector("input");i.focus();

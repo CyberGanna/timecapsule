@@ -72,7 +72,9 @@ CARD>.jbtn,CARD>.lsw{grid-area:bt!important;margin-top:14px!important}
 CARD>.jbtn,CARD>.lsw .jbtn{height:36px!important;min-height:36px!important;min-width:92px!important;padding:0 18px!important}
 CARD>.jbtn.on{color:#5FE0DE!important;border:1px solid rgba(95,224,222,.55)!important;background:none!important;box-shadow:none!important}
 html body.tp2 main#main .agenda .tp2-tip{margin:2px 0 18px!important}
-}""".replace("CARD", C)
+}
+/* small phones: room for the "Enter as listener" link of a full table */
+@media (max-width:359px){CARD:has(>.lsw a.lsn.solo) .lc-faces .f:nth-child(3),CARD:has(>.lsw a.lsn.solo) .lc-faces .more{display:none!important}}""".replace("CARD", C)
 JS = r"""(function(){
 var hp=document.querySelector(".wrap>.hero p");
 function intro(){if(!hp)return;var seen=false;
