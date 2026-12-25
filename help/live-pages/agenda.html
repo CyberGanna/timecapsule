@@ -2770,7 +2770,7 @@ body.tp2 .tp2-bars i{display:block;width:3px;border-radius:2px;background:#3DDC8
 body.tp2 .ev.tp2-open .tp2-bars i,body.tp2 .tp2-tip .tp2-bars i{animation:tp2eq 1s ease-in-out infinite}
 @keyframes tp2eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
 body.tp2 .tp2-tip{position:relative;display:flex;align-items:center;gap:10px;margin:10px 0 6px;padding:10px 14px;border-radius:12px;background:#2A3270;color:#EEF1FF;font-size:13.5px;line-height:1.35}
-body.tp2 .tp2-tip:after{content:"";position:absolute;left:28px;bottom:-6px;width:12px;height:12px;background:#2A3270;transform:rotate(45deg)}
+body.tp2 .tp2-tip:after{content:"";position:absolute;right:16px;bottom:-6px;width:12px;height:12px;background:#2A3270;transform:rotate(45deg)}
 body.tp2 .tp2-tip em{margin-left:auto;font-style:normal;color:#3DDC84;font-size:16px}
 body.tp2 .tp2-tip .tp2-bars{height:16px;gap:2px}
 body.tp2 .tp2-tip .tp2-bars i{width:2.5px}
@@ -3607,7 +3607,7 @@ function apply1(){
 }
 /* the arrow stands over the first "Listen in" button; the bubble slides along the row with it */
 function place(d){
-  if(phone){d.style.setProperty("--ar","28px");return} /* phones: it is about swiping the card, so it points at the left of the card, like the swipe tip (Gabriele 2026-12-24) */
+  if(phone){d.style.setProperty("--ar","calc(100% - 28px)");return} /* phones: it points at the right of the card, where the swipe starts and the sound wave appears (Gabriele 2026-12-25) */
   var b=[].filter.call(main.querySelectorAll(".lsn"),function(x){return x.offsetWidth})[0],sec=d.parentNode.getBoundingClientRect();
   if(!b||!sec.width)return;
   var r=b.getBoundingClientRect(),w=d.offsetWidth,x=r.left+r.width/2-sec.left,
