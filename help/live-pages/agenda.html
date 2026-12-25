@@ -3607,6 +3607,7 @@ function apply1(){
 }
 /* the arrow stands over the first "Listen in" button; the bubble slides along the row with it */
 function place(d){
+  if(phone){d.style.setProperty("--ar","28px");return} /* phones: it is about swiping the card, so it points at the left of the card, like the swipe tip (Gabriele 2026-12-24) */
   var b=[].filter.call(main.querySelectorAll(".lsn"),function(x){return x.offsetWidth})[0],sec=d.parentNode.getBoundingClientRect();
   if(!b||!sec.width)return;
   var r=b.getBoundingClientRect(),w=d.offsetWidth,x=r.left+r.width/2-sec.left,
