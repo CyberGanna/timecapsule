@@ -119,6 +119,9 @@ STR = [
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),
+ ("We started with TimeRepublik in 2012, and it became the largest time bank in the world. Then the world changed, so we decided to create something new, for the same reason: to bring people together.",
+  "Abbiamo iniziato con TimeRepublik nel 2012, ed è diventata la più grande banca del tempo al mondo. Poi il mondo è cambiato, così abbiamo deciso di creare qualcosa di nuovo, per la stessa ragione: far incontrare le persone.",
+  "Empezamos con TimeRepublik en 2012, y se convirtió en el banco de tiempo más grande del mundo. Después el mundo cambió, así que decidimos crear algo nuevo, por la misma razón: unir a las personas."),
  ("TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.",
   "TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.",
   "TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo."),
@@ -134,6 +137,9 @@ SWAP = [
  ('<span class="tl2">A world of conversations.</span>', '<span class="tl2">A world of live video conversations.</span>'),
  (" around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.</p>",
   " around a simple belief: everyone's time has equal value.</p>"),
+ # facts instead of a belief; the claim is Gabriele's, who wants no member numbers (2026-12-24)
+ ("<p>SitDownSociety comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.</p>",
+  "<p>We started with TimeRepublik in 2012, and it became the largest time bank in the world. Then the world changed, so we decided to create something new, for the same reason: to bring people together.</p>"),
  # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
