@@ -558,7 +558,7 @@ html.lp-has-lang{scroll-padding-top:108px}
 
 /* 1 Talk: six faces, the speaker changes; the chat is opened, three messages arrive, it closes again.
    The faces make room for it: three columns become two (--d is how long each picture takes; script.js plays them one after the other) */
-.s1{--d:10s;padding:0}
+.s1{--d:7s;padding:0}
 .s1-grid{position:absolute;inset:0}
 .s1-t{position:absolute;overflow:hidden;background:var(--bg);font-size:calc(26*var(--u));animation:var(--d) linear infinite}
 .s1-t:nth-child(1){left:0;top:0;width:calc(110*var(--u));height:calc(135*var(--u));animation-name:l3t1}
@@ -611,7 +611,7 @@ html.lp-has-lang{scroll-padding-top:108px}
 @keyframes l3pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
 /* 2 Preserve: the table ends, one question, then the real big Conversations card */
-.s2{--d:9s}
+.s2{--d:6.5s}
 .s2-q,.s2-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(18*var(--u)) calc(20*var(--u))}
 .s2-q{animation:l3q var(--d) linear infinite}
 .s2-fc{display:flex}
@@ -638,7 +638,7 @@ html.lp-has-lang{scroll-padding-top:108px}
 @keyframes l3card{0%,54%{opacity:0;transform:scale(1.32)}59%{opacity:1;transform:scale(1.32)}66%{opacity:1;transform:scale(1.32);animation-timing-function:ease-in-out}80%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
 
 /* 3 Return: the real Conversations cards, one is opened, then a chair is saved for the next round */
-.s3{--d:8s}
+.s3{--d:5.5s}
 .l3-st img.s3-pg{object-position:50% 0;transform-origin:50% 26%;animation:l3zoom var(--d) linear infinite}
 .s3-tap{position:absolute;left:50%;top:30%;width:calc(54*var(--u));height:calc(54*var(--u));margin:calc(-27*var(--u)) 0 0 calc(-27*var(--u));border-radius:50%;background:#fff;opacity:0;animation:l3tap2 var(--d) linear infinite}
 .s3-nx{position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));bottom:calc(12*var(--u));height:calc(52*var(--u));padding:0 calc(9*var(--u)) 0 calc(15*var(--u));border-radius:calc(14*var(--u));background:#2D3466;box-shadow:0 calc(10*var(--u)) calc(24*var(--u)) rgba(4,6,20,.55);display:flex;align-items:center;justify-content:space-between;gap:calc(8*var(--u));opacity:0;animation:l3nx var(--d) linear infinite}
