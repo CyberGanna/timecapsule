@@ -119,9 +119,9 @@ STR = [
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),
- ("We started TimeRepublik in 2012, and it grew into the world's largest time bank.",
-  "Abbiamo fondato TimeRepublik nel 2012, ed è diventata la più grande banca del tempo al mondo.",
-  "Fundamos TimeRepublik en 2012, y se convirtió en el banco de tiempo más grande del mundo."),
+ ("We started with TimeRepublik in 2012, and it grew into the world's largest time bank.",
+  "Abbiamo iniziato con TimeRepublik nel 2012, ed è diventata la più grande banca del tempo al mondo.",
+  "Empezamos con TimeRepublik en 2012, y se convirtió en el banco de tiempo más grande del mundo."),
  ("We still believe something remarkable happens when people sit down and share ideas: everyone leaves with something they didn't have before.",
   "Crediamo ancora che succeda qualcosa di straordinario quando le persone si siedono e condividono idee: ognuno se ne va con qualcosa che prima non aveva.",
   "Seguimos creyendo que ocurre algo extraordinario cuando las personas se sientan y comparten ideas: todos se van con algo que antes no tenían."),
@@ -145,7 +145,7 @@ SWAP = [
   " around a simple belief: everyone's time has equal value.</p>"),
  # facts instead of a belief; the claim is Gabriele's, who wants no member numbers (2026-12-24)
  ("<p>SitDownSociety comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.</p>",
-  '<p><span>We started TimeRepublik in 2012, and it grew into the world\'s largest time bank.</span> <span>We still believe something remarkable happens when people sit down and share ideas: everyone leaves with something they didn\'t have before.</span> <span>That\'s SitDownSociety.</span></p>'),
+  '<p><span>We started with TimeRepublik in 2012, and it grew into the world\'s largest time bank.</span> <span>We still believe something remarkable happens when people sit down and share ideas: everyone leaves with something they didn\'t have before.</span> <span>That\'s SitDownSociety.</span></p>'),
  # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
