@@ -119,9 +119,9 @@ STR = [
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),
- ("From the team behind TimeRepublik, the largest time bank in the world. Bringing people together since 2012.",
-  "Dal team di TimeRepublik, la più grande banca del tempo al mondo. Facciamo incontrare le persone dal 2012.",
-  "Del equipo de TimeRepublik, el banco de tiempo más grande del mundo. Uniendo a las personas desde 2012."),
+ ("We started TimeRepublik in 2012, and it became the largest time bank in the world. Then the world changed, and we decided to create something new, with the same interest in bringing people together for the greater good.",
+  "Abbiamo fondato TimeRepublik nel 2012 ed è diventata la più grande banca del tempo al mondo. Poi il mondo è cambiato e abbiamo deciso di creare qualcosa di nuovo, con lo stesso interesse nell'unire le persone per il bene comune.",
+  "Fundamos TimeRepublik en 2012 y se convirtió en el banco de tiempo más grande del mundo. Después el mundo cambió y decidimos crear algo nuevo, con el mismo interés en unir a las personas por el bien común."),
  ("TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.",
   "TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.",
   "TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo."),
@@ -139,7 +139,7 @@ SWAP = [
   " around a simple belief: everyone's time has equal value.</p>"),
  # facts instead of a belief; the claim is Gabriele's, who wants no member numbers (2026-12-24)
  ("<p>SitDownSociety comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.</p>",
-  "<p>From the team behind TimeRepublik, the largest time bank in the world. Bringing people together since 2012.</p>"),
+  "<p>We started TimeRepublik in 2012, and it became the largest time bank in the world. Then the world changed, and we decided to create something new, with the same interest in bringing people together for the greater good.</p>"),
  # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
