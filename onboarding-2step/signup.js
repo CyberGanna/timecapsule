@@ -92,12 +92,11 @@ vName=()=>`<section class="step">${prog(1)}
  ${tcMail.pending()?`<p class="fine sent">We sent a link to <b>${esc(tcMail.pending())}</b>. You can confirm it later. <button type="button" class="wrong" id="mailx">Wrong address?</button></p>`:""}
  <div class="who">
   <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
-  <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>${badPhoto?"This photo could not be opened. Try another one.":S.photo?"Tap the photo to change it.":"Optional. A friendly face helps people say hello."}</small></div>
+  <div class="phl"><b>${S.photo?"Looking good":'Add a photo <span class="opt">· optional</span>'}</b><small>${badPhoto?"This photo could not be opened. Try another one.":S.photo?"Tap the photo to change it.":""}</small></div>
  </div>
- <div class="field"><label for="nm">First name</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
- <p class="fine near">People see this name. A first name is enough.</p>
+ <div class="field"><label for="nm">Name</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
  <div class="field"><label for="ct">City <span class="opt">· optional</span></label><div class="city">${PIN}<input class="inp" id="ct" maxlength="60" autocomplete="off" placeholder="Search your city" value="${esc(cityText()||typed)}"><ul class="res" id="ctres"></ul></div><p class="cmsg" id="ctmsg" role="status"></p></div>
- <p class="fine near">Puts you on the globe. We never read your device's location, and you can hide your city anytime in Settings.</p>
+ <p class="fine near">Puts you on the globe.</p>
  ${bar(`${backBtn}<span class="spacer"></span><button class="primary" type="button" data-act="next" id="go" ${S.name.trim()?"":"disabled"}>Continue</button>`)}
 </section>`;
 vTopics=()=>{const full=S.topics.length>=5;

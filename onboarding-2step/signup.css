@@ -5,6 +5,7 @@
 #ctres:empty,.cmsg:empty{display:none}#ctres{margin-top:6px}
 #ctres svg{width:22px;height:22px;flex:none;color:var(--teal)}#ctres span{display:grid;gap:2px;min-width:0}
 .cmsg{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--text)}
+.phl small:empty{display:none}
 .near{margin-top:-12px}
 .auth .mail{display:grid;gap:10px;animation:tbin .22s ease-out}.auth .mail label{font-size:14px;color:var(--soft)}.auth .mail .cmsg{margin:0}.auth .mail .primary{width:100%;justify-content:center}
 .fine.sent{margin-top:-8px}.wrong{all:unset;color:var(--teal);cursor:pointer;padding:8px 0;margin:-8px 0;white-space:nowrap}.wrong:hover{text-decoration:underline;text-underline-offset:3px}.wrong:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}.fine.sent b{font-weight:500;color:var(--text);overflow-wrap:anywhere}
