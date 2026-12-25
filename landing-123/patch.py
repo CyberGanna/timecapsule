@@ -145,7 +145,7 @@ SWAP = [
   " around a simple belief: everyone's time has equal value.</p>"),
  # facts instead of a belief; the claim is Gabriele's, who wants no member numbers (2026-12-24)
  ("<p>SitDownSociety comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.</p>",
-  '<div class="tx"><p>We started TimeRepublik in 2012, and it grew into the world\'s largest time bank.</p><p>We still believe something remarkable happens when people sit down and share ideas: everyone leaves with something they didn\'t have before.</p><p>That\'s SitDownSociety.</p></div>'),
+  '<p><span>We started TimeRepublik in 2012, and it grew into the world\'s largest time bank.</span> <span>We still believe something remarkable happens when people sit down and share ideas: everyone leaves with something they didn\'t have before.</span> <span>That\'s SitDownSociety.</span></p>'),
  # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
