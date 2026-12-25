@@ -119,9 +119,9 @@ STR = [
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),
- ("In 2012 we created TimeRepublik, which grew into the world's largest time bank. That experience taught us that when you bring people together with a purpose, something magical happens.",
-  "Nel 2012 abbiamo creato TimeRepublik, che è diventata la più grande banca del tempo al mondo. Quell'esperienza ci ha insegnato che quando riunisci le persone con uno scopo, succede qualcosa di magico.",
-  "En 2012 creamos TimeRepublik, que se convirtió en el banco de tiempo más grande del mundo. Esa experiencia nos enseñó que cuando reúnes a las personas con un propósito, ocurre algo mágico."),
+ ("In 2012, we founded TimeRepublik, which grew into the world's largest time bank. That experience taught us that when people come together with a purpose, something magical happens.",
+  "Nel 2012 abbiamo fondato TimeRepublik, che è diventata la più grande banca del tempo al mondo. Quell'esperienza ci ha insegnato che quando le persone si riuniscono con uno scopo, succede qualcosa di magico.",
+  "En 2012 fundamos TimeRepublik, que se convirtió en el banco de tiempo más grande del mundo. Esa experiencia nos enseñó que cuando las personas se reúnen con un propósito, ocurre algo mágico."),
  ("We're bringing that belief into a new chapter. It's called SitDownSociety.",
   "Portiamo questa convinzione in un nuovo capitolo. Si chiama SitDownSociety.",
   "Llevamos esa convicción a un nuevo capítulo. Se llama SitDownSociety."),
@@ -142,7 +142,7 @@ SWAP = [
   " around a simple belief: everyone's time has equal value.</p>"),
  # facts instead of a belief; the claim is Gabriele's, who wants no member numbers (2026-12-24)
  ("<p>SitDownSociety comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.</p>",
-  '<div class="tx"><p>In 2012 we created TimeRepublik, which grew into the world\'s largest time bank. That experience taught us that when you bring people together with a purpose, something magical happens.</p><p>We\'re bringing that belief into a new chapter. It\'s called SitDownSociety.</p></div>'),
+  '<div class="tx"><p>In 2012, we founded TimeRepublik, which grew into the world\'s largest time bank. That experience taught us that when people come together with a purpose, something magical happens.</p><p>We\'re bringing that belief into a new chapter. It\'s called SitDownSociety.</p></div>'),
  # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
