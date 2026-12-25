@@ -187,16 +187,17 @@
 .lp-press{margin-top:38px;padding-top:34px;border-top:1px solid var(--line,#2A3060)}
 .lp-press ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .lp-press li{display:flex;flex:none}
-.lp-press img{display:block;height:calc(var(--h)*.8px);width:auto;opacity:.82}
+.p-time,.p-vanity-fair,.p-fast-company{--k:.86}
+.lp-press img{display:block;height:calc(var(--h)*var(--k,1)*.8px);width:auto;opacity:.82}
 @media (max-width:1080px){.lp-press ul{flex-wrap:wrap;justify-content:flex-start;gap:30px 48px}}
 @media (max-width:640px){
   .lp-press{margin-top:30px;padding-top:30px}
-  .lp-press ul{justify-content:space-between;gap:26px 12px}
-  .lp-press img{height:calc(var(--m)*.85px)}
-  .lp-press ul::before,.lp-press ul::after{content:"";flex:0 0 100%;height:0;margin-top:-26px}
-  .p-time,.p-wired,.p-vanity-fair{order:1}.lp-press ul::before{order:2}
-  .p-fast-company,.p-huffpost{order:3}.lp-press ul::after{order:4}
-  .p-al-jazeera-america,.p-daily-news{order:5}
+  /* phones: two lines only, four short logos and then three long ones; the size follows the screen */
+  .lp-press ul{justify-content:space-between;gap:15px 0}
+  .lp-press img{height:calc(var(--m)*var(--k,1)*min(.85px,.179vw))}
+  .lp-press ul::before{content:"";flex:0 0 100%;height:0;order:2}
+  .p-time,.p-wired,.p-vanity-fair,.p-huffpost{order:1}
+  .p-fast-company,.p-al-jazeera-america,.p-daily-news{order:3}
 }
 /* backgrounds alternate, one dark, one lighter, in the two blues of the site (Gabriele, 2026-12-24).
    Dark: What it is, tables, Our roots, closing. Lighter: How it works, What we promise, Go deeper, footer */
