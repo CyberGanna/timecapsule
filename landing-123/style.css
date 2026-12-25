@@ -185,10 +185,6 @@
 .lp-press ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .lp-press li{display:flex;flex:none}
 .lp-press img{display:block;height:calc(var(--h)*1px);width:auto;opacity:.82}
-/* a logo opens its article; the padding makes it easy to tap without moving anything */
-.lp-press a{display:block;padding:14px 5px;margin:-14px -5px}
-.lp-press a img{transition:opacity .2s}
-@media (hover:hover){.lp-press a:hover img{opacity:1}}
 @media (max-width:1080px){.lp-press ul{flex-wrap:wrap;justify-content:flex-start;gap:30px 48px}}
 @media (max-width:640px){
   .lp-press{margin-top:30px;padding-top:30px}

@@ -56,22 +56,9 @@ for _k in "123456":
 PRESS = [("time", "TIME", 25, 22), ("wired", "WIRED", 19, 17), ("fast-company", "Fast Company", 22, 20),
          ("vanity-fair", "Vanity Fair", 24, 21), ("al-jazeera-america", "Al Jazeera America", 32, 29),
          ("daily-news", "Daily News", 14, 13), ("huffpost", "HuffPost", 14, 13)]
-# the article behind a logo (addresses from Gabriele, 2026-12-24). No address yet: Vanity Fair
-# (Italian print edition) and Al Jazeera America (closed in 2016), so those two stay plain pictures.
-# TIME took its page down (time.com/money/4067958/skill-time-sharing-app gives "not found"): no link either.
-PRESS_URL = {
- "wired": "https://www.wired.it/economia/start-up/2014/01/07/timerepublik-banca-tempo/",
- "fast-company": "https://www.fastcompany.com/3052035/exchange-your-skills-for-free-services-with-a-different-kind-of-bank-a-time-bank",
- "daily-news": "https://www.nydailynews.com/2013/07/11/new-website-lets-you-swap-services-for-hours-not-cash/",
- "huffpost": "https://www.huffingtonpost.it/economia/2013/09/18/news/timerepublik_il_nuovo_social_network_per_lo_scambio_di_servizi_ma_la_moneta_e_il_tempo-6997443/",
-}
-def press_logo(f, n, h, m):
-    img = '<img src="%s" alt="%s" style="--h:%d;--m:%d">' % (b64("press/%s.svg" % f, "svg+xml"), n, h, m)
-    if f in PRESS_URL:
-        img = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (PRESS_URL[f], img)
-    return '<li class="p-%s">%s</li>' % (f, img)
 PRESS_HTML = (PMARK + '<div class="lp-press"><ul aria-label="TimeRepublik in the press">' + "".join(
-    press_logo(*x) for x in PRESS) + "</ul></div>")
+    '<li class="p-%s"><img src="%s" alt="%s" style="--h:%d;--m:%d"></li>' % (f, b64("press/%s.svg" % f, "svg+xml"), n, h, m)
+    for f, n, h, m in PRESS) + "</ul></div>")
 
 # Go deeper: the chapter keys of the long read, and the question at the top of each chapter
 CHAPTERS = [("what", "What are we building?"), ("how-use", "What can people do here?"), ("why", "Why does this matter now?"),
