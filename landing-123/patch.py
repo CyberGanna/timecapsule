@@ -119,6 +119,9 @@ STR = [
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),
+ ("SitDownSociety comes from the team behind TimeRepublik. Founded in 2012, it is the largest time bank in the world, with more than 100,000 members in over 100 countries.",
+  "SitDownSociety nasce dal team di TimeRepublik. Fondata nel 2012, è la più grande banca del tempo al mondo, con più di 100.000 membri in oltre 100 paesi.",
+  "SitDownSociety nace del equipo de TimeRepublik. Fundado en 2012, es el banco de tiempo más grande del mundo, con más de 100.000 miembros en más de 100 países."),
  ("TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.",
   "TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.",
   "TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo."),
@@ -134,6 +137,9 @@ SWAP = [
  ('<span class="tl2">A world of conversations.</span>', '<span class="tl2">A world of live video conversations.</span>'),
  (" around a simple belief: everyone's time has equal value. We bring that belief into a new space, where people exchange ideas, share knowledge and give their time to one another.</p>",
   " around a simple belief: everyone's time has equal value.</p>"),
+ # facts instead of a belief; the claim and the numbers are Gabriele's (2026-12-24)
+ ("<p>SitDownSociety comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.</p>",
+  "<p>SitDownSociety comes from the team behind TimeRepublik. Founded in 2012, it is the largest time bank in the world, with more than 100,000 members in over 100 countries.</p>"),
  # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),

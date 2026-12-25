@@ -341,3 +341,4 @@ Explore a philosophical question|Esplora una domanda filosofica|Explora una preg
 Discuss a scientific discovery|Parla di una scoperta scientifica|Comenta un descubrimiento científico
 Build a project together|Costruisci un progetto insieme ad altri|Construye un proyecto con otros
 Share a life experience|Condividi un'esperienza di vita|Comparte una experiencia de vida
+SitDownSociety comes from the team behind TimeRepublik. Founded in 2012, it is the largest time bank in the world, with more than 100,000 members in over 100 countries.|SitDownSociety nasce dal team di TimeRepublik. Fondata nel 2012, è la più grande banca del tempo al mondo, con più di 100.000 membri in oltre 100 paesi.|SitDownSociety nace del equipo de TimeRepublik. Fundado en 2012, es el banco de tiempo más grande del mundo, con más de 100.000 miembros en más de 100 países.
