@@ -58,8 +58,8 @@ PRESS = [("time", "TIME", 25, 22), ("wired", "WIRED", 19, 17), ("fast-company", 
          ("daily-news", "Daily News", 14, 13), ("huffpost", "HuffPost", 14, 13)]
 # the article behind a logo (addresses from Gabriele, 2026-12-24). No address yet: Vanity Fair
 # (Italian print edition) and Al Jazeera America (closed in 2016), so those two stay plain pictures.
+# TIME took its page down (time.com/money/4067958/skill-time-sharing-app gives "not found"): no link either.
 PRESS_URL = {
- "time": "https://time.com/money/4067958/skill-time-sharing-app/",
  "wired": "https://www.wired.it/economia/start-up/2014/01/07/timerepublik-banca-tempo/",
  "fast-company": "https://www.fastcompany.com/3052035/exchange-your-skills-for-free-services-with-a-different-kind-of-bank-a-time-bank",
  "daily-news": "https://www.nydailynews.com/2013/07/11/new-website-lets-you-swap-services-for-hours-not-cash/",
