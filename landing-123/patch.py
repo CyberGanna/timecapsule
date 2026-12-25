@@ -119,9 +119,9 @@ STR = [
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),
- ("We started with TimeRepublik in 2012, and it became the largest time bank in the world. Then the world changed, so we decided to create something new, for the same reason: to bring people together.",
-  "Abbiamo iniziato con TimeRepublik nel 2012, ed è diventata la più grande banca del tempo al mondo. Poi il mondo è cambiato, così abbiamo deciso di creare qualcosa di nuovo, per la stessa ragione: far incontrare le persone.",
-  "Empezamos con TimeRepublik en 2012, y se convirtió en el banco de tiempo más grande del mundo. Después el mundo cambió, así que decidimos crear algo nuevo, por la misma razón: unir a las personas."),
+ ("We started TimeRepublik in 2012, and it grew into the world's largest time bank. Our journey continues with something new, while keeping the original spirit alive. We still believe something remarkable happens when people sit down and share their ideas and experiences: perspectives shift, new ideas emerge, and everyone leaves with something they didn't have before.",
+  "Abbiamo fondato TimeRepublik nel 2012, ed è diventata la più grande banca del tempo al mondo. Il nostro viaggio continua con qualcosa di nuovo, mantenendo vivo lo spirito originale. Crediamo ancora che succeda qualcosa di straordinario quando le persone si siedono e condividono idee ed esperienze: le prospettive cambiano, nascono nuove idee e ognuno se ne va con qualcosa che prima non aveva.",
+  "Fundamos TimeRepublik en 2012, y se convirtió en el banco de tiempo más grande del mundo. Nuestro camino continúa con algo nuevo, manteniendo vivo el espíritu original. Seguimos creyendo que ocurre algo extraordinario cuando las personas se sientan y comparten sus ideas y experiencias: las perspectivas cambian, surgen nuevas ideas y todos se van con algo que antes no tenían."),
  ("TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.",
   "TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.",
   "TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo."),
@@ -139,7 +139,7 @@ SWAP = [
   " around a simple belief: everyone's time has equal value.</p>"),
  # facts instead of a belief; the claim is Gabriele's, who wants no member numbers (2026-12-24)
  ("<p>SitDownSociety comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.</p>",
-  "<p>We started with TimeRepublik in 2012, and it became the largest time bank in the world. Then the world changed, so we decided to create something new, for the same reason: to bring people together.</p>"),
+  "<p>We started TimeRepublik in 2012, and it grew into the world's largest time bank. Our journey continues with something new, while keeping the original spirit alive. We still believe something remarkable happens when people sit down and share their ideas and experiences: perspectives shift, new ideas emerge, and everyone leaves with something they didn't have before.</p>"),
  # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
