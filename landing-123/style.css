@@ -169,7 +169,7 @@
   .l3-s{display:flex;flex-direction:column}
   .l3-s h3{order:2;font-size:24px;margin:0 0 16px}
   .l3-st{order:3}
-  .l3-p{order:4;margin-top:20px;max-width:none;color:#C9CEEA}
+  .l3-p{order:4;margin-top:26px;font-size:16.5px;max-width:none;color:#C9CEEA}
   .l3-st{box-shadow:0 5px 12px rgba(4,6,20,.26)}
   .lp-123 .lp-joinrow{margin-top:44px}
 }
