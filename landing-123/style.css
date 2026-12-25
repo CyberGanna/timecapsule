@@ -183,6 +183,7 @@
 /* Our roots in gold, the colour of time coins; Go deeper keeps teal because it has links (Gabriele, 2026-12-24) */
 .lp .lp-roots .mk{background:var(--tint-g)}
 .lp .lp-roots .mk svg{stroke:var(--gold)}
+.lp .lp-roots .tx p+p{margin-top:.85em}
 /* press logos: one row from edge to edge; two rows on tablets; three full rows on phones */
 .lp-press{margin-top:38px;padding-top:34px;border-top:1px solid var(--line,#2A3060)}
 .lp-press ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:24px}
