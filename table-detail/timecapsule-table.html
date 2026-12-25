@@ -3361,11 +3361,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .tcmail p{margin:0!important;color:#EEF1FF!important;font-size:14px!important;overflow-wrap:anywhere;flex:1 1 100%}.tcmail b{font-weight:600;font-size:inherit!important}
 .tcmail .lk{display:inline-flex;flex-wrap:wrap;gap:0 18px}
 .tcmail .lk button{all:unset;box-sizing:border-box;min-height:40px;display:inline-flex;align-items:center;color:#4FD9DD;font-size:14px;font-weight:500;cursor:pointer}.tcmail .lk button+button,.tcmail .sent+button{color:#C3C9EC;font-weight:400}
-.tcmail .lk button:hover,.tcmail .pr:hover{text-decoration:underline;text-underline-offset:3px}.tcmail :is(button,a):focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:6px}
+.tcmail .lk button:hover,.tcmail .pr :is(button,a):hover{text-decoration:underline;text-underline-offset:3px}.tcmail :is(button,a):focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:6px}
 .tcmail .sent{min-height:40px;display:inline-flex;align-items:center;color:#C3C9EC}
-.tcmail .pr{color:#A9B0D6;font-size:12.5px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;margin-left:auto}
+.tcmail .pr{color:#A9B0D6;font-size:12.5px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin-left:auto;min-width:0}.tcmail .pr button,.tcmail .pr a{all:unset;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;color:#4FD9DD;font-size:14px;font-weight:600}.tcmail .pr a{color:#A9B0D6;font-size:12.5px;font-weight:400}
 .tcmail .ok{color:#4FD9DD!important;font-weight:500}
-.hb-foot .tcmail{margin:0 0 12px}@media(max-width:480px){.tcmail .pr{margin:0;min-height:30px}}
+.hb-foot .tcmail{margin:0 0 12px}@media(max-width:480px){.tcmail .pr{margin:0;gap:0 12px}}
 .tcmail .ok{margin-bottom:6px!important}.tcmail form{padding-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;margin:0}.tcmail input{flex:1 1 180px;min-width:0;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(238,241,255,.28);background:#1B2144;color:#EEF1FF;font:400 16px/1.2 inherit;font-family:inherit}
 .tcmail input:focus{outline:none;border-color:#17C3C8}.tcmail form button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#17C3C8;color:#0E1430;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
 .tcmail .er{flex:1 1 100%;color:#FFC9B8;font-size:13px}.tcmail .er[hidden]{display:none}
@@ -3417,12 +3417,12 @@ window.tcMail=(function(){
   if(b.id==="create")return b.closest(".hb-foot")?[b,"beforebegin"]:[b.closest(".acts")||b,"afterend"];
   return null}
  function draw(el){var a=M.pending();
-  el.innerHTML=a?'<p>'+t("Open the link we sent to")+' <b data-noi18n>'+esc(a)+'</b>.</p><span class="lk"><button type="button" data-tcm="again">'+t("Send it again")+'</button><button type="button" data-tcm="edit">'+t("Wrong address?")+'</button></span><a class="pr" href="'+AUTH+'#mail" target="_blank" rel="opener">Prototype: see the email</a>'
+  el.innerHTML=a?'<p>'+t("Open the link we sent to")+' <b data-noi18n>'+esc(a)+'</b>.</p><span class="lk"><button type="button" data-tcm="again">'+t("Send it again")+'</button><button type="button" data-tcm="edit">'+t("Wrong address?")+'</button></span><span class="pr">Prototype: <button type="button" data-tcm="skip">Skip this</button><a href="'+AUTH+'#mail" target="_blank" rel="opener">See the email</a></span>'
    :'<p class="ok">'+t("Your email is confirmed. Go ahead.")+'</p>'}
  var AUTH="../auth/timecapsule-signin.html";if(/\/(help\/live-pages|invite\/pages)\//.test(location.pathname))AUTH="../"+AUTH;
  function show(b){
   document.querySelectorAll(".tcmail").forEach(function(e){e.remove()});
-  var el=document.createElement("div"),p=place(b);el.className="tcmail"+(p?"":" strip");el.setAttribute("role","status");
+  var el=document.createElement("div"),p=place(b);el.className="tcmail"+(p?"":" strip");el._for=b;el.setAttribute("role","status");
   if(p){p[0].insertAdjacentElement(p[1],el);var o=getComputedStyle(p[0]).order;if(o!=="0")el.style.order=o}else document.body.appendChild(el);
   draw(el);
   if(p){var r=el.getBoundingClientRect(),low=innerHeight-(innerWidth<901?110:20);if(r.bottom>low)window.scrollBy({top:r.bottom-low,behavior:"smooth"})}}
@@ -3434,6 +3434,8 @@ window.tcMail=(function(){
  addEventListener("click",function(e){if(!e.target.closest)return;
   var k=e.target.closest("[data-tcm]");
   if(k){e.preventDefault();e.stopPropagation();var el=k.closest(".tcmail"),w=k.dataset.tcm;
+   /* only while this is a prototype: confirmed without the email, and the button they tapped goes on */
+   if(w==="skip"){var go=el._for;M.confirm();if(go&&go.isConnected){el.remove();go.click()}else draw(el);return}
    if(w==="again"){k.outerHTML='<span class="sent">'+t("Sent. Look in your spam folder too.")+'</span>'}
    if(w==="edit"){el.innerHTML='<form novalidate><input type="email" inputmode="email" autocomplete="email" aria-label="'+t("Your email")+'" value="'+esc(M.pending())+'"><button type="submit">'+t("Send the link")+'</button><small class="er" hidden>'+t("This doesn't look like an email address.")+'</small></form>';
     var f=el.querySelector("form"),i=f.querySelector("input");i.focus();

@@ -42,12 +42,12 @@ window.tcMail=(function(){
   if(b.id==="create")return b.closest(".hb-foot")?[b,"beforebegin"]:[b.closest(".acts")||b,"afterend"];
   return null}
  function draw(el){var a=M.pending();
-  el.innerHTML=a?'<p>'+t("Open the link we sent to")+' <b data-noi18n>'+esc(a)+'</b>.</p><span class="lk"><button type="button" data-tcm="again">'+t("Send it again")+'</button><button type="button" data-tcm="edit">'+t("Wrong address?")+'</button></span><a class="pr" href="'+AUTH+'#mail" target="_blank" rel="opener">Prototype: see the email</a>'
+  el.innerHTML=a?'<p>'+t("Open the link we sent to")+' <b data-noi18n>'+esc(a)+'</b>.</p><span class="lk"><button type="button" data-tcm="again">'+t("Send it again")+'</button><button type="button" data-tcm="edit">'+t("Wrong address?")+'</button></span><span class="pr">Prototype: <button type="button" data-tcm="skip">Skip this</button><a href="'+AUTH+'#mail" target="_blank" rel="opener">See the email</a></span>'
    :'<p class="ok">'+t("Your email is confirmed. Go ahead.")+'</p>'}
  var AUTH="../auth/timecapsule-signin.html";if(/\/(help\/live-pages|invite\/pages)\//.test(location.pathname))AUTH="../"+AUTH;
  function show(b){
   document.querySelectorAll(".tcmail").forEach(function(e){e.remove()});
-  var el=document.createElement("div"),p=place(b);el.className="tcmail"+(p?"":" strip");el.setAttribute("role","status");
+  var el=document.createElement("div"),p=place(b);el.className="tcmail"+(p?"":" strip");el._for=b;el.setAttribute("role","status");
   if(p){p[0].insertAdjacentElement(p[1],el);var o=getComputedStyle(p[0]).order;if(o!=="0")el.style.order=o}else document.body.appendChild(el);
   draw(el);
   if(p){var r=el.getBoundingClientRect(),low=innerHeight-(innerWidth<901?110:20);if(r.bottom>low)window.scrollBy({top:r.bottom-low,behavior:"smooth"})}}
@@ -59,6 +59,8 @@ window.tcMail=(function(){
  addEventListener("click",function(e){if(!e.target.closest)return;
   var k=e.target.closest("[data-tcm]");
   if(k){e.preventDefault();e.stopPropagation();var el=k.closest(".tcmail"),w=k.dataset.tcm;
+   /* only while this is a prototype: confirmed without the email, and the button they tapped goes on */
+   if(w==="skip"){var go=el._for;M.confirm();if(go&&go.isConnected){el.remove();go.click()}else draw(el);return}
    if(w==="again"){k.outerHTML='<span class="sent">'+t("Sent. Look in your spam folder too.")+'</span>'}
    if(w==="edit"){el.innerHTML='<form novalidate><input type="email" inputmode="email" autocomplete="email" aria-label="'+t("Your email")+'" value="'+esc(M.pending())+'"><button type="submit">'+t("Send the link")+'</button><small class="er" hidden>'+t("This doesn't look like an email address.")+'</small></form>';
     var f=el.querySelector("form"),i=f.querySelector("input");i.focus();
