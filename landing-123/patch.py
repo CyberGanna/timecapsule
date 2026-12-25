@@ -119,9 +119,9 @@ STR = [
  ("Thursday", "Giovedì", "Jueves"),
  ("Save chair", "Prenota la sedia", "Reserva la silla"),
  ("Chair saved", "Sedia prenotata", "Silla reservada"),
- ("SitDownSociety comes from the team behind TimeRepublik, the largest time bank in the world, founded in 2012.",
-  "SitDownSociety nasce dal team di TimeRepublik, la più grande banca del tempo al mondo, fondata nel 2012.",
-  "SitDownSociety nace del equipo de TimeRepublik, el banco de tiempo más grande del mundo, fundado en 2012."),
+ ("SitDownSociety comes from the team behind TimeRepublik, the largest time bank in the world, founded in 2012 by two high school friends. There, people exchange skills. Here, they exchange ideas. The goal is the same: real relationships between people.",
+  "SitDownSociety nasce dal team di TimeRepublik, la più grande banca del tempo al mondo, fondata nel 2012 da due amici di liceo. Lì le persone si scambiano competenze. Qui si scambiano idee. L'obiettivo è lo stesso: relazioni vere tra le persone.",
+  "SitDownSociety nace del equipo de TimeRepublik, el banco de tiempo más grande del mundo, fundado en 2012 por dos amigos del instituto. Allí las personas intercambian habilidades. Aquí intercambian ideas. El objetivo es el mismo: relaciones de verdad entre las personas."),
  ("TimeCapsule comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.",
   "TimeCapsule nasce dal team di TimeRepublik, fondata nel 2012 attorno a una convinzione semplice: il tempo di ognuno ha lo stesso valore.",
   "TimeCapsule nace del equipo de TimeRepublik, fundada en 2012 en torno a una convicción sencilla: el tiempo de cada persona vale lo mismo."),
@@ -139,7 +139,7 @@ SWAP = [
   " around a simple belief: everyone's time has equal value.</p>"),
  # facts instead of a belief; the claim is Gabriele's, who wants no member numbers (2026-12-24)
  ("<p>SitDownSociety comes from the team behind TimeRepublik, founded in 2012 around a simple belief: everyone's time has equal value.</p>",
-  "<p>SitDownSociety comes from the team behind TimeRepublik, the largest time bank in the world, founded in 2012.</p>"),
+  "<p>SitDownSociety comes from the team behind TimeRepublik, the largest time bank in the world, founded in 2012 by two high school friends. There, people exchange skills. Here, they exchange ideas. The goal is the same: real relationships between people.</p>"),
  # one white title per section, no small violet label above it (Gabriele, 2026-12-24)
  ('  <p class="ey">Find a table</p>\n  <h2 id="h-find">', '  <h2 id="h-find">'),
  ('  <p class="ey" id="h-roots">Our roots</p>', '  <h2 id="h-roots">Our roots</h2>'),
