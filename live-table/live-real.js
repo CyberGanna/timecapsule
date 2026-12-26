@@ -35,7 +35,7 @@
   function wall(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return WALLS[h % WALLS.length]; }
 
   document.documentElement.classList.add("real");
-  document.title = "TimeCapsule Live Table";
+  document.title = "SitDownSociety Live Table";
 
   /* ---------- 1. stop the prototype: sample people, scripted lines, timers ---------- */
   function stopPrototype() {
@@ -71,7 +71,10 @@
   }
   function syncPeople() {
     var list = people().filter(function (p) { return ROLES[p.identity] !== "listen"; });
-    list.sort(function (a, b) { return (ROLES[b.identity] === "host") - (ROLES[a.identity] === "host") || (a.joinedAt || 0) - (b.joinedAt || 0); });
+    /* tile rules: host first, then guests in the order they sat down; a guest sees their own picture last.
+       Nobody moves when someone speaks. Same order on every screen apart from your own picture. */
+    var rank = function (p) { return ROLES[p.identity] === "host" ? 0 : p === room.localParticipant ? 2 : 1; };
+    list.sort(function (a, b) { return rank(a) - rank(b) || (a.joinedAt || 0) - (b.joinedAt || 0) || (a.identity < b.identity ? -1 : a.identity > b.identity ? 1 : 0); });
     S.people = list.map(function (p) {
       var mic = p.getTrackPublication(LK.Track.Source.Microphone);
       var me = p === room.localParticipant;
@@ -174,7 +177,7 @@
     var box = $("pp"); if (!box) return;
     box.innerHTML = h.map(function (p) {
       var me = p.n === ME, host = ROLES[p.n] === "host";
-      var st = host ? "<small>" + esc(T("Host")) + "</small>" : p.hand ? '<small style="color:var(--gold)">' + esc(T("Wants to speak")) + "</small>" : p.muted ? '<small class="mu">' + esc(T("Muted")) + "</small>" : S.speaking === p.n ? '<small class="sp">' + esc(T("Speaking")) + "</small>" : "<small>" + esc(T("Listening")) + "</small>";
+      var st = host ? "<small>" + esc(T("Host")) + "</small>" : p.hand ? '<small style="color:#2CC5C9">' + esc(T("Wants to speak")) + "</small>" : p.muted ? '<small class="mu">' + esc(T("Muted")) + "</small>" : S.speaking === p.n ? '<small class="sp">' + esc(T("Speaking")) + "</small>" : ""; /* no "Listening" for people at the table: that word is for listeners */
       return '<div class="pp"><div class="a">' + window.av(p.n) + '</div><div class="i"><div>' + esc(nm(p.n)) + "</div>" + st + "</div>" +
         (me || myRole !== "host" ? "" : '<button class="act" data-a="mute" data-n="' + esc(p.n) + '" aria-label="' + esc(T("Mute")) + '">' + I.micOff + '</button><button class="act" data-a="msg" data-n="' + esc(p.n) + '" aria-label="' + esc(T("Chat")) + '">' + I.msg + '</button><button class="act danger" data-a="out" data-n="' + esc(p.n) + '" aria-label="' + esc(T("Remove")) + '">' + I.out + "</button>") + "</div>";
     }).join("");
@@ -357,7 +360,7 @@
     if (!name) { if (msg) msg.textContent = T(ERR.bad_name); if (i) i.focus(); return; }
     if (!LK) { if (msg) msg.textContent = T("The video library didn't load. Check the connection and reload."); return; }
     myName = name; try { localStorage.setItem("tc-video-name", name); } catch (e) {}
-    var go = $("rgo"); if (go) go.disabled = true; if (msg) msg.textContent = T("Finding your seat…");
+    var go = $("rgo"); if (go) go.disabled = true; if (msg) msg.textContent = T("Finding your chair…");
     connect(myRole).catch(function (e) {
       if (go) go.disabled = false;
       if (msg) msg.textContent = T(ERR[e.message] || "Couldn't connect to the video. Try again in a moment.");
@@ -452,9 +455,11 @@
     if (t.closest("#raudioon")) { e.stopImmediatePropagation(); if (room) room.startAudio(); return; }
     if (!room && !t.closest("#goback")) return;
     if (t.closest("#endbtn")) {
+      /* leave-sure/patch.py asks "are you sure?" first, then clicks again with tcLeaveOk set */
+      if (window.tcLeaveAsk && !window.tcLeaveOk && myRole !== "listen") return;
       e.preventDefault(); e.stopImmediatePropagation();
       if (myRole === "host") {
-        if (Date.now() - ending > 5000) { ending = Date.now(); $("endbtn").textContent = T("Tap again to end for everyone"); setTimeout(function () { if (room && Date.now() - ending >= 5000) $("endbtn").textContent = T("End table"); }, 5100); return; }
+        if (!window.tcLeaveAsk && Date.now() - ending > 5000) { ending = Date.now(); $("endbtn").textContent = T("Tap again to end for everyone"); setTimeout(function () { if (room && Date.now() - ending >= 5000) $("endbtn").textContent = T("End table"); }, 5100); return; }
         hostCall("end").then(function (ok) { if (!ok && room) room.disconnect(); });
         return;
       }

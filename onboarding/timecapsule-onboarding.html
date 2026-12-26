@@ -1,5 +1,5 @@
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TimeCapsule Onboarding</title>
+<meta charset="utf-8"><style id="tc-hidden-base">[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="viewport" content="width=device-width, initial-scale=1"><script id="tc-fieldzoom">(function(){if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return;function f(){var m=document.querySelector('meta[name="viewport"]');if(m&&!/maximum-scale/.test(m.content))m.content+=", maximum-scale=1"}f();document.addEventListener("DOMContentLoaded",f)})()</script>
+<title>SitDownSociety Onboarding</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap">
 <style>
@@ -40,6 +40,7 @@ header{display:flex;align-items:center;gap:12px;padding-block:14px;padding-left:
 h1{margin:0;font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-1px;text-wrap:balance}
 .lead{margin:-8px 0 0;font-size:16px;font-weight:300;line-height:1.55;color:var(--soft);max-width:44ch}
 .fine{margin:0;font-size:13px;font-weight:300;color:var(--mute);line-height:1.5}
+/*tc-fine-phone*/@media(max-width:640px){.fine{font-size:15px;font-weight:400;line-height:1.55}}
 
 /* buttons */
 .actions{display:flex;align-items:center;gap:10px}
@@ -206,11 +207,29 @@ h1{margin:0;font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-1px;
 .pop{list-style:none;margin:0;padding:0}
 </style>
 
+<style id="tc-location">
+.chosen.place{align-items:center}
+.chosen.place .pin{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(23,195,200,.14);color:#17C3C8}
+.chosen.place .pin svg{width:26px;height:26px}
+.res .add.pinb{color:#17C3C8}
+.res .add.pinb svg{width:18px;height:18px}
+.summary .pk svg{flex:none}
+.prog .bars{grid-template-columns:repeat(5,1fr)!important}
+</style>
+<style id="tc-usebtn2">
+.res .userow{display:flex;align-items:center;gap:14px;width:100%}
+.res .userow .t{flex:1;min-width:0}
+.res .userow .t b{overflow-wrap:anywhere}
+.res .usebtn{flex:none;margin-left:auto;padding:9px 16px;border-radius:999px;background:#17C3C8;color:#0E1430;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}
+.res .userow:hover .usebtn,.res .userow:focus-visible .usebtn{background:#3ED6DA}
+.res .add.pinb{border:0!important;background:none!important;width:28px!important;min-width:28px}
+.res .add.pinb svg{width:22px!important;height:22px!important}
+</style>
 <div class="app">
-<header>
- <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="TimeCapsule">
-  <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#7C5CFF"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#7C5CFF"/><circle cx="75" cy="35" r="30" fill="#17C3C8"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#17C3C8"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#3B2A9E"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#3B2A9E"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
-  <span><b>time</b><i>capsule</i></span>
+<header><style id="tc-sitdown-logo">.sds{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;font-family:Sora,ui-sans-serif,system-ui,sans-serif;font-size:1.2em;vertical-align:middle}html body .sds b{font:inherit!important;font-weight:600!important;letter-spacing:-.024em!important;line-height:1!important}html body .sds i{font:inherit!important;font-style:normal!important;font-weight:300!important;font-size:.413em!important;line-height:1!important;margin:-.1em -.9678em 0 .1573em!important;letter-spacing:.9678em!important;white-space:nowrap}#tch .tch-logo .tch-wm .sds{font-size:23px}</style>
+ <a class="logo" href="../landing/timecapsule-landing.html" target="_top" aria-label="SitDownSociety">
+  <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#534BFC"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#534BFC"/><circle cx="75" cy="35" r="30" fill="#00B0CB"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#00B0CB"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#0046AE"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#0046AE"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
+  <span><span class="sds"><b>sitdown</b><i>society</i></span></span>
  </a>
  <div class="hright"><span class="proto">Prototype</span><button class="restart" id="restart" type="button">Restart</button></div>
 </header>
@@ -285,8 +304,8 @@ B("My Neighbor Totoro","Hayao Miyazaki",1988,["Home"]),
 B("Schindler's List","Steven Spielberg",1993,["History"]),
 B("Koyaanisqatsi","Godfrey Reggio",1982,["Climate","Music"])];
 
-const STEPS=["welcome","name","topics","book","film","done"];
-const S={i:0,name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""};
+const STEPS=["welcome","name","topics","done","fill","book","film","place"];
+const S={i:0,city:"",country:"",name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
@@ -335,7 +354,7 @@ function drawUni(){
   /* TITLE-2LINES (Gabriele 2026-11-30): long titles wrap onto two lines instead of being cut */
   const W=20,ws=it.t.split(/\s+/);let L=[""];ws.forEach(w=>{const c=L[L.length-1];if(c&&(c+" "+w).length>W)L.push(w);else L[L.length-1]=c?c+" "+w:w});if(L.length>2){L=[L[0],L.slice(1).join(" ")]}if(L[1]&&L[1].length>W+2)L[1]=L[1].slice(0,W+1)+"…";
   const lh=13,ty=top?y-22-(L.length-1)*lh:y+21,my=top?y-10:y+33+(L.length-1)*lh;
-  return `<g class="lay"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${col}"/>${L.map((l,i)=>`<text x="${x.toFixed(1)}" y="${(ty+i*lh).toFixed(1)}" text-anchor="middle" fill="#EEF1FF" paint-order="stroke" stroke="#1E2552" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="500">${esc(l)}</text>`).join("")}<text x="${x.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" fill="#A9B0D6" paint-order="stroke" stroke="#1E2552" stroke-width="3" stroke-linejoin="round" font-size="9.5">${kind} · ${it.y}</text></g>`};
+  return `<g class="lay"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${col}"/>${L.map((l,i)=>`<text x="${x.toFixed(1)}" y="${(ty+i*lh).toFixed(1)}" text-anchor="middle" fill="#EEF1FF" paint-order="stroke" stroke="#1E2552" stroke-width="3.5" stroke-linejoin="round" font-size="11.5" font-weight="500">${esc(l)}</text>`).join("")}<text x="${x.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" fill="#A9B0D6" paint-order="stroke" stroke="#1E2552" stroke-width="3" stroke-linejoin="round" font-size="9.5">${kind}${it.y?` · ${it.y}`:""}</text></g>`};
  /* PLANETS-TB (Gabriele 2026-11-30): book top-right, film bottom-left, labels centred so titles are never cut */
  if(S.book)s+=star(S.book,-Math.PI/2+0.6,bo,rings[bo],"Book");
  if(S.film)s+=star(S.film,Math.PI/2+0.6,fo,rings[fo],"Film");
@@ -351,15 +370,16 @@ function drawUni(){
  const cap={
   welcome:["Everyone here carries a small universe","The books and films that moved you become stars around your name. Yours starts in a minute."],
   name:["This is you","Your name sits at the centre of your universe."],
+  place:["Your corner of the world","Tables happen everywhere. Your city tells people where you are joining from."],
   topics:["Your orbits","Each topic becomes an orbit around you."],
   book:[S.book?"Your first star":"Your first star goes here",S.book?"Your book now orbits you. Add more favourites anytime on your profile.":"Pick a book that moved you. It becomes a star around your name."],
   film:[S.film?"A second star":"Add a film",S.film?"Where your orbits cross someone else's, there's an opportunity for an exchange.":"A film that moved you joins the orbit."],
-  done:[`${S.name.trim()||"Your"}${S.name.trim()?"'s":""} universe`,"Add a few favourites anytime and meet people on your wavelength."]}[step];
+  done:[`${S.name.trim()||"Your"}${S.name.trim()?"'s":""} universe`,"Add a few favourites anytime and meet people on your wavelength."]}[step]||["",""];
  $("#ucapB").textContent=cap[0];$("#ucapS").textContent=cap[1];
 }
 
 /* ---------- screens ---------- */
-function prog(n){return `<div class="prog"><small>Step ${n} of 4</small><div class="bars">${[1,2,3,4].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`}
+function prog(n){return `<div class="prog"><small>Step ${n} of 5</small><div class="bars">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`}
 function bar(inner){return `<div class="actions bar">${inner}</div>`}
 const backBtn=`<button class="back" type="button" data-act="back" aria-label="Back">${ICON.back}</button>`;
 
@@ -372,7 +392,6 @@ function vWelcome(){return `<section class="step">
   <div class="or">or</div>
   <button class="a2" type="button" data-act="next">${ICON.mail}Continue with email</button>
  </div>
- <p class="fine">We never sell or mine your data. You can join with a first name or an alias.</p>
  <p class="fine">Already have an account? <a href="../auth/timecapsule-signin.html" target="_top" style="color:var(--teal)">Sign in</a></p>
 </section>`}
 
@@ -382,7 +401,7 @@ function vName(){return `<section class="step">${prog(1)}
   <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
   <div class="phl"><b>${S.photo?"Looking good":"Add a photo"}</b><small>Optional. A friendly face helps people say hello.</small></div>
  </div>
- <div class="field"><label for="nm">First name or alias</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
+ <div class="field"><label for="nm">First name</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
  <p class="fine">This is the only name people see. No surname needed.</p>
  ${bar(`${backBtn}<span class="spacer"></span><button class="primary" type="button" data-act="next" id="go" ${S.name.trim()?"":"disabled"}>Continue</button>`)}
 </section>`}
@@ -395,23 +414,23 @@ function vPick(kind){
  if(sel){body=`<div class="chosen">${cover(sel,kind,"lg")}<div class="cinfo"><h2>${esc(sel.t)}</h2><p class="by">${esc(sel.a)}${sel.y?` · ${sel.y}`:""}</p><span class="added">${ICON.star}Added to your universe</span>
    <button class="change" type="button" data-act="clear">Choose another</button></div></div>`}
  else{body=`<div class="search">${ICON.search}<input class="inp" id="q" autocomplete="off" placeholder="${isB?"Search title or author":"Search title or director"}" value="${esc(S.q)}" aria-describedby="qh"></div><div id="results"></div>`}
- return `<section class="step">${prog(isB?3:4)}${head}${body}
+ return `<section class="step">${prog(isB?4:5)}${head}${body}
  ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${sel?"":"disabled"}>Continue</button>`)}
  </section>`;
 }
 function results(kind){
  const isB=kind==="book",list=isB?BOOKS:FILMS,q=S.q.trim().toLowerCase(),box=$("#results");if(!box)return;
  if(!q){const sc=it=>it.tp.filter(t=>S.topics.includes(t)).length;const ranked=list.map((it,i)=>[it,i]).sort((a,b)=>sc(b[0])-sc(a[0]));const hit=S.topics.length&&sc(ranked[0][0]);
-  box.innerHTML=`<div class="tgroup"><p class="sub" id="qh">${hit?`Loved by people who talk about ${S.topics.slice(0,2).join(" and ")}`:isB?"Loved at TimeCapsule tables":"Often mentioned at tables"}</p><ul class="pop">${ranked.slice(0,10).map(([it,i])=>`<li><button type="button" data-pick="${i}" aria-label="${esc(it.t)} by ${esc(it.a)}">${cover(it,kind)}<small>${esc(it.t)}</small></button></li>`).join("")}</ul></div>`;return}
+  box.innerHTML=`<div class="tgroup"><p class="sub" id="qh">${hit?`Loved by people who talk about ${S.topics.slice(0,2).join(" and ")}`:isB?"Loved at SitDownSociety tables":"Often mentioned at tables"}</p><ul class="pop">${ranked.slice(0,10).map(([it,i])=>`<li><button type="button" data-pick="${i}" aria-label="${esc(it.t)} by ${esc(it.a)}">${cover(it,kind)}<small>${esc(it.t)}</small></button></li>`).join("")}</ul></div>`;return}
  const m=list.map((it,i)=>[it,i]).filter(([it])=>(it.t+" "+it.a).toLowerCase().includes(q)).slice(0,6);
  box.innerHTML=`<ul class="res">${m.map(([it,i])=>`<li><button type="button" data-pick="${i}">${cover(it,kind,"sm")}<span class="t"><b>${esc(it.t)}</b><small>${esc(it.a)} · ${it.y}</small></span></button></li>`).join("")}
-  <li><button type="button" data-custom="1"><span class="add">+</span><span class="t"><b>Add “${esc(S.q.trim())}”</b><small>Can’t find it? Add it yourself</small></span></button></li></ul>`;
+  <li><button type="button" class="userow" data-custom="1"><span class="t"><b>“${esc(S.q.trim())}”</b><small>Not in the list? Add it as you typed it.</small></span><span class="usebtn">${isB?"Add this book":"Add this film"}</span></button></li></ul>`;
 }
 
 function vTopics(){
  const all=Object.keys(TOPICS),full=S.topics.length>=5;
  const btn=t=>`<button type="button" data-topic="${t}" style="--c:${TOPICS[t]}" aria-pressed="${S.topics.includes(t)}" ${full&&!S.topics.includes(t)?"disabled":""}>${t}</button>`;
- return `<section class="step">${prog(2)}
+ return `<section class="step">${prog(3)}
  <h1>What do you love to talk about?</h1>
  <p class="lead">Pick up to five. We use them to suggest tables, and they show on your profile.</p>
  <div class="tgroup"><div class="pick">${all.map(btn).join("")}</div></div>
@@ -421,22 +440,22 @@ function vTopics(){
 
 function vDone(){
  const nm=S.name.trim()||"friend";
- const picks=[S.book&&`<span class="pk">${ICON.book}${esc(S.book.t)}</span>`,S.film&&`<span class="pk">${ICON.film}${esc(S.film.t)}</span>`].filter(Boolean);
+ const picks=[S.city&&`<span class="pk">${PIN}${esc(S.city)}</span>`,S.book&&`<span class="pk">${ICON.book}${esc(S.book.t)}</span>`,S.film&&`<span class="pk">${ICON.film}${esc(S.film.t)}</span>`].filter(Boolean);
  const tops=S.topics.map(t=>`<span><i style="--c:${TOPICS[t]}"></i>${t}</span>`);
  return `<section class="step">
  <h1>Welcome, ${esc(nm)}. Your universe has begun.</h1>
  ${picks.length||tops.length?`<div class="sumwrap">${picks.length?`<div class="summary">${picks.join("")}</div>`:""}${tops.length?`<div class="summary">${tops.join("")}</div>`:""}</div>`:`<p class="lead">It's empty for now. Add a few favourites anytime from your profile.</p>`}
- <p class="fine">Your favourites help you meet people on your wavelength. Only TimeCapsule uses them, never for ads. Change them anytime on your profile.</p>
+ <p class="fine">Your favourites help you meet people on your wavelength. Only SitDownSociety uses them, never for ads. Change them anytime on your profile.</p>
  <div class="cta"><a class="primary" href="../help/live-pages/agenda.html" target="_top">Join the conversation</a></div>
 </section>`}
 
 function render(focus=true){
  const step=STEPS[S.i];
  document.body.className="s-"+step;
- $("#flow").innerHTML={welcome:vWelcome,name:vName,book:()=>vPick("book"),film:()=>vPick("film"),topics:vTopics,done:vDone}[step]();
- if(step==="book"||step==="film")results(step);
+ $("#flow").innerHTML={welcome:vWelcome,name:vName,place:vPlace,book:()=>vPick("book"),film:()=>vPick("film"),topics:vTopics,done:vDone,fill:()=>vFill()}[step]();
+ if(step==="book"||step==="film")results(step);if(step==="place")placeRes();
  drawUni();
- if(focus){const f=$("#nm")||$("#q");if(f&&matchMedia("(min-width:901px)").matches)f.focus({preventScroll:true})}
+ if(focus){const f=$("#nm")||$("#q")||$("#cq");if(f&&matchMedia("(min-width:901px)").matches)f.focus({preventScroll:true})}
  try{if(location.hash.slice(1)!==step)history.replaceState(null,"","#"+step)}catch(e){}
 }
 function go(d){S.i=Math.max(0,Math.min(STEPS.length-1,S.i+d));S.q="";render();window.scrollTo({top:0})}
@@ -445,7 +464,7 @@ function toast(msg){return;/* the universe strip now shows each pick on mobile, 
 document.addEventListener("click",e=>{
  const a=e.target.closest("[data-act],[data-pick],[data-custom],[data-topic]");if(!a)return;
  const step=STEPS[S.i],kind=step==="book"?"book":"film";
- if(a.dataset.act==="next"||a.dataset.act==="skip"){if(a.dataset.act==="skip"){if(step==="book"){S.book=null}if(step==="film"){S.film=null}if(step==="topics")S.topics=[]}go(1)}
+ if(a.dataset.act==="next"||a.dataset.act==="skip"){if(a.dataset.act==="skip"){if(step==="book"){S.book=null}if(step==="film"){S.film=null}if(step==="topics")S.topics=[];if(step==="place"){S.city="";S.country=""}}go(1)}
  else if(a.dataset.act==="back")go(-1);
  else if(a.dataset.act==="clear"){S[kind]=null;render()}
  else if(a.dataset.pick){const it=(kind==="book"?BOOKS:FILMS)[+a.dataset.pick];S[kind]=it;S.q="";render(false);toast("Added to your universe")}
@@ -468,14 +487,435 @@ document.addEventListener("keydown",e=>{
  if(t.id==="nm"&&S.name.trim())go(1);
  if(t.id==="q"){const f=document.querySelector("#results [data-pick],#results [data-custom]");if(f)f.click()}
 });
-$("#restart").onclick=()=>{Object.assign(S,{i:0,name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""});render()};
-function fromHash(){const h=location.hash.slice(1),i=STEPS.indexOf(h);if(i>=0&&i!==S.i){S.i=i;if(i>0&&!S.name)S.name="Gabriele";render()}}
-window.addEventListener("hashchange",fromHash);
-const h0=STEPS.indexOf(location.hash.slice(1));if(h0>0){S.i=h0;S.name="Gabriele"}
-render(false);
+$("#restart").onclick=()=>{Object.assign(S,{i:0,city:"",country:"",name:"",photo:"",book:null,film:null,topics:[],find:false,show:true,q:""});render()};
+
+/* tc-location: optional step "Where are you based?" */
+const CITIES=[["Amsterdam", "Netherlands"], ["Athens", "Greece"], ["Austin", "United States"], ["Bangkok", "Thailand"], ["Barcelona", "Spain"], ["Beirut", "Lebanon"], ["Berlin", "Germany"], ["Bogotá", "Colombia"], ["Boston", "United States"], ["Buenos Aires", "Argentina"], ["Cairo", "Egypt"], ["Cape Town", "South Africa"], ["Chicago", "United States"], ["Copenhagen", "Denmark"], ["Dublin", "Ireland"], ["Istanbul", "Turkey"], ["Kyoto", "Japan"], ["Lagos", "Nigeria"], ["Lisbon", "Portugal"], ["London", "United Kingdom"], ["Los Angeles", "United States"], ["Lugano", "Switzerland"], ["Madrid", "Spain"], ["Melbourne", "Australia"], ["Mexico City", "Mexico"], ["Milan", "Italy"], ["Montreal", "Canada"], ["Mumbai", "India"], ["Nairobi", "Kenya"], ["Naples", "Italy"], ["New York", "United States"], ["Paris", "France"], ["Rabat", "Morocco"], ["Rome", "Italy"], ["San Francisco", "United States"], ["São Paulo", "Brazil"], ["Seoul", "South Korea"], ["Singapore", "Singapore"], ["Stockholm", "Sweden"], ["Sydney", "Australia"], ["Thessaloniki", "Greece"], ["Tokyo", "Japan"], ["Toronto", "Canada"], ["Vienna", "Austria"], ["Zurich", "Switzerland"]];
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+function vPlace(){
+ const body=S.city?`<div class="chosen place"><span class="pin">${PIN}</span><div class="cinfo"><h2>${esc(S.city)}</h2>${S.country?`<p class="by">${esc(S.country)}</p>`:""}<button class="change" type="button" data-act="clearcity">Choose another</button></div></div>`
+  :`<div class="search">${ICON.search}<input class="inp" id="cq" autocomplete="off" placeholder="Search your city" value="${esc(S.q)}" aria-label="Search your city"></div><div id="results"></div>`;
+ return `<section class="step">${prog(2)}
+ <h1>Where are you based?</h1>
+ <p class="lead">Your city shows on your profile and puts your tables on the map.</p>
+ ${body}
+ <p class="fine">You type it yourself. We never read your device's location. In Settings you can show only your country, or hide it.</p>
+ ${bar(`${backBtn}<span class="spacer"></span><button class="skip" type="button" data-act="skip">Skip</button><button class="primary" type="button" data-act="next" ${S.city?"":"disabled"}>Continue</button>`)}
+ </section>`}
+function placeRes(){
+ const box=$("#results"),q=S.q.trim().toLowerCase();if(!box)return;
+ if(!q){box.innerHTML="";return}
+ const m=CITIES.map((c,i)=>[c,i]).filter(([c])=>(c[0]+" "+c[1]).toLowerCase().includes(q)).slice(0,6);
+ const exact=m.some(([c])=>c[0].toLowerCase()===q);
+ box.innerHTML=`<ul class="res">${m.map(([c,i])=>`<li><button type="button" data-city="${i}"><span class="add pinb">${PIN}</span><span class="t"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span></button></li>`).join("")}
+  ${exact?"":`<li><button type="button" class="userow" data-cityadd="1"><span class="t"><b>“${esc(S.q.trim())}”</b><small>Not in the list? Use it as you typed it.</small></span><span class="usebtn">Use this city</span></button></li>`}</ul>`;
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-city],[data-cityadd],[data-act=clearcity]");if(!a)return;
+ if(a.dataset.city){const c=CITIES[+a.dataset.city];S.city=c[0];S.country=c[1]}
+ else if(a.dataset.cityadd){S.city=S.q.trim();S.country=""}
+ else{S.city="";S.country=""}
+ S.q="";render(a.dataset.act==="clearcity")});
+document.addEventListener("input",e=>{if(e.target.id==="cq"){S.q=e.target.value;placeRes()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="cq"){const f=document.querySelector("#results [data-city],#results [data-cityadd]");if(f)f.click()}});
+/* the page starts in onboarding-2step/signup.js */
 </script>
 <style id="tc-colour-rule">#tch .tch-auth a.j{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}
 .tcp .tcpa a.ic svg{color:#17C3C8!important}
 .tcp .tcpa a.ic:hover{border-color:#17C3C8!important;background:rgba(23,195,200,.14)!important}
 .toast button{color:#17C3C8!important}
-.primary{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}</style>
+.primary{background:#17C3C8!important;border-color:#17C3C8!important;color:#0E1430!important;box-shadow:none!important}</style><script src="../places/places.js"></script><style id="tc-mail-css">.tcmail{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin:12px 0 0;padding:12px 16px 6px;border-radius:12px;background:#2A3270;color:#EEF1FF;font-size:14px;line-height:1.45;text-align:left;animation:tcmin .2s ease-out}
+@keyframes tcmin{from{opacity:0;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.tcmail{animation:none}}
+.tcmail p{margin:0!important;color:#EEF1FF!important;font-size:14px!important;overflow-wrap:anywhere;flex:1 1 100%}.tcmail b{font-weight:600;font-size:inherit!important}
+.tcmail .lk{display:inline-flex;flex-wrap:wrap;gap:0 18px}
+.tcmail .lk button{all:unset;box-sizing:border-box;min-height:40px;display:inline-flex;align-items:center;color:#4FD9DD;font-size:14px;font-weight:500;cursor:pointer}.tcmail .lk button+button,.tcmail .sent+button{color:#C3C9EC;font-weight:400}
+.tcmail .lk button:hover,.tcmail .pr :is(button,a):hover{text-decoration:underline;text-underline-offset:3px}.tcmail :is(button,a):focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:6px}
+.tcmail .sent{min-height:40px;display:inline-flex;align-items:center;color:#C3C9EC}
+.tcmail .pr{color:#A9B0D6;font-size:12.5px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin-left:auto;min-width:0}.tcmail .pr button,.tcmail .pr a{all:unset;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;color:#4FD9DD;font-size:14px;font-weight:600}.tcmail .pr a{color:#A9B0D6;font-size:12.5px;font-weight:400}
+.tcmail .ok{color:#4FD9DD!important;font-weight:500}
+.hb-foot .tcmail{margin:0 0 12px}@media(max-width:480px){.tcmail .pr{margin:0;gap:0 12px}}
+.tcmail .ok{margin-bottom:6px!important}.tcmail form{padding-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;margin:0}.tcmail input{flex:1 1 180px;min-width:0;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(238,241,255,.28);background:#1B2144;color:#EEF1FF;font:400 16px/1.2 inherit;font-family:inherit}
+.tcmail input:focus{outline:none;border-color:#17C3C8}.tcmail form button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#17C3C8;color:#0E1430;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.tcmail .er{flex:1 1 100%;color:#FFC9B8;font-size:13px}.tcmail .er[hidden]{display:none}
+.tcmail.strip{position:fixed;z-index:400;left:50%;transform:translateX(-50%);bottom:24px;width:min(480px,calc(100vw - 32px));margin:0;box-shadow:0 14px 34px rgba(5,7,20,.5);animation:none}
+@media(max-width:900px){.tcmail.strip{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.dym{display:block;color:#EEF1FF;font-size:14px;line-height:1.45}.dym b{font-weight:600;overflow-wrap:anywhere}.dym>span{display:flex;flex-wrap:wrap;gap:0 18px}
+.dym button,.tcmail form .dym button{all:unset;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;color:#4FD9DD;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}.dym button+button,.tcmail form .dym button+button{color:#C3C9EC;font-weight:400}
+.dym button:hover{text-decoration:underline;text-underline-offset:3px}.dym button:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}</style><script id="tc-mail">/* tc-mail: confirm the account with the link in an email (Gabriele 2026-12-24).
+   Only for people who signed up with email: Apple and Google addresses are already confirmed.
+   localStorage "tc-mail" = {a: address, ok: 0|1}. Nothing there = nothing to confirm.
+   Sign-up never waits for it. The first time they join a table, save a chair or host one, a line under the
+   button asks for it; looking around and listening in stay open. Opening the link (another tab) clears it. */
+window.tcMail=(function(){
+ var K="tc-mail";
+ function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+ function put(o){try{o?localStorage.setItem(K,JSON.stringify(o)):localStorage.removeItem(K)}catch(e){}}
+ var M={get:get,
+  send:function(a){put({a:a,ok:0})},
+  clear:function(){put(null)},
+  confirm:function(){var m=get();if(m){m.ok=1;put(m)}},
+  pending:function(){var m=get();return m&&m.a&&!m.ok?m.a:""},
+  valid:function(a){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)}};
+ /* a likely typing mistake in the part after the @: the corrected address, or "" */
+ var BIG={gmail:1,hotmail:1,outlook:1,yahoo:1,icloud:1},REAL={ymail:1,email:1,mail:1,fmail:1,gmx:1},ENDS=/^(con|cmo|ocm|comm|coom|comn|comin|vom|xom|cpm|som)$/;
+ function near(a,b){ /* one letter wrong, missing, extra, or two swapped */
+  if(Math.abs(a.length-b.length)>1)return false;var i=0;while(i<a.length&&a[i]===b[i])i++;
+  return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))}
+ M.fix=function(v){var k=v.lastIndexOf("@"),who=v.slice(0,k+1),d=v.slice(k+1).toLowerCase(),c=d.indexOf("."),n=d.slice(0,c),end=d.slice(c+1),m=n,e=end,b;
+  if(!BIG[n]&&!REAL[n])for(b in BIG)if(near(n,b)){m=b;break}
+  if(ENDS.test(e))e="com";
+  if((m==="gmail"||m==="icloud")&&e!=="com")e="com";
+  else if(BIG[m]&&(!/^(com|[a-z]{2}|com?\.[a-z]{2})$/.test(e)||/^(co|cm|om)$/.test(e)))e="com";
+  return m+"."+e===d?"":who+m+"."+e};
+ var D={"Did you mean":["Volevi dire","¿Querías decir"],"Yes, use it":["Sì, usa questo","Sí, usar esta"],"No, keep mine":["No, tieni il mio","No, dejar la mía"],
+  "Open the link we sent to":["Apri il link che abbiamo mandato a","Abre el enlace que enviamos a"],"Send it again":["Mandalo di nuovo","Enviarlo otra vez"],
+  "Sent. Look in your spam folder too.":["Inviato. Guarda anche nello spam.","Enviado. Mira también en el correo no deseado."],"Wrong address?":["Indirizzo sbagliato?","¿Dirección equivocada?"],
+  "Your email":["La tua email","Tu correo"],"Send the link":["Manda il link","Enviar el enlace"],"This doesn't look like an email address.":["Non sembra un indirizzo email.","No parece una dirección de correo."],
+  "Your email is confirmed. Go ahead.":["La tua email è confermata. Puoi continuare.","Tu correo está confirmado. Puedes continuar."]};
+ function t(s){var i={it:0,es:1}[(window.TCI18N&&TCI18N.lang)||"en"];return i==null||!D[s]?s:D[s][i]}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+ /* what needs a confirmed address: join, save a chair, accept an invite, host */
+ var ASK='.jbtn[data-id]:not(.on),[data-save]:not(.done):not(.e-ok),.nsave,#create,[data-act="join"],.acts2 [data-act="save"],[data-act="accept"],[data-chair="1"],a[href*="ask=join"],button.join,.card .btns .join,#ljoin,#tclb [data-lb="join"],a[href*="timecapsule-live-table.html"]:not([href*="listen"]):not([href*="as=host"])';
+ var WAIT="[data-wait]";
+ /* where the line goes: inside the card or block of the button; anything else gets a strip at the bottom */
+ function place(b){
+  var x=b.closest(".tb .do")||b.closest(".acts2");if(x)return [x,"afterend"];
+  if(b.id==="ljoin")return [b.closest(".lrow")||b.closest(".lbtns"),"afterend"];
+  if(b.id==="create")return b.closest(".hb-foot")?[b,"beforebegin"]:[b.closest(".acts")||b,"afterend"];
+  return null}
+ function draw(el){var a=M.pending();
+  el.innerHTML=a?'<p>'+t("Open the link we sent to")+' <b data-noi18n>'+esc(a)+'</b>.</p><span class="lk"><button type="button" data-tcm="again">'+t("Send it again")+'</button><button type="button" data-tcm="edit">'+t("Wrong address?")+'</button></span><span class="pr">Prototype: <button type="button" data-tcm="skip">Skip this</button><a href="'+AUTH+'#mail" target="_blank" rel="opener">See the email</a></span>'
+   :'<p class="ok">'+t("Your email is confirmed. Go ahead.")+'</p>'}
+ var AUTH="../auth/timecapsule-signin.html";if(/\/(help\/live-pages|invite\/pages)\//.test(location.pathname))AUTH="../"+AUTH;
+ function show(b){
+  document.querySelectorAll(".tcmail").forEach(function(e){e.remove()});
+  var el=document.createElement("div"),p=place(b);el.className="tcmail"+(p?"":" strip");el._for=b;el.setAttribute("role","status");
+  if(p){p[0].insertAdjacentElement(p[1],el);var o=getComputedStyle(p[0]).order;if(o!=="0")el.style.order=o}else document.body.appendChild(el);
+  draw(el);
+  if(p){var r=el.getBoundingClientRect(),low=innerHeight-(innerWidth<901?110:20);if(r.bottom>low)window.scrollBy({top:r.bottom-low,behavior:"smooth"})}}
+ /* "Did you mean ...?" in place of the error line; done(address) runs with the choice */
+ M.ask=function(box,v,done){var f=M.fix(v);if(!f)return false;box.hidden=false;
+  box.innerHTML='<span class="dym">'+t("Did you mean")+' <b data-noi18n>'+esc(f)+'</b>?<span><button type="button">'+t("Yes, use it")+'</button><button type="button">'+t("No, keep mine")+'</button></span></span>';
+  var b=box.querySelectorAll("button");b[0].onclick=function(e){e.stopPropagation();done(f)};b[1].onclick=function(e){e.stopPropagation();done(v)};b[0].focus();return true};
+ M.show=show;
+ addEventListener("click",function(e){if(!e.target.closest)return;
+  var k=e.target.closest("[data-tcm]");
+  if(k){e.preventDefault();e.stopPropagation();var el=k.closest(".tcmail"),w=k.dataset.tcm;
+   /* only while this is a prototype: confirmed without the email, and the button they tapped goes on */
+   if(w==="skip"){var go=el._for;M.confirm();if(go&&go.isConnected){el.remove();go.click()}else draw(el);return}
+   if(w==="again"){k.outerHTML='<span class="sent">'+t("Sent. Look in your spam folder too.")+'</span>'}
+   if(w==="edit"){el.innerHTML='<form novalidate><input type="email" inputmode="email" autocomplete="email" aria-label="'+t("Your email")+'" value="'+esc(M.pending())+'"><button type="submit">'+t("Send the link")+'</button><small class="er" hidden>'+t("This doesn't look like an email address.")+'</small></form>';
+    var f=el.querySelector("form"),i=f.querySelector("input");i.focus();
+    f.addEventListener("submit",function(ev){ev.preventDefault();ev.stopPropagation();var v=i.value.trim();var er=f.querySelector(".er");if(!M.valid(v)){er.textContent=t("This doesn't look like an email address.");er.hidden=false;i.focus();return}
+     var ok=function(a){M.send(a);draw(el)};if(!M.ask(er,v,ok))ok(v)})}
+   return}
+  /* the strip at the bottom goes away with the next tap anywhere else */
+  if(!e.target.closest(".tcmail"))document.querySelectorAll(".tcmail.strip").forEach(function(x){x.remove()});
+  if(!M.pending())return;
+  var b=e.target.closest(ASK);if(!b||b.disabled||b.matches(WAIT))return;
+  if(/wait/i.test(b.textContent))return; /* the waitlist takes no chair */
+  e.preventDefault();e.stopImmediatePropagation();show(b)},true);
+ function again(){document.querySelectorAll(".tcmail").forEach(function(el){if(!M.pending())draw(el)})}
+ addEventListener("storage",function(e){if(e.key===K)again()});addEventListener("pageshow",again);
+ document.addEventListener("visibilitychange",again);
+ /* arriving from sign-up at the table picked on the home page: the line is already there */
+ addEventListener("load",function(){if(!/[#&]ask=mail\b/.test(location.hash))return;
+  try{history.replaceState(null,"",location.hash.replace(/&?ask=mail\b/,""))}catch(e){}
+  var b=document.querySelector('.acts2 [data-act="join"],.acts2 [data-act="save"]');if(b&&M.pending())show(b)});
+ return M})();</script>
+<style id="tc-2step-css">/* two-step sign-up (Gabriele 2026-12-23) */
+.prog .bars{grid-template-columns:repeat(2,1fr)!important}
+.opt{color:var(--mute);font-weight:300}
+.city{position:relative}.city>svg{position:absolute;left:15px;top:16px;width:20px;height:20px;color:var(--teal);pointer-events:none}.city .inp{padding-left:46px}
+#ctres:empty,.cmsg:empty{display:none}#ctres{margin-top:6px}
+#ctres svg{width:22px;height:22px;flex:none;color:var(--teal)}#ctres span{display:grid;gap:2px;min-width:0}
+.cmsg{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--text)}
+.phl small:empty{display:none}
+.near{margin-top:-12px}
+.auth .mail{display:grid;gap:10px;animation:tbin .22s ease-out}.auth .mail label{font-size:14px;color:var(--soft)}.auth .mail .cmsg{margin:0}.auth .mail .primary{width:100%;justify-content:center}
+.fine.sent{margin-top:-8px}.wrong{all:unset;color:var(--teal);cursor:pointer;padding:8px 0;margin:-8px 0;white-space:nowrap}.wrong:hover{text-decoration:underline;text-underline-offset:3px}.wrong:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}.fine.sent b{font-weight:500;color:var(--text);overflow-wrap:anywhere}
+.tb .more .tcmail{margin:0}
+.tb{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.tb li{border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
+.tb .h{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 18px;border-radius:16px;color:var(--text);cursor:pointer;transition:background .15s}
+.tb .h:focus-visible{box-shadow:0 0 0 2px var(--teal)}
+.tb .h[aria-expanded=false]:hover{background:#272E58}
+.tb .m{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}.tb .m i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.tb .live{color:#3DDC84;font-weight:600;letter-spacing:.12em;font-size:12px}
+.tb .when{color:var(--gold);font-weight:600;font-style:normal;font-size:14px}
+.tb b{font-size:17px;font-weight:500;line-height:1.3;text-wrap:balance}.tb small{font-size:13px;color:var(--mute)}
+.tb .b{grid-column:2;grid-row:1/4;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:14px;background:var(--teal);color:#0E1430}
+.tb .b.q{background:rgba(238,241,255,.1);color:var(--text)}
+.tb .more{display:grid;gap:14px;padding:4px 18px 18px;animation:tbin .22s ease-out}.tb .more[hidden]{display:none}@keyframes tbin{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.tb .more{animation:none}}
+.tb .more p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}.tb strong{font-weight:500;color:var(--text)}.tb .more .s{font-size:13px;line-height:1.45;color:var(--mute)}
+.ppl{display:grid;gap:10px}.fc{display:flex}.fc i{position:relative;width:38px;height:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#3A427A;box-shadow:0 0 0 2px var(--panel);font:500 14px/1 inherit;font-style:normal;color:var(--text)}.fc i+i{margin-left:-7px}.fc i:nth-child(1){z-index:5}.fc i:nth-child(2){z-index:4}.fc i:nth-child(3){z-index:3}.fc i:nth-child(4){z-index:2}.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tb .do{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.tb .do .b{border:0;font-family:inherit;cursor:pointer;text-decoration:none;padding:0 20px;font-size:15px}
+.tb .done{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--teal);font-weight:600;font-size:15px}.done svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tb .undo{all:unset;min-height:44px;display:inline-flex;align-items:center;padding:0 6px;color:var(--soft);font-size:14px;cursor:pointer}.tb .undo:hover{text-decoration:underline;text-underline-offset:3px}.tb .undo:focus-visible{box-shadow:0 0 0 2px var(--teal);border-radius:8px}
+/* one teal button at a time: the way in turns calm while a table is open */
+.step.opened:not(:has(.more:not([hidden]) .done)) .actions a.primary{background:#313860!important;color:var(--text)!important}
+.fine a{color:var(--teal);text-decoration:none}.fine a:hover{text-decoration:underline;text-underline-offset:3px}
+a.quiet{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--teal);font-size:15px;text-decoration:none;white-space:nowrap}a.quiet:hover{text-decoration:underline;text-underline-offset:3px}
+a.primary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.fill{display:grid;margin:0;padding:0;list-style:none;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
+.fill li+li{border-top:1px solid var(--line)}
+.fill .r{all:unset;box-sizing:border-box;position:relative;width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:14px 18px;cursor:pointer;border-radius:16px}
+.fill .r:hover{background:rgba(238,241,255,.04)}.fill .r:focus-visible,.fill .r:focus-within{box-shadow:0 0 0 2px var(--teal)}
+.fill .r>svg{width:22px;height:22px;flex:none;color:var(--soft)}
+.fill .av{width:28px;height:28px;margin:0 -3px;border-radius:50%;object-fit:cover;flex:none}
+.fill .t{flex:1;min-width:0;display:grid;gap:2px}.fill b{font-weight:500;font-size:15px}.fill small{font-size:13px;color:var(--mute);line-height:1.4;overflow-wrap:anywhere}
+.fill input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.coin{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:600;font-size:14px;white-space:nowrap}.coin::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.ok,.go{color:var(--teal);font-size:14px;font-weight:500;white-space:nowrap}
+@media(max-width:900px){
+ body.s-welcome .uni,body.s-name .uni{display:none!important} /* nothing to show before the topics */
+ body.s-topics .uni,body.s-fill .uni{height:210px!important}
+ body.s-topics .stage,body.s-fill .stage{padding-top:14px;gap:16px}
+ body.s-done .uni{height:190px!important}body.s-done .uni svg{width:100%;height:100%;max-height:none!important}body.s-done .ucap{display:none!important}
+ .pop .cv{padding:8px 4px 8px 9px}.pop .cv b{font-size:10.5px;letter-spacing:-.2px}
+ .primary{white-space:nowrap;padding:0 16px}
+ .tb .h{padding:14px 16px}.tb .more{padding:2px 16px 16px}.tb b{font-size:16px}.tb .m{font-size:12.5px;gap:6px}.tb .b{padding:0 14px}
+}
+/* a photo that is there shows clearly; the camera comes back over it with a mouse only */
+.ph:has(img) .cam{opacity:0}@media(hover:hover){.ph:has(img):hover .cam{opacity:1}}
+.ph:focus-within{outline:2px solid var(--teal);outline-offset:3px}
+/* the calm way in, instead of Skip */
+.skip.enter{min-height:50px;padding:0 14px;border-radius:12px;background:rgba(238,241,255,.06);color:var(--soft);white-space:nowrap}.actions.bar .enter+.primary{white-space:nowrap;padding:0 16px}.skip.enter:hover{background:rgba(238,241,255,.13);color:var(--text)}
+/* narrow phones: the last button has its own line above back and the calm button */
+@media(max-width:389px){.actions.bar:has(.skip){flex-wrap:wrap;row-gap:6px}.actions.bar:has(.skip) .primary{order:-1;flex:1 0 100%}.step:has(.actions.bar .skip){padding-bottom:64px}.actions.bar .enter{min-height:44px}}
+/* phones: the buttons are part of the page, at the bottom of the screen, not fixed over it. On an iPhone a fixed bar
+   can stay out of sight after the keyboard closes (Gabriele 2026-12-25: Continue disappeared after choosing a city) */
+@media(max-width:900px){
+ .app{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+ .stage{flex:1 0 auto;display:flex;flex-direction:column;align-items:stretch;padding-bottom:0}
+ .flow{flex:1 0 auto;display:flex;flex-direction:column}
+ .step{flex:1 0 auto;display:flex;flex-direction:column;padding-bottom:0!important}
+ .step>*{min-width:0}
+ .actions.bar{position:sticky;left:auto;right:auto;bottom:0;margin:auto -16px 0;padding-left:16px;padding-right:16px}
+}
+</style><script id="tc-2step-js">/* tc-2step: two-step sign-up, 5 welcome TimeCoins, and "Who else is on your wavelength?" after the first table.
+   Replaces the name, topics and done screens of the page; the book, film and city screens are reused
+   as sub-screens of #fill. State is kept per browser: tc-ob (answers), tc-coins (balance to use). */
+const LSG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},LSD=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const PAY={book:2,film:2,photo:1};
+let OB={paid:{}};
+
+/* the same 15 topics as the tables */
+const MOVE={Climate:"Science",Design:"Craft",Memoir:"Books & Films",Repair:"Craft"};
+for(const k in TOPICS)delete TOPICS[k];
+Object.assign(TOPICS,{Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F",Science:"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Tech":"#A9B8D9",Languages:"#E8E4D8",Art:"#FF6F91",Music:"#9FA8FF"});
+[...BOOKS,...FILMS].forEach(b=>{b.tp=[...new Set(b.tp.map(t=>MOVE[t]||t))]});
+
+/* sample tables, the same ones as on the Tables page: min = minutes from now, day+h = later this week */
+const TBL=[
+ {id:16,title:"Who owns the past? Museums and stolen objects",theme:"History",host:"Omar",country:"Egypt",live:33,seats:8,people:["Omar","Sofia","David","Mia","Kofi"]},
+ {id:3,title:"Home batteries: are they worth it yet?",theme:"Energy",host:"Jonas",country:"United States",live:8,seats:6,people:["Jonas","Elif","Marco"]},
+ {id:18,title:"What makes a good question?",theme:"Science",host:"Sofia",country:"Italy",live:5,seats:8,people:["Sofia","Priya","Marco"]},
+ {id:19,title:"Learning a craft as an adult",theme:"Craft",host:"Ana",country:"Spain",min:10,seats:6,people:["Ana","Jonas","Lena"]},
+ {id:14,title:"Does travel still change us?",theme:"Travel",host:"Priya",country:"India",min:20,seats:8,people:["Priya","Lena","Jonas","Mia"]},
+ {id:20,title:"Is happiness a skill?",theme:"Philosophy",host:"Mia",country:"France",min:30,seats:8,people:["Mia","Kofi","Elif","Omar","Yuki"]},
+ {id:15,title:"Can we be good without God? A conversation for believers, doubters and everyone in between",theme:"Religion",host:"Elif",country:"Turkey",min:45,seats:6,people:["Elif","Omar","Ana"]},
+ {id:9,title:"Small homes, big lives",theme:"Home",host:"Yuki",country:"Japan",day:1,h:[19,0],seats:8,people:["Yuki","Sofia"]},
+ {id:30,title:"Can we still disagree without hating each other?",theme:"Society",host:"Lena",country:"Germany",day:1,h:[20,0],seats:8,people:["Lena","Omar","Priya"]},
+ {id:31,title:"Rest is not laziness",theme:"Wellbeing",host:"Yuki",country:"Japan",day:2,h:[9,0],seats:6,people:["Yuki","Mia"]},
+ {id:32,title:"The book that changed your mind",theme:"Books & Films",host:"Sofia",country:"Italy",day:2,h:[19,30],seats:8,people:["Sofia","David","Elif","Tom"]},
+ {id:34,title:"Slow Italian for beginners",theme:"Languages",host:"Marco",country:"Italy",day:3,h:[10,0],seats:6,people:["Marco","Ana","Yuki"]},
+ {id:33,title:"Will AI change what work means?",theme:"Work & Tech",host:"Jonas",country:"United States",day:3,h:[18,30],seats:8,people:["Jonas","Kofi"]},
+ {id:35,title:"Why do we keep making art?",theme:"Art",host:"Mia",country:"France",day:4,h:[19,0],seats:8,people:["Mia","Gabriele"]},
+ {id:36,title:"Songs that carry a place",theme:"Music",host:"Kofi",country:"Ghana",day:5,h:[20,0],seats:8,people:["Kofi","Sofia","Omar"]}];
+const TABLES_URL="../help/live-pages/agenda.html",PROFILE_URL="../profile/timecapsule-profile-v2.html#new&me";
+function startOf(t){if(t.live)return null;const d=new Date();if(t.min)return new Date(Math.ceil((+d+t.min*6e4)/3e5)*3e5);d.setDate(d.getDate()+t.day);d.setHours(t.h[0],t.h[1],0,0);return d}
+function whenOf(t){if(t.live)return '<span class="live">LIVE</span>';if(t.min)return `In ${Math.round((startOf(t)-Date.now())/6e4)} min`;const d=startOf(t),hm=d.toTimeString().slice(0,5);return (t.day===1?"Tomorrow":d.toLocaleDateString("en-GB",{weekday:"long"}))+" · "+hm}
+function linkOf(t){const at=startOf(t),d={id:t.id,title:t.title,theme:t.theme,host:t.host,country:t.country,seats:t.seats,people:t.people,talk:null,live:t.live||0,at:at?+at:0,pic:null,in:0};
+ return "../table-detail/timecapsule-table.html#"+(t.live?"live&":"")+"tbd="+btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+/* "View" opens the table right there, on the welcome screen (Gabriele 2026-12-24: the table's own page is too much
+   to learn for someone who has just arrived): who is there, what happens, and one thing to do.
+   A chair saved here is kept in tc-saved; the Tables page reads it (new-user-tips/tables.js) */
+const FACE={Gabriele:"1500648767791-00dcc994a43e",Lena:"1508214751196-bcfd4ca60f91",Tom:"1506277886164-e25aa3f4ef7f",Ana:"1531123897727-8f129e1688ce",Sofia:"1580489944761-15a19d654956",Marco:"1547425260-76bcadfb4f2c",Jonas:"1463453091185-61582044d556",Yuki:"1534528741775-53994a69daeb",Kofi:"1566492031773-4f4e44671857",Mia:"1520813792240-56fc4a3765a7",Elif:"1531746020798-e6953c6e8e04",David:"1542909168-82c3e7fdca5c",Omar:"1758874574397-e56dfcfc116d",Priya:"1767607740661-05e668190cdc"};
+const savedIds=()=>{try{return JSON.parse(LSG("tc-saved"))||[]}catch(e){return []}};
+const listenOf=t=>"../live-table/timecapsule-live-table.html#listen&"+linkOf(t).split("#live&")[1];
+function moreOf(t){const o=t.people.filter(p=>p!==t.host),n=o.length>2?o.slice(0,o.length===3?3:2):o,left=o.length-n.length,
+  names=left?n.join(", ")+` and ${left} others`:n.length>1?n.slice(0,-1).join(", ")+" and "+n[n.length-1]:n[0],one=o.length===1;
+ return `<div class="ppl"><span class="fc" aria-hidden="true">${t.people.map(p=>`<i>${p[0]}<img src="https://images.unsplash.com/photo-${FACE[p]}?w=96&h=96&fit=crop&crop=faces&q=80&auto=format" alt="" loading="lazy" onerror="this.remove()"></i>`).join("")}</span><p><strong>${t.host}</strong> hosts from ${t.country.replace(/^United/,"the United")}. ${names} ${t.live?one?"is there":"are there":one?"is coming":"are coming"}.</p></div>
+ <p>${t.live?`They have been talking for ${t.live} minutes. You can just listen, and join when you feel like talking.`:"You meet on video and talk for about an hour."}</p>
+ <div class="do">${doOf(t)}</div>
+ <p class="s">Tables are filmed. When the conversation ends, the people at the table decide whether to preserve it.</p>`}
+function doOf(t){return t.live?`<a class="b" href="${listenOf(t)}" target="_top">Listen in</a><a class="b q" href="${linkOf(t)}&ask=join" target="_top">Join table</a>`
+ :savedIds().includes(t.id)?`<span class="done" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chair saved</span><button type="button" class="undo" data-chair="0">Give it back</button>`
+ :`<button type="button" class="b" data-chair="1">Save a chair</button><span class="s">You can give it back anytime.</span>`}
+document.addEventListener("click",e=>{const h=e.target.closest(".tb .h"),c=e.target.closest(".tb [data-chair]");
+ if(h){const on=h.getAttribute("aria-expanded")!=="true";
+  document.querySelectorAll(".tb .h").forEach(x=>{const o=on&&x===h;x.setAttribute("aria-expanded",o);x.nextElementSibling.hidden=!o;x.querySelector(".b").textContent=o?"Close":"View"});
+  document.querySelector(".step").classList.toggle("opened",on);
+  if(on){const li=h.parentNode,bar=document.querySelector(".actions.bar"),end=innerWidth<901&&bar?bar.getBoundingClientRect().top:innerHeight,over=li.getBoundingClientRect().bottom+14-end;
+   if(over>0)window.scrollBy({top:Math.min(over,li.getBoundingClientRect().top-14),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
+ if(c){const li=c.closest("li"),t=TBL.find(x=>x.id===+li.dataset.tid),ids=savedIds().filter(i=>i!==t.id);if(c.dataset.chair==="1")ids.push(t.id);
+  LSS("tc-saved",JSON.stringify(ids));const d=li.querySelector(".do");d.innerHTML=doOf(t);d.querySelector("button").focus({preventScroll:true})}});
+function forYou(){const mine=TBL.filter(t=>S.topics.includes(t.theme));return mine.concat(TBL.filter(t=>!mine.includes(t))).slice(0,3)}
+
+/* ---------- saved answers ---------- */
+const KEEP=["name","city","country","lat","lng","topics","book","film","photo"];
+function save(){if(!S.city)S.country=S.lat=S.lng="";KEEP.forEach(k=>OB[k]=S[k]);LSS("tc-ob",JSON.stringify(OB))}
+function fresh(){OB={paid:{}};LSD("tc-ob");tcMail.clear();mailOpen=false}
+/* A photo is made small (256 x 256) straight from the file, before it is shown or saved. Phone cameras make files of
+   5 to 20 MB: putting one of those in the page as text first is what failed on phones (Gabriele 2026-12-24).
+   The listener sits on the field itself, so it still answers if the page was redrawn while the camera was open. */
+let shrinking=false,badPhoto=false;
+function takePhoto(file){if(!file)return;const url=URL.createObjectURL(file),im=new Image(),turn=takePhoto.n=(takePhoto.n||0)+1;
+ const done=ok=>{URL.revokeObjectURL(url);if(turn!==takePhoto.n)return;shrinking=false;badPhoto=!ok;if(ok)save();render(false);badPhoto=false};
+ shrinking=true;const say=$(".phl small");if(say)say.textContent="Adding your photo…";
+ im.onload=()=>{let ok=false;try{const c=document.createElement("canvas"),k=Math.max(256/im.naturalWidth,256/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;c.width=c.height=256;c.getContext("2d").drawImage(im,(256-w)/2,(256-h)/2,w,h);const u=c.toDataURL("image/jpeg",.85);if(u.length>1000){S.photo=u;ok=true}}catch(e){}done(ok)};
+ im.onerror=()=>done(false);im.src=url}
+function photoField(){const f=$("#photo");if(f)f.onchange=e=>{e.stopPropagation();takePhoto(f.files[0])}}
+/* reaching "These tables are for you" makes this browser a new member, once, with 5 TimeCoins to use.
+   The screen does not mention them (Gabriele 2026-12-23: too much new information); "Back it" on the Tables page does */
+function welcome(){if(OB.member)return;OB.member=1;LSS("tc-new","1");LSS("tc-new-name",S.name.trim().split(/\s+/)[0]||"");LSS("tc-coins","5");
+ ["tc-nut1","tc-nut1-n","tc-nut2","tc-first-table","tc-nut3","tc-nut3-n","tc-saved"].forEach(LSD)}
+/* a book, a film and a photo each give TimeCoins to use, once */
+function pay(){for(const k in PAY)if(S[k]&&!OB.paid[k]){OB.paid[k]=1;const n=LSG("tc-coins");LSS("tc-coins",String((n===null?42:+n||0)+PAY[k]))}}
+
+/* ---------- screens ---------- */
+prog=n=>n>2?"":`<div class="prog"><small>Step ${n} of 2</small><div class="bars">${[1,2].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`;
+const vWelcome0=vWelcome;
+/* "Continue with email" opens the address right there; the link is sent and sign-up goes on (email-link/gate.js) */
+let mailOpen=false;
+const vMail=()=>`<form class="mail" id="mailf" novalidate><label for="em">Your email</label><input class="inp" id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" value="${esc((tcMail.get()||{}).a||"")}" aria-describedby="emh"><p class="cmsg" id="emh" role="status"></p><button class="primary" type="submit">Continue</button></form>`;
+vWelcome=()=>vWelcome0().replace(/<button class="a2"[^>]*>((?:(?!<\/button>).)*Continue with email)<\/button>/s,(m,b)=>mailOpen?vMail():`<button class="a2" type="button" id="mailb">${b}</button>`).replace("</section>",`<p class="fine">By continuing, you confirm you're 16 or older and accept our <a href="../legal/timecapsule-legal.html" target="_top">Terms &amp; Privacy</a>.</p></section>`);
+const cityText=()=>S.city?S.city+(S.country?", "+S.country:""):"";
+vName=()=>`<section class="step">${prog(1)}
+ <h1>What should we call you at the table?</h1>
+ ${tcMail.pending()?`<p class="fine sent">We sent a link to <b>${esc(tcMail.pending())}</b>. You can confirm it later. <button type="button" class="wrong" id="mailx">Wrong address?</button></p>`:""}
+ <div class="who">
+  <label class="ph" id="phBox" title="Add a photo">${S.photo?`<img src="${S.photo}" alt="">`:`<span id="phIni">${esc(initials())}</span>`}<span class="cam">${ICON.cam}</span><input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label>
+  <div class="phl"><b>${S.photo?"Looking good":'Add a photo <span class="opt">· optional</span>'}</b><small>${badPhoto?"This photo could not be opened. Try another one.":S.photo?"Tap the photo to change it.":""}</small></div>
+ </div>
+ <div class="field"><label for="nm">Name</label><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="e.g. Gabriele" value="${esc(S.name)}"></div>
+ <div class="field"><label for="ct">City <span class="opt">· optional</span></label><div class="city">${PIN}<input class="inp" id="ct" maxlength="60" autocomplete="off" placeholder="Search your city" value="${esc(cityText()||typed)}"><ul class="res" id="ctres"></ul></div><p class="cmsg" id="ctmsg" role="status"></p></div>
+ <p class="fine near">Puts you on the globe.</p>
+ ${bar(`${backBtn}<span class="spacer"></span><button class="primary" type="button" data-act="next" id="go" ${S.name.trim()?"":"disabled"}>Continue</button>`)}
+</section>`;
+vTopics=()=>{const full=S.topics.length>=5;
+ return `<section class="step">${prog(2)}
+ <h1>What do you love to talk about?</h1>
+ <p class="lead">Pick up to five. We'll show you tables about them first.</p>
+ <div class="tgroup"><div class="pick">${Object.keys(TOPICS).map(t=>`<button type="button" data-topic="${esc(t)}" style="--c:${TOPICS[t]}" aria-pressed="${S.topics.includes(t)}" ${full&&!S.topics.includes(t)?"disabled":""}>${esc(t)}</button>`).join("")}</div></div>
+ <span class="count">${S.topics.length} of 5 picked</span>
+ ${bar(`${backBtn}<span class="spacer"></span><button class="skip enter" type="button" data-act="enter">Just enter</button><button class="primary" type="button" data-act="next" ${S.topics.length?"":"disabled"}>See tables for you</button>`)}
+</section>`};
+vDone=()=>`<section class="step">
+ <h1>Welcome, ${esc(S.name.trim()||"friend")}. ${S.topics.length?"These tables are for you.":"Here is what's coming up."}</h1>
+ <ul class="tb">${forYou().map(t=>`<li data-tid="${t.id}" style="--c:${TOPICS[t.theme]}"><button type="button" class="h" aria-expanded="false" aria-controls="tb${t.id}"><span class="m"><i></i>${esc(t.theme)} · ${t.live?whenOf(t):`<em class="when">${whenOf(t)}</em>`}</span><b>${esc(t.title)}</b><small>${t.seats-t.people.length} chairs left</small><span class="b q">View</span></button><div class="more" id="tb${t.id}" hidden>${moreOf(t)}</div></li>`).join("")}</ul>
+ ${bar(`<a class="primary" href="${TABLES_URL}" target="_top">Just enter</a>`)}
+</section>`;
+function vFill(){
+ const row=(k,ic,t,sub,has)=>`<li><button type="button" class="r" data-fill="${k}">${ic}<span class="t"><b>${t}</b><small>${has||sub}</small></span>${has?'<span class="ok">Added</span>':PAY[k]?`<span class="coin" aria-label="${PAY[k]} TimeCoins">+${PAY[k]}</span>`:'<span class="go">Add</span>'}</button></li>`;
+ const left=Object.keys(PAY).reduce((n,k)=>n+(OB.paid[k]?0:PAY[k]),0);
+ return `<section class="step"><h1>${LSG("tc-first-table")?"That was your first table. ":""}Who else is on your wavelength?</h1>
+ <p class="lead">Add what moves you to your profile. It helps the right people find you.</p>
+ <ul class="fill">
+ ${row("book",ICON.book,"A book that stayed with you","Becomes a star on one of your orbits",S.book&&esc(S.book.t))}
+ ${row("film",ICON.film,"A film you could watch again","Joins your book as a star",S.film&&esc(S.film.t))}
+ <li><label class="r">${S.photo?`<img class="av" src="${S.photo}" alt="">`:ICON.cam}<span class="t"><b>A photo</b><small>A friendly face helps people say hello</small></span>${S.photo?'<span class="ok">Added</span>':'<span class="coin" aria-label="1 TimeCoin">+1</span>'}<input type="file" id="photo" accept="image/*" aria-label="Add a photo"></label></li>
+ ${row("place",PIN,"Your city","Puts you on the globe",esc(cityText()))}</ul>
+ <p class="fine">${left?`${left===5?"Complete your universe for 5 TimeCoins to use, enough to back a table you'd love to see.":`${left} more TimeCoin${left===1?"":"s"} to use when you complete your universe.`} They don't count toward your reputation.`:`Your universe has begun, and your 5 TimeCoins are ready to use. <a href="${TABLES_URL}#ideas" target="_top">Back a table you'd love to see</a>.`}</p>
+ ${bar(added()?`<a class="primary" href="${PROFILE_URL}" target="_top">See my profile</a><a class="quiet" href="${TABLES_URL}" target="_top">See all tables</a>`:`<a class="primary" href="${TABLES_URL}" target="_top">See all tables</a>`)}</section>`}
+/* did they add anything here? had = what sign-up already gave them */
+function added(){return !!(S.book||S.film||(S.photo&&!OB.had.photo)||(S.city&&!OB.had.city))}
+
+/* the book, film and city screens, opened from #fill: no step count, no Skip, and they come back to it */
+const SUB=["book","film","place"],bare=h=>h.replace(/<button class="skip"[^>]*>Skip<\/button>/,"").replace(">Continue<",">Done<");
+const vPick0=vPick,vPlace0=vPlace;
+vPick=k=>bare(vPick0(k));
+vPlace=()=>bare(vPlace0()).replace(/<div class="prog">.*?<\/div><\/div>/,"").replace('<div id="results"></div>','<div><ul class="res" id="ctres"></ul><p class="cmsg" id="ctmsg" role="status"></p></div>').replace("You type it yourself. We","We");
+const at=n=>STEPS.indexOf(n),here=()=>location.hash.slice(1).split("&")[0];
+go=d=>{const s=STEPS[S.i];if(s==="name"&&d>0&&CT&&!CT.ok())return;typed="";S.i=SUB.includes(s)?at("fill"):Math.max(0,Math.min(at("done"),S.i+d));S.q="";render();window.scrollTo({top:0})};
+
+/* topic names written along their orbits */
+const draw0=drawUni;
+drawUni=()=>{draw0();
+ const names=S.topics.slice(0,5),K=.38;[S.book,S.film].forEach(b=>{if(b&&b.tp&&b.tp.length&&!names.some(t=>b.tp.includes(t)))names.push(b.tp[0])});
+ const stp=names.length>4?Math.floor(100/(names.length-1)):28,spot=[[1,.56],[0,.33],[1,.70],[0,.42],[1,.34],[0,.6],[1,.5]],fs=innerWidth<901?12.5:11.5;
+ $("#u").insertAdjacentHTML("beforeend",names.map((t,i)=>{const rx=70+i*stp,ry=rx*K,[bot,o]=spot[i%7];
+  const tx=(fill,extra)=>`<text dy="3.8" font-size="${fs}" font-weight="500" letter-spacing=".5" text-anchor="middle" fill="${fill}" ${extra}><textPath href="#ob${i}" startOffset="${o*100}%">${esc(t)}</textPath></text>`;
+  return `<g transform="rotate(-14 200 200)" aria-hidden="true"><path id="ob${i}" d="M${200-rx} 200 A${rx} ${ry} 0 0 ${bot?0:1} ${200+rx} 200" fill="none"/>${tx("#222856",`stroke="#222856" stroke-width="${i?7:3}" stroke-linejoin="round"`)}${tx(TOPICS[t],"")}</g>`}).join(""));
+ const nm=S.name.trim(),cap={welcome:["Everyone here carries a small universe","The topics you love become orbits around your name. Yours starts in a minute."],
+  name:["This is you",S.city?`${S.city} is now your dot on the globe.`:"Your name sits at the centre of your universe."],
+  topics:["Your orbits","Each topic is an orbit. People who share one are close to you."],
+  done:[nm?nm+"'s universe":"Your universe","Where your orbits cross someone else's, there's a conversation waiting."],
+  fill:[nm?nm+"'s universe":"Your universe","Where your orbits cross someone else's, there's a conversation waiting."]}[STEPS[S.i]];
+ if(cap){$("#ucapB").textContent=cap[0];$("#ucapS").textContent=cap[1]}};
+
+const render0=render;
+render=(focus=true)=>{const s=STEPS[S.i];if(s==="done")welcome();if(s==="fill"){if(!OB.had)OB.had={photo:!!S.photo,city:!!S.city};pay()}
+ render0(focus);cityField();photoField();if(s==="fill")LSS("tc-uni",$("#u").outerHTML);if(S.i>0)save()};
+
+/* city field on step 1 and on the city screen of #fill: only a place picked from the list is kept (places/) */
+let CT=null,typed="";
+placeRes=()=>{};
+function cityField(){const f=$("#ct")||$("#cq");CT=null;if(!f)return;const step1=f.id==="ct";
+ CT=TCPlaces.attach(f,{list:$("#ctres"),msg:$("#ctmsg"),picked:!!S.city,
+  pick:p=>{S.city=p.city;S.country=p.country;S.lat=p.lat;S.lng=p.lng;typed=S.q="";save();if(step1)drawUni();else render(false)},
+  clear:()=>{typed=f.value;if(S.city){S.city="";drawUni()}save()}})}
+document.addEventListener("input",e=>{if(e.target.id==="nm")save()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ct"&&S.name.trim())go(1)});
+document.addEventListener("click",e=>{const b=e.target.closest(".auth button");if(!b)return;
+ if(b.id==="mailb"){mailOpen=true;render(false);$("#em").focus()}else if(b.type!=="submit"){tcMail.clear();mailOpen=false} /* Apple and Google: already confirmed */},true);
+document.addEventListener("click",e=>{if(e.target.id!=="mailx")return;mailOpen=true;S.i=at("welcome");render(false);window.scrollTo({top:0});$("#em").focus();$("#em").select()});
+document.addEventListener("submit",e=>{if(e.target.id!=="mailf")return;e.preventDefault();const v=$("#em").value.trim();
+ if(!tcMail.valid(v)){$("#emh").textContent="This doesn't look like an email address.";$("#em").setAttribute("aria-invalid","true");$("#em").focus();return}
+ $("#em").removeAttribute("aria-invalid");const on=a=>{if((tcMail.get()||{}).a!==a)tcMail.send(a);go(1)};
+ if((tcMail.get()||{}).a===v||!tcMail.ask($("#emh"),v,on))on(v)});
+/* "Just enter" on the topics screen: straight to the Tables page, without the welcome screen */
+document.addEventListener("click",e=>{if(e.target.closest("[data-act=enter]")){welcome();const t=Date.now();(function leave(){if(shrinking&&Date.now()-t<3000)return setTimeout(leave,50);save();location.href=TABLES_URL})()}});
+document.addEventListener("click",e=>{const f=e.target.closest("[data-fill]");
+ if(f){S.i=at(f.dataset.fill);S.q="";render();window.scrollTo({top:0})}});
+$("#restart").addEventListener("click",fresh);
+
+/* a reload or a link to a later screen keeps the answers; opening the page without one starts again */
+function load(){const i=at(here());
+ if(i>0){try{const o=JSON.parse(LSG("tc-ob"));if(o)OB=Object.assign({paid:{}},o)}catch(e){}
+  if(!OB.lat)OB.city=OB.country="";
+  KEEP.forEach(k=>{if(OB[k])S[k]=OB[k]});
+  if(!S.name){S.name="Gabriele";if(i>=at("done"))S.topics=["Philosophy","History","Home"]}
+  S.i=i}else fresh();
+ render(false)}
+window.addEventListener("hashchange",()=>{const i=at(here());if(i>=0&&i!==S.i){S.i=i;render()}});
+load();
+</script><script src="../titles/titles.js"></script><script id="tc-titles">(function(){
+/* tc-titles: typing looks in the list of well-known books and films; "add it as you typed it" stays as the last row */
+var seq=0,sample=results,key=function(t){return TCTitles.words(t).join(" ")};
+/* a work from the list joins BOOKS or FILMS, so the page's own pick does the rest; a sample title keeps its topics */
+function slot(kind,w){var list=kind==="book"?BOOKS:FILMS,k=key(w.t),last=function(x){return TCTitles.words(x||"").pop()},i=list.findIndex(function(b){return key(b.t)===k&&(b.y===w.y||last(b.a)===last(w.a))});
+ return i<0?list.push({t:w.t,a:w.a,y:w.y,tp:[],g:w.g})-1:i}
+results=function(kind){var n=++seq,q=S.q.trim(),isB=kind==="book";if(!q){sample(kind);return}
+ function draw(hits){var box=$("#results");if(n!==seq||!box)return;
+  box.innerHTML='<ul class="res">'+hits.map(function(w){var i=slot(kind,w);return '<li><button type="button" data-pick="'+i+'">'+cover((isB?BOOKS:FILMS)[i],kind,"sm")+'<span class="t"><b>'+esc(w.t)+'</b><small>'+esc(TCTitles.line(w))+'</small></span></button></li>'}).join("")+
+   '<li><button type="button" class="userow" data-custom="1"><span class="t"><b>“'+esc(q)+'”</b><small>Not in the list? Add it as you typed it.</small></span><span class="usebtn">'+(isB?"Add this book":"Add this film")+'</span></button></li></ul>'}
+ TCTitles.find(kind,q,6).then(function(r){draw(r||[])},function(){draw([])})};
+})();</script>
+<script id="tc-joinsignup">/* tc-joinsignup: the table a signed-out visitor picked on the home page, and what they wanted there
+   (join | save | listen). Kept for this browser tab only, for two hours, and used once. */
+window.tcPick=(function(){var K="tc-pick",S=function(){try{return sessionStorage}catch(e){return null}}();
+ function b64(d){return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+ return {
+  put:function(d,act){try{S.setItem(K,JSON.stringify({d:d,act:act,ts:Date.now()}))}catch(e){}},
+  get:function(){try{var p=JSON.parse(S.getItem(K));return p&&p.d&&p.d.title&&Date.now()-p.ts<72e5?p:null}catch(e){return null}},
+  clear:function(){try{S.removeItem(K)}catch(e){}},
+  /* the table's own page: live tables open live, a saved chair is already saved */
+  link:function(p,base){var d=Object.assign({},p.d,{in:p.act==="save"?1:0});return (base||"../")+"table-detail/timecapsule-table.html#"+(d.live?"live&":"")+"tbd="+b64(d)}}})();
+/* tc-joinsignup: someone who picked a table on the home page signs up and then arrives at that table,
+   instead of at "These tables are for you". The first screen and the last button say so. */
+(function(){const P=()=>window.tcPick&&tcPick.get();
+ const DO={join:"Join table",save:"Save my chair",listen:"Listen in"},
+  THEN={join:"then you join",save:"then your chair is saved at",listen:"then you listen in on"};
+ const w0=vWelcome,t0=vTopics,r0=render;
+ vWelcome=()=>{const p=P(),h=w0();return p?h.replace(/<p class="lead">[^<]*<\/p>/,`<p class="lead">Setting up takes about a minute, ${THEN[p.act]} <b style="font-weight:500;color:var(--fg,#EEF1FF)">“${esc(p.d.title)}”</b>.</p>`):h};
+ vTopics=()=>{const p=P(),h=t0();return p?h.replace(">See tables for you<",">"+DO[p.act]+"<").replace(/<button class="skip enter".*?<\/button>/,'<button class="skip" type="button" data-act="skip">Skip</button>'):h};
+ render=(focus=true)=>{const p=P();
+  if(p&&STEPS[S.i]==="done"){welcome();save();tcPick.clear();
+   /* an address still to confirm (email-link/): no chair yet, the table page asks for the link */
+   const wait=window.tcMail&&tcMail.pending()&&p.act!=="listen";
+   location.replace(tcPick.link(wait?{d:p.d,act:"join"}:p)+(wait?"&ask=mail":""));return}
+  r0(focus)};
+ if(P())render(false)})();</script>

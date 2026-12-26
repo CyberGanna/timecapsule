@@ -48,7 +48,7 @@ var BARS=function(){return '<span class="tp2-bars" aria-hidden="true">'+[10,18,8
 
 var CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg>';
 var vidId=null;
-var open={live:false,soon:false,fold:false},busy=false,peeked=false;
+var open={live:false,soon:false,fold:true/*tc-weekopen*/},busy=false,peeked=false;
 function day(){var S=G("S");return S?S.day:"all"}
 function todayHasMore(){try{var T=G("T"),m=G("match"),N=G("NOW"),soon=G("isSoon"),dk=G("dayKey");return T.filter(m).some(function(x){return x.at&&x.at>N&&!soon(x)&&dk(x.at)===0})}catch(e){return true}}
 function decorate(){
@@ -66,9 +66,9 @@ function decorate(){
   if(fold.length>1||(fold.length===1&&daySecs.length>1)){var n=0;fold.forEach(function(s){n+=s.querySelectorAll(".ev").length;s.classList.toggle("tp2-hide",!open.fold)});
    if(!open.fold){var b=document.createElement("button");b.type="button";b.className="tp2-fold";b.setAttribute("data-noi18n","");
     b.innerHTML='<span>'+E(t("Tomorrow and this week"))+'</span><span>'+E(n===1?t("1 table"):t("{n} tables",n))+' →</span>';fold[0].parentNode.insertBefore(b,fold[0])}}}
- /* swipe rows: live, not full, not yours */
+ /* swipe rows: live, not yours (full tables too: listening is their one way in, Gabriele 2026-12-13) */
  var rows=[].slice.call(main.querySelectorAll(".agenda>.ev"));
- rows.forEach(function(r){var a=r.querySelector("a.lsn.ghost[data-lid]");if(!a||!r.querySelector(".tm.lv"))return;
+ rows.forEach(function(r){var a=r.querySelector("a.lsn[data-lid]");if(!a||!r.querySelector(".tm.lv"))return;
   if(!r.classList.contains("tp2-sw")){r.classList.add("tp2-sw");r.insertAdjacentHTML("afterbegin",'<div class="tp2-pan" aria-hidden="true">'+BARS()+'<b data-noi18n>'+E(t("Listen in"))+'</b><small data-noi18n>'+E(t("Swipe right to stop"))+'</small><button type="button" class="tp2-vid" data-noi18n>'+CAM+'<span>'+E(t("Video"))+'</span></button></div>')}});
  var first=main.querySelector(".ev.tp2-sw:not(.tp2-hide)");
  if(showTip&&first&&!main.querySelector(".tp2-tip")){first.insertAdjacentHTML("beforebegin",'<div class="tp2-tip" data-noi18n>'+BARS()+'<span>'+E(t("Swipe a live table left to hear it"))+'</span><em aria-hidden="true">←</em></div>')}
@@ -115,7 +115,7 @@ document.addEventListener("click",function(e){var v=e.target.closest&&e.target.c
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tp2-more,.tp2-fold");if(!b)return;
  if(b.classList.contains("tp2-fold")){open.fold=true}else{open[b.dataset.k]=!open[b.dataset.k]}
  var main=document.getElementById("main");[].forEach.call(main.querySelectorAll(".tp2-more,.tp2-fold"),function(x){x.remove()});[].forEach.call(main.querySelectorAll(".tp2-hide"),function(x){x.classList.remove("tp2-hide")});decorate()});
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.lsn[data-lid]");if(a&&e.isTrusted&&!a.closest(".ev.tp2-sw"))document.body.classList.remove("tp2-swplay")},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.lsn[data-lid]");if(a&&e.isTrusted)document.body.classList.toggle("tp2-swplay",!!a.closest(".ev.tp2-sw"))},true);
 /* stop when leaving the page */
 window.addEventListener("pagehide",function(){var o=document.querySelector("#main .ev.tp2-open");if(o)play(o,false)});
 var main=document.getElementById("main");

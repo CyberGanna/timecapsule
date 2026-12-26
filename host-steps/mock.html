@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#12162F;font-family:Sora,sans-serif;color:#EEF1FF;padding:0}
+.board{padding:44px 48px 48px;width:max-content}
+.bh{font-family:Literata,serif;font-size:32px;font-weight:400;margin-bottom:6px}
+.bs{font-size:16px;color:#A9B0D6;margin-bottom:30px;max-width:900px;line-height:1.5}
+.row{display:flex;gap:34px;align-items:flex-start}
+.col{width:340px}
+.cap{font-size:14px;color:#A9B0D6;margin-top:14px;line-height:1.45;text-align:center;padding:0 6px}
+.cap b{color:#EEF1FF;font-weight:600;display:block;font-size:15px;margin-bottom:2px}
+.ph{width:340px;height:690px;background:#1B2144;border-radius:38px;border:7px solid #060818;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 0;font-size:13.5px;color:#A9B0D6}
+.top .x{color:#17C3C8;font-size:14.5px}
+.prog{display:flex;gap:6px;padding:14px 20px 0}
+.prog i{flex:1;height:4px;border-radius:4px;background:#333B6E}
+.prog i.on{background:#EEF1FF}
+.body{padding:26px 20px 0;flex:1;overflow:hidden}
+h2{font-family:Literata,serif;font-weight:400;font-size:26px;line-height:1.18;margin-bottom:8px}
+.sub{font-size:14.5px;color:#A9B0D6;line-height:1.45;margin-bottom:20px}
+.ta{border:1px solid #3A4380;background:#232A56;border-radius:14px;padding:14px 15px;font-size:16px;min-height:104px;line-height:1.4}
+.ta.ph0{color:#7F88B8}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #3A4380;border-radius:99px;padding:7px 14px;font-size:13.5px;margin-top:12px;color:#EEF1FF}
+.lab{font-size:15px;font-weight:500;margin:22px 0 10px}
+.lab small{font-weight:400;color:#8F97C4;font-size:13px;margin-left:6px}
+.pills{display:flex;gap:8px;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.pill{border:1px solid #4A5390;border-radius:99px;padding:7px 14px;font-size:14px}
+.pill.on{background:#EEF1FF;color:#1B2144;border-color:#EEF1FF;font-weight:500}
+.pill .d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.foot{padding:14px 20px 24px;display:flex;gap:10px;align-items:center}
+.btn{flex:1;text-align:center;border-radius:14px;padding:15px 10px;font-size:16px;font-weight:500}
+.next{background:#17C3C8;color:#0B1030}
+.host{background:#7C5CFF;color:#fff}
+.back{flex:0 0 auto;color:#17C3C8;padding:15px 14px 15px 4px;font-size:15.5px}
+.opt{border:1px solid #333B6E;background:#20264A;border-radius:16px;padding:15px 16px;margin-bottom:10px;display:flex;gap:13px;align-items:flex-start}
+.opt.on{border-color:#EEF1FF;background:#262D5A}
+.rad{flex:0 0 20px;height:20px;border-radius:50%;border:1.6px solid #6C75AE;margin-top:1px;position:relative}
+.on .rad{border-color:#EEF1FF}.on .rad:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#EEF1FF}
+.opt b{font-weight:500;font-size:16px;display:block}
+.opt span{font-size:13.5px;color:#A9B0D6;line-height:1.4;display:block;margin-top:2px}
+.times{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.times .pill{font-size:13.5px;padding:6px 12px}
+.seg{display:flex;border:1px solid #3A4380;border-radius:14px;padding:4px;background:#20264A}
+.seg div{flex:1;text-align:center;padding:10px 4px;border-radius:10px;font-size:14.5px;color:#A9B0D6}
+.seg .on{background:#EEF1FF;color:#1B2144;font-weight:500}
+.hint{font-size:13px;color:#A9B0D6;margin-top:8px;line-height:1.4}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid #3A4380;background:#20264A;border-radius:14px;padding:9px 16px;font-size:17px;width:150px}
+.step i{font-style:normal;color:#A9B0D6;font-size:20px}
+.qrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #2C3466;font-size:15px}
+.qrow:last-child{border-bottom:1px solid #2C3466}
+.qrow span{color:#17C3C8;font-size:14.5px}
+.qrow em{font-style:normal;color:#A9B0D6;margin-right:8px}
+.card{background:#20264A;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.cov{height:92px;background:#F29BCB;display:flex;align-items:center;justify-content:center;color:#3A2550;font-size:30px}
+.cb{padding:14px 16px 16px}
+.meta{display:flex;justify-content:space-between;font-size:12.5px;color:#A9B0D6}
+.meta .d{display:inline-block;width:7px;height:7px;border-radius:50%;background:#F29BCB;margin-right:6px}
+.ct{font-family:Literata,serif;font-size:20px;font-weight:500;line-height:1.22;margin:8px 0 4px}
+.cw{font-size:13px;color:#A9B0D6}.cw b{color:#EEF1FF;font-weight:500}
+.seats{display:flex;gap:9px;margin-top:12px;align-items:center}
+.seats i{width:30px;height:30px;border-radius:50%;border:1.3px dashed #5A639C}
+.seats i.me{border:0;background:linear-gradient(135deg,#7C5CFF,#17C3C8)}
+.seats span{font-size:12.5px;color:#A9B0D6;margin-left:4px}
+.sumrow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #2C3466;font-size:14.5px}
+.sumrow em{font-style:normal;color:#A9B0D6;font-size:12.5px;display:block;margin-bottom:1px}
+.sumrow a{color:#17C3C8;font-size:14px;align-self:center}
+.nav{display:flex;justify-content:space-around;border-top:1px solid #2C3466;padding:10px 0 16px;font-size:10.5px;color:#A9B0D6;background:#1B2144}
+.nav div{text-align:center}.nav div:before{content:"";display:block;width:22px;height:22px;border:1.6px solid #A9B0D6;border-radius:7px;margin:0 auto 4px}
+.nav .h:before{background:#7C5CFF;border-color:#7C5CFF}
+.more{color:#17C3C8;font-size:15px;margin-top:20px;display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid #2C3466;border-bottom:1px solid #2C3466}
+.more small{color:#A9B0D6;font-size:13px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#12162F;background:#EEF1FF;border-radius:6px;padding:4px 9px;margin-left:12px;vertical-align:middle;font-family:Sora,sans-serif;font-weight:600}
+</style></head><body>
+<script>
+const P={
+top:(n,t,of)=>`<div class="top"><span class="x">✕ Close</span><span>${of?`Step ${n} of ${t}`:''}</span></div><div class="prog">${Array.from({length:t},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`,
+foot:(back,label,host)=>`<div class="foot">${back?'<div class="back">← Back</div>':''}<div class="btn ${host?'host':'next'}">${label}</div></div>`,
+pills:`<div class="pills"><div class="pill on"><span class="d" style="background:#F29BCB"></span>Philosophy</div><div class="pill"><span class="d" style="background:#8FD3A8"></span>Science</div><div class="pill"><span class="d" style="background:#F2C46B"></span>History</div><div class="pill"><span class="d" style="background:#7FB6F5"></span>Society</div></div>`,
+card:`<div class="card"><div class="cov">🏛</div><div class="cb"><div class="meta"><span><span class="d"></span>Philosophy</span><span>Today · 19:00</span></div><div class="ct">Do we really choose, or does it only feel that way?</div><div class="cw">with <b>Gabriele</b> · Switzerland</div><div class="seats"><i class="me"></i><i></i><i></i><i></i><i></i><i></i><span>5 chairs free</span></div></div></div>`,
+whenOpts:`<div class="opt"><div class="rad"></div><div><b>Now</b><span>The table opens right away.</span></div></div>
+<div class="opt on"><div class="rad"></div><div style="flex:1"><b>Today</b><span>Pick a time.</span><div class="times"><div class="pill">18:00</div><div class="pill on">19:00</div><div class="pill">20:00</div><div class="pill">21:00</div><div class="pill">Other</div></div></div></div>
+<div class="opt"><div class="rad"></div><div><b>Another day</b><span>Choose a date and time.</span></div></div>`,
+whoOpts:`<div class="opt on"><div class="rad"></div><div><b>Open</b><span>Anyone can find it on the Tables page and take a free chair.</span></div></div>
+<div class="opt"><div class="rad"></div><div><b>Private</b><span>Only people you invite with the link can join.</span></div></div>`,
+chairs:`<div class="step"><i>−</i>6<i>+</i></div>`
+};
+const ph=(inner,cap)=>`<div class="col"><div class="ph">${inner}</div><div class="cap">${cap}</div></div>`;
+const A=[
+ph(P.top(1,3,1)+`<div class="body"><h2>What would you like to talk about?</h2><div class="sub">A question or a subject is enough.</div><div class="ta">Do we really choose, or does it only feel that way?</div><div class="chip">Suggestions ⌄</div><div class="lab">Topic</div>${P.pills}</div>`+P.foot(0,'Next'),'<b>1 · What</b>The question comes first, the topic after. Nothing else on the screen.'),
+ph(P.top(2,3,1)+`<div class="body"><h2>When, and who can join?</h2><div class="lab" style="margin-top:14px">When</div><div class="seg"><div>Now</div><div class="on">Today</div><div>Pick a date</div></div><div class="times"><div class="pill">18:00</div><div class="pill on">19:00</div><div class="pill">20:00</div><div class="pill">Other</div></div><div class="lab">Who can join</div><div class="seg"><div class="on">Open</div><div>Private</div></div><div class="hint">Anyone can find it on the Tables page and take a free chair.</div><div class="lab">Chairs</div>${P.chairs}</div>`+P.foot(1,'Next'),'<b>2 · When and who</b>Already filled in with the usual choices, so most people only pick a time.'),
+ph(P.top(3,3,1)+`<div class="body" style="padding-top:20px"><h2 style="font-size:25px;margin-bottom:14px">Here is your table</h2>${P.card}<div style="margin-top:14px"><div class="qrow">Picture<span>Add a picture</span></div><div class="qrow">Language<span><em>English</em>Change</span></div></div></div>`+P.foot(1,'Host this table',1),'<b>3 · Check and host</b>The table card as others will see it. Picture and language are quiet extras. The violet button appears only here.')
+];
+const B=[
+ph(P.top(1,5)+`<div class="body"><h2>What would you like to talk about?</h2><div class="sub">A question or a subject is enough.</div><div class="ta">Do we really choose, or does it only feel that way?</div><div class="chip">Suggestions ⌄</div></div>`+P.foot(0,'Next'),'<b>1 · The question</b>'),
+ph(P.top(2,5)+`<div class="body"><h2>Which topic fits best?</h2><div class="sub">It helps people find your table.</div><div style="display:flex;flex-wrap:wrap;gap:9px">${['Philosophy:#F29BCB:on','Religion:#C9A7F5','Science:#8FD3A8','History:#F2C46B','Society:#7FB6F5','Wellbeing:#9BE0D8','Books & Films:#F5A77F','Work & Tech:#A7B4F5','Languages:#E3D36B','Art:#F58FA9','Music:#B58FF5','Travel:#7FD3F5','Home:#D3B58F','Craft:#B5D38F','Energy:#F5D38F'].map(x=>{const[a,c,o]=x.split(':');return `<div class="pill ${o||''}"><span class="d" style="background:${c}"></span>${a}</div>`}).join('')}</div></div>`+P.foot(1,'Next'),'<b>2 · The topic</b>All 15 visible, no sideways scrolling.'),
+ph(P.top(3,5)+`<div class="body"><h2>When?</h2><div class="sub">You can change it later.</div>${P.whenOpts}</div>`+P.foot(1,'Next'),'<b>3 · When</b>'),
+ph(P.top(4,5)+`<div class="body"><h2>Who can join?</h2><div class="sub" style="margin-bottom:14px"></div>${P.whoOpts}<div class="lab">Chairs</div>${P.chairs}</div>`+P.foot(1,'Next'),'<b>4 · Who</b>'),
+ph(P.top(5,5)+`<div class="body" style="padding-top:20px"><h2 style="font-size:25px;margin-bottom:14px">Here is your table</h2>${P.card}<div style="margin-top:14px"><div class="qrow">Picture<span>Add a picture</span></div><div class="qrow">Language<span><em>English</em>Change</span></div></div></div>`+P.foot(1,'Host this table',1),'<b>5 · Check and host</b>')
+];
+const C=[
+ph(`<div class="top"><span class="x">← Back to tables</span></div><div class="body" style="padding-top:18px"><h2>Host a table</h2><div class="lab" style="margin-top:14px">What would you like to talk about?</div><div class="ta ph0" style="min-height:84px">e.g. Free will, slow travel, home batteries…</div><div class="chip">Suggestions ⌄</div><div class="lab">When</div><div class="seg"><div>Now</div><div class="on">Today</div><div>Pick a date</div></div><div class="times"><div class="pill">18:00</div><div class="pill on">19:00</div><div class="pill">20:00</div><div class="pill">Other</div></div><div class="more">More choices <small>Open · 6 chairs · English ⌄</small></div></div>`+P.foot(0,'Host this table',1),'<b>One short screen</b>Only the question and the time. Everything else keeps its usual value, summed up in one line.'),
+ph(`<div class="top"><span class="x">← Back to tables</span></div><div class="body" style="padding-top:12px;overflow:hidden"><div class="lab" style="margin-top:0">When</div><div class="seg"><div>Now</div><div class="on">Today</div><div>Pick a date</div></div><div class="more" style="border-bottom:0;margin-top:16px;padding-bottom:4px">More choices <small>⌃</small></div><div class="lab" style="margin-top:10px">Topic</div>${P.pills}<div class="lab">Who can join</div><div class="seg"><div class="on">Open</div><div>Private</div></div><div class="lab">Chairs</div>${P.chairs}<div style="margin-top:16px"><div class="qrow">Picture<span>Add a picture</span></div><div class="qrow">Language<span><em>English</em>Change</span></div></div></div>`+P.foot(0,'Host this table',1),'<b>"More choices" opened</b>The same fields as today, but only for those who want them. The button stays in view.')
+];
+const board=(id,t,tag,s,cols)=>`<div class="board" id="${id}"><div class="bh">${t}${tag?`<span class="tag">${tag}</span>`:''}</div><div class="bs">${s}</div><div class="row">${cols.join('')}</div></div>`;
+document.body.innerHTML=
+board('A','Option A · Three steps','Recommended','Three calm screens. One thought per screen, the usual choices already filled in, and you see your table before you host it.',A)+
+board('B','Option B · One question per screen','','Five very light screens, like a short conversation. The calmest to read, but four taps on Next before the table exists.',B)+
+board('C','Option C · No steps, one short screen','','Keep a single page but show only the question and the time. The rest is folded away with sensible values. The fastest, with the least guidance.',C);
+</script></body></html>

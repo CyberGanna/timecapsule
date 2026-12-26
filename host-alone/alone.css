@@ -1,0 +1,14 @@
+.tc-mylive{margin-top:18px;margin-bottom:6px}
+.tc-mylive>div{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;background:#252C58;color:#C9CFEE;font-size:14px;line-height:1.45}
+.tc-mylive .tx{flex:1;min-width:0}
+.tc-mylive small{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#3DDC84}
+.tc-mylive small i{width:8px;height:8px;border-radius:50%;background:#3DDC84}
+.tc-mylive b{display:block;margin:4px 0 2px;color:#fff;font-size:17px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.tc-mylive p{margin:0}
+.tc-mylive .ac{flex:none;display:flex;gap:10px}
+.tc-mylive .ac a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none;white-space:nowrap;border:1px solid #17C3C8;color:#17C3C8;touch-action:manipulation}
+.tc-mylive .ac .go{background:#17C3C8;color:#0E1430}
+.tc-mylive .end p{flex:1}
+.tc-mylive .x{flex:none;width:44px;height:44px;margin:-8px -10px -8px 0;border:0;background:none;color:#C9CFEE;font-size:22px;cursor:pointer}
+.tc-mylive:has(~#cpage:not([hidden])){display:none}
+@media (max-width:640px){.tc-mylive>div:not(.end){flex-direction:column;align-items:stretch}.tc-mylive .ac a{flex:1}}

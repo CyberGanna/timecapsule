@@ -207,3 +207,12 @@ Invite up to 10 friends a week to join TimeCapsule. They'll gain 2 TimeCoins, an
 Invite up to 10 friends a week to sit at your tables. They'll gain 5 TimeCoins, and you, too!|Invita fino a 10 amici a settimana a sedersi ai tuoi tavoli. Loro guadagnano 5 TimeCoins, e anche tu!|Invita hasta a 10 amigos a la semana a sentarse en tus mesas. Ellos ganan 5 TimeCoins, ¡y tú también!
 Your invitations this week|I tuoi inviti questa settimana|Tus invitaciones esta semana
 Invite friends to join TimeCapsule|Invita gli amici a entrare in TimeCapsule|Invita a tus amigos a unirse a TimeCapsule
+Step|Passo|Paso
+Pick|Scegli|Elige
+Win|Vinci|Gana
+Three easy steps, and you both receive free TimeCoins.|Tre semplici passi, e ricevete entrambi TimeCoins gratis.|Tres pasos sencillos, y los dos recibís TimeCoins gratis.
+Once your friend signs in, you each receive|Quando il tuo amico accede, ricevete entrambi|Cuando tu amigo inicie sesión, los dos recibís
+Once you sit at the table together, you each receive|Quando vi sedete insieme al tavolo, ricevete entrambi|Cuando os sentéis juntos en la mesa, los dos recibís
+2 free TimeCoins|2 TimeCoins gratis|2 TimeCoins gratis
+5 free TimeCoins|5 TimeCoins gratis|5 TimeCoins gratis
+of 10 this week|di 10 questa settimana|de 10 esta semana

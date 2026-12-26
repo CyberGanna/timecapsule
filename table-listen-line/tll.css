@@ -1,0 +1,30 @@
+/*tc-tll: slim listening line under the header instead of the floating player*/
+#tll{display:none}
+body.tll-on #tll{display:flex;align-items:center;gap:14px;position:fixed;left:0;right:0;top:calc(var(--tll-top,64px) - 1px);z-index:19;box-sizing:border-box;padding:8px max(24px,env(safe-area-inset-right,0px)) 8px max(24px,env(safe-area-inset-left,0px));background:rgba(20,25,54,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 24px -14px rgba(5,7,20,.75);animation:tllin .2s ease-out}
+#tll .tl-live{flex:none;color:#3DDC84;font-size:12px;font-weight:600;letter-spacing:.14em}
+#tll .tl-bars{flex:none;display:inline-flex;align-items:center;gap:2.5px;height:18px}
+#tll .tl-bars i{display:block;width:3px;border-radius:2px;background:#3DDC84;transform-origin:center;animation:tspeq 1s ease-in-out infinite}
+#tll .tl-t{flex:1 1 0;min-width:0;border:0;background:none;padding:0;margin:0;text-align:left;color:var(--mute,#A9B0D6);font:inherit;font-size:15px;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#tll .tl-t b{font-weight:600;color:#EEF1FF}
+/* Tables page: the line names the table, not the speaker */
+#tll.tl-title .tl-t span{display:none}
+/* it takes the place of the filter row that is locked under the header there, as #cli-bar does on wider screens */
+body.tll-on #tll.tl-title{min-height:var(--tll-h,50px);background:#1B2144;-webkit-backdrop-filter:none;backdrop-filter:none}
+body:has(#scrim.on) #tll,body:has(.sheet.on) #tll,body:has(dialog[open]) #tll,body.tp2-cp #tll{display:none!important}
+#tll .tl-go,#tll .tl-stop{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:10px;border:1px solid #5FE0DE;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#tll .tl-go{background:#5FE0DE;color:#0B1030}
+#tll .tl-stop{background:none;color:#5FE0DE}
+#tll .tl-stop:before{content:"";width:13px;height:13px;border-radius:3px;background:currentColor}
+#tll button:focus-visible{outline:2px solid #5FE0DE;outline-offset:2px}
+@keyframes tllin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+ body.tll-on #tll{gap:10px;padding-left:16px;padding-right:16px}
+ #tll .tl-t{font-size:14px}
+ #tll .tl-t span{display:none}
+ #tll .tl-go,#tll .tl-stop{padding:0 12px}
+ /* a full table: the longer "Enter as listener" takes the place of LIVE, the green wave still says it */
+ #tll.tl-long .tl-live,#tll.tl-title .tl-live{display:none}
+}
+@media (max-width:359px){#tll .tl-live{display:none}}
+@media (prefers-reduced-motion:reduce){#tll,#tll .tl-bars i{animation:none!important}}
+#tll .tl-go[hidden]{display:none}

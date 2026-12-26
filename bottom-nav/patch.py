@@ -60,7 +60,7 @@ def nav(rel):
     return ('<nav class="tcbn" aria-label="Main" id="tcbn">'
       f'<a href="{u("agenda.html")}" target="_top">{I["tables"]}<span>Tables</span></a>'
       f'<a href="{u("discussions.html")}" target="_top">{I["conv"]}<span>Conversations</span></a>'
-      '<button type="button" data-tcbn-new aria-label="Host a table"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></b><span data-noi18n data-tcbn-host>Host</span></button>'
+      f'<button type="button" data-tcbn-new data-href="{u("create.html")}" aria-label="Host a table"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></b><span data-noi18n data-tcbn-host>Host</span></button>'
       f'<a href="{u("chats.html")}" target="_top">{I["chats"]}<i class="n" data-noi18n></i><span>Chats</span></a>'
       f'<a href="{u("people.html")}" target="_top">{I["people"]}<span>People</span></a></nav>')
 JS = r'''<script id="tc-bnav">(function(){
@@ -72,7 +72,7 @@ var sync=function(){b.textContent=c&&c.offsetParent!==undefined?(c.textContent||
 sync();if(c)new MutationObserver(sync).observe(c,{childList:true,characterData:true,subtree:true,attributes:true});
 var H={en:"Host",it:"Ospita",es:"Organiza",el:"Φιλοξένησε"},hs=n.querySelector("[data-tcbn-host]");
 var hl=function(){var l=(document.documentElement.lang||"en").slice(0,2);hs.textContent=H[l]||H.en};hl();window.addEventListener("tc-lang",function(){setTimeout(hl,0)});
-var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function(){var t=document.getElementById("newt")||document.querySelector("#tch .tch-create");if(t)t.click();else location.href=go.dataset.href||"create.html"});
+var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function(){var t=(here==="agenda"||here==="create")&&document.getElementById("newt");if(t){t.click();return}var h=go.dataset.href||"create.html";try{if(window.TCI18N&&TCI18N.u)h=TCI18N.u(h)}catch(e){}try{top.location.href=h}catch(e){location.href=h}});
 var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file|color)$/.test(t.type)))};
 document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
 document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});

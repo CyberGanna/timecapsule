@@ -56,8 +56,8 @@ Save|Salva|Guardar
 Save a chair|Tieni un posto|Reservar sitio
 Chair saved|Posto tenuto|Sitio reservado
 A chair opens up|Si libera un posto|Se libera un sitio
-A seat opened|Si è liberato un posto|Se ha liberado un sitio
-Seat released.|Posto liberato.|Sitio liberado.
+A chair opened|Si è liberato un posto|Se ha liberado un sitio
+Chair given back.|Posto liberato.|Sitio liberado.
 a chair|un posto|un sitio
 Happening now|In corso ora|Ahora mismo
 Starting soon|Tra poco|Empieza pronto
