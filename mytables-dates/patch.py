@@ -1,7 +1,7 @@
 """My tables: a date tile on every row, like Tables I hosted (Gabriele 2026-12-26: "I think we could use this
 calendar feel in my tables too. Now in my tables every day has a section.").
 
-- Every table starts with a small tile: month over day number. Today's tile is light, a past one is outlined.
+- Every table starts with a small tile: month over day number. Every tile is dark, today's too (Gabriele: "Don't make the date box white"); a past one is outlined.
 - The time moved under the question: "Live · 41 min in", "Today · 22:00 · in 25 min", "Tomorrow · 18:30",
   "Mon 28 Dec · 19:00".
 - Upcoming is one list: no heading for every day. Past keeps its one heading, Backed is untouched.
