@@ -2219,6 +2219,8 @@ html #scrim #cancel,html #tc-ls .no,html #tc-cs .no{background:var(--raise,#2A31
   new MutationObserver(sync).observe(stage,{childList:true,subtree:true});sync();
 
   function note(s){var el=document.getElementById("toast");if(!el)return;el.textContent=s;el.hidden=false;clearTimeout(note.t);note.t=setTimeout(function(){el.hidden=true},3200)}
+  /* the person leaves my screen, with the page's own "hide a picture": a small name tab below brings them back */
+  function collapse(id){var t=tileBy(id),h=t&&t.querySelector(".tc-hb");if(h&&!t.classList.contains("tc-hid"))h.click()}
   function closeMenu(){if(menu){menu.remove();menu=null}}
   function closeSheet(){if(sheet){sheet.s.remove();sheet.b.remove();sheet=null}}
 
@@ -2260,14 +2262,14 @@ html #scrim #cancel,html #tc-ls .no,html #tc-cs .no{background:var(--raise,#2A31
     s.addEventListener("change",function(e){if(e.target.name==="rpr")go.disabled=false});
     go.onclick=function(){
       var c=s.querySelector("input[type=checkbox]"),bl=c&&c.checked;if(bl)blocked[id]=1;
-      closeSheet();note(bl?F("Report sent. {n} is blocked",n):T("Report sent. Thank you"));
+      closeSheet();collapse(id);note(bl?F("Report sent. {n} is blocked",n):T("Report sent. Thank you"));
     };
   }
   function block(id,n){
     var L=["{n} won't see your profile or your tables, or be able to take a chair at them.","No chats and no follows from {n}.","{n} isn't told. You can unblock any time in Settings.","Nothing changes at this table. Only the host can remove someone."];
     var s=mount("<h3><span>"+esc(F("Block {n}?",n))+'</span><button type="button" class="x" aria-label="'+esc(T("Close"))+'">×</button></h3><ul>'+
       L.map(function(x){return"<li>"+esc(F(x,n))+"</li>"}).join("")+'</ul><button type="button" class="go">'+esc(F("Block {n}",n))+"</button>");
-    s.querySelector(".go").onclick=function(){blocked[id]=1;closeSheet();note(F("You blocked {n}. {n} isn't told.",n))};
+    s.querySelector(".go").onclick=function(){blocked[id]=1;closeSheet();collapse(id);note(F("You blocked {n}. {n} isn't told.",n))};
   }
 
   document.addEventListener("click",function(e){
