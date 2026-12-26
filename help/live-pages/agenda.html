@@ -2463,7 +2463,7 @@ document.addEventListener("click",e=>{
     if(asking){const q=document.getElementById("tci-q"),t=q?q.value.trim():"";if(!t){say("Write what you'd like to talk about first.");q&&q.focus();return}
       const th=document.getElementById("tci-th").value;
       confirmPledge(()=>{move(-amt);IDEAS.unshift({title:t,theme:th,n:1,backed:amt,mine:true,host});asking=false;paint();say("Asked. Your coins are on hold until the table happens.")});return}
-    confirmPledge(()=>{const x=IDEAS[open];if(x){move(-amt);x.backed=amt;x.host=host;x.n++}open=-1;paint();say("Backed. Your coins are on hold until the table happens.")});return}
+    /*tc-backdirect*/{const x=IDEAS[open];if(x){move(-amt);x.backed=amt;x.host=host;x.n++}open=-1;paint();say("Backed. Your coins are on hold until the table happens.")}return}
   if(d.tciBack!=null){const x=IDEAS[+d.tciBack];if(x){move(x.backed);if(x.mine)IDEAS.splice(+d.tciBack,1);else{x.backed=0;x.n--}}paint();say("Your coins are back in To use.");return}
 },true);
 /* confirm before coins move (Gabriele 2026-11-28: "you are pledging 10 TimeCoins, OK, Cancel") */
@@ -3042,10 +3042,7 @@ decorate();
 .toast.tsn{pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;text-align:center}
 @media (max-width:760px){.toast.tsn{left:16px;right:16px;max-width:none;transform:translate(0,20px);justify-content:flex-start;text-align:left;line-height:1.4}.toast.tsn.on{transform:translate(0,0)}.toast.tsn .tsn-undo{margin-left:auto}}
 .toast .tsn-undo{appearance:none;background:none;border:0;padding:4px 2px 4px 8px;margin:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-</style><style id="tc-backzoom">@media (max-width:640px){
-#tc-ideas .tci-f{font-size:16px}
-#tc-ideas .tci-c:not(.ask) input.tci-f{padding-top:9px;padding-bottom:9px}
-}</style><style id="tc-cclift">@media (hover:hover) and (min-width:641px){main .live article.tbl.cc{transition:border-color .2s,transform .2s!important}main .live article.tbl.cc:hover{transform:translateY(-3px)}}@media (prefers-reduced-motion:reduce){main .live article.tbl.cc:hover{transform:none}}</style><style id="tc-rowlines">@media (max-width:640px){
+</style><style id="tc-cclift">@media (hover:hover) and (min-width:641px){main .live article.tbl.cc{transition:border-color .2s,transform .2s!important}main .live article.tbl.cc:hover{transform:translateY(-3px)}}@media (prefers-reduced-motion:reduce){main .live article.tbl.cc:hover{transform:none}}</style><style id="tc-rowlines">@media (max-width:640px){
 body main#main .agenda{border-top-color:rgba(255,255,255,.82)}
 body main#main .agenda .ev{border-bottom-color:rgba(255,255,255,.82)}
 body.tp2 main#main .agenda .ev.tp2-sw{border-bottom-color:transparent}
@@ -4603,4 +4600,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
 addEventListener("resize",again);addEventListener("load",again);
 })();
 </script><!--/tc-rule-->
-</body></html>
+<style id="tc-backzoom">@media (max-width:640px){
+#tc-ideas .tci-f{font-size:16px}
+#tc-ideas .tci-c:not(.ask) input.tci-f{padding-top:9px;padding-bottom:9px}
+#tc-ideas .tci-c:not(.ask) input.tci-f::placeholder{font-size:14px}
+}</style></body></html>
