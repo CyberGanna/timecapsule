@@ -1,0 +1,43 @@
+"""Chat text one point larger (Gabriele 2026-12-26: "I would increase font 1 point in chat section", then "Both").
+1) Chats page (help/live-pages/chats.html): every text size of the list, the open chat, the new-chat
+   "To" step, drafts and the report sheet goes up by 1px. The shared header and bottom bar are not touched.
+2) Live Table, Chat tab only (both live-table/*.html): the two panel sizes set by panel-type/ go up by 1px
+   inside #p-msg (16/14 -> 17/15, phones 17/15 -> 18/16). The top line of the tab keeps the size it
+   shares with the Notes and People tabs.
+Idempotent, marker "tc-chatfont". Run after every other patch of these pages (Chats: after controls-rule/;
+Live Table: after panel-type/, private-chat/, host-on-screen/), before lang-dormant/ and fouc/.
+  python3 chat-font/patch.py
+"""
+import os, re
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# selector -> size before (px); written +1
+CHATS = [
+ ('.lh h1', 22), ('.search input', 14), ('.filters button', 12.5),
+ ('.cv .nm', 14.5), ('.cv .tm', 11.5), ('.cv .pv', 13), ('.cv .un', 11), ('.tchip', 10.5), ('.modchip', 10.5),
+ ('.ch .nm', 15.5), ('.ch .sub', 12.5), ('.day', 11.5), ('.ctx', 12),
+ ('.bub', 14), ('.bub .who', 12), ('.bub .tt', 10.5),
+ ('.inv .k', 11), ('.inv h3', 15.5), ('.inv .m', 12.5), ('.inv .go', 14),
+ ('.composer input', 14.5), ('.att', 13), ('.note', 11.5),
+ ('.dlg h2', 18), ('.dlg p', 13), ('.opt b', 14), ('.opt small', 12),
+ ('.to label', 11.5), ('.to input', 15), ('.to li', 14), ('.to li small', 12), ('.to li.none', 13),
+ ('.to .hint', 13), ('.to .pv', 14), ('.to .pvl', 11.5),
+ ('.draft .dl', 11.5), ('.draft .dsend', 14), ('.draft .dx', 14),
+]
+def px(v): return ('%g' % v) + 'px'
+CSS_CHATS = '<style id="tc-chatfont">/* chat-font: chat text one point larger */\n' + \
+    '\n'.join('html body %s{font-size:%s}' % (s, px(v + 1)) for s, v in CHATS) + '\n</style>'
+CSS_LIVE = ('<style id="tc-chatfont">/* chat-font: Chat tab text one point larger */\n'
+            'html .panel #p-msg{--tc-t1:17px;--tc-t2:15px}\n'
+            '@media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}\n'
+            'html .panel #p-msg>.phead{font-size:14px}\n'
+            '@media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}\n</style>')
+JOBS = [('help/live-pages/chats.html', CSS_CHATS),
+        ('live-table/timecapsule-live-table.html', CSS_LIVE),
+        ('live-table/timecapsule-live-table-real.html', CSS_LIVE)]
+RX = re.compile(r'<style id="tc-chatfont">.*?</style>', re.S)
+for rel, css in JOBS:
+    p = os.path.join(ROOT, rel); s = open(p, encoding='utf-8').read(); o = s
+    s = RX.sub('', s)
+    b = s.rindex('</body>'); s = s[:b] + css + s[b:]
+    if s != o: open(p, 'w', encoding='utf-8').write(s); print('patched', rel)
+    else: print('already patched', rel)
