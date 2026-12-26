@@ -1,0 +1,21 @@
+/* mytables-week: phones only. Week strip above the Upcoming list; the role filter is one small menu. */
+.mw,.mw-role{display:none}
+@media (max-width:640px){
+  .wrap>.bar{display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px}
+  .wrap>.bar .roles{display:none!important}
+  .mw-role{display:block;appearance:none;-webkit-appearance:none;border:0;background:none;color:var(--mute);font:inherit;font-size:16px;
+    padding:8px 20px 8px 4px;margin:0;text-align-last:right;cursor:pointer;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239AA3CF' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") right 2px center/12px no-repeat}
+  .mw-role.on{color:var(--fg)}
+  .mw-role option{color:#12193A}
+  .mw{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:6px 0 0}
+  .mw button{appearance:none;border:0;background:none;font:inherit;margin:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 8px;color:var(--mute);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mw button:disabled{cursor:default}
+  .mw small{font-size:11.5px;letter-spacing:.04em}
+  .mw b{font-size:16px;font-weight:500;color:var(--fg);width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+  .mw button:disabled b{color:#7F88B8}
+  .mw .today b{background:var(--fg);color:var(--bg);font-weight:600}
+  .mw i{display:flex;gap:3px;height:5px}
+  .mw i u{width:5px;height:5px;border-radius:50%;background:#17C3C8}
+  .sec{scroll-margin-top:76px}
+}

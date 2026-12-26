@@ -2781,6 +2781,61 @@ row=function(t){
 render();
 })();
 </script><!--/tc-mttidy-->
+<!--tc-mtweek--><style id="tc-mtweek">/* mytables-week: phones only. Week strip above the Upcoming list; the role filter is one small menu. */
+.mw,.mw-role{display:none}
+@media (max-width:640px){
+  .wrap>.bar{display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px}
+  .wrap>.bar .roles{display:none!important}
+  .mw-role{display:block;appearance:none;-webkit-appearance:none;border:0;background:none;color:var(--mute);font:inherit;font-size:16px;
+    padding:8px 20px 8px 4px;margin:0;text-align-last:right;cursor:pointer;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239AA3CF' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") right 2px center/12px no-repeat}
+  .mw-role.on{color:var(--fg)}
+  .mw-role option{color:#12193A}
+  .mw{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:6px 0 0}
+  .mw button{appearance:none;border:0;background:none;font:inherit;margin:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 8px;color:var(--mute);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mw button:disabled{cursor:default}
+  .mw small{font-size:11.5px;letter-spacing:.04em}
+  .mw b{font-size:16px;font-weight:500;color:var(--fg);width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+  .mw button:disabled b{color:#7F88B8}
+  .mw .today b{background:var(--fg);color:var(--bg);font-weight:600}
+  .mw i{display:flex;gap:3px;height:5px}
+  .mw i u{width:5px;height:5px;border-radius:50%;background:#17C3C8}
+  .sec{scroll-margin-top:76px}
+}
+</style><script>/* mytables-week: week strip on the Upcoming list and the role filter as one menu (phones; see week.css) */
+(function(){
+if(window.__tcMtWeek)return;window.__tcMtWeek=1;
+var DN=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+var bar=document.querySelector(".wrap>.bar");
+if(bar&&!bar.querySelector(".mw-role")){
+  var sel=document.createElement("select");sel.className="mw-role";sel.setAttribute("aria-label","Show");
+  bar.querySelectorAll(".roles [data-role]").forEach(function(b){var o=document.createElement("option");o.value=b.dataset.role;o.textContent=b.textContent;sel.appendChild(o)});
+  sel.onchange=function(){S.role=sel.value;save();render()};
+  bar.appendChild(sel);
+}
+function strip(){
+  var m=document.getElementById("main");if(!m)return;
+  var s=bar&&bar.querySelector(".mw-role");if(s){s.value=S.role;s.classList.toggle("on",S.role!=="all")}
+  if(S.tab!=="up"||S.role==="backed")return;
+  var secs=m.querySelectorAll("section.sec");if(!secs.length)return;
+  /* the sections are the days, in order: read each day's offset from its tables */
+  var n={},at={};
+  secs.forEach(function(sec){
+    var r=sec.querySelector("[data-row]"),t=r&&T.find(function(x){return String(x.id)===r.dataset.row});if(!t)return;
+    var k=t.live?0:dayKey(t.at);n[k]=sec.querySelectorAll("[data-row]").length;at[k]=sec;
+  });
+  var h="";
+  for(var i=0;i<7;i++){var d=new Date(NOW);d.setDate(d.getDate()+i);var c=n[i]||0;
+    h+='<button type="button" data-mwd="'+i+'"'+(i===0?' class="today"':"")+(c?"":" disabled")+' aria-label="'+dayName(i)+", "+c+(c===1?" table":" tables")+'"><small>'+DN[d.getDay()]+"</small><b>"+d.getDate()+"</b><i>"+"<u></u>".repeat(Math.min(c,3))+"</i></button>"}
+  var w=document.createElement("div");w.className="mw";w.setAttribute("role","group");w.setAttribute("aria-label","This week");w.innerHTML=h;
+  w.onclick=function(e){var b=e.target.closest("[data-mwd]");if(!b||b.disabled)return;var sec=at[b.dataset.mwd];if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"})};
+  m.insertBefore(w,m.firstChild);
+}
+var o=render;
+render=function(){o.apply(this,arguments);strip()};
+render();
+})();
+</script><!--/tc-mtweek-->
 <style id="tc-mail-css">.tcmail{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin:12px 0 0;padding:12px 16px 6px;border-radius:12px;background:#2A3270;color:#EEF1FF;font-size:14px;line-height:1.45;text-align:left;animation:tcmin .2s ease-out}
 @keyframes tcmin{from{opacity:0;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.tcmail{animation:none}}
 .tcmail p{margin:0!important;color:#EEF1FF!important;font-size:14px!important;overflow-wrap:anywhere;flex:1 1 100%}.tcmail b{font-weight:600;font-size:inherit!important}
