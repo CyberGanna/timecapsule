@@ -1641,11 +1641,14 @@ function confirmSeat(){/*tc-seatnote*/
   state.joined.add(t.id); t._new=1;
   closeSheet(); render();
   const el=document.getElementById("toast");
-  el.innerHTML=`<span>Chair saved.</span>${rem?` <span>We'll remind you 10 minutes before.</span>`:""}${cal?` <span>It's in your calendar.</span>`:""} <button type="button" class="tsn-undo">Undo</button>`;
+  el.innerHTML=`<span>Chair saved.</span>${rem?` <span>We'll remind you 10 minutes before.</span>`:""} <button type="button" class="tsn-undo">Undo</button>`;
   el.classList.add("on","tsn"); clearTimeout(tt);
-  const off=()=>{el.classList.remove("on","tsn")};
+  const away=e=>{if(!el.contains(e.target))off()};/*tc-seatcalm*/
+  const off=()=>{el.classList.remove("on","tsn");el.onclick=null;clearTimeout(tt);document.removeEventListener("pointerdown",away,true)};
+  el.onclick=off;
+  setTimeout(()=>{if(el.classList.contains("tsn"))document.addEventListener("pointerdown",away,true)},300);
   el.querySelector(".tsn-undo").onclick=e=>{e.stopPropagation();state.joined.delete(t.id);delete t._new;render();off();toast("Chair given back.")};
-  tt=setTimeout(off,7000);
+  tt=setTimeout(off,4000);
 }
 
 /* ---------- join live: camera check ---------- */
@@ -2946,4 +2949,7 @@ window.tcMail=(function(){
   try{history.replaceState(null,"",location.hash.replace(/&?ask=mail\b/,""))}catch(e){}
   var b=document.querySelector('.acts2 [data-act="join"],.acts2 [data-act="save"]');if(b&&M.pending())show(b)});
  return M})();</script>
-</body></html>
+<style id="tc-seatcalm">
+.toast{background:#2A3270;color:#EEF1FF;box-shadow:0 12px 32px rgba(6,9,28,.5)}
+.toast.tsn{cursor:pointer}
+</style></body></html>
