@@ -1,0 +1,26 @@
+/* controls-rule: one look per job. Buttons choose what the page shows, round pills are topics,
+   a quiet menu (word + small arrow, no box) is every other filter or sort. */
+select.tc-qm{appearance:none;-webkit-appearance:none;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239AA3CF' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") right 2px center/12px no-repeat!important;
+  color:#9AA3CF!important;font:inherit;font-size:15px!important;font-weight:400!important;line-height:1.3;height:auto!important;min-width:0!important;max-width:100%;
+  padding:8px 20px 8px 0!important;margin:0;cursor:pointer;flex:none!important;text-overflow:ellipsis;display:block}
+select.tc-qm.on{color:var(--fg,#EEF1FF)!important}
+select.tc-qm option{color:#12193A;background:#fff}
+select.tc-qm:focus{outline:none}
+select.tc-qm:focus-visible{outline:2px solid #17C3C8;outline-offset:3px;border-radius:6px!important}
+.tc-qm-src{display:none!important}
+.tc-qm-m{position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none}
+.tc-qrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tc-qrow>*{margin-top:0!important;margin-bottom:0!important}
+@media (max-width:640px){select.tc-qm{font-size:16px!important}}
+/* My conversations: the menu sits on the count line */
+.tc-qrow.tc-q-dcnt{margin:8px 0 0}
+/* TimeCoins: the menu sits on the heading line */
+.tc-qrow.tc-q-h{margin-bottom:10px}
+/* People and Search: two menus side by side */
+body.tc-rule-people .sels,body.tc-rule-search .sels{display:flex!important;flex-wrap:wrap;gap:0 22px;align-items:center}
+/* Chats: these filters are not topics, so they are buttons */
+body.tc-rule-chats .filters button{border-radius:10px!important}
+/* My tables: the role menu on every width (phones had it since the week strip) */
+body.tc-rule-mytables .wrap>.bar .roles{display:none!important}
+body.tc-rule-mytables .mw-role{display:block!important}

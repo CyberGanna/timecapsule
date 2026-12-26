@@ -101,7 +101,7 @@ document.addEventListener("submit",function(e){if(e.target.id!=="lform")return;e
   seed();S.questions.push({from:"Gabriele",lis:true,at:typeof stamp==="function"?stamp():"",t:t});
   q.value="";e.target.hidden=true;sentAt=Date.now();
   var b=document.getElementById("lask");b.hidden=false;b.disabled=true;document.getElementById("lsent").hidden=false;
-  if(typeof toast==="function")toast("Message sent to the host.");
+  document.getElementById("lsent").scrollIntoView({block:"nearest"}); /* the line under the button says it; no second note over it */
 },true);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
 if(/#listen/.test(location.hash))window.addEventListener("load",function(){setTimeout(function(){var b=document.querySelector('#roleSeg [data-role="lis"]');if(b)b.click()},300)});

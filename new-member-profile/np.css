@@ -1,0 +1,25 @@
+/* New member Profile in the one-column Profile look (new-member-profile/) */
+#tce .np{max-width:680px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));font-family:Sora,Helvetica,Arial,sans-serif}
+#tce .np .lbh .lbedit{position:absolute!important;top:20px;right:0;z-index:3}
+#tce .np .np-av{padding:0;overflow:hidden;font-size:0}
+#tce .np .np-av>*{width:100%;height:100%;display:block;object-fit:cover}
+#tce .np .np-av .me-ini{display:grid;place-items:center;font-size:30px;font-weight:500;background:#7C5CFF;color:#fff}
+#tce .np .topics{justify-content:center;margin-top:2px}
+#tce .np .lbstats dd{color:var(--muted,#A9B0D6)}
+#tce .np-fill{margin:22px auto 0;max-width:420px;text-align:center;font-size:14.5px;line-height:1.55;color:#C9CEEA}
+#tce .np-fill a,#tce .np-em a{color:#17C3C8;font-weight:500;text-decoration:none}
+#tce .np-fill a{display:block;margin-top:4px}
+#tce .np-sec{margin-top:34px}
+#tce .np-h2{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #3A4175;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#EEF1FF}
+#tce .np-em{margin:0;padding:6px 0;font-size:14.5px;line-height:1.55;color:#A9B0D6}
+#tce .np-work{color:#EEF1FF}
+#tce .np-uni{height:300px;margin:0 0 10px;overflow:hidden}
+#tce .np-uni svg{display:block;width:100%;height:100%}
+#tce .np-tabs{display:flex;gap:22px;margin:0 0 14px;border-bottom:1px solid #3A4175;overflow-x:auto;scrollbar-width:none}
+#tce .np-tabs::-webkit-scrollbar{display:none}
+#tce .np-tabs button{flex:none;padding:0 0 10px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:inherit;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#A9B0D6;cursor:pointer}
+#tce .np-tabs button[aria-pressed=true]{color:#EEF1FF;border-bottom-color:#17C3C8}
+#tce .np .lbstats{position:relative;z-index:1}
+#tce .np .topics{display:flex;flex-wrap:wrap;gap:8px 18px}
+#tce .np .topics span{display:inline-flex;align-items:center;gap:7px;height:auto;padding:0;border:0;border-radius:0;background:none;font-size:14px;color:#C9CFF0}
+#tce .np .topics span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#A9B0D6);flex:none}

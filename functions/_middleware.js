@@ -34,7 +34,26 @@ const OPEN_PAGES = [
   "/landing/sitdown-home", "/landing/sitdown-home.html",
 ];
 
+// Older copies of pages that the site no longer links to. An old bookmark, an
+// open tab or a link in an old message can still point at them, so they send
+// the visitor to the current page instead (the part after # is kept by the
+// browser). The files stay in the repository because the page patches still
+// read them.
+const LATEST = {
+  "/help/live-pages/profile": "/profile/timecapsule-profile-v2",
+  "/profile/timecapsule-profile": "/profile/timecapsule-profile-v2",
+  "/help/live-pages/coins": "/timecoins/timecapsule-timecoins",
+  "/help/live-pages/invite": "/invite/timecapsule-invite",
+  "/help/live-pages/notifications": "/notifications/notifications",
+  "/help/live-pages/search": "/search/timecapsule-search",
+  "/help/live-pages/table": "/table-detail/timecapsule-table",
+  "/help/live-pages/world": "/world/timecapsule-world",
+};
+
 export async function onRequest({ request, env, next }) {
+  const here = new URL(request.url);
+  const latest = LATEST[here.pathname.replace(/\.html$/, "")];
+  if (latest) return Response.redirect(here.origin + latest + here.search, 302);
   if (OPEN_PAGES.includes(new URL(request.url).pathname)) {
     const page = await next();
     const res = new Response(page.body, page);

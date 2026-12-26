@@ -5,7 +5,9 @@ bubbles in the look of the swipe tip, each shown at one moment and gone after a 
 1. Tables page, first visits after sign-up: "Welcome, Sofia. Swipe a live table
    left to listen in. Join when you feel like talking." On phones it takes the
    place of the swipe tip's text (one bubble, never two); on desktop it says
-   "Listen in to a live table...".
+   "Listen in to a live table...", and its arrow points at the first "Listen in" button
+   (Gabriele 2026-12-24: the tip should point at the section above the buttons). Until their
+   first table a new member also has none of the sample chairs ("Go back in", "Chair saved").
 2. Award step after a table, the first time: "Tap + to thank someone who made
    you think." Finishing the award flow marks the first table as done.
 3. Back on the Tables page after that first table: one card at the top of the
@@ -34,8 +36,11 @@ for files, block in JOBS:
     for rel in files:
         p = os.path.join(ROOT, rel)
         if not os.path.exists(p): continue
-        s = OLD.sub("", open(p, encoding="utf8").read())
-        i = s.rfind("</body>")
-        s = s[:i] + block + s[i:] if i >= 0 else s + block
+        s = open(p, encoding="utf8").read()
+        if OLD.search(s):  # keep its place, other patches come after it
+            s = OLD.sub(lambda m: block, s, count=1)
+        else:
+            i = s.rfind("</body>")
+            s = s[:i] + block + s[i:] if i >= 0 else s + block
         open(p, "w", encoding="utf8").write(s)
         print("patched", rel)

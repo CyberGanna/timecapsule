@@ -1,4 +1,4 @@
-<title>TimeCapsule Emails</title>
+<title>SitDownSociety Emails</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -68,19 +68,19 @@ iframe{display:block;border:0;width:100%;height:600px;background:var(--paper)}
 <script>
 var DATA=/*DATA*/null, LOGO="/*LOGO*/", COIN="/*COIN*/";
 var EMAILS=[
- {k:"welcome",n:"Welcome",w:"Right after sign-up",from:"TimeCapsule",
+ {k:"welcome",n:"Welcome",w:"Right after sign-up",from:"SitDownSociety",
   note:"Sent once, after the account is created (and the email confirmed, for email sign-ups). The button opens Tables with the person's onboarding topics first.",
   v:["first_name","url_agenda"]},
- {k:"reminder",n:"Table reminder",w:"1 hour before a table",from:"TimeCapsule",
+ {k:"reminder",n:"Table reminder",w:"1 hour before a table",from:"SitDownSociety",
   note:"Sent 1 hour before a table to everyone with a chair (host included). The 10-minute nudge stays in-app and on the bell. Not sent if the chair was taken less than 1 hour before. 'Free my chair' gives the chair to the next person on the waitlist.",
   v:["topic_name","table_title","host_name","table_when","chairs_taken","chairs_total","table_length","other_guests","url_table","url_calendar","url_free_chair"]},
- {k:"rate",n:"Rate and tip reminder",w:"24 hours after a table",from:"TimeCapsule",
+ {k:"rate",n:"Rate and tip reminder",w:"24 hours after a table",from:"SitDownSociety",
   note:"Sent 24 hours after a finished table, only if the person hasn't rated it yet. Shows the coins left to give and when they expire. Matches the bell reminder.",
   v:["table_title","table_people","coins_left","coins_expiry_date","url_rate"]},
- {k:"invite_join",n:"Invite: join TimeCapsule",w:"When a friend invites you",from:"Mia via TimeCapsule",
-  note:"Sent from Invite friends, tab 'Join TimeCapsule'. No personal message on this kind (as on the Invite page). Both earn 2 TimeCoins when the friend signs in. Up to 10 invites a week.",
+ {k:"invite_join",n:"Invite: join SitDownSociety",w:"When a friend invites you",from:"Mia via SitDownSociety",
+  note:"Sent from Invite friends, tab 'Join SitDownSociety'. No personal message on this kind (as on the Invite page). Both earn 2 TimeCoins when the friend signs in. Up to 10 invites a week.",
   v:["inviter_first_name","url_join"]},
- {k:"invite_table",n:"Invite: join a table",w:"When a friend invites you to a table",from:"Mia via TimeCapsule",
+ {k:"invite_table",n:"Invite: join a table",w:"When a friend invites you to a table",from:"Mia via SitDownSociety",
   note:"Sent from Invite friends, tab 'Join a table', with the inviter's personal message. Both earn 5 TimeCoins when they sit at the table together. 'Take a chair' opens the private invite view of the Table page.",
   v:["inviter_first_name","personal_message","topic_name","table_title","host_name","table_when","chairs_taken","chairs_total","table_length","url_accept","url_decline"]}
 ];

@@ -69,12 +69,12 @@ body.tp2 main#main .agenda .ev.lc+.tp2-tip,body.tp2 main#main .agenda .tp2-tip{m
 @media (max-width:640px) and (prefers-reduced-motion:reduce){body.tp2 main#main .agenda .ev.lc .lc-bars i{animation:none}}"""
 JS = r"""(function(){
 var main=document.getElementById("main");if(!main)return;
-var mq=window.matchMedia("(max-width:640px)"),BH=[7,14,9,16,11,5],busy=false;
+var mq=window.matchMedia("(max-width:640px)"),BH=[7,14,9,16,11,5];
 var LCW={"Table full":["Tavolo pieno","Mesa llena"],"Enter as listener":["Entra in ascolto","Entra a escuchar"]};
 function lt(k){var i={it:0,es:1}[window.TCI18N&&TCI18N.lang];return i!=null&&LCW[k]?LCW[k][i]:k}
 function listOnly(){if(!mq.matches)return;try{if(typeof S!=="undefined"&&S.view!=="list"){S.view="list";render()}}catch(e){}}
 function deco(){
- if(!mq.matches)return;busy=true;
+ if(!mq.matches)return;
  [].forEach.call(main.querySelectorAll(".agenda"),function(ag){
   var rows=ag.querySelectorAll(".ev"),n=0;
   [].forEach.call(rows,function(r){
@@ -94,7 +94,6 @@ function deco(){
   ag.classList.toggle("lc-ag",n>0&&n===rows.length);
   [].forEach.call(ag.querySelectorAll(".ev.lc"),strip);
  });
- setTimeout(function(){busy=false},0);
 }
 function strip(r){
  var nx=r.nextElementSibling;if(!nx||!nx.classList.contains("tp2-faces"))return;
@@ -115,7 +114,9 @@ window.addEventListener("click",function(e){
  var u=a.getAttribute("href");top.location.href=(window.TCI18N&&TCI18N.u?TCI18N.u:function(x){return x})(u);
 },true);
 listOnly();deco();
-new MutationObserver(function(m){if(busy)return;if(m.some(function(x){return x.target===main||(x.target.classList&&x.target.classList.contains("agenda"))}))deco()}).observe(main,{childList:true,subtree:true});
+/* every redraw counts, also two right after each other: a redraw missed here left plain rows whose "Listen in" did not go in
+   (Gabriele 2026-12-24). deco() leaves finished cards alone, so it cannot call itself again and again. */
+new MutationObserver(function(m){if(m.some(function(x){return x.target===main||(x.target.classList&&x.target.classList.contains("agenda"))}))deco()}).observe(main,{childList:true,subtree:true});
 if(mq.addEventListener)mq.addEventListener("change",function(){listOnly();deco()});
 if(!(window.matchMedia("(prefers-reduced-motion:reduce)").matches))setInterval(speak,2600);
 })();"""
