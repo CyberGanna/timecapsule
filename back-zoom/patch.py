@@ -15,6 +15,8 @@ s = re.sub(r'<style id="tc-backzoom">.*?</style>', '', s, flags=re.S)
 css = ('<style id="tc-backzoom">@media (max-width:640px){\n'
        '#tc-ideas .tci-f{font-size:16px}\n'
        '#tc-ideas .tci-c:not(.ask) input.tci-f{padding-top:9px;padding-bottom:9px}\n'
+       # the 16px placeholder "Search people (optional)" was cut off in the narrow card: the hint is smaller, typed text stays 16px
+       '#tc-ideas .tci-c:not(.ask) input.tci-f::placeholder{font-size:14px}\n'
        '}</style>')
 i = s.rfind('</body>'); assert i > 0
 open(P, 'w', encoding='utf-8').write(s[:i] + css + s[i:]); print('patched agenda.html')
