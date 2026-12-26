@@ -34,8 +34,16 @@ const OPEN_PAGES = [
   "/landing/sitdown-home", "/landing/sitdown-home.html",
 ];
 
+// One more open page, on one preview address only: the signed-out home page of
+// the claude-swipe-tip-right-17981 preview. The address is checked as well as
+// the path, so the same page on the main site still asks for the password.
+const OPEN_PREVIEW_HOST = "claude-swipe-tip-right-17981.timecapsule-9hb.pages.dev";
+const OPEN_PREVIEW_PAGES = ["/landing/timecapsule-landing", "/landing/timecapsule-landing.html"];
+
 export async function onRequest({ request, env, next }) {
-  if (OPEN_PAGES.includes(new URL(request.url).pathname)) {
+  const url = new URL(request.url);
+  if (OPEN_PAGES.includes(url.pathname) ||
+      (url.hostname === OPEN_PREVIEW_HOST && OPEN_PREVIEW_PAGES.includes(url.pathname))) {
     const page = await next();
     const res = new Response(page.body, page);
     res.headers.set("X-Robots-Tag", "noindex");
