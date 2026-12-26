@@ -33,3 +33,4 @@
 .rps .go{display:block;width:100%;border:0;background:#2EC4C6;color:#06202A;font:600 16px/1.2 Sora,system-ui,sans-serif;border-radius:14px;padding:15px;cursor:pointer}
 .rps .go[disabled]{opacity:.38;cursor:default}
 @media (min-width:700px){.rps{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:420px;border-radius:22px;padding:22px 24px 24px}.rps .grab{display:none}}
+.rp-tip{position:absolute;z-index:9;left:50%;top:6px;transform:translateX(-50%);max-width:calc(100% - 24px);width:max-content;padding:9px 14px;border-radius:12px;background:#0E1430;color:#fff;font:500 13px/1.35 Sora,system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.45);text-align:center;cursor:pointer}

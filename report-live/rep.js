@@ -80,6 +80,26 @@
     s.querySelector(".go").onclick=function(){blocked[id]=1;closeSheet();collapse(id);note(F("You blocked {n}. {n} isn't told.",n))};
   }
 
+
+  /* one-time tip for the double tap: after the swipe tip has gone, on the first 3 visits or until the first double tap */
+  var tipEl=null,TK="tc-mb-tip";
+  function tipDone(){try{localStorage.setItem(TK,"done")}catch(e){}if(tipEl){tipEl.remove();tipEl=null}}
+  try{(function(){
+    var v=localStorage.getItem(TK);if(v==="done"||(+v||0)>=3)return;
+    var wrap=stage.closest(".stagewrap")||stage.parentNode,touch=window.matchMedia&&matchMedia("(hover:none)").matches,tries=0;
+    function busy(){var q=document.getElementById("qban");return !!document.querySelector(".tc-htip")||!!(q&&!q.hidden)}
+    function go(){
+      if(busy()||sheet||menu){if(tries++<80)setTimeout(go,1500);return}
+      if(localStorage.getItem(TK)==="done")return;
+      localStorage.setItem(TK,String((+v||0)+1));
+      tipEl=document.createElement("div");tipEl.className="rp-tip";tipEl.setAttribute("role","status");
+      tipEl.textContent=T(touch?"Double tap a picture to send a mind-blown":"Double click a picture to send a mind-blown");
+      wrap.appendChild(tipEl);tipEl.addEventListener("click",function(){if(tipEl){tipEl.remove();tipEl=null}});
+      setTimeout(function(){if(tipEl){tipEl.remove();tipEl=null}},9000);
+    }
+    setTimeout(go,3200);
+  })()}catch(e){}
+
   document.addEventListener("click",function(e){
     if(e.target.closest(".rps,.rps-scrim"))return;
     if(menu&&!e.target.closest(".rpm"))closeMenu();
@@ -93,7 +113,7 @@
     var id=t.dataset.n,now=Date.now();
     if(last.id===id&&now-last.t<380){
       /* double tap: send the mind-blown reaction */
-      last={id:null,t:0};openId=null;sync();
+      last={id:null,t:0};openId=null;sync();tipDone();
       var mb=t.querySelector(".mbb");if(mb)mb.click();
       return;
     }
