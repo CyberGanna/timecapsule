@@ -440,5 +440,8 @@ window.addEventListener("tc-lang",ogl);ogl();
 /* deep links: #forgot #sent #reset #expired #create #verify */
 (function(){const h=(location.hash||"").replace(/^#/,"").split("&")[0];if(V[h]){S.v=h;if(h==="create"||h==="verify"||h==="verified")S.newUser=true}render(false)})();
 </script>
-</body>
+<style id="tc-notelook">
+.toast,.bktoast,.e-toast{background:#2A3270!important;color:#EEF1FF!important;box-shadow:0 12px 32px rgba(6,9,28,.5)}
+.toast button,.toast .tundo,.bktoast button,.e-toast button,.toast a,.bktoast a,.e-toast a{color:#17C3C8!important}
+</style></body>
 </html>
