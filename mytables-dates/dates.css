@@ -23,4 +23,5 @@ html body .row .tm.mtd.gone b{color:#C9CFEE!important}
   html body .row:has(.tm.mtd){grid-template-columns:52px minmax(0,1fr)!important;grid-template-areas:"t i" "t p" "t a"!important;column-gap:14px!important}
   #main.mt-dates .sec:first-of-type .row:first-of-type{border-top-color:rgba(255,255,255,.82)}
   #main.mt-dates{padding-top:10px}
+  html body #main.mt-dates .mw{margin-bottom:18px!important}
 }
