@@ -805,4 +805,7 @@ var go=n.querySelector("[data-tcbn-new]");go.addEventListener("click",function()
 var kb=function(e){var t=e.target;return t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file|color)$/.test(t.type)))};
 document.addEventListener("focusin",function(e){if(kb(e))document.body.classList.add("tcbn-kb")});
 document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){if(!kb({target:document.activeElement}))document.body.classList.remove("tcbn-kb")},60)});
-})();</script></body></html>
+})();</script><style id="tc-notelook">
+.toast,.bktoast,.e-toast{background:#2A3270!important;color:#EEF1FF!important;box-shadow:0 12px 32px rgba(6,9,28,.5)}
+.toast button,.toast .tundo,.bktoast button,.e-toast button,.toast a,.bktoast a,.e-toast a{color:#17C3C8!important}
+</style></body></html>

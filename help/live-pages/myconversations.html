@@ -1135,4 +1135,7 @@ document.addEventListener("focusout",function(e){if(kb(e))setTimeout(function(){
 /* the link says "Open" and opens the full conversation as host (rounds, chair requests, Plan round N) */
 function fix(){document.querySelectorAll(".mu .card a.nr").forEach(function(a){var c=a.closest(".card"),l=c&&c.querySelector("a.lk");if(!l)return;var h=l.getAttribute("href");if(h.indexOf("as=")<0)h+="&as=host";if(a.getAttribute("href")!==h)a.setAttribute("href",h)})}
 fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
-})();</script></body></html>
+})();</script><style id="tc-notelook">
+.toast,.bktoast,.e-toast{background:#2A3270!important;color:#EEF1FF!important;box-shadow:0 12px 32px rgba(6,9,28,.5)}
+.toast button,.toast .tundo,.bktoast button,.e-toast button,.toast a,.bktoast a,.e-toast a{color:#17C3C8!important}
+</style></body></html>
