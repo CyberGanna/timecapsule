@@ -743,7 +743,7 @@ function moreOf(t){const o=t.people.filter(p=>p!==t.host),n=o.length>2?o.slice(0
  <p class="s">Tables are filmed. When the conversation ends, the people at the table decide whether to preserve it.</p>`}
 function doOf(t){return t.live?`<a class="b" href="${listenOf(t)}" target="_top">Listen in</a><a class="b q" href="${linkOf(t)}&ask=join" target="_top">Join table</a>`
  :savedIds().includes(t.id)?`<span class="done" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chair saved</span><button type="button" class="undo" data-chair="0">Give it back</button>`
- :`<button type="button" class="b" data-chair="1">Save a chair</button><span class="s">Free. You can give it back anytime.</span>`}
+ :`<button type="button" class="b" data-chair="1">Save a chair</button><span class="s">You can give it back anytime.</span>`}
 document.addEventListener("click",e=>{const h=e.target.closest(".tb .h"),c=e.target.closest(".tb [data-chair]");
  if(h){const on=h.getAttribute("aria-expanded")!=="true";
   document.querySelectorAll(".tb .h").forEach(x=>{const o=on&&x===h;x.setAttribute("aria-expanded",o);x.nextElementSibling.hidden=!o;x.querySelector(".b").textContent=o?"Close":"View"});

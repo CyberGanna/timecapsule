@@ -151,7 +151,7 @@ function actionsHTML(){
       <p class="hint">We'll remind you 10 minutes before. <button class="lnk" data-act="giveup" style="padding:0">Give up my chair</button></p>`;
   }
   return `<div class="acts2"><button class="btn go" data-act="save">Save a chair</button>${share}</div>
-    <p class="hint">Free. You can give your chair back anytime before the table starts.</p>`;
+    <p class="hint">You can give your chair back anytime before the table starts.</p>`;
 }
 function inviteHTML(){
   if(st.kind!=="inv") return "";
