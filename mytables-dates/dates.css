@@ -1,0 +1,27 @@
+/* mytables-dates: every row starts with a date tile (month over day); no heading per day on Upcoming */
+html body .row .tm.mtd{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;align-self:start;
+  width:52px;height:54px;padding:0;margin:0;border-radius:12px;background:#262D5C;color:var(--fg,#EEF1FF)}
+html body .row .tm.mtd small{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#9AA3CF;line-height:1.1}
+html body .row .tm.mtd b{display:block;font-size:20px!important;font-weight:600;line-height:1.05;letter-spacing:-.01em;color:inherit!important}
+html body .row .tm.mtd.gone{background:none;box-shadow:inset 0 0 0 1px #343B6E}
+html body .row .tm.mtd.gone b{color:#C9CFEE!important}
+.mtd-when{margin-top:3px;font-size:13.5px;line-height:1.35;color:#9AA3CF;font-variant-numeric:tabular-nums}
+.mtd-when em{font-style:normal;color:var(--gold,#F2B25C)}
+.mtd-when .lv{color:var(--live,#4ADE80);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.mtd-when .lv i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:beat 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.mtd-when .lv i{animation:none}}
+/* Upcoming: one list, no heading for every day; the line between rows stays */
+#main.mt-dates .sh{display:none}
+#main.mt-dates .sec{margin:0!important;padding:0!important}
+#main.mt-dates .sec:first-of-type .row:first-of-type{border-top:1px solid var(--line)}
+@media (min-width:901px){html body .row:has(.tm.mtd){grid-template-columns:64px minmax(0,1fr) 270px 212px}}
+@media (min-width:641px){
+  html body .row:has(.tm.mtd){align-items:center}
+  html body .row .tm.mtd{align-self:center}
+}
+@media (max-width:640px){
+  html body .row:has(.tm.mtd){grid-template-columns:52px minmax(0,1fr)!important;grid-template-areas:"t i" "t p" "t a"!important;column-gap:14px!important}
+  #main.mt-dates .sec:first-of-type .row:first-of-type{border-top-color:rgba(255,255,255,.82)}
+  #main.mt-dates{padding-top:10px}
+  html body #main.mt-dates .mw{margin-bottom:18px!important}
+}
