@@ -1452,4 +1452,72 @@ window.tcMail=(function(){
 <style id="tc-notelook">
 .toast,.bktoast,.e-toast{background:#2A3270!important;color:#EEF1FF!important;box-shadow:0 12px 32px rgba(6,9,28,.5)}
 .toast button,.toast .tundo,.bktoast button,.e-toast button,.toast a,.bktoast a,.e-toast a{color:#17C3C8!important}
-</style></body></html>
+</style><!--tc-rule--><style id="tc-rule">/* controls-rule: one look per job. Buttons choose what the page shows, round pills are topics,
+   a quiet menu (word + small arrow, no box) is every other filter or sort. */
+select.tc-qm{appearance:none;-webkit-appearance:none;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239AA3CF' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") right 2px center/12px no-repeat!important;
+  color:#9AA3CF!important;font:inherit;font-size:15px!important;font-weight:400!important;line-height:1.3;height:auto!important;min-width:0!important;max-width:100%;
+  padding:8px 20px 8px 0!important;margin:0;cursor:pointer;flex:none!important;text-overflow:ellipsis;display:block}
+select.tc-qm.on{color:var(--fg,#EEF1FF)!important}
+select.tc-qm option{color:#12193A;background:#fff}
+select.tc-qm:focus{outline:none}
+select.tc-qm:focus-visible{outline:2px solid #17C3C8;outline-offset:3px;border-radius:6px!important}
+.tc-qm-src{display:none!important}
+.tc-qm-m{position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none}
+.tc-qrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tc-qrow>*{margin-top:0!important;margin-bottom:0!important}
+@media (max-width:640px){select.tc-qm{font-size:16px!important}}
+/* My conversations: the menu sits on the count line */
+.tc-qrow.tc-q-dcnt{margin:8px 0 0}
+/* TimeCoins: the menu sits on the heading line */
+.tc-qrow.tc-q-h{margin-bottom:10px}
+/* People and Search: two menus side by side */
+body.tc-rule-people .sels,body.tc-rule-search .sels{display:flex!important;flex-wrap:wrap;gap:0 22px;align-items:center}
+/* Chats: these filters are not topics, so they are buttons */
+body.tc-rule-chats .filters button{border-radius:10px!important}
+/* My tables: the role menu on every width (phones had it since the week strip) */
+body.tc-rule-mytables .wrap>.bar .roles{display:none!important}
+body.tc-rule-mytables .mw-role{display:block!important}
+</style><script>/* controls-rule: turns boxed bars and boxed dropdowns into quiet menus (see rule.css) */
+(function(){
+if(window.__tcRule)return;window.__tcRule=1;
+var PAGE="chats",all=[];
+document.body.classList.add("tc-rule-"+PAGE);
+function fit(s){
+  var m=fit.m||(fit.m=document.body.appendChild(Object.assign(document.createElement("span"),{className:"tc-qm-m"})));
+  var cs=getComputedStyle(s),o=s.options[s.selectedIndex];
+  m.style.font=cs.font;m.style.letterSpacing=cs.letterSpacing;m.textContent=o?o.textContent:"";
+  s.style.width=Math.ceil(m.getBoundingClientRect().width)+24+"px";
+}
+function quiet(s,keepOn){
+  if(!s||s.__q)return s;s.__q=1;s.classList.add("tc-qm");all.push(s);
+  var up=function(){if(!keepOn)s.classList.toggle("on",s.selectedIndex>0);fit(s)};
+  s.addEventListener("change",up);up();return s;
+}
+/* a bar of [aria-pressed] buttons becomes one menu; the bar stays in the page, hidden, and still does the work */
+function fromBar(g){
+  if(!g||g.__q)return null;g.__q=1;
+  var s=document.createElement("select");s.setAttribute("aria-label",g.getAttribute("aria-label")||"Show");
+  var bs=function(){return [].slice.call(g.querySelectorAll("button"))};
+  var build=function(){s.innerHTML="";bs().forEach(function(b,i){var o=document.createElement("option");o.value=i;o.textContent=b.textContent.trim();s.appendChild(o)})};
+  var sync=function(){var b=bs();if(b.length!==s.options.length)build();for(var i=0;i<b.length;i++)if(b[i].getAttribute("aria-pressed")==="true"){s.selectedIndex=i;break}s.classList.toggle("on",s.selectedIndex>0);fit(s)};
+  s.addEventListener("change",function(){var b=bs()[s.selectedIndex];if(b)b.click();sync()});
+  g.classList.add("tc-qm-src");build();quiet(s,true);
+  new MutationObserver(sync).observe(g,{attributes:true,subtree:true,childList:true,attributeFilter:["aria-pressed"]});
+  s.__sync=sync;return s;
+}
+function row(el,cls){var r=document.createElement("div");r.className="tc-qrow "+cls;el.parentNode.insertBefore(r,el);r.appendChild(el);return r}
+var q=function(x){return document.querySelector(x)},s;
+if(PAGE==="myconversations"){s=fromBar(q(".dtools .roles"));var c=q("#dcnt");if(s&&c)row(c,"tc-q-dcnt").appendChild(s)}
+if(PAGE==="discussions"){s=fromBar(q(".cntrow .sort"));if(s)q(".cntrow").appendChild(s)}
+if(PAGE==="coins"){var g=q(".sec>.seg"),h=g&&g.previousElementSibling;s=fromBar(g);if(s&&h)row(h,"tc-q-h").appendChild(s)}
+if(PAGE==="people"||PAGE==="search")[].forEach.call(document.querySelectorAll(".sels select"),function(x){quiet(x)});
+if(PAGE==="agenda")quiet(q(".navrow .sels select"));
+if(PAGE==="mytables")quiet(q(".mw-role"),true);
+all.forEach(function(x){if(x.__sync)x.__sync()});
+var again=function(){all.forEach(fit)};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
+addEventListener("resize",again);addEventListener("load",again);
+})();
+</script><!--/tc-rule-->
+</body></html>
