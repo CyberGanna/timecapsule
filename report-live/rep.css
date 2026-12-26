@@ -1,0 +1,35 @@
+/* Report and Block from a picture on the Live Table (2026-12-26).
+   Nothing shows at rest: a tap on a picture shows three quiet dots.
+   The mind-blown button is hidden for now; a double tap on the picture sends it. */
+.mbb{display:none!important}
+.tile{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.rpd{z-index:3;position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(14,20,48,.72);display:grid;place-items:center;padding:0;cursor:pointer;color:#C9CEEA;opacity:0;pointer-events:none;transform:scale(.9);transition:opacity .15s,transform .15s,background .15s}
+.rpd svg{width:20px;height:20px;display:block}
+.tile.open .rpd,.tile:focus-visible .rpd,.rpd:focus-visible{opacity:1;pointer-events:auto;transform:none}
+@media (hover:hover){.tile:hover .rpd{opacity:1;pointer-events:auto;transform:none}.rpd:hover{background:rgba(14,20,48,.95)}}
+.rpm{position:fixed;z-index:70;background:#2A3270;border-radius:14px;box-shadow:0 12px 30px rgba(5,8,25,.55);padding:6px;min-width:172px}
+.rpm button{display:block;width:100%;text-align:left;border:0;background:none;font:500 15px/1.2 Sora,system-ui,sans-serif;color:#C9CEEA;padding:12px 14px;border-radius:10px;cursor:pointer}
+.rpm button+button{border-top:1px solid rgba(255,255,255,.07);border-radius:0 0 10px 10px}
+.rpm button:hover,.rpm button:focus-visible{background:rgba(255,255,255,.06);color:#fff;outline:0}
+.rps-scrim{position:fixed;inset:0;background:rgba(8,11,30,.55);z-index:80}
+.rps{position:fixed;left:0;right:0;bottom:0;z-index:81;background:#20264A;border-radius:22px 22px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom,0px));font-family:Sora,system-ui,sans-serif;color:#fff;max-height:92vh;overflow:auto;box-shadow:0 -10px 40px rgba(5,8,25,.5)}
+.rps .grab{width:38px;height:4px;border-radius:2px;background:#4A5285;margin:0 auto 14px}
+.rps h3{font:600 18px/1.3 Sora,system-ui,sans-serif;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rps .x{border:0;background:none;color:#9AA1C9;font:400 24px/1 Sora,system-ui,sans-serif;padding:4px 6px;margin:-4px -6px;cursor:pointer}
+.rps p.sub{font-size:13px;line-height:1.45;color:#9AA1C9;margin:0 0 12px}
+.rps label{-webkit-tap-highlight-color:transparent}
+.rps label.o{display:flex;align-items:center;gap:12px;padding:13px 2px;font-size:15.5px;line-height:1.3;color:#E6E8F7;border-top:1px solid rgba(255,255,255,.07);cursor:pointer}
+.rps input[type=radio],.rps input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;flex:none;border:1.6px solid #6B74A8;box-sizing:border-box;background:none}
+.rps input[type=radio]{border-radius:50%}
+.rps input[type=checkbox]{border-radius:6px}
+.rps input[type=radio]:checked{border-color:#2EC4C6;background:radial-gradient(#2EC4C6 0 45%,transparent 50%)}
+.rps input[type=checkbox]:checked{border-color:#2EC4C6;background:#2EC4C6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%2306202A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.rps textarea{display:block;width:100%;box-sizing:border-box;margin:10px 0 12px;border:1px solid #3A4276;border-radius:12px;padding:12px 14px;font:400 16px/1.4 Sora,system-ui,sans-serif;color:#fff;background:none;resize:none;height:76px}
+.rps textarea::placeholder{color:#7C84B3}
+.rps textarea:focus{outline:0;border-color:#2EC4C6}
+.rps label.c{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#C9CEEA;margin-bottom:16px;cursor:pointer}
+.rps ul{margin:8px 0 18px;padding:0;list-style:none}
+.rps li{font-size:14.5px;line-height:1.45;color:#C9CEEA;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
+.rps .go{display:block;width:100%;border:0;background:#2EC4C6;color:#06202A;font:600 16px/1.2 Sora,system-ui,sans-serif;border-radius:14px;padding:15px;cursor:pointer}
+.rps .go[disabled]{opacity:.38;cursor:default}
+@media (min-width:700px){.rps{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:420px;border-radius:22px;padding:22px 24px 24px}.rps .grab{display:none}}
