@@ -2,6 +2,7 @@
  *   signed out            a field for the email; a link to sign in is sent
  *   #enter=...            the link from the email: confirms the address and signs in
  *   signed in             real tables (save a chair, join), who is here
+ *   #p=<member>           a member's profile (your own: a few words about you can be written there)
  *   the owner (ADMIN_EMAIL in Cloudflare) also gets: invite a friend, add a table, members
  * Everything comes from /api/app/ (functions/api/app/, server/account.js). */
 (function () {
@@ -66,7 +67,7 @@
       if (r.ok) {
         if (!r.me.onboarded) { location.replace("/app/join#name"); return; }
         DATA = r; ME = r.me;
-        return (ME.admin ? api("admin").then(function (a) { ADMIN = a.ok ? a : null; }) : Promise.resolve()).then(home);
+        return (ME.admin ? api("admin").then(function (a) { ADMIN = a.ok ? a : null; }) : Promise.resolve()).then(route);
       }
       if (r.error === "signed_out") signin();
       else if (r.error === "not_configured") { meBox.hidden = true; show('<section class="intro"><h1>Not open yet.</h1><p class="lead">SitDownSociety is being set up. Come back soon.</p></section>', true); }
@@ -79,7 +80,7 @@
     meBox.hidden = false;
     meBox.innerHTML = '<button type="button" id="mb" aria-haspopup="true" aria-expanded="false" aria-label="Your account">' + av(ME) + '</button><div class="menu" id="mm" hidden>' +
       '<div class="who"><b>' + esc(ME.name) + "</b>" + esc(ME.email) + "</div>" +
-      '<a href="/app/join#name">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+      '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="/app/join#name">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
   }
   document.addEventListener("click", function (e) {
     var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
@@ -104,9 +105,61 @@
   function peopleBlock() {
     return '<ul class="people">' + DATA.people.map(function (p) {
       var place = [p.city, p.country].filter(Boolean).join(", ");
-      return "<li>" + av(p, "big") + '<span class="t"><b>' + esc(p.name) + (p.id === ME.id ? " (you)" : "") + "</b>" + (place ? "<small>" + esc(place) + "</small>" : "") +
-        (p.topics.length ? '<span class="dots" title="' + esc(p.topics.join(", ")) + '">' + p.topics.map(function (t) { return '<i style="--c:' + T.TOPICS[t] + '"></i>'; }).join("") + "</span>" : "") + "</span></li>";
+      return '<li><a href="#p=' + esc(p.id) + '">' + av(p, "big") + '<span class="t"><b>' + esc(p.name) + (p.id === ME.id ? " (you)" : "") + "</b>" + (place ? "<small>" + esc(place) + "</small>" : "") +
+        (p.topics.length ? '<span class="dots" title="' + esc(p.topics.join(", ")) + '">' + p.topics.map(function (t) { return '<i style="--c:' + T.TOPICS[t] + '"></i>'; }).join("") + "</span>" : "") + "</span></a></li>";
     }).join("") + "</ul>";
+  }
+
+  /* ---------- a member's profile ---------- */
+  var num = function (n, one, many) { return "<span><b>" + n + "</b>" + (n === 1 ? one : many) + "</span>"; };
+  function bioBlock(p) {
+    if (!p.me) return p.bio ? '<p class="bio">' + esc(p.bio) + "</p>" : "";
+    return '<div id="bio">' + (p.bio ? '<p class="bio">' + esc(p.bio) + '</p><button type="button" class="link" data-bio>Change these words</button>'
+      : '<button type="button" class="link" data-bio>Add a few words about you</button>') + "</div>";
+  }
+  function profile(id) {
+    menu();
+    show('<section class="intro"><p class="lead">One moment…</p></section>', true);
+    api("person?id=" + encodeURIComponent(id)).then(function (r) {
+      if (location.hash !== "#p=" + id) return; /* the person went somewhere else meanwhile */
+      if (!r.ok) { show('<section class="intro"><a class="link back" href="#">‹ Everyone</a><h1>This member isn\'t here any more.</h1></section>', true); return; }
+      var p = r.person, place = [p.city, p.country].filter(Boolean).join(", ");
+      var theirs = DATA.tables.filter(function (t) { return t.people.some(function (x) { return x.id === p.id; }); });
+      var since = new Date(p.since).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      PROFILE = p;
+      show('<section class="prof"><a class="link back" href="#">‹ Everyone</a>' + av(p, "xl") + "<h1>" + esc(p.name) + "</h1>" +
+        '<p class="place">' + (place ? esc(place) + " · " : "") + "Member since " + since + "</p>" +
+        (p.topics.length ? '<ul class="tops">' + p.topics.map(function (t) { return '<li><i style="--c:' + T.TOPICS[t] + '"></i>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+        bioBlock(p) +
+        '<p class="nums">' + num(p.tables, "Table", "Tables") + num(p.hosted, "Hosted", "Hosted") + '<span class="gold"><b>' + p.coins + "</b>" + (p.coins === 1 ? "TimeCoin" : "TimeCoins") + "</span></p>" +
+        (p.me && !p.tables ? '<p class="fine">Your profile fills in as you talk.</p>' : "") +
+        (p.me ? '<p><a class="calm" href="/app/join#name">Edit name, photo, city and topics</a></p>' : "") + "</section>" +
+        '<section><h2>' + (p.me ? "Your next tables" : "Next tables with " + esc(p.name)) + '</h2><div id="tbs">' +
+        (theirs.length ? T.html(theirs, ME, ME.admin) : '<p class="empty">' + (p.me ? 'No chair saved yet. <a href="#">Find a table</a>' : "No table planned yet.") + "</p>") + "</div></section>");
+    });
+  }
+  var PROFILE = null;
+  /* your own few words: written and saved in place */
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-bio]"); if (!b || !PROFILE || !PROFILE.me) return;
+    var box = $("#bio");
+    box.innerHTML = '<form class="form" novalidate><div class="field"><label for="bt">A few words about you</label><textarea class="inp" id="bt" rows="3" maxlength="200">' + esc(PROFILE.bio) + '</textarea></div>' +
+      '<span class="acts"><button class="primary" type="submit">Save</button><button class="calm" type="button" data-bio-no>Cancel</button></span><p class="msg" role="status"></p></form>';
+    var f = $("form", box), ta = $("#bt"); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    $("[data-bio-no]", f).addEventListener("click", function () { box.outerHTML = bioBlock(PROFILE); });
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var sb = $("button", f); sb.disabled = true;
+      api("me", { bio: ta.value }).then(function (r) {
+        if (!r.ok) { sb.disabled = false; $(".msg", f).textContent = say(r); return; }
+        PROFILE.bio = r.me.bio; ME = r.me; box.outerHTML = bioBlock(PROFILE);
+      });
+    });
+  });
+  function route() {
+    var m = location.hash.match(/^#p=([a-f0-9]{16})$/);
+    PROFILE = null;
+    if (m) profile(m[1]); else home();
   }
   function home() {
     menu();
@@ -120,7 +173,7 @@
     me: function () { return ME; }, tables: function () { return DATA ? DATA.tables : []; }, api: api, reload: reload, toggle: true,
     get owner() { return !!(ME && ME.admin); },
     confirmed: function () { return ME.confirmed ? Promise.resolve(true) : reload().then(function () { if (ME.confirmed) { var n = $(".intro .tcmail"); if (n) n.remove(); } return ME.confirmed; }); },
-    gone: function () { $("#tbs").innerHTML = tablesBlock(); },
+    gone: function () { if (PROFILE) route(); else $("#tbs").innerHTML = tablesBlock(); },
     /* "Wrong address?": a small field in the same line */
     wrong: function (note) {
       note.innerHTML = '<form class="fix" novalidate><input class="inp" type="email" inputmode="email" autocomplete="email" autocapitalize="off" aria-label="Your email" value="' + esc(ME.email) + '"><button class="calm" type="submit">Send the link</button><p class="msg" role="status"></p></form>';
@@ -224,6 +277,6 @@
     if (m) { try { history.replaceState(null, "", location.pathname); } catch (e) {} enter(m[1]); return true; }
   }
   /* the link pasted into a tab that already shows this page */
-  addEventListener("hashchange", start);
+  addEventListener("hashchange", function () { if (!start() && ME) route(); });
   if (!start()) load();
 })();

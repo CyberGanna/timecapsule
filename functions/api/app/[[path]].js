@@ -11,6 +11,7 @@
 //   GET  me / POST me          the person's own answers (name, city, topics, photo)
 //   GET  photo/<id>            a member's photo
 //   GET  home                  tables and people, for the members' page
+//   GET  person?id=ID          one member's profile: what they said about themselves and what they did here
 //   POST chair {table, on}     save a chair, or give it back
 //   GET  rate / POST rate      what a person says about a table afterwards: in rate.js, next to this file
 //   POST signout / POST delete
@@ -42,7 +43,7 @@ export async function onRequest(context) {
     const ctx = { request, env, d, me, body, url: new URL(request.url) };
     const key = method + " " + path.replace(/^photo\/.+$/, "photo");
     const open = { "GET setup": () => setup(env), "GET invite": invite, "POST start": start, "POST signin": signin, "POST enter": enter, "POST signout": signout, "GET me": getMe };
-    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "POST chair": chair, "POST delete": removeMe };
+    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe };
     const admin = { "GET admin": adminHome, "POST invite": newInvite, "POST invite-revoke": revokeInvite, "POST table": newTable, "POST table-end": endTable };
     if (open[key]) return await open[key](ctx);
     if (mine[key]) return me ? await mine[key](ctx, path) : json({ error: "signed_out" }, 401);
@@ -184,6 +185,7 @@ async function saveMe({ env, d, me, body }) {
     set.push("city = ?", "country = ?", "lat = ?", "lng = ?");
     val.push(ok ? city : "", ok ? line(body.country, 60) : "", ok ? lat : null, ok ? lng : null);
   }
+  if ("bio" in body) { set.push("bio = ?"); val.push(line(body.bio, 200)); }
   if ("topics" in body) { set.push("topics = ?"); val.push(JSON.stringify(safeTopics(body.topics))); }
   if ("photo" in body) {
     const p = String(body.photo || "");
@@ -253,6 +255,17 @@ async function home({ env, d, me }) {
     }),
     people: people.map(publicPerson),
   });
+}
+
+// One member as the others see them. Numbers only count what happened at real tables.
+async function person({ d, me, url }) {
+  const id = url.searchParams.get("id") || me.id;
+  const u = /^[a-f0-9]{16}$/.test(id) ? await d.prepare("SELECT * FROM users WHERE id = ? AND onboarded_at IS NOT NULL").bind(id).first() : null;
+  if (!u) return json({ error: "no_person" }, 404);
+  const sat = await d.prepare("SELECT COUNT(*) AS n FROM sat WHERE user_id = ?").bind(u.id).first();
+  const hosted = await d.prepare("SELECT COUNT(*) AS n FROM sat s JOIN tbls t ON t.id = s.table_id WHERE s.user_id = ?1 AND t.host_id = ?1").bind(u.id).first();
+  const coins = await d.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM tips WHERE to_id = ?").bind(u.id).first();
+  return json({ ok: true, person: { ...publicPerson(u), since: u.onboarded_at, tables: sat.n, hosted: hosted.n, coins: coins.n, me: u.id === me.id } });
 }
 
 async function chair({ d, me, body }) {

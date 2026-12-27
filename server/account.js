@@ -25,7 +25,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
      id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL DEFAULT '',
      city TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', lat REAL, lng REAL,
-     topics TEXT NOT NULL DEFAULT '[]', photo_v INTEGER NOT NULL DEFAULT 0, coins INTEGER NOT NULL DEFAULT 5,
+     topics TEXT NOT NULL DEFAULT '[]', bio TEXT NOT NULL DEFAULT '', photo_v INTEGER NOT NULL DEFAULT 0, coins INTEGER NOT NULL DEFAULT 5,
      invite TEXT, created_at INTEGER NOT NULL, confirmed_at INTEGER, onboarded_at INTEGER)`,
   `CREATE TABLE IF NOT EXISTS photos (user_id TEXT PRIMARY KEY, data TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS invites (
@@ -47,10 +47,23 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id)`,
 ];
 
+// Columns added after the first people signed up: a database made earlier gets them here.
+const LATER = { users: { bio: "TEXT NOT NULL DEFAULT ''" } };
+async function grow(d) {
+  for (const [table, cols] of Object.entries(LATER)) {
+    const have = (await d.prepare(`PRAGMA table_info(${table})`).all()).results.map((c) => c.name);
+    for (const [name, type] of Object.entries(cols)) {
+      if (have.includes(name)) continue;
+      // two copies of the code can get here at once: the second one finds the column already there
+      try { await d.prepare(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`).run(); } catch (e) { if (!/duplicate/i.test(String(e))) throw e; }
+    }
+  }
+}
+
 let ready = null; // one check per running copy of the code
 export function db(env) {
   if (!env.DB) return null;
-  if (!ready) ready = env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))).catch((e) => { ready = null; throw e; });
+  if (!ready) ready = env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))).then(() => grow(env.DB)).catch((e) => { ready = null; throw e; });
   return ready.then(() => env.DB);
 }
 
@@ -190,7 +203,7 @@ export async function sendMail(env, to, letterOf) {
 
 // ---- what other members may see of a person ---------------------------------
 export function publicPerson(u) {
-  return { id: u.id, name: u.name, city: u.city, country: u.country, topics: safeTopics(u.topics), photo: u.photo_v ? `/api/app/photo/${u.id}?v=${u.photo_v}` : "" };
+  return { id: u.id, name: u.name, city: u.city, country: u.country, topics: safeTopics(u.topics), bio: u.bio || "", photo: u.photo_v ? `/api/app/photo/${u.id}?v=${u.photo_v}` : "" };
 }
 export function safeTopics(t) {
   try { const a = typeof t === "string" ? JSON.parse(t) : t; return Array.isArray(a) ? a.filter((x) => TOPICS.includes(x)).slice(0, 5) : []; } catch (e) { return []; }
