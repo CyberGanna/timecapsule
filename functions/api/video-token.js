@@ -42,7 +42,7 @@ export async function onRequestPost({ request, env }) {
   const role = String(body.role || "");
 
   // a signed-in member
-  let who = null, extra = {};
+  let who = null, extra = {}, seatOf = null;
   try { who = await member(request, env); } catch (e) {}
   if (who) {
     if (!who.confirmed_at) return json({ error: "confirm_email" }, 403);
@@ -53,6 +53,8 @@ export async function onRequestPost({ request, env }) {
     if (table ? table.ended_at : !owner) return json({ error: "no_table" }, 404);
     if (role === "host" && table && table.host_id !== who.id && !owner) return json({ error: "not_host" }, 403);
     name = who.name;
+    // remembered, so that this person can rate the table afterwards (functions/api/app/rate.js)
+    if (table && role !== "listen") seatOf = () => d.prepare("INSERT OR IGNORE INTO sat (table_id, user_id, at) VALUES (?, ?, ?)").bind(room, who.id, Date.now()).run();
     extra = { uid: who.id, photo: publicPerson(who).photo };
   }
   if (!/^[a-z0-9][a-z0-9-]{0,47}$/.test(room)) return json({ error: "bad_table" }, 400);
@@ -73,6 +75,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   // a member has one seat: sitting down on a second device takes them off the first
+  if (seatOf) { try { await seatOf(); } catch (e) {} }
   const identity = role + "-" + (who ? "m" + who.id : crypto.randomUUID().slice(0, 8));
   const now = Math.floor(Date.now() / 1000);
   const token = await sign({

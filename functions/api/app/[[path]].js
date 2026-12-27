@@ -12,6 +12,7 @@
 //   GET  photo/<id>            a member's photo
 //   GET  home                  tables and people, for the members' page
 //   POST chair {table, on}     save a chair, or give it back
+//   GET  rate / POST rate      what a person says about a table afterwards: in rate.js, next to this file
 //   POST signout / POST delete
 //   admin (the owner only): GET admin, POST invite, POST invite-revoke,
 //                           POST table, POST table-end
@@ -214,6 +215,12 @@ async function photo({ d }, path) {
 async function removeMe({ request, env, d, me }) {
   await d.batch([
     d.prepare("DELETE FROM chairs WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM ratings WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM ratings WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
+    d.prepare("DELETE FROM sat WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM tips WHERE from_id = ?1 OR to_id = ?1").bind(me.id),
+    d.prepare("DELETE FROM tips WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
+    d.prepare("DELETE FROM sat WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM chairs WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM tbls WHERE host_id = ?").bind(me.id),
     d.prepare("DELETE FROM photos WHERE user_id = ?").bind(me.id),

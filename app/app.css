@@ -160,3 +160,10 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
 .note .fix{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;margin:0}
 .note .fix .inp{flex:1 1 200px;min-height:44px;background:var(--bg)}
 .note .fix .msg{flex:1 1 100%}
+
+/* after a table: how was it, and TimeCoins (app/rate.js, which brings the look of the card itself) */
+#rate h2{margin-top:26px}#rate h2:first-child{margin-top:0}
+.rt{margin-top:10px;padding:16px 18px;border-radius:16px;background:var(--panel);display:grid;gap:10px}
+.rt>b{font-weight:600;font-size:16px}
+.rt>small{color:var(--soft);font-size:14px}
+#rate .got{margin:18px 0 0;color:var(--soft);font-size:14px}#rate .got b{color:var(--gold);font-weight:600}
