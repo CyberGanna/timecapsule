@@ -596,33 +596,22 @@
     if (ps[1]) ps[1].hidden = true;
     back.hidden = ended || removed;
     var rr = $("rrate"); if (rr) rr.remove();
-    if (satAsMember && myRole !== "host") {
+    if (satAsMember) {
       if (ended) rate(ov.querySelector(".lacts"));
-      else if (!removed && ps[1]) { ps[1].hidden = false; ps[1].textContent = T("You can say how it was when the table ends. You'll have 7 days."); }
+      else if (!removed && ps[1]) { ps[1].hidden = false; ps[1].textContent = T("Rating and tips open when the table ends. You'll have 7 days."); }
     }
     ov.hidden = false;
     reset();
   }
-  /* ---------- after the table: how was it? (members only, saved to their account) ---------- */
-  var WORDS = [["mind", "Mind-blowing"], ["pleasant", "Pleasant"], ["not", "Not so inspiring"]];
+  /* ---------- after the table: how was it, and TimeCoins (members only, saved to their account) ----------
+     The card is the members' page's own (app/rate.js), so both places look and work the same. */
   function rate(before) {
     if (!before) return;
-    before.insertAdjacentHTML("beforebegin", '<div id="rrate"><p class="rq">' + esc(T("How was this table?")) + '</p><div class="rw">' +
-      WORDS.map(function (w) { return '<button type="button" data-word="' + w[0] + '" aria-pressed="false">' + esc(T(w[1])) + "</button>"; }).join("") +
-      '</div><p class="rs" role="status">' + esc(T("Only the host sees the answers, without names.")) + "</p></div>");
+    before.insertAdjacentHTML("beforebegin", '<div id="rrate"></div>');
     var box = $("rrate"), table = TABLE;
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-word]"); if (!b) return;
-      var st = box.querySelector(".rs");
-      box.querySelectorAll("[data-word]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-      fetch("../api/app/rate", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ table: table, word: b.dataset.word }) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok; }); })
-        .catch(function () { return false; })
-        .then(function (ok) {
-          st.textContent = T(ok ? "Saved. Thank you." : "That didn't save. Try again in a moment.");
-          if (!ok) b.setAttribute("aria-pressed", "false");
-        });
-    });
+    var go = function () { if (window.SDSRate) window.SDSRate.one(box, table); };
+    if (window.SDSRate) { go(); return; }
+    var sc = document.createElement("script"); sc.src = "/app/rate.js"; sc.onload = go; document.head.appendChild(sc);
   }
   function reset() {
     room = null; S.people = []; S.speaking = null; S.to = "all"; HANDS = {}; ROWS = {}; LAB = {}; IDS = {}; ROLES = {};

@@ -40,6 +40,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS chairs (table_id TEXT NOT NULL, user_id TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (table_id, user_id))`,
   // who sat at a table (written when their video pass is made) and what they said about it afterwards
   `CREATE TABLE IF NOT EXISTS sat (table_id TEXT NOT NULL, user_id TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (table_id, user_id))`,
+  `CREATE TABLE IF NOT EXISTS tips (table_id TEXT NOT NULL, from_id TEXT NOT NULL, to_id TEXT NOT NULL, n INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (table_id, from_id, to_id))`,
   `CREATE TABLE IF NOT EXISTS ratings (table_id TEXT NOT NULL, user_id TEXT NOT NULL, word TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (table_id, user_id))`,
   `CREATE TABLE IF NOT EXISTS mail_log (email TEXT NOT NULL, ip TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS mail_log_at ON mail_log (at)`,

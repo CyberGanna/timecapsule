@@ -218,6 +218,8 @@ async function removeMe({ request, env, d, me }) {
     d.prepare("DELETE FROM ratings WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM ratings WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM sat WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM tips WHERE from_id = ?1 OR to_id = ?1").bind(me.id),
+    d.prepare("DELETE FROM tips WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM sat WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM chairs WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM tbls WHERE host_id = ?").bind(me.id),
