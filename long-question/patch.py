@@ -3,9 +3,11 @@ description of the table is very long in terms of preview? We can put ... but sh
 where you can actually read the whole thing?").
 No preview shows a description; the only text that is cut is the QUESTION, in the phone list rows of the
 Tables page (two lines, then "…"). No moving text. Instead:
-- a question that does not fit keeps its two lines, ends in a soft fade and a small teal "more";
-- "more" lets the row grow gently to show the whole question, the rows below slide down; "less" closes it;
-- tapping "more" / "less" never opens the table (the rest of the row still does);
+- a question that does not fit keeps its two lines, ends in a soft fade and a small teal arrow pointing down
+  (Gabriele 2026-12-27, after trying the words "more" / "less": "Can we have an arrow instead?");
+- the arrow lets the row grow gently to show the whole question, the rows below slide down; it then points
+  up and closes it;
+- tapping the arrow never opens the table (the rest of the row still does);
 - an opened question stays open when the list is redrawn (filters, countdown).
 Phones only (max-width 640px, body.tp2). Questions that fit are untouched. IT/ES words included (dormant).
 Page: help/live-pages/agenda.html (like calm-rows/). Idempotent (style id tc-longq).
@@ -18,22 +20,24 @@ BG = '#20264A'   # the list background on phones (calm-rows/)
 H = 'body.tp2 main#main .agenda .ev h3'
 CSS = f"""
 {H}.lq-cut{{position:relative}}
-{H} .lq-more{{all:unset;display:none;box-sizing:border-box;color:#17C3C8;font-family:inherit;font-size:14px;font-weight:500;line-height:20.9px;cursor:pointer;-webkit-tap-highlight-color:transparent}}
+{H} .lq-more{{all:unset;display:none;box-sizing:border-box;color:#17C3C8;font-family:inherit;font-size:14px;font-weight:500;line-height:20.9px;height:20.9px;cursor:pointer;-webkit-tap-highlight-color:transparent}}
 {H} .lq-more:focus-visible{{outline:2px solid #17C3C8;outline-offset:2px;border-radius:3px}}
-{H}.lq-cut .lq-more{{display:block;position:absolute;right:0;bottom:0;padding-left:40px;background:linear-gradient(90deg,rgba(32,38,74,0),{BG} 30px)}}
+{H} .lq-more svg{{display:block;width:16px;height:16px;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s ease}}
+{H}.lq-cut .lq-more{{display:block;position:absolute;right:0;bottom:0;padding-left:34px;background:linear-gradient(90deg,rgba(32,38,74,0),{BG} 30px)}}
 {H}.lq-cut .lq-more:after{{content:"";position:absolute;left:14px;right:-10px;top:-10px;bottom:-12px}}
 {H}.lq-open,{H}.lq-closing{{display:block!important;-webkit-line-clamp:unset!important;overflow:hidden}}
-{H}.lq-open .lq-more{{display:inline;position:relative;padding-left:0;margin-left:8px;background:none;white-space:nowrap}}
+{H}.lq-open .lq-more{{display:inline-block;vertical-align:top;position:relative;padding-left:0;margin-left:6px;background:none}}
+{H}.lq-open .lq-more svg{{transform:rotate(180deg)}}
 {H}.lq-open .lq-more:after{{left:-10px}}
 {H}.lq-closing .lq-more{{display:none}}
 {H}.lq-anim{{transition:height .24s ease}}
 @media (prefers-reduced-motion:reduce){{{H}.lq-anim{{transition:none}}}}
 """
 JS = r"""(function(){
-var OPEN={},W={en:["more","less"],it:["altro","meno"],es:["más","menos"]},A={en:["Show the whole question","Show less"],it:["Mostra tutta la domanda","Mostra meno"],es:["Mostrar toda la pregunta","Mostrar menos"]},busy=0,mq=window.matchMedia("(max-width:640px)");
-function lang(){var l=(window.TCI18N&&TCI18N.lang)||"en";return W[l]?l:"en"}
+var OPEN={},ARROW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>',A={en:["Show the whole question","Show less"],it:["Mostra tutta la domanda","Mostra meno"],es:["Mostrar toda la pregunta","Mostrar menos"]},busy=0,mq=window.matchMedia("(max-width:640px)");
+function lang(){var l=(window.TCI18N&&TCI18N.lang)||"en";return A[l]?l:"en"}
 function key(h){var a=h.querySelector("a");return(a||h).textContent.replace(/\s+/g," ").trim()}
-function label(h,open){var b=h.querySelector(".lq-more"),l=lang(),t=W[l][open?1:0];if(b.textContent!==t)b.textContent=t;
+function label(h,open){var b=h.querySelector(".lq-more"),l=lang();if(!b.firstChild)b.innerHTML=ARROW;
  b.setAttribute("aria-expanded",open?"true":"false");b.setAttribute("aria-label",A[l][open?1:0])}
 function mark(){if(!document.body||!document.body.classList.contains("tp2"))return;
  var hs=document.querySelectorAll("main#main .agenda .ev h3");
