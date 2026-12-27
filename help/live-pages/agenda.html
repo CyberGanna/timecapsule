@@ -7,7 +7,8 @@ body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .tm b{white-space:nowr
 .tc-ap{font-style:normal;font-size:.66em;font-weight:500;margin-left:2px;opacity:.75}
 body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .cdn:not(.tc-soon){color:#8F96C2}
 body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .cfn{color:#8F96C2;font-weight:400}
-body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .jbtn.on{height:32px;min-height:32px;width:80px!important;min-width:0;padding:0!important;margin-left:-10px!important;font-size:12px!important;border-radius:9px;white-space:nowrap;justify-self:end}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .jbtn.on{height:32px;min-height:32px;width:90px!important;min-width:0;padding:0!important;margin-left:0!important;font-size:12px!important;border-radius:9px;white-space:nowrap;justify-self:end}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .ev:has(.jbtn.on){grid-template-columns:64px minmax(0,1fr) 90px!important}
 body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .jbtn.ghost{color:#17C3C8;background:#2B315C;border:1px solid #3D4474;border-radius:9px;height:32px;min-height:32px;width:70px;min-width:0;padding:0;justify-self:end}
 body.tp2 main#main .sec > .sh h2{font-weight:600;font-size:23px;letter-spacing:-.3px;line-height:1.15}
 body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh{flex-direction:column;align-items:flex-start;gap:2px}
@@ -28,7 +29,7 @@ body.tp2 main#main .agenda .ev h3.lq-open .lq-more:after{left:-10px}
 body.tp2 main#main .agenda .ev h3.lq-closing .lq-more{display:none}
 body.tp2 main#main .agenda .ev h3.lq-anim{transition:height .24s ease}
 @media (prefers-reduced-motion:reduce){body.tp2 main#main .agenda .ev h3.lq-anim{transition:none}}
-}</style><script id="tc-longq-js">(function(){
+}html body main .live .tbl h3,html body .tbl .tb h3{-webkit-line-clamp:4!important}</style><script id="tc-longq-js">(function(){
 var OPEN={},ARROW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>',A={en:["Show the whole question","Show less"],it:["Mostra tutta la domanda","Mostra meno"],es:["Mostrar toda la pregunta","Mostrar menos"]},busy=0,mq=window.matchMedia("(max-width:640px)");
 function lang(){var l=(window.TCI18N&&TCI18N.lang)||"en";return A[l]?l:"en"}
 function key(h){var a=h.querySelector("a");return(a||h).textContent.replace(/\s+/g," ").trim()}
