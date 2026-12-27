@@ -41,7 +41,7 @@ t();setInterval(t,2000)})();"""
 M = 'body main#main .sec > .row'
 MYTABLES_CSS = f"""
 {M}{{background:{BAND};margin-left:-20px;margin-right:-20px;padding-left:20px!important;padding-right:20px!important;border-top-color:transparent!important;border-bottom-color:transparent!important}}
-{M} ~ .row:before{{content:"";position:absolute;left:86px;right:0;top:0;height:1px;background:{LINE};pointer-events:none}}
+{M} ~ .row:before,body main#main.mt-dates .sec + .sec > .sh + .row:before{{content:"";position:absolute;left:86px;right:0;top:0;height:1px;background:{LINE};pointer-events:none}}
 {M} .mt-free,{M} .mt-free span{{color:{GREY};font-weight:400}}
 {M} .tm.mtd{{background:#2D3463}}
 """
