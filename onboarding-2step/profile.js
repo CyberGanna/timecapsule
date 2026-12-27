@@ -10,7 +10,7 @@
  if(!/[#&]me(&|$)/.test(location.hash))return;
  var o,uni;try{o=JSON.parse(localStorage.getItem("tc-ob"));uni=localStorage.getItem("tc-uni")}catch(e){}
  if(!o||!o.name)return;
- var C={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F",Science:"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Tech":"#A9B8D9",Languages:"#E8E4D8",Art:"#FF6F91",Music:"#9FA8FF"};
+ var C={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F",Science:"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Tech":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Art:"#FF6F91",Music:"#9FA8FF"};
  var T=function(s){return window.TCI18N&&TCI18N.t?TCI18N.t(s):s};
  function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
  function fill(){

@@ -19,7 +19,7 @@ const LINK_HOURS = 24;
 const DEFAULT_FROM = "SitDownSociety <hello@sitdownsociety.com>";
 const MAIL_API = "https://api.resend.com/emails";
 
-export const TOPICS = ["Philosophy", "Religion", "Home", "Craft", "Energy", "Travel", "Science", "History", "Society", "Wellbeing", "Books & Films", "Work & Tech", "Languages", "Art", "Music"];
+export const TOPICS = ["Philosophy", "Religion", "Home", "Craft", "Energy", "Travel", "Science", "History", "Society", "Wellbeing", "Books & Films", "Work & Tech", "Languages", "Sport", "Art", "Music"];
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
