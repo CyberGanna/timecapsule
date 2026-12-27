@@ -9,6 +9,8 @@ row-lines/ on these lists (his words: "I have a problem with the white lines").
   starts in under 15 minutes, grey for "N chairs free" and the other countdowns.
 - Save is a small box with soft corners, never a round pill ("The buttons need to be not as topic
   tabs": round pills are for topics only).
+- "Chair saved" box 90px wide with its own column, so the words are not cramped and never sit on the
+  question (Gabriele 2026-12-27: "increase slightly so the text is not so cramped").
 - Section headings are bold with their note in grey underneath.
 Pages: agenda.html (every list section without live cards), mytables.html, Profile v2 row lists.
 Idempotent. ORDER after a rebuild: after row-lines/, tables-calm/ and controls-rule/; before
@@ -31,7 +33,8 @@ AGENDA_CSS = f"""
 .tc-ap{{font-style:normal;font-size:.66em;font-weight:500;margin-left:2px;opacity:.75}}
 {S} .cdn:not(.tc-soon){{color:{GREY}}}
 {S} .cfn{{color:{GREY};font-weight:400}}
-{S} .jbtn.on{{height:32px;min-height:32px;width:80px!important;min-width:0;padding:0!important;margin-left:-10px!important;font-size:12px!important;border-radius:9px;white-space:nowrap;justify-self:end}}
+{S} .jbtn.on{{height:32px;min-height:32px;width:90px!important;min-width:0;padding:0!important;margin-left:0!important;font-size:12px!important;border-radius:9px;white-space:nowrap;justify-self:end}}
+{S} .ev:has(.jbtn.on){{grid-template-columns:64px minmax(0,1fr) 90px!important}}
 {S} .jbtn.ghost{{{BTN};height:32px;min-height:32px;width:70px;min-width:0;padding:0;justify-self:end}}
 body.tp2 main#main .sec > .sh h2{{font-weight:600;font-size:23px;letter-spacing:-.3px;line-height:1.15}}
 body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh{{flex-direction:column;align-items:flex-start;gap:2px}}
