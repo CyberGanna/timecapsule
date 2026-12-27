@@ -7,6 +7,7 @@ What this does:
 - TimeCoins page: the list under "Use your coins" is one short list of the three (no "For you" / "Pass it on" groups),
   the note under "Always free", the sample History lines, the rule view ("What coins can buy", "Paid with coins",
   "Open questions") no longer name anything that is gone.
+- "Always free" (list and rule view) no longer lists the live transcript or Keep and Ask notes: neither exists any more.
 - Guides: "Coins you can use" names the three uses instead of "a recap of a past table".
 - FAQ (Gabriele: "Update faq etc"): new question "What can I use TimeCoins for?" before "Can I buy TimeCoins?",
   with IT/ES in its own small script (tc-coin-uses-dict).
@@ -45,6 +46,10 @@ TEXT = [
   "5 monete per un posto in più e 8 per trenta minuti in più vanno bene per il pilota?"),
  ("¿Son adecuadas 5 monedas por una silla más y 20 por subtítulos en directo para el piloto?",
   "¿Son adecuadas 5 monedas por una silla más y 8 por treinta minutos más para el piloto?"),
+ # rule view: what stays free (no live transcript, no Keep and Ask notes any more)
+ ("hosting with up to 8 chairs, the live transcript and your copy of it, private notes with Keep and Ask, rating", "hosting with up to 8 chairs, rating"),
+ ("la trascrizione dal vivo e la tua copia, le note private con Tieni e Chiedi, ", ""),
+ ("la transcripción en directo y tu copia, las notas privadas con Guardar y Preguntar, ", ""),
  # Guides: coins you can use
  ("a balance you can spend on extras, such as extra chairs at a table you host (5 TimeCoins each, up to 12 chairs) or a recap of a past table.",
   "a balance you can use for extra chairs at a table you host (5 TimeCoins each, up to 12 chairs), for extra minutes, or to back a table idea."),
@@ -108,6 +113,8 @@ def coins_page(h):
                   "['out','Mon 2 Nov','Thirty more minutes','“Can a city be kind?”',8]")
     h = h.replace("['out','Thu 29 Oct','Table recap','“Where is home?”',3]",
                   "['out','Thu 29 Oct','Back a table idea','“Where is home?”',5]")
+    # "Always free": the live transcript and Keep and Ask notes no longer exist
+    h = h.replace('"The live transcript and your copy of it","Private notes, Keep and Ask",', '')
     # the sheet's small notes for captions and the library edition
     h = h.replace(":cur.id==='cap'?T('Captions use the transcript, so they only run if the table keeps one.')"
                   ":cur.id==='book'?T('Every guest is asked first. If anyone says no, nothing is charged.'):'';", ":'';")
