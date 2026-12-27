@@ -6,8 +6,8 @@ What it does
 
 - **Invitation**: the owner makes a link (`/app/join?i=…`), one per friend, or has it sent by email.
 - **Sign-up** (`/app/join`): email, then name, photo, city and topics. An email with a link confirms the address; the link has to be opened before the first chair is saved or the first table joined.
-- **Members' page** (`/app/`): real tables (save a chair, join when the door opens 10 minutes before), who is here. Sign in again with a link by email, no password.
-- **The owner** also sees: invite a friend, host a table, members.
+- **Members' page** (`/app/`): real tables (save a chair, join when the door opens 10 minutes before), who is here, a profile for each member, and any member can host a table (three waiting at most) and remove their own. Sign in again with a link by email, no password.
+- **The owner** also sees: invite a friend, members, and can remove any table or name another member as host.
 - **Real video table**: a member sits down under their account name; only the table's host can take the Host seat (`functions/api/video-token.js`).
 
 These pages open without the site password. A member who follows a link into the mock-up is brought back to `/app/`.

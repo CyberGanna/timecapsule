@@ -39,7 +39,7 @@ window.SDSTables = (function () {
     return '<div class="ppl"><span class="fc" aria-hidden="true">' + t.people.map(face).join("") + "</span><p>" + who + rest + "</p></div>" +
       "<p>" + (t.live ? "The table has started. Come in when you are ready." : "You meet on video and talk for about an hour.") + "</p>" +
       '<div class="do">' + act(t, me) + "</div>" +
-      (owner ? '<button type="button" class="link soft" data-rend>Remove this table</button>' : "");
+      (owner || t.host === me.id ? '<button type="button" class="link soft" data-rend>Remove this table</button>' : "");
   }
   function html(tables, me, owner) {
     return '<ul class="tb">' + tables.map(function (t, i) {
@@ -54,7 +54,7 @@ window.SDSTables = (function () {
 
   /* o: me() the account; tables() the list; api(path, body); reload() gets the list again (a promise);
         confirmed() a promise of true once the email is confirmed; wrong(note) "Wrong address?" was tapped;
-        toggle: this file opens and closes the rows (the sign-up page does that itself); owner: may remove a table */
+        toggle: this file opens and closes the rows (the sign-up page does that itself); owner: may remove any table (a host can always remove their own) */
   function bind(root, o) {
     var find = function (li) { return li && o.tables().filter(function (x) { return x.id === li.dataset.rid; })[0]; };
     function ask(li) {
@@ -100,7 +100,7 @@ window.SDSTables = (function () {
         o.confirmed().then(function (ok) { if (ok) { name(); location.href = j.href; } else ask(li); });
         return;
       }
-      if (x && t && o.owner) {
+      if (x && t && (o.owner || t.host === o.me().id)) {
         if (x.dataset.sure) { x.disabled = true; o.api("table-end", { id: t.id }).then(function () { return o.reload(); }).then(function () { if (o.gone) o.gone(); }); }
         else { x.dataset.sure = "1"; x.textContent = "Tap again to remove it for everyone"; }
       }
