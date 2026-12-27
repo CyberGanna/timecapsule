@@ -13,10 +13,11 @@
 //   GET  home                  tables and people, for the members' page
 //   GET  person?id=ID          one member's profile: what they said about themselves and what they did here
 //   POST chair {table, on}     save a chair, or give it back
+//   POST table {title, topic, starts_at}   host a table (any member with a confirmed email)
+//   POST table-end {id}        take a table away: its host, or the owner
 //   GET  rate / POST rate      what a person says about a table afterwards: in rate.js, next to this file
 //   POST signout / POST delete
-//   admin (the owner only): GET admin, POST invite, POST invite-revoke,
-//                           POST table, POST table-end
+//   admin (the owner only): GET admin, POST invite, POST invite-revoke
 import { db, json, now, member, startSession, endSession, makeLink, useLink, mailReady, mayMail, sendMail, LETTERS,
   cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, TOPICS } from "../../../server/account.js";
 
@@ -43,8 +44,8 @@ export async function onRequest(context) {
     const ctx = { request, env, d, me, body, url: new URL(request.url) };
     const key = method + " " + path.replace(/^photo\/.+$/, "photo");
     const open = { "GET setup": () => setup(env), "GET invite": invite, "POST start": start, "POST signin": signin, "POST enter": enter, "POST signout": signout, "GET me": getMe };
-    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe };
-    const admin = { "GET admin": adminHome, "POST invite": newInvite, "POST invite-revoke": revokeInvite, "POST table": newTable, "POST table-end": endTable };
+    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable };
+    const admin = { "GET admin": adminHome, "POST invite": newInvite, "POST invite-revoke": revokeInvite };
     if (open[key]) return await open[key](ctx);
     if (mine[key]) return me ? await mine[key](ctx, path) : json({ error: "signed_out" }, 401);
     if (admin[key]) return isAdmin(env, me) ? await admin[key](ctx) : json({ error: "forbidden" }, 403);
@@ -309,19 +310,31 @@ async function revokeInvite({ d, body }) {
   return json({ ok: true });
 }
 
-async function newTable({ d, me, body }) {
+const MAX_AHEAD = 3; // tables a member can have waiting at one time
+
+async function newTable({ env, d, me, body }) {
+  if (!me.confirmed_at) return json({ error: "confirm_email" }, 403);
+  if (!me.onboarded_at) return json({ error: "no_name" }, 403);
   const title = line(body.title, 140), topic = TOPICS.includes(body.topic) ? body.topic : "", at = Number(body.starts_at);
-  if (!title || !topic || !Number.isFinite(at) || at < now() - 36e5) return json({ error: "bad_table" }, 400);
+  if (!title || !topic || !Number.isFinite(at) || at < now() - 5 * 6e4 || at > now() + 60 * 864e5) return json({ error: "bad_table" }, 400);
   const seats = Math.max(2, Math.min(8, parseInt(body.seats, 10) || 8));
   const slug = title.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32).replace(/-+$/, "") || "table";
   const id = slug + "-" + randomCode(5);
-  // the owner hosts, unless another member is named as the host
-  const host = body.host ? await d.prepare("SELECT id FROM users WHERE id = ? AND onboarded_at IS NOT NULL").bind(String(body.host)).first() : me;
+  // a member hosts their own table; the owner can name another member as the host
+  const owner = isAdmin(env, me);
+  const host = owner && body.host ? await d.prepare("SELECT id FROM users WHERE id = ? AND onboarded_at IS NOT NULL").bind(String(body.host)).first() : me;
   if (!host) return json({ error: "bad_host" }, 400);
+  if (!owner) {
+    const n = await d.prepare("SELECT COUNT(*) AS n FROM tbls WHERE host_id = ? AND ended_at IS NULL AND starts_at > ?").bind(me.id, now() - LASTS).first();
+    if (n.n >= MAX_AHEAD) return json({ error: "too_many_tables", max: MAX_AHEAD }, 409);
+  }
   await d.prepare("INSERT INTO tbls (id, title, topic, starts_at, seats, host_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, title, topic, at, seats, host.id, now()).run();
   return json({ ok: true, id });
 }
-async function endTable({ d, body }) {
-  await d.prepare("UPDATE tbls SET ended_at = ? WHERE id = ? AND ended_at IS NULL").bind(now(), String(body.id || "")).run();
+async function endTable({ env, d, me, body }) {
+  const t = await d.prepare("SELECT host_id FROM tbls WHERE id = ? AND ended_at IS NULL").bind(String(body.id || "")).first();
+  if (!t) return json({ ok: true });
+  if (t.host_id !== me.id && !isAdmin(env, me)) return json({ error: "forbidden" }, 403);
+  await d.prepare("UPDATE tbls SET ended_at = ? WHERE id = ?").bind(now(), String(body.id)).run();
   return json({ ok: true });
 }

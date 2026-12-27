@@ -109,6 +109,12 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
 .tb .more .note{margin:0}
 .empty{margin:0;padding:22px 18px;border-radius:16px;background:var(--panel);color:var(--soft);font-weight:300}
 
+/* host a table: a button under the list that opens the form in place */
+#host{display:grid;gap:12px;justify-items:start}
+.form.card{width:100%;max-width:none;padding:18px;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
+.form .acts{display:flex;gap:10px;flex-wrap:wrap}
+#host .note{width:100%}
+
 /* people */
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0;padding:0;list-style:none}
 .people li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3);min-width:0}
@@ -173,7 +179,7 @@ textarea.inp{padding:12px 16px;min-height:96px;line-height:1.5;resize:vertical;f
  .tb .h{padding:14px 16px}.tb .more{padding:2px 16px 16px}.tb b{font-size:16px}.tb .m{font-size:12.5px;gap:6px}.tb .b{padding:0 14px}
  .row2{grid-template-columns:1fr}
  .primary{width:100%}
- #bio .acts .primary{width:auto;flex:1}
+ #bio .acts .primary,.form .acts .primary{width:auto;flex:1}
  .nums{gap:26px}
  .inp{font-size:16px}
 }

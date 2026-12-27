@@ -3,7 +3,8 @@
  *   #enter=...            the link from the email: confirms the address and signs in
  *   signed in             real tables (save a chair, join), who is here
  *   #p=<member>           a member's profile (your own: a few words about you can be written there)
- *   the owner (ADMIN_EMAIL in Cloudflare) also gets: invite a friend, add a table, members
+ *                         any member can host a table (three waiting at most) and remove their own
+ *   the owner (ADMIN_EMAIL in Cloudflare) also gets: invite a friend, members, removing any table
  * Everything comes from /api/app/ (functions/api/app/, server/account.js). */
 (function () {
   "use strict";
@@ -25,6 +26,8 @@
     bad_email: "This doesn't look like an email address.",
     signed_in: "This address can't be changed here any more.",
     bad_table: "Give the table a question, a topic, a day and an hour that is still to come.",
+    too_many_tables: "You have three tables waiting. Hold one of them first, or remove one.",
+    confirm_email: "Open the link we sent to your email first.",
   };
   var say = function (r) { return SAY[r.error] || "That didn't work. Check your connection and try again."; };
   var validMail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
@@ -100,7 +103,7 @@
 
   function tablesBlock() {
     return DATA.tables.length ? T.html(DATA.tables, ME, ME.admin)
-      : '<p class="empty">' + (ME.admin ? "No table yet. Add the first one below." : "No table is planned yet. The first one will appear here.") + "</p>";
+      : '<p class="empty">' + "No table is planned yet. Host the first one." + "</p>";
   }
   function peopleBlock() {
     return '<ul class="people">' + DATA.people.map(function (p) {
@@ -164,11 +167,51 @@
   function home() {
     menu();
     show('<section class="intro"><h1>Pull up a chair.</h1>' + (ME.confirmed ? "" : T.linkNote(ME.email, "to save a chair or join a table")) + "</section>" +
-      '<section><h2>Tables</h2><div id="tbs">' + tablesBlock() + "</div></section>" +
+      '<section><h2>Tables</h2><div id="tbs">' + tablesBlock() + '</div><div id="host">' + hostButton() + "</div></section>" +
       '<section><h2>Who\'s here</h2>' + peopleBlock() + "</section>" +
       (ME.admin && ADMIN ? tools() : ""));
     if (ME.admin && ADMIN) wireTools();
   }
+  /* ---------- host a table: any member, opened in place ---------- */
+  function hostButton() { return '<button type="button" class="primary host" data-host>Host a table</button>'; }
+  function hostForm() {
+    var d = new Date(Date.now() + 864e5), pad = function (n) { return String(n).padStart(2, "0"); };
+    var day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    return '<form class="form card" id="tbl" novalidate>' +
+      '<div class="field"><label for="tq">Your question</label><input class="inp" id="tq" maxlength="140" autocomplete="off" placeholder="What do you want to talk about?"></div>' +
+      '<div class="field"><label for="tt">Topic</label><select class="inp" id="tt"><option value="">Choose a topic</option>' + Object.keys(T.TOPICS).map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="row2"><div class="field"><label for="td">Day</label><input class="inp" id="td" type="date" value="' + day + '"></div><div class="field"><label for="th">Hour · your time</label><input class="inp" id="th" type="time" value="19:00"></div></div>' +
+      (ME.admin ? '<div class="field"><label for="tw">Host</label><select class="inp" id="tw">' + DATA.people.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === ME.id ? " selected" : "") + ">" + esc(p.name) + (p.id === ME.id ? " (you)" : "") + "</option>"; }).join("") + "</select></div>" : "") +
+      '<p class="fine">Up to 8 people, about an hour, on video. The door opens 10 minutes before.</p>' +
+      '<span class="acts"><button class="primary host" type="submit">Host this table</button><button class="calm" type="button" data-host-no>Cancel</button></span><p class="msg" role="status"></p></form>';
+  }
+  view.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var box = $("#host"); if (!box) return;
+    if (e.target.closest("[data-host-no]")) { box.innerHTML = hostButton(); return; }
+    if (!e.target.closest("[data-host]")) return;
+    var open = function () {
+      box.innerHTML = hostForm();
+      var tbl = $("#tbl"); $("#tq").focus();
+      tbl.addEventListener("input", function () { $(".msg", tbl).textContent = ""; });
+      tbl.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var msg = $(".msg", tbl), b = $("button", tbl), at = new Date($("#td").value + "T" + ($("#th").value || "00:00")).getTime();
+        b.disabled = true; msg.textContent = "";
+        api("table", { title: $("#tq").value, topic: $("#tt").value, starts_at: at, host: ME.admin ? $("#tw").value : undefined }).then(function (r) {
+          if (!r.ok) { b.disabled = false; msg.textContent = say(r); return; }
+          reload().then(function () {
+            $("#tbs").innerHTML = tablesBlock();
+            box.innerHTML = hostButton() + '<p class="msg" role="status">Your table is in the list. Friends can save a chair now.</p>';
+            var li = view.querySelector('.tb li[data-rid="' + r.id + '"]'); if (li) li.scrollIntoView({ block: "center", behavior: "smooth" });
+          });
+        });
+      });
+    };
+    /* hosting needs the confirmed email, like saving a chair */
+    if (ME.confirmed) open();
+    else reload().then(function () { if (ME.confirmed) open(); else box.innerHTML = hostButton() + T.linkNote(ME.email, "to host a table"); });
+  });
   T.bind(view, {
     me: function () { return ME; }, tables: function () { return DATA ? DATA.tables : []; }, api: api, reload: reload, toggle: true,
     get owner() { return !!(ME && ME.admin); },
@@ -211,25 +254,17 @@
     }).join("") + "</ul>";
   }
   function tools() {
-    var d = new Date(Date.now() + 864e5), pad = function (n) { return String(n).padStart(2, "0"); };
-    var day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
     return '<div class="tools">' +
       '<section><h2>Invite a friend</h2><form class="form" id="inv" novalidate>' +
       '<div class="field"><label for="in">Friend\'s name</label><input class="inp" id="in" maxlength="60" autocomplete="off"></div>' +
       '<div class="field"><label for="ie">Their email · optional</label><input class="inp" id="ie" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="name@example.com"></div>' +
       '<p class="fine">With an email, the invitation is sent for you. Without one, you get a link to send yourself. Each invitation is for one person.</p>' +
       '<button class="primary" type="submit">Make the invitation</button><p class="msg" role="status"></p></form><div id="made"></div><div id="invs">' + inviteRows() + "</div></section>" +
-      '<section><h2>Host a table</h2><form class="form" id="tbl" novalidate>' +
-      '<div class="field"><label for="tq">The question</label><input class="inp" id="tq" maxlength="140" autocomplete="off" placeholder="What do you want to talk about?"></div>' +
-      '<div class="field"><label for="tt">Topic</label><select class="inp" id="tt"><option value="">Choose a topic</option>' + Object.keys(T.TOPICS).map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>" +
-      '<div class="row2"><div class="field"><label for="td">Day</label><input class="inp" id="td" type="date" value="' + day + '"></div><div class="field"><label for="th">Hour · your time</label><input class="inp" id="th" type="time" value="19:00"></div></div>' +
-      '<div class="field"><label for="tw">Host</label><select class="inp" id="tw">' + DATA.people.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === ME.id ? " selected" : "") + ">" + esc(p.name) + (p.id === ME.id ? " (you)" : "") + "</option>"; }).join("") + "</select></div>" +
-      '<button class="primary host" type="submit">Add the table</button><p class="msg" role="status"></p></form></section>' +
       "<section><h2>Members · " + ADMIN.members.length + '</h2><div id="mems">' + memberRows() + "</div></section></div>";
   }
   var refreshAdmin = function () { return api("admin").then(function (a) { if (a.ok) ADMIN = a; }); };
   function wireTools() {
-    var inv = $("#inv"), tbl = $("#tbl");
+    var inv = $("#inv");
     inv.addEventListener("submit", function (e) {
       e.preventDefault();
       var msg = $(".msg", inv), email = $("#ie").value.trim(), b = $("button", inv);
@@ -241,17 +276,6 @@
         $("#made").innerHTML = '<div class="made" role="status"><b style="font-weight:500">' + (email ? r.sent ? "Invitation sent to " + esc(email) + "." : "The email could not be sent. Send this link yourself:" : "Here is the link to send:") + "</b><code>" + esc(r.link) + '</code><span><button type="button" class="calm" data-copy="' + esc(r.link) + '">Copy link</button></span></div>';
         inv.reset();
         refreshAdmin().then(function () { $("#invs").innerHTML = inviteRows(); });
-      });
-    });
-    tbl.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var msg = $(".msg", tbl), b = $("button", tbl), at = new Date($("#td").value + "T" + ($("#th").value || "00:00")).getTime();
-      b.disabled = true; msg.textContent = "";
-      api("table", { title: $("#tq").value, topic: $("#tt").value, starts_at: at, host: $("#tw").value }).then(function (r) {
-        b.disabled = false;
-        if (!r.ok) { msg.textContent = say(r); return; }
-        $("#tq").value = ""; $("#tt").value = "";
-        reload().then(function () { $("#tbs").innerHTML = tablesBlock(); msg.textContent = "Added. It is in the list above."; });
       });
     });
   }
