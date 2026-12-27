@@ -5,7 +5,8 @@
    inside #p-msg (16/14 -> 17/15, phones 17/15 -> 18/16). The top line of the tab keeps the size it
    shares with the Notes and People tabs.
    2026-12-27 (his iPhone test: "that grayish text on the chat should be smaller so they don't compete
-   with the actual chat message"): the small grey lines in the Chat tab are 12px (13px on phones).
+   with the actual chat message"; "highlight more the selection in the to: menu"): the chosen name in the
+   To menu is white, heavier, with a teal edge; the small grey lines in the Chat tab are 12px (13px on phones).
 Idempotent, marker "tc-chatfont". Run after every other patch of these pages (Chats: after controls-rule/;
 Live Table: after panel-type/, private-chat/, host-on-screen/), before lang-dormant/ and fouc/.
   python3 chat-font/patch.py
@@ -38,7 +39,9 @@ CSS_LIVE = ('<style id="tc-chatfont">/* chat-font: Chat tab text one point large
             'html .panel #p-msg .pvbar .pvi{font-size:15px}\n'
             'html .panel #p-msg .pvbar .pvi small{font-size:12px}\n'
             '@media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:13px}'
-            'html .panel #p-msg .pvbar .pvi{font-size:16px}}\n</style>')
+            'html .panel #p-msg .pvbar .pvi{font-size:16px}}\n'
+            '/* who the message goes to is plain to see: white, heavier, teal edge */\n'
+            'html .panel #p-msg .compose .to select{color:#fff;font-weight:600;border-color:rgba(46,196,198,.7)}\n</style>')
 JOBS = [('help/live-pages/chats.html', CSS_CHATS),
         ('live-table/timecapsule-live-table.html', CSS_LIVE),
         ('live-table/timecapsule-live-table-real.html', CSS_LIVE)]
