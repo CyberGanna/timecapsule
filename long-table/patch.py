@@ -4,7 +4,8 @@ rid of the circular graphic, can we change this one with a long table, kind of L
 Seen from the FRONT, like the painting, and very basic (his words: "Faces, just circles. The table,
 I want a very simple rectangle that the leg is just same width as the table itself. It starts at the
 end, not in the middle ... up a straight line, right down a straight line with some thickness, but
-nothing fancy"): the table is ONE thick line, up at the left end, across, down at the right end;
+nothing fancy"): the table is ONE thick band (22 wide, filled like the cards, thin outline; "thicker, like the one you
+drew before, but up, across and down with the same width"), up at the left end, across, down at the right end;
 above it a row of seven circles (dashed = empty chairs). The middle circle is the teal one where the
 old drawing had a teal chair ("your chair"); where the drawing carries a + or a ? the middle place
 is left free for it. Same colours and size (180 x 150). No shoulders, no cloth, no separate legs.
@@ -15,9 +16,9 @@ edge-states/body.html so a rebuild keeps it. Idempotent.
 """
 import os, re, subprocess
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-NEW = r"""const tbl=(o={})=>{/*long-table*/const hi=o.hi!=null,mid=!!o.mid,p=(x,on)=>`<circle cx="${x}" cy="56" r="9" fill="${on?'rgba(23,195,200,.18)':'#252B52'}" stroke="${on?'#17C3C8':'#3A4175'}" stroke-width="2" ${on?'':'stroke-dasharray="3 3"'}/>`;
+NEW = r"""const tbl=(o={})=>{/*long-table*/const hi=o.hi!=null,mid=!!o.mid,p=(x,on)=>`<circle cx="${x}" cy="54" r="9" fill="${on?'rgba(23,195,200,.18)':'#252B52'}" stroke="${on?'#17C3C8':'#3A4175'}" stroke-width="2" ${on?'':'stroke-dasharray="3 3"'}/>`;
  const s=[24,46,68,90,112,134,156].map((x,i)=>i===3?(mid?'':p(x,hi)):p(x,false)).join('');
- return `<svg viewBox="0 0 180 150" aria-hidden="true"><ellipse cx="90" cy="140" rx="80" ry="6" fill="rgba(0,0,0,.18)"/>${s}<path d="M10 132V76H170V132" fill="none" stroke="#3A4175" stroke-width="5" stroke-linejoin="miter" stroke-linecap="butt"/>${o.mid||''}</svg>`};"""
+ return `<svg viewBox="0 0 180 150" aria-hidden="true"><ellipse cx="90" cy="140" rx="80" ry="6" fill="rgba(0,0,0,.18)"/>${s}<path d="M6 132V74H174V132H152V96H28V132Z" fill="#20264A" stroke="#3A4175" stroke-width="2" stroke-linejoin="miter"/>${o.mid||''}</svg>`};"""
 OLD = re.compile(r"const tbl=\(o=\{\}\)=>\{.*?\$\{o\.mid\|\|''\}</svg>`\};", re.S)
 files = subprocess.run(['git', 'grep', '-l', 'const tbl=(o={})=>', '--', '*.html', '*.js'], capture_output=True, text=True, cwd=ROOT).stdout.split()
 for f in files:
