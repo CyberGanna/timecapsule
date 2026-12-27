@@ -2424,7 +2424,7 @@ io.observe(u)})();</script><!--/tc-land123-->
     if(!moveLP()){var n=0,t=setInterval(function(){if(moveLP()||++n>40)clearInterval(t)},100)}
   }
   /* pause the globe when it is scrolled away */
-  addEventListener('scroll',function(){window.__lpPause=scrollY>innerHeight*1.05},{passive:true});
+  addEventListener('scroll',function(){window.__lpPause=scrollY>innerHeight*.5},{passive:true});
   /* the long read: one chapter at a time */
   var rd=document.getElementById('read'),pg=rd&&rd.querySelector('.rd-pg i'),lastFocus=null;
   function setHash(h){try{history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))}catch(e){}}
@@ -2434,7 +2434,7 @@ io.observe(u)})();</script><!--/tc-land123-->
     rd.querySelectorAll('.rd-tabs button').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-go')===k)});
     var cur=rd.querySelector('.rd-tabs button[aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'nearest'});
     rd.scrollTop=0;prog();setHash('read='+k);var x=rd.querySelector('.rd-x');if(x)x.focus({preventScroll:true})}
-  function closeRd(){if(!rd||rd.hidden)return;rd.hidden=true;document.documentElement.classList.remove('rd-open');document.body.classList.remove('rd-open');window.__lpPause=scrollY>innerHeight*1.05;setHash('');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+  function closeRd(){if(!rd||rd.hidden)return;rd.hidden=true;document.documentElement.classList.remove('rd-open');document.body.classList.remove('rd-open');window.__lpPause=scrollY>innerHeight*.5;setHash('');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
   function prog(){if(!pg)return;var m=rd.scrollHeight-rd.clientHeight;pg.style.width=(m>0?Math.min(100,rd.scrollTop/m*100):100)+'%'}
   if(rd){rd.addEventListener('scroll',prog,{passive:true});
     rd.addEventListener('click',function(e){if(e.target.closest('[data-rdx]')){e.preventDefault();closeRd()}});
@@ -2798,38 +2798,53 @@ function pop(){if(seen&&!document.hidden){var i;do{i=Math.floor(Math.random()*ti
  var d=document.createElement('div');d.className='tc-picmb';d.setAttribute('data-noi18n','');d.innerHTML=SVG+(names[j]?'<em></em>':'');if(names[j])d.querySelector('em').textContent=from()+' '+names[j];tiles[i].appendChild(d);setTimeout(function(){d.remove()},2800)}
  setTimeout(pop,5500+Math.random()*4500)}
 setTimeout(pop,2500)})();</script>
-<script id="tc-globe-touch">/* phones: a drag on the planet turns it; past the tilt limit it scrolls the page */
+<script id="tc-globe-touch">/* phones: a drag on the planet turns it; past the tilt limit it scrolls the page.
+   v2 (globe-steady): the hand-made scroll measures the finger on the SCREEN (the window can shift under a
+   still finger when the browser's bars move, which fed back into the scroll), moves the page once per
+   frame by whole pixels, and lets go with a glide that slows like the phone's own. */
 (function(){
   if(typeof cv==="undefined"||typeof rot==="undefined")return;
-  var on=false,x0=0,y0=0,lat0=0,lon0=0,sc0=0,ly=0,lt=0,v=0,raf=0;
-  function top(y){window.scrollTo({top:y,left:0,behavior:"instant"})}
+  var on=false,x0=0,y0=0,lat0=0,lon0=0,sc0=0,ly=0,lt=0,v=0,raf=0,want=null,fr=0,r0=1,gl=false,set=0;
+  function put(y){set=Math.max(0,Math.round(y));window.scrollTo({top:set,left:0,behavior:"instant"})}
+  /* the glide lets go the moment anything else moves the page: a new touch anywhere, a wheel, or a scroll it did not make
+     (seen in his recording: a finger back on the page while the glide still ran, and the two fought) */
+  function drop(){gl=false;cancelAnimationFrame(raf)}
+  addEventListener("touchstart",drop,{capture:true,passive:true});addEventListener("wheel",drop,{capture:true,passive:true});
+  function frame(){fr=0;if(want!==null&&Math.abs(want-window.scrollY)>=1)put(want)}
+  function ask(y){want=y;if(!fr)fr=requestAnimationFrame(frame)}
   function done(){
-    if(!on)return;on=false;
+    if(!on)return;on=false;want=null;
     try{dragging=false}catch(e){}cv.classList.remove("drag");
-    if(v>0.25&&window.scrollY>0){var last=performance.now();(function glide(now){var dt=Math.min(40,now-last);last=now;top(window.scrollY+v*dt);v*=Math.pow(0.95,dt/16);if(v>0.03)raf=requestAnimationFrame(glide)})(last)}
+    if(v>0.15&&window.scrollY>0){
+      var last=performance.now(),pos=window.scrollY;v=Math.min(v,4);gl=true;set=Math.round(pos);
+      (function glide(now){
+        if(!gl||Math.abs(window.scrollY-set)>1.5){gl=false;return}
+        var dt=Math.min(40,now-last);last=now;pos+=v*dt;put(pos);v*=Math.pow(0.9965,dt);
+        if(v>0.02&&Math.abs(window.scrollY-set)<=1.5)raf=requestAnimationFrame(glide);else gl=false})(last);
+    }
   }
   cv.addEventListener("touchstart",function(e){
-    cancelAnimationFrame(raf);on=false;
+    drop();on=false;want=null;
     if(!matchMedia("(max-width:760px)").matches||e.touches.length!==1||window.scrollY>8)return;
     var t=e.touches[0];if(Math.hypot(t.clientX-CX,t.clientY-CY)>R)return;
-    on=true;x0=t.clientX;y0=ly=t.clientY;lat0=rot.lat;lon0=rot.lon;sc0=window.scrollY;lt=e.timeStamp;v=0;
+    on=true;r0=R;x0=t.screenX;y0=ly=t.screenY;lat0=rot.lat;lon0=rot.lon;sc0=window.scrollY;lt=e.timeStamp;v=0;
   },{passive:true});
   cv.addEventListener("touchmove",function(e){
     if(!on)return;
     if(e.touches.length!==1){done();return}
     if(e.cancelable)e.preventDefault();
-    var t=e.touches[0],want=lat0+(t.clientY-y0)*90/R,lat=Math.max(-60,Math.min(60,want));
-    rot.lat=lat;rot.lon=lon0+(t.clientX-x0)*90/R;
-    var over=(lat-want)*R/90, y=Math.max(0,sc0+over);
-    if(Math.abs(y-window.scrollY)>0.5)top(y);
-    var dt=e.timeStamp-lt;if(dt>0)v=over>0?(ly-t.clientY)/dt:0;
-    ly=t.clientY;lt=e.timeStamp;
+    var t=e.touches[0],aim=lat0+(t.screenY-y0)*90/r0,lat=Math.max(-60,Math.min(60,aim));
+    rot.lat=lat;rot.lon=lon0+(t.screenX-x0)*90/r0;
+    var over=(lat-aim)*r0/90;
+    ask(Math.max(0,sc0+over));
+    var dt=e.timeStamp-lt;
+    if(dt>0){var inst=over>0?(ly-t.screenY)/dt:0;v=over>0?v*.6+inst*.4:0}
+    ly=t.screenY;lt=e.timeStamp;
   },{passive:false});
   cv.addEventListener("touchend",done);cv.addEventListener("touchcancel",done);
   /* the browser took the drag over to scroll the page: let the planet spin again */
   cv.addEventListener("pointercancel",function(){try{dragging=false}catch(e){}cv.classList.remove("drag")});
-})();
-</script>
+})();</script>
 <style id="tc-globe-calm">
 #lbar .lb-x{display:inline-flex;align-items:center;gap:9px}
 #lbar .lb-x:before{content:"";flex:none;width:10px;height:10px;border-radius:2px;background:currentColor}
@@ -2933,7 +2948,24 @@ setInterval(function(){if(document.hidden)return;[].forEach.call(document.queryS
   /* a click brings the host to the same spot on the planet as before, wherever the planet sits */
   if(typeof flyTo==="function"){var fly=flyTo;flyTo=function(T){if(W<760){var c=CY;CY=base();try{fly(T)}finally{CY=c}}else fly(T)}}
 })();
-</script>
+</script><script id="tc-globe-steady">/* phones: the globe keeps its picture and its height while the address bar hides */
+(function(){
+  if(typeof cv==="undefined"||typeof resize!=="function")return;
+  if(!(window.matchMedia&&matchMedia("(pointer:coarse)").matches))return;
+  var again=false;
+  function pin(){try{cv.style.height=H+"px"}catch(e){}}
+  removeEventListener("resize",resize);
+  addEventListener("resize",function(){
+    if(again)return;
+    if(innerWidth===W&&(window.scrollY||0)>2)return;      /* the address bar hid or came back: keep the picture */
+    cv.style.height="";resize();pin();
+    again=true;try{dispatchEvent(new Event("resize"))}finally{again=false}   /* let the scripts that follow the globe's size run after it */
+  });
+  addEventListener("scroll",function(){      /* back at the top: take the screen's real height again */
+    if((window.scrollY||0)<=2&&(innerHeight!==H||innerWidth!==W)){cv.style.height="";resize();pin()}
+  },{passive:true});
+  addEventListener("load",pin);pin();
+})();</script>
 <style id="tc-landtype">
 /* table titles on the Find a table cards: same as the Tables page cards */
 html body .lf-cc h4{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:500!important;font-size:19.5px!important;line-height:1.32!important;letter-spacing:-.012em!important}
