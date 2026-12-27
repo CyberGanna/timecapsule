@@ -7,7 +7,8 @@ show on one line?").
   The pills stay in the page, hidden, and still do the filtering; the menu presses them and follows them.
 - A visitor does not see Received | Given, so the menu stands alone on the line.
 - Given: the phrase "Only you can see this" hid the ratings menu, so only the LOCK shows; a tap (or
-  hover) opens a small tip with the phrase (Gabriele 2026-12-26).
+  hover) opens a small tip with the phrase, in the dark tip look of the
+  other tips (#2A3270, light words; "Not white the tip. Like the others.") (Gabriele 2026-12-26).
 All widths. Idempotent, marker tc-fbf. ORDER after a rebuild of Profile v2: after its other patches,
 before lang-dormant/ and fouc/.
   python3 fb-filters/patch.py
@@ -28,7 +29,7 @@ CSS = """
 #p-fb .tc-fbrow .fbonly:focus{outline:none}
 #p-fb .tc-fbrow .fbonly:focus-visible{outline:2px solid #17C3C8;outline-offset:-4px;border-radius:8px}
 #p-fb .tc-fbrow .fbonly::after{content:attr(data-tip);position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;
-  padding:8px 11px;border-radius:9px;background:#EEF1FF;color:#12193A;font-size:13px;font-weight:500;line-height:1.2;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+  padding:8px 11px;border-radius:9px;background:#2A3270;color:#EEF1FF;font-size:13.5px;font-weight:400;line-height:1.2;box-shadow:0 12px 32px rgba(6,9,28,.5);opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
 #p-fb .tc-fbrow .fbonly.tip::after{opacity:1;visibility:visible}
 @media (hover:hover){#p-fb .tc-fbrow .fbonly:hover::after{opacity:1;visibility:visible}}
 #p-fb .tc-fbrow .fbsw{flex-wrap:nowrap;gap:6px}

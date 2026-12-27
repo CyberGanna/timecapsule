@@ -28,8 +28,9 @@ const topic=t=>`<span class="e-tag"><i style="background:${T[t]}"></i>${t}</span
 const backL=`<a class="e-back" href="${U.agenda}" target="_top">${I.back}Back to tables</a>`;
 
 /* art for centered states */
-const tbl=(o={})=>{const n=o.n||6,cx=90,cy=78,R=56;let s='';for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a)*.78;const hi=o.hi===i;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${hi?'rgba(23,195,200,.18)':'#252B52'}" stroke="${hi?'#17C3C8':'#3A4175'}" stroke-width="2" ${hi?'':'stroke-dasharray="3 3"'}/>`}
- return `<svg viewBox="0 0 180 150" aria-hidden="true"><ellipse cx="90" cy="140" rx="70" ry="6" fill="rgba(0,0,0,.18)"/>${s}<ellipse cx="${cx}" cy="${cy}" rx="38" ry="30" fill="#20264A" stroke="#3A4175" stroke-width="2"/>${o.mid||''}</svg>`};
+const tbl=(o={})=>{/*long-table*/const hi=o.hi!=null,c=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="10" fill="${on?'rgba(23,195,200,.18)':'#252B52'}" stroke="${on?'#17C3C8':'#3A4175'}" stroke-width="2" ${on?'':'stroke-dasharray="3 3"'}/>`;
+ const s=[42,66,90,114,138].map(x=>c(x,49,false)).join('')+c(13,78,false)+c(167,78,false)+c(90,108,hi);
+ return `<svg viewBox="0 0 180 150" aria-hidden="true"><ellipse cx="90" cy="140" rx="78" ry="6" fill="rgba(0,0,0,.18)"/>${s}<rect x="27" y="63" width="126" height="30" rx="11" fill="#20264A" stroke="#3A4175" stroke-width="2"/>${o.mid||''}</svg>`};
 const ART={
  removed:`<svg viewBox="0 0 180 150" aria-hidden="true"><defs><linearGradient id="dl" x1="0" x2="1"><stop offset="0" stop-color="#17C3C8" stop-opacity=".35"/><stop offset="1" stop-color="#17C3C8" stop-opacity="0"/></linearGradient></defs><ellipse cx="90" cy="140" rx="64" ry="6" fill="rgba(0,0,0,.18)"/><path d="M62 26h48v104H62z" fill="url(#dl)" stroke="#3A4175" stroke-width="2" stroke-linejoin="round"/><path d="M62 26l-22 10v100l22-6z" fill="#252B52" stroke="#3A4175" stroke-width="2" stroke-linejoin="round"/><circle cx="48" cy="84" r="3" fill="#A9B0D6"/><path d="M110 130l34 6" stroke="rgba(23,195,200,.25)" stroke-width="10" stroke-linecap="round"/></svg>`,
  lost:tbl({n:6,mid:`<g transform="translate(70 52)"><circle cx="20" cy="22" r="20" fill="#7C5CFF"/><path d="M5 37l-5 10 13-5z" fill="#7C5CFF"/><text x="20" y="30" text-anchor="middle" font-size="24" font-weight="600" fill="#fff" font-family="Sora,sans-serif">?</text></g>`}),
