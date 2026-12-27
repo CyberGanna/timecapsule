@@ -137,9 +137,17 @@
     if (days === 1) return "Tomorrow";
     return d.toLocaleDateString("en-US", { weekday: "short" }) + " " + d.getDate() + " " + d.toLocaleDateString("en-US", { month: "short" });
   }
+  /* the row above the list: All | Live now, and the topics as a quiet menu at the right */
+  var FILTER = { live: false, topic: "" };
+  function filterRow() {
+    var n = DATA.tables.filter(function (t) { return t.open; }).length;
+    return '<div class="tfil"><span class="tft" role="group" aria-label="Show"><button type="button" data-fl="0" aria-pressed="' + !FILTER.live + '">All</button><button type="button" data-fl="1" aria-pressed="' + FILTER.live + '">Live now' + (n ? " <i>" + n + "</i>" : "") + "</button></span>" +
+      '<select class="tfq" id="ftop" aria-label="Topic"><option value="">All topics</option>' + Object.keys(T.TOPICS).map(function (t) { return "<option" + (FILTER.topic === t ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("") + "</select></div>";
+  }
   function tablesBlock() {
-    if (!DATA.tables.length) return '<p class="empty">No table is planned yet. Host the first one.</p>';
-    var now = DATA.tables.filter(function (t) { return t.open; }), later = DATA.tables.filter(function (t) { return !t.open; }), groups = [];
+    var all = DATA.tables.filter(function (t) { return (!FILTER.live || t.open) && (!FILTER.topic || t.topic === FILTER.topic); });
+    if (!all.length) return '<p class="pfem">' + (DATA.tables.length ? "No table here right now." : "No table is planned yet. Host the first one.") + "</p>";
+    var now = all.filter(function (t) { return t.open; }), later = all.filter(function (t) { return !t.open; }), groups = [];
     later.forEach(function (t) { var n = dayName(t.starts_at), g = groups[groups.length - 1]; if (!g || g.n !== n) groups.push(g = { n: n, t: [] }); g.t.push(t); });
     return (now.length ? '<ul class="lcards">' + now.map(liveCard).join("") + "</ul>" : "") +
       groups.map(function (g) {
@@ -259,13 +267,23 @@
     menu();
     show('<section class="intro tpi"><h1>Pull up a chair</h1><p class="lead">No feeds, no algorithms. Just people, live.<br><button type="button" class="inl" data-host>Host your table today.</button></p><div id="host"></div>' +
       (ME.confirmed ? "" : T.linkNote(ME.email, "to save a chair or join a table")) + "</section>" +
-      '<section class="tps"><div id="tbs">' + tablesBlock() + "</div></section>" +
+      '<section class="tps"><div id="tfil">' + filterRow() + '</div><div id="tbs">' + tablesBlock() + "</div></section>" +
+      /* on the Tables page of the mock-up; nothing real behind it yet, so it is there and empty */
+      '<section class="tasked"><div class="day"><h2>Tables people are asking for</h2><p>Not ready to host yet? Soon you can suggest a topic here.</p></div><p class="pfem">No suggestions yet.</p></section>' +
       '<section><h2 class="cap">Who\'s here</h2>' + peopleBlock() + "</section>" +
       (ME.admin && ADMIN ? tools() : ""));
     if (ME.admin && ADMIN) wireTools();
   }
   /* ---------- host a table: any member, opened in place ---------- */
   function hostButton() { return ""; }
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-fl]"); if (!b) return;
+    FILTER.live = b.dataset.fl === "1"; $("#tfil").innerHTML = filterRow(); $("#tbs").innerHTML = tablesBlock();
+  });
+  view.addEventListener("change", function (e) {
+    if (e.target.id !== "ftop") return;
+    FILTER.topic = e.target.value; $("#tbs").innerHTML = tablesBlock();
+  });
   function hostForm() {
     var d = new Date(Date.now() + 864e5), pad = function (n) { return String(n).padStart(2, "0"); };
     var day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());

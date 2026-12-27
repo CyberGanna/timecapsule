@@ -120,6 +120,17 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
 .tpi #host{margin-top:10px}
 .tps{gap:0;margin-top:-18px}
 h2.cap{font-size:13px}
+.tfil{display:flex;align-items:flex-end;gap:12px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.tft{display:flex;gap:22px;flex:1;min-width:0}
+.tft button{all:unset;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid transparent;margin-bottom:-1px;font-size:15px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tft button[aria-pressed=true]{color:var(--text);font-weight:600;border-bottom-color:var(--text)}
+.tft button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.tft i{font-style:normal;opacity:.7}
+.tfq{appearance:none;border:0;background:none;color:var(--mute);font:inherit;font-size:15px;min-height:44px;padding:0 20px 0 12px;border-left:1px solid var(--line);border-radius:0;cursor:pointer;max-width:46%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9B0D6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;background-size:16px}
+.tfq:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tfq option{background:#262D5A;color:var(--text)}
+.tasked{gap:0;margin-top:-20px}
+.tasked .day{padding-top:0}
 .lcards,.drows{margin:0;padding:0;list-style:none}
 .lcards{display:grid;gap:12px}
 .lcard{display:grid;gap:8px;padding:16px;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
