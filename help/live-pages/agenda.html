@@ -1,4 +1,18 @@
-<style id="tc-hidden-base">[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="tc-fouc">html.tc-ld{background:#1B2144}html.tc-ld body{visibility:hidden}</style><script id="tc-fouc-js">(function(d){d.classList.add("tc-ld");function s(){d.classList.remove("tc-ld")}document.addEventListener("DOMContentLoaded",s);setTimeout(s,3000)})(document.documentElement)</script><script id="tc-myphoto">/* tc-myphoto: the photo picked at sign-up is the member's picture in the header and in its menu, on every page,
+<style id="tc-hidden-base">[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="tc-calmrows">@media (max-width:640px){
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)){border-top:0;background:#232950;margin-left:-20px;margin-right:-20px}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .ev{padding:13px 20px!important;border-bottom-color:transparent;position:relative;grid-template-columns:56px minmax(0,1fr) 72px!important;column-gap:8px!important}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .ev + .ev:before{content:"";position:absolute;left:84px;right:0;top:0;height:1px;background:rgba(255,255,255,.1);pointer-events:none}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .cdn{white-space:nowrap!important;display:block}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .cdn:not(.tc-soon){color:#8F96C2}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .cfn{color:#8F96C2;font-weight:400}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .jbtn.on{height:32px;min-height:32px;width:80px!important;min-width:0;padding:0!important;margin-left:-8px!important;font-size:12px!important;border-radius:9px;white-space:nowrap;justify-self:end}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .jbtn.ghost{color:#17C3C8;background:#2B315C;border:1px solid #3D4474;border-radius:9px;height:32px;min-height:32px;width:72px;min-width:0;padding:0;justify-self:end}
+body.tp2 main#main .sec > .sh h2{font-weight:600;font-size:23px;letter-spacing:-.3px;line-height:1.15}
+body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh{flex-direction:column;align-items:flex-start;gap:2px}
+body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh > span{color:#8F96C2;font-size:14px}
+}</style><script id="tc-calmrows-js">(function(){function t(){var n=Date.now(),l=document.querySelectorAll('.agenda .cdn[data-at]');
+for(var i=0;i<l.length;i++){var d=+l[i].getAttribute('data-at')-n;l[i].classList.toggle('tc-soon',d<9e5)}}
+t();setInterval(t,2000)})();</script><style id="tc-fouc">html.tc-ld{background:#1B2144}html.tc-ld body{visibility:hidden}</style><script id="tc-fouc-js">(function(d){d.classList.add("tc-ld");function s(){d.classList.remove("tc-ld")}document.addEventListener("DOMContentLoaded",s);setTimeout(s,3000)})(document.documentElement)</script><script id="tc-myphoto">/* tc-myphoto: the photo picked at sign-up is the member's picture in the header and in its menu, on every page,
    and "My profile" then opens the profile with that photo. Without a photo nothing changes. */
 (function(){
  var o,on;try{on=localStorage.getItem("tc-new");o=JSON.parse(localStorage.getItem("tc-ob"))}catch(e){}
