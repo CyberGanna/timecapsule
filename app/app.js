@@ -1,0 +1,229 @@
+/* The members' page of the real SitDownSociety (app/index.html), first slice.
+ *   signed out            a field for the email; a link to sign in is sent
+ *   #enter=...            the link from the email: confirms the address and signs in
+ *   signed in             real tables (save a chair, join), who is here
+ *   the owner (ADMIN_EMAIL in Cloudflare) also gets: invite a friend, add a table, members
+ * Everything comes from /api/app/ (functions/api/app/, server/account.js). */
+(function () {
+  "use strict";
+  var API = "/api/app/", T = window.SDSTables, esc = T.esc;
+  var ME = null, DATA = null, ADMIN = null;
+  var view = document.getElementById("view"), meBox = document.getElementById("me");
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  function api(path, body) {
+    return fetch(API + path, {
+      method: body ? "POST" : "GET", credentials: "same-origin",
+      headers: body ? { "Content-Type": "application/json" } : {},
+      body: body ? JSON.stringify(body) : undefined,
+    }).then(function (r) { return r.json().catch(function () { return { error: "server" }; }); }, function () { return { error: "offline" }; });
+  }
+  var SAY = {
+    too_many: "Too many tries. Wait an hour and try again.",
+    not_configured: "SitDownSociety isn't open yet. Try again soon.",
+    bad_email: "This doesn't look like an email address.",
+    signed_in: "This address can't be changed here any more.",
+    bad_table: "Give the table a question, a topic, a day and an hour that is still to come.",
+  };
+  var say = function (r) { return SAY[r.error] || "That didn't work. Check your connection and try again."; };
+  var validMail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+  function av(p, cls) { return '<span class="av ' + (cls || "") + '" aria-hidden="true">' + esc((p.name || "?").charAt(0).toUpperCase()) + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" onerror="this.remove()">' : "") + "</span>"; }
+  function show(html, narrow) { view.className = narrow ? "narrow" : ""; view.innerHTML = html; window.scrollTo({ top: 0 }); }
+
+  /* ---------- signed out ---------- */
+  function signin(title, lead) {
+    meBox.hidden = true;
+    show('<section class="intro"><h1>' + (title || "Welcome back.") + '</h1><p class="lead">' + (lead || "Type your email and we'll send you a link to sign in.") + "</p></section>" +
+      '<section><form class="form" id="si" novalidate><div class="field"><label for="em">Your email</label><input class="inp" id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com"></div>' +
+      '<button class="primary" type="submit">Send me a link</button><p class="msg" role="status"></p></form>' +
+      '<p class="fine">New here? SitDownSociety is opening to a few friends first. To join, you need an invitation from a member.</p></section>', true);
+    var f = $("#si"), i = $("#em"), msg = $(".msg", f);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = i.value.trim();
+      if (!validMail(v)) { msg.textContent = SAY.bad_email; i.focus(); return; }
+      var b = $("button", f); b.disabled = true; msg.textContent = "";
+      api("signin", { email: v }).then(function (r) {
+        if (!r.ok) { b.disabled = false; msg.textContent = say(r); return; }
+        show('<section class="intro"><h1>Check your email.</h1><p class="lead">If <b style="font-weight:500;color:var(--text)">' + esc(v) + "</b> has an account, a link to sign in is on its way. It works once, for 24 hours. Look in your spam folder too.</p></section>", true);
+      });
+    });
+  }
+
+  /* ---------- the link from the email ---------- */
+  function enter(t) {
+    show('<section class="intro"><p class="lead">One moment…</p></section>', true);
+    api("enter", { t: t }).then(function (r) {
+      if (!r.ok) { signin("This link doesn't work any more.", "A link works once, for 24 hours. Type your email and we'll send you a new one."); return; }
+      if (r.onboarded) { load(); return; }
+      show('<section class="intro"><h1>Your email is confirmed.</h1><p class="lead">A few answers more and your chair is ready.</p><p><a class="primary" href="/app/join#name">Continue</a></p></section>', true);
+    });
+  }
+
+  /* ---------- signed in ---------- */
+  function load() {
+    return api("home").then(function (r) {
+      if (r.ok) {
+        if (!r.me.onboarded) { location.replace("/app/join#name"); return; }
+        DATA = r; ME = r.me;
+        return (ME.admin ? api("admin").then(function (a) { ADMIN = a.ok ? a : null; }) : Promise.resolve()).then(home);
+      }
+      if (r.error === "signed_out") signin();
+      else if (r.error === "not_configured") { meBox.hidden = true; show('<section class="intro"><h1>Not open yet.</h1><p class="lead">SitDownSociety is being set up. Come back soon.</p></section>', true); }
+      else { meBox.hidden = true; show('<section class="intro"><h1>That didn\'t work.</h1><p class="lead">Check your connection and open the page again.</p></section>', true); }
+    });
+  }
+  var reload = function () { return api("home").then(function (r) { if (r.ok) { DATA = r; ME = r.me; } }); };
+
+  function menu() {
+    meBox.hidden = false;
+    meBox.innerHTML = '<button type="button" id="mb" aria-haspopup="true" aria-expanded="false" aria-label="Your account">' + av(ME) + '</button><div class="menu" id="mm" hidden>' +
+      '<div class="who"><b>' + esc(ME.name) + "</b>" + esc(ME.email) + "</div>" +
+      '<a href="/app/join#name">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+  }
+  document.addEventListener("click", function (e) {
+    var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
+    var k = e.target.closest && e.target.closest("[data-m]");
+    if (e.target.closest && e.target.closest("#mb")) { mm.hidden = !mm.hidden; mb.setAttribute("aria-expanded", !mm.hidden); if (mm.hidden) menu(); return; }
+    if (k) {
+      var w = k.dataset.m;
+      if (w === "out") api("signout", {}).then(function () { location.href = "/app/"; });
+      if (w === "del") k.outerHTML = '<div class="sure">Delete your account and everything in it?<span><button type="button" class="del" data-m="gone">Delete</button><button type="button" data-m="keep">Keep it</button></span></div>';
+      if (w === "keep") menu();
+      if (w === "gone") api("delete", {}).then(function () { location.href = "/app/"; });
+      return;
+    }
+    if (!mm.hidden && !e.target.closest("#mm")) menu(); /* a tap outside only closes it */
+  });
+  document.addEventListener("keydown", function (e) { var mm = $("#mm"); if (e.key === "Escape" && mm && !mm.hidden) { menu(); $("#mb").focus(); } });
+
+  function tablesBlock() {
+    return DATA.tables.length ? T.html(DATA.tables, ME, ME.admin)
+      : '<p class="empty">' + (ME.admin ? "No table yet. Add the first one below." : "No table is planned yet. The first one will appear here.") + "</p>";
+  }
+  function peopleBlock() {
+    return '<ul class="people">' + DATA.people.map(function (p) {
+      var place = [p.city, p.country].filter(Boolean).join(", ");
+      return "<li>" + av(p, "big") + '<span class="t"><b>' + esc(p.name) + (p.id === ME.id ? " (you)" : "") + "</b>" + (place ? "<small>" + esc(place) + "</small>" : "") +
+        (p.topics.length ? '<span class="dots" title="' + esc(p.topics.join(", ")) + '">' + p.topics.map(function (t) { return '<i style="--c:' + T.TOPICS[t] + '"></i>'; }).join("") + "</span>" : "") + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  function home() {
+    menu();
+    show('<section class="intro"><h1>Pull up a chair.</h1>' + (ME.confirmed ? "" : T.linkNote(ME.email, "to save a chair or join a table")) + "</section>" +
+      '<section><h2>Tables</h2><div id="tbs">' + tablesBlock() + "</div></section>" +
+      '<section><h2>Who\'s here</h2>' + peopleBlock() + "</section>" +
+      (ME.admin && ADMIN ? tools() : ""));
+    if (ME.admin && ADMIN) wireTools();
+  }
+  T.bind(view, {
+    me: function () { return ME; }, tables: function () { return DATA ? DATA.tables : []; }, api: api, reload: reload, toggle: true,
+    get owner() { return !!(ME && ME.admin); },
+    confirmed: function () { return ME.confirmed ? Promise.resolve(true) : reload().then(function () { if (ME.confirmed) { var n = $(".intro .tcmail"); if (n) n.remove(); } return ME.confirmed; }); },
+    gone: function () { $("#tbs").innerHTML = tablesBlock(); },
+    /* "Wrong address?": a small field in the same line */
+    wrong: function (note) {
+      note.innerHTML = '<form class="fix" novalidate><input class="inp" type="email" inputmode="email" autocomplete="email" autocapitalize="off" aria-label="Your email" value="' + esc(ME.email) + '"><button class="calm" type="submit">Send the link</button><p class="msg" role="status"></p></form>';
+      var f = $("form", note), i = $("input", f), msg = $(".msg", f); i.focus(); i.select();
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = i.value.trim();
+        if (!validMail(v)) { msg.textContent = SAY.bad_email; return; }
+        api("start", { email: v }).then(function (r) {
+          if (r.ok && r.state === "member") { msg.textContent = "This address already has an account. Sign out and sign in with it."; return; }
+          if (!r.ok) { msg.textContent = say(r); return; }
+          reload().then(function () { note.outerHTML = T.linkNote(ME.email).replace('<span class="lk">', '<span class="lk"><span class="sent">Sent.</span>'); });
+        });
+      });
+    },
+  });
+  /* coming back to the page after opening the link in another tab */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || !ME || ME.confirmed) return;
+    reload().then(function () { if (ME.confirmed) view.querySelectorAll(".tcmail").forEach(function (e) { e.remove(); }); });
+  });
+
+  /* ---------- the owner's tools ---------- */
+  function inviteRows() {
+    return ADMIN.invites.length ? '<ul class="rows">' + ADMIN.invites.map(function (i) {
+      var st = i.revoked ? "Removed" : i.joined.length ? "Joined: " + i.joined.join(", ") + (i.uses < i.max ? " · " + (i.max - i.uses) + " left" : "") : i.email ? "Sent, not used yet" : "Not used yet";
+      return '<li data-code="' + esc(i.code) + '"><span class="t"><b>' + esc(i.note || i.email || "Invitation") + "</b><small>" + (i.email && i.note ? esc(i.email) + " · " : "") + (i.max > 1 ? "for " + i.max + " people · " : "") + "<code>" + esc(i.link) + '</code></small></span><span class="st' + (i.joined.length ? " ok" : "") + '">' + esc(st) + "</span>" +
+        (i.revoked || i.uses >= i.max ? "" : '<span class="acts"><button type="button" class="link" data-copy="' + esc(i.link) + '">Copy link</button><button type="button" class="link soft" data-revoke>Remove</button></span>') + "</li>";
+    }).join("") + "</ul>" : "";
+  }
+  function memberRows() {
+    return '<ul class="rows">' + ADMIN.members.map(function (m) {
+      var st = !m.confirmed ? "Link not opened" : m.onboarded ? "Member" : "Signing up";
+      return '<li><span class="t"><b>' + esc(m.name || "No name yet") + "</b><small>" + esc(m.email) + (m.city ? " · " + esc(m.city) : "") + '</small></span><span class="st' + (m.confirmed && m.onboarded ? " ok" : "") + '">' + st + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  function tools() {
+    var d = new Date(Date.now() + 864e5), pad = function (n) { return String(n).padStart(2, "0"); };
+    var day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    return '<div class="tools">' +
+      '<section><h2>Invite a friend</h2><form class="form" id="inv" novalidate>' +
+      '<div class="field"><label for="in">Friend\'s name</label><input class="inp" id="in" maxlength="60" autocomplete="off"></div>' +
+      '<div class="field"><label for="ie">Their email · optional</label><input class="inp" id="ie" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="name@example.com"></div>' +
+      '<p class="fine">With an email, the invitation is sent for you. Without one, you get a link to send yourself. Each invitation is for one person.</p>' +
+      '<button class="primary" type="submit">Make the invitation</button><p class="msg" role="status"></p></form><div id="made"></div><div id="invs">' + inviteRows() + "</div></section>" +
+      '<section><h2>Host a table</h2><form class="form" id="tbl" novalidate>' +
+      '<div class="field"><label for="tq">The question</label><input class="inp" id="tq" maxlength="140" autocomplete="off" placeholder="What do you want to talk about?"></div>' +
+      '<div class="field"><label for="tt">Topic</label><select class="inp" id="tt"><option value="">Choose a topic</option>' + Object.keys(T.TOPICS).map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="row2"><div class="field"><label for="td">Day</label><input class="inp" id="td" type="date" value="' + day + '"></div><div class="field"><label for="th">Hour · your time</label><input class="inp" id="th" type="time" value="19:00"></div></div>' +
+      '<div class="field"><label for="tw">Host</label><select class="inp" id="tw">' + DATA.people.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === ME.id ? " selected" : "") + ">" + esc(p.name) + (p.id === ME.id ? " (you)" : "") + "</option>"; }).join("") + "</select></div>" +
+      '<button class="primary host" type="submit">Add the table</button><p class="msg" role="status"></p></form></section>' +
+      "<section><h2>Members · " + ADMIN.members.length + '</h2><div id="mems">' + memberRows() + "</div></section></div>";
+  }
+  var refreshAdmin = function () { return api("admin").then(function (a) { if (a.ok) ADMIN = a; }); };
+  function wireTools() {
+    var inv = $("#inv"), tbl = $("#tbl");
+    inv.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = $(".msg", inv), email = $("#ie").value.trim(), b = $("button", inv);
+      if (email && !validMail(email)) { msg.textContent = SAY.bad_email; return; }
+      b.disabled = true; msg.textContent = "";
+      api("invite", { note: $("#in").value, email: email }).then(function (r) {
+        b.disabled = false;
+        if (!r.ok) { msg.textContent = say(r); return; }
+        $("#made").innerHTML = '<div class="made" role="status"><b style="font-weight:500">' + (email ? r.sent ? "Invitation sent to " + esc(email) + "." : "The email could not be sent. Send this link yourself:" : "Here is the link to send:") + "</b><code>" + esc(r.link) + '</code><span><button type="button" class="calm" data-copy="' + esc(r.link) + '">Copy link</button></span></div>';
+        inv.reset();
+        refreshAdmin().then(function () { $("#invs").innerHTML = inviteRows(); });
+      });
+    });
+    tbl.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = $(".msg", tbl), b = $("button", tbl), at = new Date($("#td").value + "T" + ($("#th").value || "00:00")).getTime();
+      b.disabled = true; msg.textContent = "";
+      api("table", { title: $("#tq").value, topic: $("#tt").value, starts_at: at, host: $("#tw").value }).then(function (r) {
+        b.disabled = false;
+        if (!r.ok) { msg.textContent = say(r); return; }
+        $("#tq").value = ""; $("#tt").value = "";
+        reload().then(function () { $("#tbs").innerHTML = tablesBlock(); msg.textContent = "Added. It is in the list above."; });
+      });
+    });
+  }
+  view.addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest("[data-copy]"), r = e.target.closest && e.target.closest("[data-revoke]");
+    if (c) {
+      var done = function () { var t = c.textContent; c.textContent = "Copied"; setTimeout(function () { c.textContent = t; }, 1600); };
+      /* if the browser won't copy, the link is selected so that it can be copied by hand */
+      var pick = function () { var code = (c.closest("li") || c.closest(".made")).querySelector("code"); if (code) getSelection().selectAllChildren(code); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.dataset.copy).then(done, pick);
+      else pick();
+    }
+    if (r) {
+      var li = r.closest("li");
+      if (!r.dataset.sure) { r.dataset.sure = "1"; r.textContent = "Tap again to remove"; return; }
+      api("invite-revoke", { code: li.dataset.code }).then(refreshAdmin).then(function () { $("#invs").innerHTML = inviteRows(); });
+    }
+  });
+
+  /* ---------- start ---------- */
+  function start() {
+    var m = location.hash.match(/enter=([a-f0-9]{64})/);
+    if (m) { try { history.replaceState(null, "", location.pathname); } catch (e) {} enter(m[1]); return true; }
+  }
+  /* the link pasted into a tab that already shows this page */
+  addEventListener("hashchange", start);
+  if (!start()) load();
+})();
