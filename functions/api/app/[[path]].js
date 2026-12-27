@@ -245,6 +245,10 @@ async function home({ env, d, me }) {
   const people = (await d.prepare("SELECT * FROM users WHERE onboarded_at IS NOT NULL ORDER BY onboarded_at").all()).results;
   const byId = Object.fromEntries(people.map((u) => [u.id, u]));
   const chairs = tables.length ? (await d.prepare("SELECT table_id, user_id FROM chairs ORDER BY created_at").all()).results : [];
+  // for the People page: tables sat at, tips received, and the last table each one shared with me
+  const sat = Object.fromEntries((await d.prepare("SELECT user_id, COUNT(*) AS n FROM sat GROUP BY user_id").all()).results.map((r) => [r.user_id, r.n]));
+  const coins = Object.fromEntries((await d.prepare("SELECT to_id, SUM(n) AS n FROM tips GROUP BY to_id").all()).results.map((r) => [r.to_id, r.n]));
+  const met = Object.fromEntries((await d.prepare("SELECT s.user_id, t.title FROM sat s JOIN sat m ON m.table_id = s.table_id AND m.user_id = ?1 JOIN tbls t ON t.id = s.table_id WHERE s.user_id != ?1 ORDER BY t.starts_at").bind(me.id).all()).results.map((r) => [r.user_id, r.title]));
   return json({
     ok: true,
     me: own(env, me),
@@ -254,7 +258,7 @@ async function home({ env, d, me }) {
       return { id: x.id, title: x.title, topic: x.topic, starts_at: x.starts_at, seats: x.seats, host: x.host_id,
         people: ids.map((id) => publicPerson(byId[id])), mine: ids.includes(me.id), open: t >= x.starts_at - OPEN_BEFORE, live: t >= x.starts_at };
     }),
-    people: people.map(publicPerson),
+    people: people.map((u) => ({ ...publicPerson(u), tables: sat[u.id] || 0, coins: coins[u.id] || 0, met: met[u.id] || "" })),
   });
 }
 
