@@ -2424,7 +2424,7 @@ io.observe(u)})();</script><!--/tc-land123-->
     if(!moveLP()){var n=0,t=setInterval(function(){if(moveLP()||++n>40)clearInterval(t)},100)}
   }
   /* pause the globe when it is scrolled away */
-  addEventListener('scroll',function(){window.__lpPause=scrollY>innerHeight*1.05},{passive:true});
+  addEventListener('scroll',function(){window.__lpPause=scrollY>innerHeight*.5},{passive:true});
   /* the long read: one chapter at a time */
   var rd=document.getElementById('read'),pg=rd&&rd.querySelector('.rd-pg i'),lastFocus=null;
   function setHash(h){try{history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))}catch(e){}}
@@ -2434,7 +2434,7 @@ io.observe(u)})();</script><!--/tc-land123-->
     rd.querySelectorAll('.rd-tabs button').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-go')===k)});
     var cur=rd.querySelector('.rd-tabs button[aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'nearest'});
     rd.scrollTop=0;prog();setHash('read='+k);var x=rd.querySelector('.rd-x');if(x)x.focus({preventScroll:true})}
-  function closeRd(){if(!rd||rd.hidden)return;rd.hidden=true;document.documentElement.classList.remove('rd-open');document.body.classList.remove('rd-open');window.__lpPause=scrollY>innerHeight*1.05;setHash('');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+  function closeRd(){if(!rd||rd.hidden)return;rd.hidden=true;document.documentElement.classList.remove('rd-open');document.body.classList.remove('rd-open');window.__lpPause=scrollY>innerHeight*.5;setHash('');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
   function prog(){if(!pg)return;var m=rd.scrollHeight-rd.clientHeight;pg.style.width=(m>0?Math.min(100,rd.scrollTop/m*100):100)+'%'}
   if(rd){rd.addEventListener('scroll',prog,{passive:true});
     rd.addEventListener('click',function(e){if(e.target.closest('[data-rdx]')){e.preventDefault();closeRd()}});
@@ -2933,7 +2933,24 @@ setInterval(function(){if(document.hidden)return;[].forEach.call(document.queryS
   /* a click brings the host to the same spot on the planet as before, wherever the planet sits */
   if(typeof flyTo==="function"){var fly=flyTo;flyTo=function(T){if(W<760){var c=CY;CY=base();try{fly(T)}finally{CY=c}}else fly(T)}}
 })();
-</script>
+</script><script id="tc-globe-steady">/* phones: the globe keeps its picture and its height while the address bar hides */
+(function(){
+  if(typeof cv==="undefined"||typeof resize!=="function")return;
+  if(!(window.matchMedia&&matchMedia("(pointer:coarse)").matches))return;
+  var again=false;
+  function pin(){try{cv.style.height=H+"px"}catch(e){}}
+  removeEventListener("resize",resize);
+  addEventListener("resize",function(){
+    if(again)return;
+    if(innerWidth===W&&(window.scrollY||0)>2)return;      /* the address bar hid or came back: keep the picture */
+    cv.style.height="";resize();pin();
+    again=true;try{dispatchEvent(new Event("resize"))}finally{again=false}   /* let the scripts that follow the globe's size run after it */
+  });
+  addEventListener("scroll",function(){      /* back at the top: take the screen's real height again */
+    if((window.scrollY||0)<=2&&(innerHeight!==H||innerWidth!==W)){cv.style.height="";resize();pin()}
+  },{passive:true});
+  addEventListener("load",pin);pin();
+})();</script>
 <style id="tc-landtype">
 /* table titles on the Find a table cards: same as the Tables page cards */
 html body .lf-cc h4{font-family:'Sora',ui-sans-serif,system-ui,sans-serif!important;font-weight:500!important;font-size:19.5px!important;line-height:1.32!important;letter-spacing:-.012em!important}
