@@ -14,7 +14,54 @@ body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh{flex-direction
 body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh > span{color:#8F96C2;font-size:14px}
 }</style><script id="tc-calmrows-js">(function(){function t(){var n=Date.now(),l=document.querySelectorAll('.agenda .cdn[data-at]');
 for(var i=0;i<l.length;i++){var d=+l[i].getAttribute('data-at')-n;l[i].classList.toggle('tc-soon',d<9e5)}}
-t();setInterval(t,2000)})();</script><style id="tc-fouc">html.tc-ld{background:#1B2144}html.tc-ld body{visibility:hidden}</style><script id="tc-fouc-js">(function(d){d.classList.add("tc-ld");function s(){d.classList.remove("tc-ld")}document.addEventListener("DOMContentLoaded",s);setTimeout(s,3000)})(document.documentElement)</script><script id="tc-myphoto">/* tc-myphoto: the photo picked at sign-up is the member's picture in the header and in its menu, on every page,
+t();setInterval(t,2000)})();</script><style id="tc-longq">@media (max-width:640px){
+body.tp2 main#main .agenda .ev h3.lq-cut{position:relative}
+body.tp2 main#main .agenda .ev h3 .lq-more{all:unset;display:none;box-sizing:border-box;color:#17C3C8;font-family:inherit;font-size:14px;font-weight:500;line-height:20.9px;height:20.9px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.tp2 main#main .agenda .ev h3 .lq-more:focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:3px}
+body.tp2 main#main .agenda .ev h3 .lq-more svg{display:block;width:16px;height:16px;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s ease}
+body.tp2 main#main .agenda .ev h3.lq-cut .lq-more{display:block;position:absolute;right:0;bottom:0;padding-left:34px;background:linear-gradient(90deg,rgba(32,38,74,0),#20264A 30px)}
+body.tp2 main#main .agenda .ev h3.lq-cut .lq-more:after{content:"";position:absolute;left:14px;right:-10px;top:-10px;bottom:-12px}
+body.tp2 main#main .agenda .ev h3.lq-open,body.tp2 main#main .agenda .ev h3.lq-closing{display:block!important;-webkit-line-clamp:unset!important;overflow:hidden}
+body.tp2 main#main .agenda .ev h3.lq-open .lq-more{display:inline-block;vertical-align:top;position:relative;padding-left:0;padding-right:0!important;margin-left:6px;background:none}
+body.tp2 main#main .agenda .ev h3.lq-open .lq-more svg{transform:rotate(180deg)}
+body.tp2 main#main .agenda .ev h3.lq-open .lq-more:after{left:-10px}
+body.tp2 main#main .agenda .ev h3.lq-closing .lq-more{display:none}
+body.tp2 main#main .agenda .ev h3.lq-anim{transition:height .24s ease}
+@media (prefers-reduced-motion:reduce){body.tp2 main#main .agenda .ev h3.lq-anim{transition:none}}
+}</style><script id="tc-longq-js">(function(){
+var OPEN={},ARROW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>',A={en:["Show the whole question","Show less"],it:["Mostra tutta la domanda","Mostra meno"],es:["Mostrar toda la pregunta","Mostrar menos"]},busy=0,mq=window.matchMedia("(max-width:640px)");
+function lang(){var l=(window.TCI18N&&TCI18N.lang)||"en";return A[l]?l:"en"}
+function key(h){var a=h.querySelector("a");return(a||h).textContent.replace(/\s+/g," ").trim()}
+function label(h,open){var b=h.querySelector(".lq-more"),l=lang();if(!b.firstChild)b.innerHTML=ARROW;
+ b.setAttribute("aria-expanded",open?"true":"false");
+ var pad="";if(!open&&h.classList.contains("lq-cut")){var a=h.querySelector("a"),rs=a&&a.getClientRects();
+  if(rs&&rs.length){var off=Math.round(Math.min(h.getBoundingClientRect().right-rs[0].right,h.clientWidth*.4))-3;if(off>0)pad=off+"px"}}
+ if(b.style.paddingRight!==pad)b.style.paddingRight=pad;b.setAttribute("aria-label",A[l][open?1:0])}
+function mark(){if(!document.body||!document.body.classList.contains("tp2"))return;
+ var hs=document.querySelectorAll("main#main .agenda .ev h3");
+ for(var i=0;i<hs.length;i++){var h=hs[i];if(h.classList.contains("lq-anim"))continue;
+  if(!mq.matches){if(h.classList.contains("lq-cut")||h.classList.contains("lq-open")){h.classList.remove("lq-cut","lq-open")}continue}
+  var b=h.querySelector(".lq-more");
+  if(!b){b=document.createElement("button");b.type="button";b.className="lq-more";b.setAttribute("data-noi18n","");h.appendChild(b)}
+  var open=!!OPEN[key(h)];
+  if(open){if(!h.classList.contains("lq-open"))h.classList.add("lq-cut","lq-open")}
+  else{if(h.classList.contains("lq-open"))h.classList.remove("lq-open");
+   var cut=h.scrollHeight>h.clientHeight+1;if(cut!==h.classList.contains("lq-cut"))h.classList.toggle("lq-cut",cut)}
+  label(h,open)}}
+function later(){if(busy)return;busy=1;(window.requestAnimationFrame||setTimeout)(function(){busy=0;mark()})}
+function toggle(h){var k=key(h),open=!OPEN[k],from=h.offsetHeight,to;
+ if(open){OPEN[k]=1;h.classList.add("lq-open");label(h,true);to=h.scrollHeight}
+ else{delete OPEN[k];h.classList.remove("lq-open");to=h.offsetHeight;h.classList.add("lq-closing")}
+ function end(){h.removeEventListener("transitionend",end);clearTimeout(tm);h.classList.remove("lq-anim","lq-closing");h.style.height="";label(h,open)}
+ var tm=setTimeout(end,400);
+ if(from===to||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){end();return}
+ h.style.height=from+"px";h.classList.add("lq-anim");void h.offsetHeight;h.style.height=to+"px";h.addEventListener("transitionend",end)}
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".lq-more");if(!b)return;
+ e.preventDefault();e.stopPropagation();toggle(b.parentNode)},true);
+function start(){mark();var m=document.getElementById("main");
+ if(m&&window.MutationObserver)new MutationObserver(later).observe(m,{childList:true,subtree:true});
+ addEventListener("resize",later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);setTimeout(mark,600);setTimeout(mark,2000)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();</script><style id="tc-fouc">html.tc-ld{background:#1B2144}html.tc-ld body{visibility:hidden}</style><script id="tc-fouc-js">(function(d){d.classList.add("tc-ld");function s(){d.classList.remove("tc-ld")}document.addEventListener("DOMContentLoaded",s);setTimeout(s,3000)})(document.documentElement)</script><script id="tc-myphoto">/* tc-myphoto: the photo picked at sign-up is the member's picture in the header and in its menu, on every page,
    and "My profile" then opens the profile with that photo. Without a photo nothing changes. */
 (function(){
  var o,on;try{on=localStorage.getItem("tc-new");o=JSON.parse(localStorage.getItem("tc-ob"))}catch(e){}
