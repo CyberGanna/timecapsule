@@ -2137,6 +2137,11 @@ html .panel #p-msg{--tc-t1:17px;--tc-t2:15px}
 @media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}
 html .panel #p-msg>.phead{font-size:14px}
 @media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}
+/* the grey lines (who, when, "Only X sees this") stay small, so the message itself leads */
+html .panel #p-msg .bub small{font-size:12px;opacity:.7;margin-bottom:2px}
+html .panel #p-msg .pvbar .pvi{font-size:15px}
+html .panel #p-msg .pvbar .pvi small{font-size:12px}
+@media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:13px}html .panel #p-msg .pvbar .pvi{font-size:16px}}
 </style><style id="tc-safeconfirm">.tc-arm{pointer-events:none!important;opacity:.55}
 #scrim #confirm,#tc-ls .go,#tc-cs .go{transition:opacity .2s}
 @media (max-width:640px){

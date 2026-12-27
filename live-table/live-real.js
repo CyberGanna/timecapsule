@@ -36,7 +36,7 @@
   var ROWS = {};         // identity -> the person's row in S.people, kept between renders
   var VIDEOS = {};       // identity -> <video> element, reused between renders
   var room = null, pass = null, myName = "", myRole = "chair", joinedAt = 0, ending = 0, leaving = false;
-  var allMuted = false, unread = 0;
+  var allMuted = false, allSeen = false, unread = 0;
   var want = { cam: null, mic: null }, busy = { cam: false, mic: false };
   var pre = { mic: true, cam: true };   // the choice made on the join sheet
   var enc = new TextEncoder(), dec = new TextDecoder();
@@ -140,6 +140,17 @@
       return row;
     });
   }
+  /* iPhone Safari can draw a camera picture at its own size in the middle of the
+     frame when the picture's shape arrives (or turns with the phone) after the
+     element is placed. Laying the element out again makes it fill the frame. */
+  function fillFix(v) {
+    var again = function () {
+      if (!v.isConnected) return;
+      v.style.objectFit = "contain"; void v.offsetWidth; v.style.objectFit = "";
+    };
+    ["loadedmetadata", "resize", "playing"].forEach(function (n) { v.addEventListener(n, again); });
+    [300, 1200, 3000].forEach(function (ms) { setTimeout(again, ms); });
+  }
   function videoFor(p) {
     var pub = p.getTrackPublication(LK.Track.Source.Camera);
     var me = p === room.localParticipant;
@@ -150,6 +161,7 @@
       if (v && v._track) v._track.detach(v);
       v = pub.track.attach(); v._track = pub.track; v.className = "rvid" + (me ? " mine" : "");
       v.setAttribute("playsinline", ""); v.muted = true;
+      fillFix(v);
       VIDEOS[p.identity] = v;
     }
     return v;
@@ -203,6 +215,11 @@
     if (mm) { mm.className = "cb" + (S.myMic ? "" : " off"); mm.innerHTML = (S.myMic ? I.mic : I.micOff).replace('class="mic"', "") + "<span>" + esc(T(S.myMic ? "Mute" : "Unmute")) + "</span>"; }
     if (mc) { mc.className = "cb" + (S.myCam ? "" : " off"); mc.innerHTML = (S.myCam ? I.cam : I.camOff) + "<span>" + esc(T(S.myCam ? "Stop video" : "Start video")) + "</span>"; }
     if (mh) { var up = !!(room && HANDS[room.localParticipant.identity]); mh.className = "cb" + (up ? " up" : ""); mh.innerHTML = '<b class="hico" aria-hidden="true">✋</b><span>' + esc(T(up ? "Lower hand" : "Raise hand")) + "</span>"; }
+    /* "Mute everyone" stays pressed only while everyone is in fact muted */
+    if (allMuted) {
+      var oth = S.people.filter(function (p) { return p.n !== ME && roleOf(p.n) !== "listen"; });
+      if (oth.every(function (p) { return p.muted; })) allSeen = true; else if (allSeen) allMuted = false;
+    }
     if (ma) { ma.hidden = myRole !== "host"; ma.className = "cb" + (allMuted ? " off" : ""); ma.innerHTML = (allMuted ? I.mic : I.micOff).replace('class="mic"', "") + "<span>" + esc(T(allMuted ? "Let everyone speak" : "Mute everyone")) + "</span>"; }
   }
 
@@ -252,7 +269,8 @@
     box.innerHTML = S.msgs.map(function (m) {
       var mine = m.from === ME, all = m.to === "all";
       var head = mine ? (all ? T("To everyone") : T("Only to") + " " + m.to) : m.from + (all ? "" : " · " + T("only to you"));
-      return '<div class="bub' + (all ? "" : " priv") + (mine ? "" : " in") + '"><small>' + esc(head) + " · " + esc(m.at) + "</small>" + esc(m.t) + "</div>";
+      return '<div class="bub' + (all ? "" : " priv") + (mine ? "" : " in") + '"><small>' + esc(head) + " · " + esc(m.at) + "</small>" + esc(m.t) +
+        (!mine && !all && IDS[m.from] ? '<button type="button" class="rpl" data-rp="' + esc(m.from) + '">' + esc(T("Reply privately")) + "</button>" : "") + "</div>";
     }).join("");
     box.parentElement.scrollTop = box.parentElement.scrollHeight;
   };
@@ -592,11 +610,14 @@
       if (up) HANDS[me] = true; else delete HANDS[me];
       data({ type: "hand", up: up }); toast(T(up ? "Your hand is up" : "Hand lowered")); rerender(); return;
     }
+    var rp = t.closest("#msgs .bub.priv.in");
+    if (rp && rp.querySelector(".rpl")) { e.stopImmediatePropagation(); openChat(rp.querySelector(".rpl").getAttribute("data-rp")); return; }
     if (t.closest("#muteall")) {
       e.stopImmediatePropagation(); if (myRole !== "host") return;
       if (!allMuted) {
         S.people.filter(function (p) { return p.n !== ME && !p.muted; }).forEach(function (p) { hostCall("mute", IDS[p.n]); data({ type: "muted" }, [IDS[p.n]]); });
-        allMuted = true; toast(T("Everyone is muted. Tap the same button to let everyone speak again."));
+        allMuted = true; allSeen = false; setTimeout(function () { allSeen = true; controls(); }, 4000);
+        toast(T("Everyone is muted. Tap the same button to let everyone speak again."));
       } else {
         /* LiveKit doesn't let a host switch someone's microphone on (good for privacy),
            so each person gets a calm prompt with an Unmute button instead. */
