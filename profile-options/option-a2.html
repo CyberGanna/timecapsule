@@ -1784,8 +1784,9 @@ const topic=t=>`<span class="e-tag"><i style="background:${T[t]}"></i>${t}</span
 const backL=`<a class="e-back" href="${U.agenda}" target="_top">${I.back}Back to tables</a>`;
 
 /* art for centered states */
-const tbl=(o={})=>{const n=o.n||6,cx=90,cy=78,R=56;let s='';for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a)*.78;const hi=o.hi===i;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${hi?'rgba(23,195,200,.18)':'#252B52'}" stroke="${hi?'#17C3C8':'#3A4175'}" stroke-width="2" ${hi?'':'stroke-dasharray="3 3"'}/>`}
- return `<svg viewBox="0 0 180 150" aria-hidden="true"><ellipse cx="90" cy="140" rx="70" ry="6" fill="rgba(0,0,0,.18)"/>${s}<ellipse cx="${cx}" cy="${cy}" rx="38" ry="30" fill="#20264A" stroke="#3A4175" stroke-width="2"/>${o.mid||''}</svg>`};
+const tbl=(o={})=>{/*long-table*/const hi=o.hi!=null,mid=!!o.mid,p=(x,on)=>`<circle cx="${x}" cy="54" r="13" fill="${on?'rgba(23,195,200,.18)':'#252B52'}" stroke="${on?'#17C3C8':'#3A4175'}" stroke-width="2" ${on?'':'stroke-dasharray="3 3"'}/>`;
+ const s=[22,56,90,124,158].map((x,i)=>i===2?(mid?'':p(x,hi)):p(x,false)).join('');
+ return `<svg viewBox="0 0 180 150" aria-hidden="true"><ellipse cx="90" cy="140" rx="80" ry="6" fill="rgba(0,0,0,.18)"/>${s}<path d="M6 132V74H174V132H158V90H22V132Z" fill="#20264A" stroke="#3A4175" stroke-width="2" stroke-linejoin="miter"/>${o.mid||''}</svg>`};
 const ART={
  removed:`<svg viewBox="0 0 180 150" aria-hidden="true"><defs><linearGradient id="dl" x1="0" x2="1"><stop offset="0" stop-color="#17C3C8" stop-opacity=".35"/><stop offset="1" stop-color="#17C3C8" stop-opacity="0"/></linearGradient></defs><ellipse cx="90" cy="140" rx="64" ry="6" fill="rgba(0,0,0,.18)"/><path d="M62 26h48v104H62z" fill="url(#dl)" stroke="#3A4175" stroke-width="2" stroke-linejoin="round"/><path d="M62 26l-22 10v100l22-6z" fill="#252B52" stroke="#3A4175" stroke-width="2" stroke-linejoin="round"/><circle cx="48" cy="84" r="3" fill="#A9B0D6"/><path d="M110 130l34 6" stroke="rgba(23,195,200,.25)" stroke-width="10" stroke-linecap="round"/></svg>`,
  lost:tbl({n:6,mid:`<g transform="translate(70 52)"><circle cx="20" cy="22" r="20" fill="#7C5CFF"/><path d="M5 37l-5 10 13-5z" fill="#7C5CFF"/><text x="20" y="30" text-anchor="middle" font-size="24" font-weight="600" fill="#fff" font-family="Sora,sans-serif">?</text></g>`}),
@@ -2242,4 +2243,52 @@ function scan(root){if(busy)return;busy=1;try{var w=document.createTreeWalker(ro
 function go(){var st=document.createElement('style');st.textContent='.tc-ap{font-style:normal;font-size:.66em;font-weight:500;margin-left:2px;opacity:.75}.rw-t>b{white-space:nowrap}';document.head.appendChild(st);scan(document.body);new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData'){busy||node(m.target)}else for(var j=0;j<m.addedNodes.length;j++){var a=m.addedNodes[j];if(a.nodeType===3){busy||node(a)}else if(a.nodeType===1)scan(a)}}}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(document.body&&document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
 })();
-</script></body></html>
+</script><!--tc-menuout--><script>/* menu-outside: while a menu or small pop-up is open, a tap anywhere outside it ONLY closes it.
+   Nothing underneath reacts to that tap (no row opens, no link is followed). See patch.py. */
+(function(){
+if(window.__tcMenuOut)return;window.__tcMenuOut=1;
+var SEL='[role="menu"],[role="listbox"],.tch-menu,.tch-pop,.bkmenu,.pplpop,.menu,.pop,.sugg,.sgl',dead=new WeakSet(),armed=null,synth=false;
+function shown(el){
+  if(dead.has(el)||el.hidden)return false;
+  if(el.checkVisibility){if(!el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))return false}
+  else{var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return false}
+  if(getComputedStyle(el).pointerEvents==='none')return false;
+  var r=el.getBoundingClientRect();
+  return r.width>8&&r.height>8&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth;
+}
+function openOnes(){var out=[],all=document.querySelectorAll(SEL);for(var i=0;i<all.length;i++)if(shown(all[i]))out.push(all[i]);return out}
+function inside(t,list){
+  if(!t||!t.closest)return false;
+  for(var i=0;i<list.length;i++)if(list[i].contains(t))return true;
+  return !!t.closest('[aria-expanded="true"],[data-more],.tc-menu-keep');
+}
+function esc(){['keydown','keyup'].forEach(function(k){document.dispatchEvent(new KeyboardEvent(k,{key:'Escape',code:'Escape',keyCode:27,which:27,bubbles:true}))})}
+function close(list){
+  var still=function(){return list.filter(shown)};
+  /* 1. the page's own "tapped outside" handling, fed with a tap on the empty page */
+  synth=true;try{['pointerdown','mousedown','touchstart','mouseup','click'].forEach(function(k){
+    var e;try{e=k==='touchstart'?new Event(k,{bubbles:true}):new MouseEvent(k,{bubbles:true,cancelable:true,view:window})}catch(x){return}
+    document.body.dispatchEvent(e)})}finally{synth=false}
+  if(!still().length)return;
+  /* 2. Esc, 3. the button that opened it */
+  esc();if(!still().length)return;
+  synth=true;try{[].forEach.call(document.querySelectorAll('[aria-expanded="true"]'),function(b){if(still().length)b.click()})}finally{synth=false}
+  /* a thing that will not close is not a menu: never let it swallow a tap again */
+  still().forEach(function(el){dead.add(el)});
+}
+function down(e){
+  if(synth||!e.isTrusted)return;
+  var list=openOnes();armed=(list.length&&!inside(e.target,list))?list:null;
+}
+window.addEventListener('pointerdown',down,true);
+window.addEventListener('touchstart',down,true);
+window.addEventListener('click',function(e){
+  if(synth||!e.isTrusted)return;
+  var list=armed;armed=null;
+  if(!list){list=openOnes();if(!list.length||inside(e.target,list))return}
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  close(list);
+},true);
+})();
+</script><!--/tc-menuout-->
+</body></html>
