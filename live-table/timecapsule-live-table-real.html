@@ -1341,7 +1341,7 @@ html.real .rempty{grid-column:1/-1;text-align:center;color:var(--mute);font-size
   #ljs.rjs .ljacts{position:sticky;bottom:0;margin:14px -16px 0;padding:12px 16px 14px;background:#1B2144;border-top:1px solid rgba(255,255,255,.08)}
 }
 html.real #msgs .bub.in{align-self:flex-start;background:var(--raise);color:var(--fg);border-radius:14px 14px 14px 4px}
-html.real #msgs .bub.in small{opacity:1;color:var(--mute)}
+html.real #msgs .bub.in small{opacity:1;color:var(--mute)}html.real #msgs .bub.in small{opacity:1!important}html.real #msgs .bub .rpl{display:block;margin-top:6px;padding:0;border:0;background:none;color:var(--teal,#2EC4C6);font:inherit;font-size:13px;font-weight:600;cursor:pointer}html.real #msgs .bub.priv.in{cursor:pointer}html.real #p-msg.pv #msgs .bub .rpl{display:none}html.real #p-msg.pv #msgs .bub.priv.in{cursor:auto}
 #ljs.rjs .ctl[hidden]{display:none}
 @media(max-width:700px){#ljs.rjs .ctl{margin-top:10px}#ljs.rjs .ctl .jic{width:44px;height:44px}}
 #raudioon{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;height:44px;padding:0 20px;border-radius:999px;border:0;background:#17C3C8;color:#0E1430;font:inherit;font-weight:600;cursor:pointer}
@@ -1977,6 +1977,11 @@ html .panel #p-msg{--tc-t1:17px;--tc-t2:15px}
 @media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}
 html .panel #p-msg>.phead{font-size:14px}
 @media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}
+/* the grey lines (who, when, "Only X sees this") stay small, so the message itself leads */
+html .panel #p-msg .bub small{font-size:12px;opacity:.7;margin-bottom:2px}
+html .panel #p-msg .pvbar .pvi{font-size:15px}
+html .panel #p-msg .pvbar .pvi small{font-size:12px}
+@media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:13px}html .panel #p-msg .pvbar .pvi{font-size:16px}}
 </style><style id="tc-safeconfirm">.tc-arm{pointer-events:none!important;opacity:.55}
 #scrim #confirm,#tc-ls .go,#tc-cs .go{transition:opacity .2s}
 @media (max-width:640px){

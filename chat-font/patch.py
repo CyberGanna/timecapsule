@@ -4,6 +4,8 @@
 2) Live Table, Chat tab only (both live-table/*.html): the two panel sizes set by panel-type/ go up by 1px
    inside #p-msg (16/14 -> 17/15, phones 17/15 -> 18/16). The top line of the tab keeps the size it
    shares with the Notes and People tabs.
+   2026-12-27 (his iPhone test: "that grayish text on the chat should be smaller so they don't compete
+   with the actual chat message"): the small grey lines in the Chat tab are 12px (13px on phones).
 Idempotent, marker "tc-chatfont". Run after every other patch of these pages (Chats: after controls-rule/;
 Live Table: after panel-type/, private-chat/, host-on-screen/), before lang-dormant/ and fouc/.
   python3 chat-font/patch.py
@@ -30,14 +32,20 @@ CSS_LIVE = ('<style id="tc-chatfont">/* chat-font: Chat tab text one point large
             'html .panel #p-msg{--tc-t1:17px;--tc-t2:15px}\n'
             '@media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}\n'
             'html .panel #p-msg>.phead{font-size:14px}\n'
-            '@media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}\n</style>')
+            '@media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}\n'
+            '/* the grey lines (who, when, "Only X sees this") stay small, so the message itself leads */\n'
+            'html .panel #p-msg .bub small{font-size:12px;opacity:.7;margin-bottom:2px}\n'
+            'html .panel #p-msg .pvbar .pvi{font-size:15px}\n'
+            'html .panel #p-msg .pvbar .pvi small{font-size:12px}\n'
+            '@media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:13px}'
+            'html .panel #p-msg .pvbar .pvi{font-size:16px}}\n</style>')
 JOBS = [('help/live-pages/chats.html', CSS_CHATS),
         ('live-table/timecapsule-live-table.html', CSS_LIVE),
         ('live-table/timecapsule-live-table-real.html', CSS_LIVE)]
 RX = re.compile(r'<style id="tc-chatfont">.*?</style>', re.S)
 for rel, css in JOBS:
     p = os.path.join(ROOT, rel); s = open(p, encoding='utf-8').read(); o = s
-    s = RX.sub('', s)
-    b = s.rindex('</body>'); s = s[:b] + css + s[b:]
+    if RX.search(s): s = RX.sub(lambda m: css, s, 1)  # keep the block where it is
+    else: b = s.rindex('</body>'); s = s[:b] + css + s[b:]
     if s != o: open(p, 'w', encoding='utf-8').write(s); print('patched', rel)
     else: print('already patched', rel)
