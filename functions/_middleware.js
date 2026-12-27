@@ -1,3 +1,5 @@
+import { member } from "../server/account.js";
+
 // Simple shared password for the whole site (browser asks once per session).
 // Change it here, or set SITE_PASSWORD in Cloudflare Pages > Settings > Variables.
 const DEFAULT_PASSWORD = "tavola-9154";
@@ -34,6 +36,16 @@ const OPEN_PAGES = [
   "/landing/sitdown-home", "/landing/sitdown-home.html",
 ];
 
+// The real SitDownSociety (first slice: sign-up by invitation, the members'
+// page, real tables). These open without the site password: who may do what is
+// decided by the person's own account (server/account.js). /places/ is the
+// world list of cities that the sign-up screen searches.
+const REAL = /^\/(app|api\/app|places)(\/|$)/;
+// What a signed-in member may open without the site password: the real video
+// table and its two services. Any other page still belongs to the mock-up: a
+// member who follows a link there is taken back to the members' page.
+const MEMBER = /^\/(live-table\/(timecapsule-live-table-real(\.html)?|live-real\.js)|api\/video-(token|host))$/;
+
 // Older copies of pages that the site no longer links to. An old bookmark, an
 // open tab or a link in an old message can still point at them, so they send
 // the visitor to the current page instead (the part after # is kept by the
@@ -54,7 +66,7 @@ export async function onRequest({ request, env, next }) {
   const here = new URL(request.url);
   const latest = LATEST[here.pathname.replace(/\.html$/, "")];
   if (latest) return Response.redirect(here.origin + latest + here.search, 302);
-  if (OPEN_PAGES.includes(new URL(request.url).pathname)) {
+  if (OPEN_PAGES.includes(here.pathname) || REAL.test(here.pathname)) {
     const page = await next();
     const res = new Response(page.body, page);
     res.headers.set("X-Robots-Tag", "noindex");
@@ -85,6 +97,18 @@ export async function onRequest({ request, env, next }) {
     const type = res.headers.get("Content-Type") || "";
     if (!type.includes("text/html")) return res;
     return new HTMLRewriter().on("head", new PrependBase()).transform(res);
+  }
+  // No site password, but signed in to the real SitDownSociety.
+  let who = null;
+  try { who = await member(request, env); } catch (e) {}
+  if (who) {
+    if (MEMBER.test(here.pathname)) {
+      const res = await next();
+      const type = res.headers.get("Content-Type") || "";
+      if (!type.includes("text/html")) return res;
+      return new HTMLRewriter().on("head", new PrependBase()).transform(new Response(res.body, res));
+    }
+    if (request.headers.get("Sec-Fetch-Mode") === "navigate") return Response.redirect(here.origin + "/app/", 302);
   }
   // Only a page the visitor opens themselves asks for the password. Anything a
   // page loads in the background (the browser's own /favicon.ico request, for
