@@ -11,14 +11,29 @@
 </head>
 <body>
 <div class="app">
-<header class="top">
+<header class="top" id="top">
  <a class="logo" href="/app/" aria-label="SitDownSociety">
   <svg viewBox="0 -6 110 82" aria-hidden="true"><defs><clipPath id="tcL"><circle cx="35" cy="35" r="30"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z"/></clipPath></defs><circle cx="35" cy="35" r="30" fill="#534BFC"/><path d="M13.8 56.2 L4 74 L29.8 64.5 Z" fill="#534BFC"/><circle cx="75" cy="35" r="30" fill="#00B0CB"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#00B0CB"/><g clip-path="url(#tcL)"><circle cx="75" cy="35" r="30" fill="#0046AE"/><path d="M96.2 13.8 L106 -4 L80.2 5.5 Z" fill="#0046AE"/></g><g fill="#fff"><circle cx="36" cy="35" r="4.6"/><circle cx="74" cy="35" r="4.6"/><rect x="36" y="33.4" width="38" height="3.2"/></g></svg>
   <span class="sds"><b>sitdown</b><i>society</i></span>
  </a>
+ <nav class="tnav" aria-label="Main"><a href="#" data-nav="tables">Tables</a><a href="#conversations" data-nav="conversations">Conversations</a><a href="#people" data-nav="people">People</a></nav>
+ <span class="tsp"></span>
+ <label class="tsearch"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input type="search" data-q placeholder="Search tables, people, topics" aria-label="Search" autocomplete="off"></label>
+ <button class="tib" type="button" data-sopen aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.75" cy="10.75" r="6.25"/><path d="M15.5 15.5l4.5 4.5"/></svg></button>
+ <a class="tcreate" href="#host"><span class="tpl" aria-hidden="true">+</span><span>Host a table</span></a>
+ <a class="tic tchat" href="#chats" aria-label="Chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9a4 4 0 0 1 4 4v4.5a4 4 0 0 1-4 4H12l-4.5 3.5v-3.5A4 4 0 0 1 3.5 13V8.5a4 4 0 0 1 4-4z"/></svg></a>
+ <a class="tic" href="#notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a6 6 0 0 0-6 6v3.8l-1.5 2.9h15L18 13.3V9.5a6 6 0 0 0-6-6z"/><path d="M9.8 18.8a2.2 2.2 0 0 0 4.4 0"/></svg></a>
  <div class="me" id="me" hidden></div>
+ <div class="tsbar"><input type="search" data-q placeholder="Search tables, people, topics" aria-label="Search" autocomplete="off"><button type="button" data-sclose>Cancel</button></div>
 </header>
 <main id="view" aria-live="polite"></main>
+<nav class="bnav" id="bnav" aria-label="Main" hidden>
+ <a href="#" data-nav="tables"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M8.34 5.11A7.8 7.8 0 0 1 15.66 5.11M18.89 8.34A7.8 7.8 0 0 1 18.89 15.66M15.66 18.89A7.8 7.8 0 0 1 8.34 18.89M5.11 15.66A7.8 7.8 0 0 1 5.11 8.34"/><g class="f"><circle cx="12" cy="12" r="4.4"/></g></svg><span>Tables</span></a>
+ <a href="#conversations" data-nav="conversations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10 5.1 7.2 4.6 4 5.1v13.2c3.2-.5 6 0 8 1.5 2-1.5 4.8-2 8-1.5V5.1c-3.2-.5-6 0-8 1.5z"/><path d="M12 6.6v13.2"/><g class="f"><path d="M12 6.6C10 5.1 7.2 4.6 4 5.1v13.2c3.2-.5 6 0 8 1.5zM12 6.6c2-1.5 4.8-2 8-1.5v13.2c-3.2-.5-6 0-8 1.5z"/></g></svg><span>Conversations</span></a>
+ <a href="#host" class="bhost" aria-label="Host a table"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></b><span>Host</span></a>
+ <a href="#chats" data-nav="chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 7v8a2.6 2.6 0 0 1-2.6 2.6H10.4L6 20.6v-3A2.6 2.6 0 0 1 4 15z"/><g class="f"><path d="M4 7a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 7v8a2.6 2.6 0 0 1-2.6 2.6H10.4L6 20.6v-3A2.6 2.6 0 0 1 4 15z"/></g></svg><span>Chats</span></a>
+ <a href="#people" data-nav="people"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="8.4" r="3.3"/><path d="M3.6 19.6c.4-3.4 2.7-5.4 5.6-5.4s5.2 2 5.6 5.4z"/><path d="M15.4 5.4a3 3 0 1 1 .6 5.9M17.2 14.4c1.8.4 3 2 3.3 4.8"/><g class="f"><circle cx="9.2" cy="8.4" r="3.3"/><path d="M3.6 19.6c.4-3.4 2.7-5.4 5.6-5.4s5.2 2 5.6 5.4z"/></g></svg><span>People</span></a>
+</nav>
 </div>
 <script src="/app/tables.js"></script>
 <script src="/app/app.js"></script>

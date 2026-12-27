@@ -151,40 +151,69 @@ export async function mayMail(env, email, ip) {
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-function letter({ title, lines, button, url, foot }) {
-  const text = [title, "", ...lines, "", button + ": " + url, "", foot, "", "SitDownSociety"].join("\n");
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(title)}</title></head>
-<body style="margin:0;padding:0;background:#1B2144;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1B2144;"><tr><td align="center" style="padding:32px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;font-family:Helvetica,Arial,sans-serif;color:#EEF1FF;">
-<tr><td style="padding:0 0 28px;font-size:20px;letter-spacing:-.4px;color:#EEF1FF;"><b style="font-weight:600;">sitdown</b> <span style="font-weight:300;color:#C9CEEA;">society</span></td></tr>
-<tr><td style="padding:28px 28px 30px;background:#20264A;border-radius:16px;">
-<h1 style="margin:0 0 14px;font-size:24px;line-height:1.25;font-weight:500;color:#EEF1FF;">${esc(title)}</h1>
-${lines.map((l) => `<p style="margin:0 0 12px;font-size:16px;line-height:1.55;color:#C9CEEA;">${esc(l)}</p>`).join("")}
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 4px;"><tr><td style="border-radius:12px;background:#17C3C8;">
-<a href="${esc(url)}" style="display:inline-block;padding:15px 26px;font-size:16px;font-weight:bold;color:#0E1430;text-decoration:none;">${esc(button)}</a></td></tr></table>
+/* The letters use the design of the sample emails (emails/templates/): a navy band with the logo,
+   a white card, Sora, a violet button, a small grey line under it. */
+const F = "font-family:'Sora','Helvetica Neue',Helvetica,Arial,sans-serif;";
+function letter({ title, lines, button, url, foot, peek }) {
+  const text = [title, "", ...lines, "", button + ": " + url, "", foot, "", "SitDownSociety · Small tables, real people."].join("\n");
+  let home = "", logo = "";
+  try { const o = new URL(url).origin; home = o + "/app/"; logo = o + "/app/logo-email.png"; } catch (e) {}
+  const html = `<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">
+<title>${esc(title)}</title>
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:0;width:100%!important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0} img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic}
+a.btn:hover{background:#6A4BEB!important}
+@media only screen and (max-width:620px){
+ .wrap{width:100%!important} .pad{padding-left:22px!important;padding-right:22px!important} .hpad{padding:20px 22px!important}
+ .card{border-radius:0!important} h1{font-size:23px!important}
+}
+</style></head>
+<body style="margin:0;padding:0;background:#F4F5FC">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F4F5FC">${esc(peek || lines[0] || "")}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F4F5FC" style="background:#F4F5FC"><tr><td align="center" style="padding:24px 0">
+<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px">
+<tr><td class="hpad card" bgcolor="#1B2144" style="background:#1B2144;padding:18px 40px;border-radius:16px 16px 0 0"><a href="${esc(home)}" style="text-decoration:none"><img src="${esc(logo)}" width="154" height="38" alt="SitDownSociety" style="display:block;border:0;color:#EEF1FF;${F}font-size:20px"></a></td></tr>
+<tr><td class="pad card" bgcolor="#FFFFFF" style="background:#FFFFFF;padding:36px 40px 28px;border-radius:0 0 16px 16px">
+<h1 style="margin:0 0 16px;${F}font-size:26px;line-height:1.3;font-weight:400;letter-spacing:-.02em;color:#1B2144">${esc(title)}</h1>
+${lines.map((l) => `<p style="margin:0 0 16px;${F}font-size:16px;line-height:1.6;font-weight:300;color:#555D86;">${esc(l)}</p>`).join("")}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 8px"><tr><td align="center" bgcolor="#7C5CFF" style="border-radius:10px;background:#7C5CFF">
+<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="${esc(url)}" style="height:48px;v-text-anchor:middle;width:240px" arcsize="20%" stroke="f" fillcolor="#7C5CFF"><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px">${esc(button)}</center></v:roundrect><![endif]-->
+<!--[if !mso]><!--><a href="${esc(url)}" class="btn" style="display:inline-block;padding:14px 28px;${F}font-size:16px;font-weight:500;line-height:20px;color:#ffffff;text-decoration:none;border-radius:10px;mso-hide:all">${esc(button)}</a><!--<![endif]-->
+</td></tr></table>
 </td></tr>
-<tr><td style="padding:20px 4px 0;font-size:13px;line-height:1.55;color:#A9B0D6;">${esc(foot)}</td></tr>
-</table></td></tr></table></body></html>`;
+<tr><td class="pad" style="padding:22px 40px 8px;${F}font-size:12px;line-height:1.6;font-weight:300;color:#8A91B8;text-align:center">
+${esc(foot)}<br><span style="color:#A3A9C8">SitDownSociety · Small tables, real people.</span></td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
+</body></html>`;
   return { text, html };
 }
 
 export const LETTERS = {
   confirm: (url) => ({ subject: "Confirm your email", ...letter({
-    title: "Confirm your email",
+    title: "Confirm your email.",
     lines: ["One tap and your chair is ready."],
     button: "Confirm my email", url,
     foot: "The link works once, for 24 hours. If you didn't sign up for SitDownSociety, ignore this email." }) }),
   signin: (url) => ({ subject: "Your link to sign in", ...letter({
-    title: "Welcome back",
+    title: "Welcome back.",
     lines: ["Open the link to sign in."],
     button: "Sign in", url,
     foot: "The link works once, for 24 hours. If you didn't ask for it, ignore this email." }) }),
+  /* the words of the sample invitation (emails/templates/invite-join.en.html), without its TimeCoins box: no coins are given in the test */
   invite: (url, from) => ({ subject: (from || "A friend") + " invited you to SitDownSociety", ...letter({
-    title: (from || "A friend") + " invited you to SitDownSociety",
-    lines: ["SitDownSociety is a place of small tables: a few people, one question, an hour on video.", "It is opening to a few friends first. Setting up takes about a minute."],
-    button: "Pull up a chair", url,
-    foot: "This invitation is for you. If you'd rather not join, ignore this email and nothing happens." }) }),
+    title: (from || "A friend") + " invited you to SitDownSociety.",
+    lines: ["Conversations are better with people you know.", "SitDownSociety is a place for small tables of real people from all over the world, talking about the things that matter.", "It is opening to a few friends first. Setting up takes about a minute."],
+    button: "Join SitDownSociety", url,
+    foot: (from || "A friend") + " entered your email address to invite you. We won't write to you again unless you join." }) }),
 };
 
 /** Sends one email. Returns true when the mail service took it. */
