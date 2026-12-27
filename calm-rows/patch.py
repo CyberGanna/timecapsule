@@ -11,6 +11,8 @@ row-lines/ on these lists (his words: "I have a problem with the white lines").
   tabs": round pills are for topics only).
 - "Chair saved" box 90px wide with its own column, so the words are not cramped and never sit on the
   question (Gabriele 2026-12-27: "increase slightly so the text is not so cramped").
+- "starting now" is wider than the time column, so "now" goes on a second line (Gabriele 2026-12-27:
+  "Go to another line with now").
 - Section headings are bold with their note in grey underneath.
 Pages: agenda.html (every list section without live cards), mytables.html, Profile v2 row lists.
 Idempotent. ORDER after a rebuild: after row-lines/, tables-calm/ and controls-rule/; before
@@ -32,6 +34,7 @@ AGENDA_CSS = f"""
 {S} .tm b{{white-space:nowrap;font-size:14.5px}}
 .tc-ap{{font-style:normal;font-size:.66em;font-weight:500;margin-left:2px;opacity:.75}}
 {S} .cdn:not(.tc-soon){{color:{GREY}}}
+{S} .cdn.tc-now{{white-space:normal!important;line-height:1.25}}
 {S} .cfn{{color:{GREY};font-weight:400}}
 {S} .jbtn.on{{height:32px;min-height:32px;width:90px!important;min-width:0;padding:0!important;margin-left:0!important;font-size:12px!important;border-radius:9px;white-space:nowrap;justify-self:end}}
 {S} .ev:has(.jbtn.on){{grid-template-columns:64px minmax(0,1fr) 90px!important}}
@@ -41,7 +44,7 @@ body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh{{flex-directio
 body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh > span{{color:{GREY};font-size:14px}}
 """
 AGENDA_JS = """(function(){function t(){var n=Date.now(),l=document.querySelectorAll('.agenda .cdn[data-at]');
-for(var i=0;i<l.length;i++){var d=+l[i].getAttribute('data-at')-n;l[i].classList.toggle('tc-soon',d<9e5)}}
+for(var i=0;i<l.length;i++){var d=+l[i].getAttribute('data-at')-n;l[i].classList.toggle('tc-soon',d<9e5);var w=/\\snow$/.test(l[i].textContent);if(w!==l[i].classList.contains('tc-now'))l[i].classList.toggle('tc-now',w)}}
 t();setInterval(t,2000)})();"""
 
 M = 'body main#main .sec > .row'

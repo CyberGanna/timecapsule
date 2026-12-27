@@ -6,6 +6,7 @@ body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .cdn{white-space:nowra
 body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .tm b{white-space:nowrap;font-size:14.5px}
 .tc-ap{font-style:normal;font-size:.66em;font-weight:500;margin-left:2px;opacity:.75}
 body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .cdn:not(.tc-soon){color:#8F96C2}
+body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .cdn.tc-now{white-space:normal!important;line-height:1.25}
 body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .cfn{color:#8F96C2;font-weight:400}
 body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .jbtn.on{height:32px;min-height:32px;width:90px!important;min-width:0;padding:0!important;margin-left:0!important;font-size:12px!important;border-radius:9px;white-space:nowrap;justify-self:end}
 body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc)) .ev:has(.jbtn.on){grid-template-columns:64px minmax(0,1fr) 90px!important}
@@ -14,7 +15,7 @@ body.tp2 main#main .sec > .sh h2{font-weight:600;font-size:23px;letter-spacing:-
 body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh{flex-direction:column;align-items:flex-start;gap:2px}
 body.tp2 main#main .sec:has(> .agenda > .ev):not(:has(.lc)) > .sh > span{color:#8F96C2;font-size:14px}
 }</style><script id="tc-calmrows-js">(function(){function t(){var n=Date.now(),l=document.querySelectorAll('.agenda .cdn[data-at]');
-for(var i=0;i<l.length;i++){var d=+l[i].getAttribute('data-at')-n;l[i].classList.toggle('tc-soon',d<9e5)}}
+for(var i=0;i<l.length;i++){var d=+l[i].getAttribute('data-at')-n;l[i].classList.toggle('tc-soon',d<9e5);var w=/\snow$/.test(l[i].textContent);if(w!==l[i].classList.contains('tc-now'))l[i].classList.toggle('tc-now',w)}}
 t();setInterval(t,2000)})();</script><style id="tc-longq">@media (max-width:640px){
 body.tp2 main#main .agenda .ev h3.lq-cut{position:relative}
 body.tp2 main#main .agenda .ev h3 .lq-more{all:unset;display:none;box-sizing:border-box;color:#17C3C8;font-family:inherit;font-size:14px;font-weight:500;line-height:20.9px;height:20.9px;cursor:pointer;-webkit-tap-highlight-color:transparent}
