@@ -2957,6 +2957,17 @@ ul.addEventListener("keydown",function(e){
 #p-fb .tc-fbrow .fbsw .seg button[aria-pressed=true]{background:#EEF1FF!important;border-color:#EEF1FF;color:#12193A}
 #p-fb .tc-fbrow .fbsw .seg button[aria-pressed=true] b{color:#4A5280}
 #p-fb .opt-rchips{display:none!important}
+#p-fb .tc-fbrow .fbonly{position:relative;font-size:0;gap:0;width:24px;height:36px;justify-content:center;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+#p-fb .tc-fbrow .fbonly::before{width:15px;height:15px}
+#p-fb .tc-fbrow .fbonly:focus{outline:none}
+#p-fb .tc-fbrow .fbonly:focus-visible{outline:2px solid #17C3C8;outline-offset:-4px;border-radius:8px}
+#p-fb .tc-fbrow .fbonly::after{content:attr(data-tip);position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;
+  padding:8px 11px;border-radius:9px;background:#EEF1FF;color:#12193A;font-size:13px;font-weight:500;line-height:1.2;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+#p-fb .tc-fbrow .fbonly.tip::after{opacity:1;visibility:visible}
+@media (hover:hover){#p-fb .tc-fbrow .fbonly:hover::after{opacity:1;visibility:visible}}
+#p-fb .tc-fbrow .fbsw{flex-wrap:nowrap;gap:6px}
+@media (max-width:440px){#p-fb.giv .tc-fbrow .fbsw button[aria-pressed=false] b{display:none}}
+@media (max-width:390px){#p-fb.giv .tc-fbrow .fbsw button b{display:none}}
 #p-fb select.tc-fbm{appearance:none;-webkit-appearance:none;border:0;border-radius:0;box-shadow:none;margin:0 0 0 auto;min-width:0;max-width:100%;cursor:pointer;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239AA3CF' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") right 2px center/12px no-repeat;
   color:#9AA3CF;font:inherit;font-size:15px;font-weight:400;line-height:1.3;padding:8px 20px 8px 0;text-overflow:ellipsis}
@@ -2996,9 +3007,16 @@ function sync(){if(busy)return;busy=1;place();var c=chips(),want=['All ratings']
  var k=0;c.forEach(function(b,i){if(isOn(b))k=i+1});s.selectedIndex=k;s.classList.toggle('on',k>0);fit();busy=0}
 s.addEventListener('change',function(){var c=chips(),k=s.selectedIndex,cur=-1;c.forEach(function(b,i){if(isOn(b))cur=i});
  if(k===0){if(cur>=0)c[cur].click()}else if(cur!==k-1)c[k-1].click();setTimeout(sync,0)});
+var lk=pn.querySelector('.fbsw .fbonly');
+if(lk){var tx=lk.textContent.trim();lk.setAttribute('data-tip',tx);lk.setAttribute('role','button');lk.setAttribute('tabindex','0');lk.setAttribute('aria-label',tx);var tt;
+ var show=function(on){clearTimeout(tt);lk.classList.toggle('tip',on);if(on)tt=setTimeout(function(){lk.classList.remove('tip')},4000)};
+ lk.addEventListener('click',function(e){e.stopPropagation();show(!lk.classList.contains('tip'))});
+ lk.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(!lk.classList.contains('tip'))}if(e.key==='Escape')show(false)});
+ lk.addEventListener('blur',function(){show(false)});document.addEventListener('click',function(){show(false)})}
 sync();new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t!==s&&!s.contains(t)&&t!==m){sync();return}}}).observe(pn,{attributes:true,subtree:true,childList:true,characterData:true,attributeFilter:['class','aria-pressed','hidden']});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);
 })();</script><!--/tc-fbf-->
+<!--tc-proflean--><style id="tc-proflean">body:not(.visitor) #p-lb .lbintro{display:none!important}</style><!--/tc-proflean-->
 <script id="tc-ampm">(function(){
 /* Clock times as 3:20 PM instead of 15:20 (Gabriele 2026-12-26: "Need the time am pm", "Switch to am pm").
    Rewrites clock times in the text of the page, also when the page redraws. Left alone: form fields,
