@@ -215,15 +215,13 @@ body:not(.newbie) .only-new{display:none!important}
 
   <div class="sec">
     <h2><span>Use your coins</span><a href="#" data-go="rule">How it works</a></h2>
-    <div class="grp"><h3>For the tables you host</h3><ul class="items" data-g="host"></ul></div>
-    <div class="grp"><h3>For you</h3><ul class="items" data-g="you"></ul></div>
-    <div class="grp"><h3>Pass it on</h3><ul class="items" data-g="give"></ul></div>
+    <div class="grp"><ul class="items" data-g="all"></ul></div>
   </div>
 
   <div class="sec">
     <h2><span>Always free</span></h2>
     <ul class="free" id="free"></ul>
-    <p class="freenote">Taking part never costs coins. Coins only pay for extras that cost us something to run, like longer video, translation or AI help.</p>
+    <p class="freenote">Taking part never costs coins. Coins only pay for extra chairs, extra minutes and backing a table idea.</p>
   </div>
 
   <div class="sec">
@@ -261,14 +259,14 @@ body:not(.newbie) .only-new{display:none!important}
   </ul>
 
   <h2>What coins can buy</h2>
-  <p>A guest receives about 4 coins per table and a host about 30, so guest extras cost about one table and host extras cost less than one hosted table.</p>
+  <p>A host receives about 30 coins per table, so one more chair or thirty more minutes cost less than one hosted table.</p>
   <table class="tbl"><thead><tr><th>Extra</th><th>Who</th><th>Price</th></tr></thead><tbody id="ptbl"></tbody></table>
 
   <h2>What stays free, and why</h2>
   <p>You asked about paying for Notes or the transcript. My advice is to keep the basics free and charge for what sits on top. The transcript is the lasting record of the conversation, and it only works if everyone keeps one. If notes cost coins, newcomers, who have none, would take part less.</p>
   <ul class="pl">
     <li><b>Free:</b> sitting at any table, hosting with up to 8 chairs, the live transcript and your copy of it, private notes with Keep and Ask, rating and awarding, reading the public library, block and report, exporting or deleting your data.</li>
-    <li><b>Paid with coins:</b> what costs us something to run, such as more chairs, longer video, live translation, AI recaps and polished library editions.</li>
+    <li><b>Paid with coins:</b> extra chairs and extra minutes at a table you host, and backing a table idea.</li>
   </ul>
 
   <h2>What coins never do</h2>
@@ -289,9 +287,8 @@ body:not(.newbie) .only-new{display:none!important}
 
   <h2>Open questions</h2>
   <ul class="open">
-    <li><b>Prices.</b> Are 5 coins for one more chair and 20 for live captions right for the pilot?</li>
+    <li><b>Prices.</b> Are 5 coins for one more chair and 8 for thirty more minutes right for the pilot?</li>
     <li><b>TimeRepublik credits.</b> Can old TimeRepublik credits turn into To use coins, but never into Received?</li>
-    <li><b>School tables.</b> Which partner would receive coins people give to cover school tables?</li>
   </ul>
  </div>
 </section>
@@ -331,13 +328,7 @@ const PAST=[["Road trips that changed us","Sat 7 Nov"],["Phenomenology vs. God",
 const X=[
  {id:'chairs',g:'host',n:'One more chair',d:'Open one more chair at one of your tables. 5 TimeCoins each, up to 12 chairs.',p:5,pick:'up',ok:'One more chair at'},
  {id:'time',g:'host',n:'Thirty more minutes',d:'Let a good conversation run longer, once per table.',p:8,pick:'up',ok:'Thirty more minutes at'},
- {id:'cap',g:'host',n:'Live translated captions',d:'Everyone reads the conversation in their own language while it happens.',p:20,pick:'up',ok:'Live captions at'},
- {id:'book',g:'host',n:'Library edition',d:'A clean transcript with chapters and highlights, once everyone agrees to share it.',p:15,pick:'past',ok:'Library edition of'},
- {id:'recap',g:'you',n:'Table recap',d:'One page with the main ideas of a table you sat at, and who brought them.',p:3,pick:'past',ok:'Recap of'},
- {id:'notes',g:'you',n:'Notes digest',d:'Your notes and the lines you quoted, turned into a tidy page to keep.',p:2,pick:'past',ok:'Notes digest of'},
- {id:'lang',g:'you',n:'Translate a transcript',d:'Read the transcript of any table you sat at in another language.',p:5,pick:'past',ok:'Translation of'},
- {id:'idea',g:'give',n:'Back a table idea',d:'Ask for a table, or back one someone asked for. The host receives your coins after you sit or listen for 10 minutes.',p:0,pick:'idea',ok:'You backed'},
- {id:'school',g:'give',n:'Cover a school table',d:'Pay the extras for a class or a first-time host who has no coins yet.',p:0,pick:'give',ok:'Thank you. Your coins cover a school table.'}
+ {id:'idea',g:'give',n:'Back a table idea',d:'Ask for a table, or back one someone asked for. The host receives your coins after you sit or listen for 10 minutes.',p:0,pick:'idea',ok:'You backed'}
 ];
 const FREE=["Sitting at any table","Hosting a table with up to 8 chairs","The live transcript and your copy of it","Private notes, Keep and Ask","Rating and awarding coins","Reading the public library","Block and report","Exporting or deleting your data","Becoming Trusted: earned, never bought"];
 const check='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
@@ -348,21 +339,21 @@ let H=[
  ['out','Sat 7 Nov','Two more chairs','“What do we owe strangers?”',10],
  ['in','Thu 5 Nov','Welcome: Lena signed in','Not counted as reputation',2],
  ['in','Tue 3 Nov','Awards after “Phenomenology vs. God”','From 7 people',38],
- ['out','Mon 2 Nov','Library edition','“Can a city be kind?”',15],
+ ['out','Mon 2 Nov','Thirty more minutes','“Can a city be kind?”',8],
  ['in','Fri 30 Oct','Pledges for “Wind and the future of energy”','From 4 people who asked for this table · Not counted as reputation',12],
- ['out','Thu 29 Oct','Table recap','“Where is home?”',3]
+ ['out','Thu 29 Oct','Back a table idea','“Where is home?”',5]
 ];
 let use=640,rec=4820,newbie=false,hf='all',cur=null;
 const fmt=n=>n.toLocaleString('en-US');
 function paint(){
  $('#useN').textContent=fmt(newbie?0:use);$('#recN').textContent=fmt(newbie?0:rec);
- ['host','you','give'].forEach(g=>{$(`[data-g="${g}"]`).innerHTML=X.filter(x=>x.g===g).map(x=>{const bal=newbie?0:use;const dis=x.p?bal<x.p:bal<1;return `<li class="it"><span class="ic">${I[x.id]}</span><div class="tx"><b>${x.n}</b><span>${x.d}</span></div><div class="go"><span class="price">${x.p?coin+'<span>'+x.p+'</span>':'<span>Any amount</span>'}</span><button class="btn ghost" type="button" data-use="${x.id}"${dis?' disabled':''}>Use</button></div></li>`}).join('')});
+ ['all'].forEach(g=>{$(`[data-g="${g}"]`).innerHTML=X.map(x=>{const bal=newbie?0:use;const dis=x.p?bal<x.p:bal<1;return `<li class="it"><span class="ic">${I[x.id]}</span><div class="tx"><b>${x.n}</b><span>${x.d}</span></div><div class="go"><span class="price">${x.p?coin+'<span>'+x.p+'</span>':'<span>Any amount</span>'}</span><button class="btn ghost" type="button" data-use="${x.id}"${dis?' disabled':''}>Use</button></div></li>`}).join('')});
  const rows=newbie?[]:H.filter(h=>hf==='all'||h[0]===hf);
  $('#hist').innerHTML=rows.length?rows.map((h,i)=>`<li${h.n?' class="new"':''}><time>${h[1]}</time><div class="tx"><b>${h[2]}</b><small>${h[3]}</small></div><span class="amt ${h[0]}">${h[0]==='in'?'+':'−'}${h[4]}${coin}</span></li>`).join(''):'<li class="empty" style="display:block;border:0">Nothing here yet.</li>';
  H.forEach(h=>delete h.n);
 }
 $('#free').innerHTML=FREE.map(f=>`<li>${check}<span>${f}</span></li>`).join('');
-$('#ptbl').innerHTML=X.map(x=>`<tr><td><b>${x.n}</b></td><td>${x.g==='host'?'Host':x.g==='you'?'Anyone who sat there':'Anyone'}</td><td>${x.p?x.p:'From 5'}</td></tr>`).join('');
+$('#ptbl').innerHTML=X.map(x=>`<tr><td><b>${x.n}</b></td><td>${x.g==='host'?'Host':'Anyone'}</td><td>${x.p?x.p:'From 5'}</td></tr>`).join('');
 let amt=10;
 function cost(){return cur.p||amt}
 function upd(){const c=cost();$('#shC').textContent=c;$('#shL').textContent=fmt(use-c);$('#shOk').disabled=use<c||(cur.pick==='idea'&&!$('#idea').value.trim())}
@@ -374,7 +365,7 @@ function open(id){
  if(cur.pick==='idea')b='<label class="fld"><span>Topic</span><input id="idea" type="text" placeholder="What should a table talk about?" autocomplete="off"></label>';
  if(cur.pick==='idea'||cur.pick==='give')b+='<div class="amtrow" role="group" aria-label="Amount">'+[5,10,20].map(a=>`<button type="button" data-amt="${a}" aria-pressed="${a===10}">${coin}<span>${a}</span></button>`).join('')+'</div>';
  $('#shBody').innerHTML=b;
- $('#shN').textContent=cur.pick==='idea'?T('If nobody hosts it within 30 days, your coins come back.'):cur.id==='cap'?T('Captions use the transcript, so they only run if the table keeps one.'):cur.id==='book'?T('Every guest is asked first. If anyone says no, nothing is charged.'):'';
+ $('#shN').textContent=cur.pick==='idea'?T('If nobody hosts it within 30 days, your coins come back.'):'';
  $('#scrim').hidden=false;upd();
  const f=$('#idea');if(f){f.addEventListener('input',upd);if(matchMedia('(hover:hover)').matches)f.focus()}
 }
