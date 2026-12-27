@@ -160,3 +160,13 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
 .note .fix{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;margin:0}
 .note .fix .inp{flex:1 1 200px;min-height:44px;background:var(--bg)}
 .note .fix .msg{flex:1 1 100%}
+
+/* after a table: how was it (app/rate.js) */
+#rate h2+ul+h2{margin-top:26px}
+.rt{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rt li{padding:16px 18px;border-radius:16px;background:var(--panel);display:grid;gap:6px}
+.rt li b{font-weight:600;font-size:16px}
+.rt li small{color:var(--soft);font-size:13px}
+.rt .rw{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rt .rw button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}
+.rt .rw button[aria-pressed="true"]{background:#fff;color:#0E1430;border-color:#fff;font-weight:600}
