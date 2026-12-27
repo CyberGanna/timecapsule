@@ -1,0 +1,11 @@
+/* profile-manage: only the owner of the Profile sees these doors into My tables */
+.tmg,.tmy{display:none}
+body:not(.visitor) #p-tb .tmg{display:inline-flex;margin-left:auto;flex:none;align-items:center;height:32px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);color:var(--text);font-size:13px;font-weight:500;text-decoration:none}
+body:not(.visitor) #p-tb .tmg:hover,body:not(.visitor) #p-tb .tmg:focus-visible{border-color:#17C3C8;color:#17C3C8;outline:none}
+body:not(.visitor) #p-tb .trow.cur .tstat{display:none!important}
+body:not(.visitor) #p-tb .tgrp.tmyh h3{display:flex;align-items:baseline}
+body:not(.visitor) #p-tb .tmy{display:inline;margin-left:auto;color:#17C3C8;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+body:not(.visitor) #p-tb .tmy:hover,body:not(.visitor) #p-tb .tmy:focus-visible{text-decoration:underline;text-underline-offset:3px;outline:none}
+body:not(.visitor) #p-tb .trow{cursor:pointer;border-radius:0;transition:background .15s}
+body:not(.visitor) #p-tb .trow:focus-visible{outline:2px solid var(--teal);outline-offset:-2px;box-shadow:none}
+@media(hover:hover){body:not(.visitor) #p-tb .trow:hover{background:rgba(238,241,255,.04)}}
