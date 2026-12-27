@@ -24,6 +24,8 @@ TAIL = '''<style id="tc-mutedhint">.tile .mhint{z-index:4;position:absolute;left
  window.tcMutedHint=fire;
  function stop(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}if(ctx){try{ctx.close()}catch(e){}ctx=null}an=null;loud=0}
  function start(){
+  /* the real call already holds the microphone: a second listener can cut it off on iPhones */
+  if(document.documentElement.classList.contains("real"))return;
   if(busy||stream||!navigator.permissions||!navigator.mediaDevices)return;busy=true;
   navigator.permissions.query({name:"microphone"}).then(function(p){
    if(p.state!=="granted"||S.myMic){busy=false;return}
