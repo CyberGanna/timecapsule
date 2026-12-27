@@ -1,10 +1,10 @@
 """Calmer list rows on phones (Gabriele 2026-12-26, after "How would Apple design this section?").
 Phones only (max-width 640px); desktop and tablet unchanged. Replaces the solid white lines of
 row-lines/ on these lists (his words: "I have a problem with the white lines").
-- The rows of a list sit on one slightly lighter box with square corners that is just the size of the
-  events (8px from the screen edges, NOT edge to edge), with a faint line between rows that is as wide
-  as the event text (his words 2026-12-26 10:05 PM: "Back to lighter color. Box and line just the size
-  of the event. Not margin to margin."). Date squares a bit brighter. Times with AM/PM.
+- The rows of a list sit on one slightly lighter background that runs from the left screen edge to the
+  right one, with a faint line between rows that is only as wide as the event (page margin to page
+  margin) (his words 2026-12-26 10:09 PM: "background lighter from left to right and lines only event
+  size"). Date squares a bit brighter. Times with AM/PM.
 - Colour only where it means something: teal on the word you can tap (Save), amber on a table that
   starts in under 15 minutes, grey for "N chairs free" and the other countdowns.
 - Save is a small box with soft corners, never a round pill ("The buttons need to be not as topic
@@ -23,9 +23,9 @@ BTN = 'color:#17C3C8;background:#2B315C;border:1px solid #3D4474;border-radius:9
 
 S = 'body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc))'
 AGENDA_CSS = f"""
-{S}{{border-top:0;background:#232950;margin-left:-12px;margin-right:-12px}}
-{S} .ev{{padding:13px 12px!important;border-bottom-color:transparent;position:relative;grid-template-columns:64px minmax(0,1fr) 70px!important;column-gap:6px!important}}
-{S} .ev + .ev:before{{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:{LINE};pointer-events:none}}
+{S}{{border-top:0;background:#232950;margin-left:-20px;margin-right:-20px}}
+{S} .ev{{padding:13px 20px!important;border-bottom-color:transparent;position:relative;grid-template-columns:64px minmax(0,1fr) 70px!important;column-gap:6px!important}}
+{S} .ev + .ev:before{{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:{LINE};pointer-events:none}}
 {S} .cdn{{white-space:nowrap!important;display:block}}
 {S} .tm b{{white-space:nowrap;font-size:14.5px}}
 .tc-ap{{font-style:normal;font-size:.66em;font-weight:500;margin-left:2px;opacity:.75}}
@@ -43,19 +43,19 @@ t();setInterval(t,2000)})();"""
 
 M = 'body main#main .sec > .row'
 MYTABLES_CSS = f"""
-{M}{{background:#232950;margin-left:-12px;margin-right:-12px;padding-left:12px!important;padding-right:12px!important;border-top-color:transparent!important;border-bottom-color:transparent!important}}
-{M} ~ .row:before,body main#main.mt-dates .sec + .sec > .sh + .row:before{{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:{LINE};pointer-events:none}}
+{M}{{background:#232950;margin-left:-20px;margin-right:-20px;padding-left:20px!important;padding-right:20px!important;border-top-color:transparent!important;border-bottom-color:transparent!important}}
+{M} ~ .row:before,body main#main.mt-dates .sec + .sec > .sh + .row:before{{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:{LINE};pointer-events:none}}
 {M} .tm.mtd{{background:#363E7A}}
 {M} .mt-free,{M} .mt-free span{{color:{GREY};font-weight:400}}
 """
 
 R = 'body main#vprofile .panel .list > .trow'
 PROFILE_CSS = f"""
-{R}{{background:#232950;margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px;border-bottom-color:transparent;position:relative}}
-{R} + .trow:before{{content:"";position:absolute;left:8px;right:8px;top:0;height:1px;background:{LINE};pointer-events:none}}
-body main#vprofile .panel li.lbr,body main#vprofile .panel .fwlist > .fwrow{{background:#232950;margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px;border-bottom-color:transparent;border-top-color:transparent;position:relative}}
-body main#vprofile .panel li.lbr + li.lbr:before{{content:"";position:absolute;left:8px;right:8px;top:0;height:1px;background:{LINE};pointer-events:none}}
-body main#vprofile .panel .fwlist > .fwrow + .fwrow:before{{content:"";position:absolute;left:8px;right:8px;top:0;height:1px;background:{LINE};pointer-events:none}}
+{R}{{background:#232950;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-bottom-color:transparent;position:relative}}
+{R} + .trow:before{{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:{LINE};pointer-events:none}}
+body main#vprofile .panel li.lbr,body main#vprofile .panel .fwlist > .fwrow{{background:#232950;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-bottom-color:transparent;border-top-color:transparent;position:relative}}
+body main#vprofile .panel li.lbr + li.lbr:before{{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:{LINE};pointer-events:none}}
+body main#vprofile .panel .fwlist > .fwrow + .fwrow:before{{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:{LINE};pointer-events:none}}
 {R} .dtile:not(.lv){{background:#363E7A}}
 {R} .lbo,{R} .lbv,{R} .tmg,{R} .tvb{{{BTN}}}
 """
