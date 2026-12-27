@@ -1,0 +1,4 @@
+/* profile-manage: the table you came for, from your Profile, is lit for a moment */
+.row.pm-hit{animation:pmhit 2.4s ease-out}
+@keyframes pmhit{0%,55%{background:rgba(23,195,200,.13);box-shadow:0 0 0 8px rgba(23,195,200,.13)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+@media(prefers-reduced-motion:reduce){.row.pm-hit{animation-duration:4s;animation-timing-function:steps(1,end)}}

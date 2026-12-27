@@ -3061,4 +3061,57 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
 addEventListener("resize",again);addEventListener("load",again);
 })();
 </script><!--/tc-rule-->
+<!--tc-profmanage--><style id="tc-profmanage">/* profile-manage: the table you came for, from your Profile, is lit for a moment */
+.row.pm-hit{animation:pmhit 2.4s ease-out}
+@keyframes pmhit{0%,55%{background:rgba(23,195,200,.13);box-shadow:0 0 0 8px rgba(23,195,200,.13)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+@media(prefers-reduced-motion:reduce){.row.pm-hit{animation-duration:4s;animation-timing-function:steps(1,end)}}
+</style><script>/* profile-manage: My tables holds the tables the Profile lists, and opens on one of them.
+   - the past tables of the Profile are here too (ids 21 to 32), under "Earlier"
+   - #m-<id> (the Profile's "Manage" button and past rows) shows that table in its list, lit for a moment;
+     nothing opens over the page. #t-<id> keeps its old meaning. */
+(function(){
+if(window.__tcProfManage||typeof T==="undefined"||typeof render!=="function"||typeof row!=="function")return;window.__tcProfManage=1;
+var D=window.TCI18N_DICT,N={"Earlier":["Prima","Antes"]};if(D)for(var k in N)if(!(k in D))D[k]=N[k];
+var X=[[21,"Phenomenology vs. God","Philosophy",[2026,10,27],["Mia","Kofi","Elif"],34,"phenomenology","1444703686981-a3abbc4d4fe3"],[22,"Wind and the future of energy","Energy",[2026,10,20],["Lena","David","Ana","Kofi","Omar"],31,"wind","1532601224476-15c79f2f7a51"],[23,"Fix it yourself","Craft",[2026,10,13],["Tom","Sofia","Jonas","Amara"],28,"fix-it","1452860606245-08befc0ff44b"],[24,"Road trips that changed us","Travel",[2026,10,6],["Yuki","Priya","Tom","Ana","Mia","Omar"],36,"road-trips","1469854523086-cc02fe5d8800"],[25,"What makes a room feel like home","Home",[2026,9,29],["Yuki","Lena","Jonas"],30,"room-home","1511379938547-c1f69419868d"],[26,"Is faith a choice?","Religion",[2026,9,22],["Elif","Omar","Amara","David"],29,"faith","1438032005730-c779502df39b"],[27,"Slow travel","Travel",[2026,9,15],["Priya","Sofia","Tom","Ana","Kofi"],33,"","1474487548417-781cb71495f3"],[28,"The ethics of repair","Philosophy",[2026,9,8],["Mia","Jonas","Elif"],26,"repair-ethics","1530124566582-a618bc2615dc"],[29,"Homes that hold us","Home",[2026,9,1],["Yuki","Lena","Amara","David"],31,"homes","1519710164239-da123dc03ef4"],[30,"Solar on every roof?","Energy",[2026,8,25],["Lena","David","Kofi","Sofia","Priya"],35,"","1497435334941-8c899ee9e8e9"],[31,"Kierkegaard on anxiety","Philosophy",[2026,8,18],["Mia","Elif","Omar"],27,"","1444703686981-a3abbc4d4fe3"],[32,"Walking as thinking","Travel",[2026,8,11],["Tom","Ana","Jonas","Yuki"],30,"","1441974231531-c6227db76b6e"]],PIC={};
+X.forEach(function(x){
+  if(byId(x[0]))return;
+  T.push({id:x[0],title:x[1],theme:x[2],host:"You",at:new Date(x[3][0],x[3][1]-1,x[3][2],19,0),seats:8,people:["You"].concat(x[4]),you:"host",past:true,notes:[],transcript:false,rated:true,coins:x[5]});
+  if(x[6])CONV[x[0]]=x[6];
+  PIC[x[0]]=x[7];
+});
+/* "Stoics at the kitchen table" is on the day the Profile gives it: the next Thursday, two days ahead or more */
+(function(t){if(!t||t.past||t.live)return;var d=new Date(NOW);d.setDate(d.getDate()+2);while(d.getDay()!==4)d.setDate(d.getDate()+1);d.setHours(19,0,0,0);t.at=d})(byId(4));
+var o={row:row,render:render};
+row=function(t){
+  var h=o.row(t),p=t&&PIC[t.id];
+  if(p)h=h.replace(/(<div class="th"[^>]*>)<svg[\s\S]*?<\/svg>/,'$1<img src="https://images.unsplash.com/photo-'+p+'?w=160&h=160&fit=crop&q=70&auto=format" alt="" loading="lazy" referrerpolicy="no-referrer">');
+  return h;
+};
+var n=function(k){return k+" "+(k===1?"table":"tables")};
+render=function(){
+  o.render.apply(this,arguments);
+  if(S.tab!=="past")return;
+  var sec=document.querySelector("#main .sec");if(!sec)return;
+  var old=[].filter.call(sec.querySelectorAll(".row[data-row]"),function(r){var t=byId(+r.dataset.row);return t&&t.at&&Date.now()-(+t.at)>14*864e5});
+  if(!old.length)return;
+  var c=sec.querySelector(".sh span"),left=sec.querySelectorAll(".row").length-old.length;
+  var s2=document.createElement("section");s2.className="sec";s2.innerHTML='<div class="sh"><h2>Earlier</h2><span>'+n(old.length)+"</span></div>";
+  old.forEach(function(r){s2.appendChild(r)});
+  if(left){if(c)c.textContent=n(left);sec.after(s2)}else sec.replaceWith(s2);
+};
+function show(){
+  var m=/^#m-(\d+)/.exec(location.hash||""),t=m&&byId(+m[1]);
+  if(m){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  if(!t||t.cancelled){render();return}
+  S.tab=t.past?"past":"up";S.role="all";S.q="";render();
+  setTimeout(function(){
+    var r=document.querySelector('#main .row[data-row="'+t.id+'"]');if(!r)return;
+    r.scrollIntoView({block:"center"});r.classList.add("pm-hit");
+    setTimeout(function(){r.classList.remove("pm-hit")},4200);
+  },120);
+}
+addEventListener("hashchange",function(){if(/^#m-\d+/.test(location.hash||""))show()});
+show();
+})();
+</script><!--/tc-profmanage-->
 </body></html>
