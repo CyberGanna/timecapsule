@@ -183,15 +183,20 @@
         av(p, "xl") + "<h1>" + esc(p.name) + "</h1>" + (meta ? '<p class="pfmeta">' + meta + "</p>" : "") +
         (p.topics.length ? '<ul class="tops">' + p.topics.map(function (t) { return '<li><i style="--c:' + T.TOPICS[t] + '"></i>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         bioBlock(p) +
-        '<dl class="pfstats">' + stat(p.tables, "Tables") + stat(p.hosted, "Hosted") + stat(p.coins, "Tips", true) + "</dl></section>" +
+        '<dl class="pfstats">' + stat(p.tables, "Tables") + stat(0, "Conversations") + stat(p.coins, "Tips", true) + "</dl></section>" +
         (p.me && !p.tables ? '<p class="pffill"><span>Your profile fills in as you talk.</span><a href="#">Find your first table</a></p>' : "") +
-        '<section class="pfsec"><div class="pftabs" role="group" aria-label="Profile sections"><button type="button" data-pt="tb" aria-pressed="true">Tables</button><button type="button" data-pt="fb" aria-pressed="false">Feedbacks</button></div>' +
+        /* every section of the Profile page is here; what has nothing real behind it yet stays empty */
+        '<section class="pfuni"><h2 class="pfh2">Universe</h2><p class="pfem">' + (p.me ? "Books and films you love will show here." : "Nothing here yet.") + "</p></section>" +
+        '<section class="pfsec"><div class="pftabs" role="group" aria-label="Profile sections">' +
+        [["tb", "Tables"], ["cv", "Conversations"], ["fb", "Feedbacks"]].concat(p.me ? [["fw", "Following"]] : []).map(function (x, i) { return '<button type="button" data-pt="' + x[0] + '" aria-pressed="' + !i + '">' + x[1] + "</button>"; }).join("") + "</div>" +
         '<div data-pp="tb" id="tbs">' + (theirs.length || p.past.length ? '<ul class="list">' +
           (theirs.length ? '<li class="tgrp"><h3>Current tables <span>' + theirs.length + "</span></h3></li>" + theirs.map(curRow).join("") : "") +
           (p.past.length ? '<li class="tgrp"><h3>Past tables <span>' + p.past.length + "</span></h3></li>" + p.past.map(pastRow).join("") : "") + "</ul>"
           : '<p class="pfem">' + (p.me ? 'No tables yet. <a href="#">Save your first chair</a> or <a href="#">host one</a>.' : "No tables yet.") + "</p>") + "</div>" +
         '<div data-pp="fb" hidden>' + (said.length ? '<p class="pfem">What guests said about ' + (p.me ? "your" : esc(p.name) + "'s") + ' tables</p><ul class="pfsaid">' + said.map(function (w) { return "<li><b>" + p.words[w[0]] + "</b>" + w[1] + "</li>"; }).join("") + "</ul>"
-          : '<p class="pfem">Kind words people leave after a table will show here.</p>') + "</div></section>");
+          : '<p class="pfem">Kind words people leave after a table will show here.</p>') + "</div>" +
+        '<div data-pp="cv" hidden><p class="pfem">' + (p.me ? "After a table, its Conversation appears here for you to revisit." : "No conversations yet.") + "</p></div>" +
+        (p.me ? '<div data-pp="fw" hidden><p class="pfem">Nobody yet. <a href="#">Find your people</a>.</p></div>' : "") + "</section>");
       if (keep != null) window.scrollTo({ top: keep });
     });
   }
