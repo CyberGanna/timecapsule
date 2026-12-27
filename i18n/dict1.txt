@@ -185,3 +185,4 @@ Work & Tech|Lavoro e tecnologia|Trabajo y tecnología
 Languages|Lingue|Idiomas
 Art|Arte|Arte
 Music|Musica|Música
+Sport|Sport|Deporte
