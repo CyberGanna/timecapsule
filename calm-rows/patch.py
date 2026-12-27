@@ -23,7 +23,7 @@ BTN = 'color:#17C3C8;background:#2B315C;border:1px solid #3D4474;border-radius:9
 
 S = 'body.tp2 main#main .sec .agenda:has(> .ev):not(:has(.lc))'
 AGENDA_CSS = f"""
-{S}{{border-top:0;background:#232950;margin-left:-20px;margin-right:-20px}}
+{S}{{border-top:0;background:#20264A;margin-left:-20px;margin-right:-20px}}
 {S} .ev{{padding:13px 20px!important;border-bottom-color:transparent;position:relative;grid-template-columns:64px minmax(0,1fr) 70px!important;column-gap:6px!important}}
 {S} .ev + .ev:before{{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:{LINE};pointer-events:none}}
 {S} .cdn{{white-space:nowrap!important;display:block}}
@@ -43,19 +43,21 @@ t();setInterval(t,2000)})();"""
 
 M = 'body main#main .sec > .row'
 MYTABLES_CSS = f"""
-{M}{{background:#232950;margin-left:-20px;margin-right:-20px;padding-left:20px!important;padding-right:20px!important;border-top-color:transparent!important;border-bottom-color:transparent!important}}
+{M}{{background:#20264A;margin-left:-20px;margin-right:-20px;padding-left:20px!important;padding-right:20px!important;border-top-color:transparent!important;border-bottom-color:transparent!important}}
 {M} ~ .row:before,body main#main.mt-dates .sec + .sec > .sh + .row:before{{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:{LINE};pointer-events:none}}
 {M} .tm.mtd{{background:#363E7A}}
+@keyframes tcrowhit{{0%,55%{{background:#1F3A5A}}100%{{background:#20264A}}}}
+{M}.pm-hit{{animation:tcrowhit 2.4s ease-out}}
 {M} .mt-free,{M} .mt-free span{{color:{GREY};font-weight:400}}
 """
 
 R = 'body main#vprofile .panel .list > .trow'
 PROFILE_CSS = f"""
-{R}{{background:#232950;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-bottom-color:transparent;position:relative}}
+{R}{{background:#20264A;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-bottom-color:transparent;position:relative}}
 {R} + .trow:before{{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:{LINE};pointer-events:none}}
-body main#vprofile .panel li.lbr,body main#vprofile .panel .fwlist > .fwrow{{background:#232950;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-bottom-color:transparent;border-top-color:transparent;position:relative}}
+body main#vprofile .panel .list > li.fb,body main#vprofile .panel li.lbr,body main#vprofile .panel .fwlist > .fwrow{{background:#20264A;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-bottom-color:transparent;border-top-color:transparent;position:relative}}
 body main#vprofile .panel li.lbr + li.lbr:before{{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:{LINE};pointer-events:none}}
-body main#vprofile .panel .fwlist > .fwrow + .fwrow:before{{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:{LINE};pointer-events:none}}
+body main#vprofile .panel .list > li.fb + li.fb:before,body main#vprofile .panel .fwlist > .fwrow + .fwrow:before{{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:{LINE};pointer-events:none}}
 {R} .dtile:not(.lv){{background:#363E7A}}
 {R} .lbo,{R} .lbv,{R} .tmg,{R} .tvb{{{BTN}}}
 """
