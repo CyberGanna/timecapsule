@@ -12,7 +12,10 @@ Tables page (two lines, then "…"). No moving text. Instead:
   in this case", the last letter of the top line), at most 40% short;
 - tapping the arrow never opens the table (the rest of the row still does);
 - an opened question stays open when the list is redrawn (filters, countdown).
-Phones only (max-width 640px, body.tp2). Questions that fit are untouched. IT/ES words included (dormant).
+Phones only (max-width 640px, body.tp2). Questions that fit are untouched.
+Cards (desktop and tablet): a question may take FOUR lines instead of three, so a 90-character question is
+shown whole and never ends in "…" (Gabriele 2026-12-27 "Ok" to "let the card show a fourth line"; no arrow
+there). Phone live cards already show the whole question. IT/ES words included (dormant).
 Page: help/live-pages/agenda.html (like calm-rows/). Idempotent (style id tc-longq).
 ORDER after a rebuild: after tables-phone-v2/ and calm-rows/; before lang-dormant/ and fouc/.
   python3 long-question/patch.py
@@ -36,6 +39,7 @@ CSS = f"""
 {H}.lq-anim{{transition:height .24s ease}}
 @media (prefers-reduced-motion:reduce){{{H}.lq-anim{{transition:none}}}}
 """
+CARDS = 'html body main .live .tbl h3,html body .tbl .tb h3{-webkit-line-clamp:4!important}'
 JS = r"""(function(){
 var OPEN={},ARROW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>',A={en:["Show the whole question","Show less"],it:["Mostra tutta la domanda","Mostra meno"],es:["Mostrar toda la pregunta","Mostrar menos"]},busy=0,mq=window.matchMedia("(max-width:640px)");
 function lang(){var l=(window.TCI18N&&TCI18N.lang)||"en";return A[l]?l:"en"}
@@ -79,5 +83,5 @@ if __name__ == '__main__':
         i = s.find('<style id="tc-fouc"')
         if i < 0: i = s.rfind('</body>')
         assert i > 0
-        block = '<style id="tc-longq">@media (max-width:640px){' + CSS + '}</style><script id="tc-longq-js">' + JS + '</script>'
+        block = '<style id="tc-longq">@media (max-width:640px){' + CSS + '}' + CARDS + '</style><script id="tc-longq-js">' + JS + '</script>'
         open(P, 'w', encoding='utf-8').write(s[:i] + block + s[i:]); print('patched', name)
