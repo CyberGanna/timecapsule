@@ -2804,21 +2804,27 @@ setTimeout(pop,2500)})();</script>
    frame by whole pixels, and lets go with a glide that slows like the phone's own. */
 (function(){
   if(typeof cv==="undefined"||typeof rot==="undefined")return;
-  var on=false,x0=0,y0=0,lat0=0,lon0=0,sc0=0,ly=0,lt=0,v=0,raf=0,want=null,fr=0,r0=1;
-  function put(y){window.scrollTo({top:Math.max(0,Math.round(y)),left:0,behavior:"instant"})}
+  var on=false,x0=0,y0=0,lat0=0,lon0=0,sc0=0,ly=0,lt=0,v=0,raf=0,want=null,fr=0,r0=1,gl=false,set=0;
+  function put(y){set=Math.max(0,Math.round(y));window.scrollTo({top:set,left:0,behavior:"instant"})}
+  /* the glide lets go the moment anything else moves the page: a new touch anywhere, a wheel, or a scroll it did not make
+     (seen in his recording: a finger back on the page while the glide still ran, and the two fought) */
+  function drop(){gl=false;cancelAnimationFrame(raf)}
+  addEventListener("touchstart",drop,{capture:true,passive:true});addEventListener("wheel",drop,{capture:true,passive:true});
   function frame(){fr=0;if(want!==null&&Math.abs(want-window.scrollY)>=1)put(want)}
   function ask(y){want=y;if(!fr)fr=requestAnimationFrame(frame)}
   function done(){
     if(!on)return;on=false;want=null;
     try{dragging=false}catch(e){}cv.classList.remove("drag");
     if(v>0.15&&window.scrollY>0){
-      var last=performance.now(),pos=window.scrollY;v=Math.min(v,4);
-      (function glide(now){var dt=Math.min(40,now-last);last=now;pos+=v*dt;put(pos);v*=Math.pow(0.9965,dt);
-        if(v>0.02&&Math.abs(window.scrollY-Math.round(pos))<2)raf=requestAnimationFrame(glide)})(last);
+      var last=performance.now(),pos=window.scrollY;v=Math.min(v,4);gl=true;set=Math.round(pos);
+      (function glide(now){
+        if(!gl||Math.abs(window.scrollY-set)>1.5){gl=false;return}
+        var dt=Math.min(40,now-last);last=now;pos+=v*dt;put(pos);v*=Math.pow(0.9965,dt);
+        if(v>0.02&&Math.abs(window.scrollY-set)<=1.5)raf=requestAnimationFrame(glide);else gl=false})(last);
     }
   }
   cv.addEventListener("touchstart",function(e){
-    cancelAnimationFrame(raf);on=false;want=null;
+    drop();on=false;want=null;
     if(!matchMedia("(max-width:760px)").matches||e.touches.length!==1||window.scrollY>8)return;
     var t=e.touches[0];if(Math.hypot(t.clientX-CX,t.clientY-CY)>R)return;
     on=true;r0=R;x0=t.screenX;y0=ly=t.screenY;lat0=rot.lat;lon0=rot.lon;sc0=window.scrollY;lt=e.timeStamp;v=0;
