@@ -155,6 +155,7 @@ textarea.inp{padding:12px 16px;min-height:96px;line-height:1.5;resize:vertical;f
 .pfstats div{display:grid;justify-items:center;padding:0 18px}
 .pfstats div+div{border-left:1px solid var(--line)}
 .pfstats dd{margin:0;font-size:23px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--mute)}
+.pfstats dd.on{color:var(--text)}
 .pfstats dd.gold{color:#F2C558}
 .pfstats dt{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .pffill{margin:-22px auto 0;max-width:420px;text-align:center;font-size:14.5px;line-height:1.55;color:var(--soft)}
@@ -164,6 +165,39 @@ textarea.inp{padding:12px 16px;min-height:96px;line-height:1.5;resize:vertical;f
 .pftabs::-webkit-scrollbar{display:none}
 .pftabs button{flex:none;min-height:44px;padding:0 0 10px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:inherit;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);cursor:pointer;display:flex;align-items:flex-end}
 .pftabs button[aria-pressed=true]{color:var(--text);border-bottom-color:var(--teal)}
+/* rows of the Tables tab, as on the Profile page of the mock-up */
+.pfsec .list{margin:0;padding:0;list-style:none}
+.pfsec .list>li{padding:14px 0;border-bottom:1px solid var(--line)}
+.pfsec .list>li.tgrp{padding:18px 0 6px;border-bottom:0}
+.pfsec .list>li.tgrp:first-child{padding-top:6px}
+.pfsec .tgrp h3{margin:0;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pfsec .tgrp h3 span{opacity:.7;margin-left:4px}
+.pfsec .trow{display:flex;align-items:center;gap:12px}
+.pfsec .dtile{width:52px;height:52px;flex:none;border-radius:12px;background:#262D57;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.pfsec .dtile u{text-decoration:none;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#A9B0D6}
+.pfsec .dtile b{font-size:19px;font-weight:600;color:#fff}
+.pfsec .dtile.lv{background:rgba(52,211,153,.14)}
+.pfsec .dtile.lv b{font-size:12px;color:#4ADE80;letter-spacing:.06em}
+.pfsec .tinfo{flex:1;min-width:0;display:grid;gap:3px}
+.pfsec .tinfo b{font-weight:500;font-size:15px;line-height:1.3}
+.pfsec .tinfo small{color:var(--mute);font-size:13px}
+.pfsec .ttags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
+.pfsec .ttags i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:12px;color:#C9CFF0}
+.pfsec .ttags i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,#A9B0D6);flex:none}
+.pfsec .tvb{position:relative;display:inline-flex;flex:none;align-items:center;height:32px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--text);font:inherit;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pfsec .tvb::after{content:"";position:absolute;inset:-6px}
+.pfsec .tvb.go{background:var(--teal);border-color:var(--teal);color:#0E1430;font-weight:600}
+.pfsec .tvb[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.pfsec .tvb:hover{border-color:var(--teal);color:var(--teal)}
+.pfsec .tvb.go:hover{color:#0E1430}
+.pfsec .note{margin-top:14px}
+@media(max-width:860px){.pfsec .tgrp h3{font-size:13px}}
+@media(max-width:640px){
+ .pfsec .list>.trow{background:#20264A;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom-color:transparent;position:relative}
+ .pfsec .list>.trow+.trow::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:rgba(255,255,255,.16);pointer-events:none}
+ .pfsec .list>.trow .dtile:not(.lv){background:#363E7A}
+ .pfsec .list>.trow .tvb:not(.go){color:#17C3C8;background:#2B315C;border:1px solid #3D4474;border-radius:9px}
+}
 .pfem{margin:0;padding:6px 0;font-size:14.5px;line-height:1.55;color:var(--mute)}
 .pfem a{color:var(--teal);font-weight:500;text-decoration:none}
 .pfsaid{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}

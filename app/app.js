@@ -118,7 +118,7 @@
      starry backdrop, photo in the middle, name, city, topics, three numbers, then tabs. */
   var PENCIL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L6 13l-3.4.8.8-3.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
   var WORDS = [["mind", "Mind-blowing"], ["pleasant", "Pleasant"], ["not", "Not so inspiring"]];
-  var stat = function (n, label, gold) { return "<div><dd" + (gold ? ' class="gold"' : "") + ">" + n + "</dd><dt>" + label + "</dt></div>"; };
+  var stat = function (n, label, gold) { return "<div><dd" + (gold ? ' class="gold"' : n ? ' class="on"' : "") + ">" + n + "</dd><dt>" + label + "</dt></div>"; };
   function bioBlock(p) {
     if (!p.me) return p.bio ? '<p class="bio">' + esc(p.bio) + "</p>" : "";
     return '<div id="bio">' + (p.bio ? '<p class="bio">' + esc(p.bio) + '</p><button type="button" class="link" data-bio>Change these words</button>'
@@ -126,14 +126,16 @@
   }
   function profile(id) {
     menu();
-    show('<section class="intro"><p class="lead">One moment…</p></section>', true);
+    var keep = KEEP; KEEP = null;
+    if (keep == null) show('<section class="intro"><p class="lead">One moment…</p></section>', true);
     api("person?id=" + encodeURIComponent(id)).then(function (r) {
       if (location.hash !== "#p=" + id) return; /* the person went somewhere else meanwhile */
       if (!r.ok) { show('<section class="intro"><a class="link" href="#">‹ Everyone</a><h1>This member isn\'t here any more.</h1></section>', true); return; }
       var p = r.person, place = [p.city, p.country].filter(Boolean).join(", ");
       var theirs = DATA.tables.filter(function (t) { return t.people.some(function (x) { return x.id === p.id; }); });
       var said = WORDS.filter(function (w) { return p.words[w[0]]; });
-      var meta = [p.tables ? "" : "New member", place].filter(Boolean).map(esc).join(" · ");
+      var since = "Member since " + new Date(p.since).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      var meta = (p.tables ? [place, since] : ["New member", place]).filter(Boolean).map(esc).join(" · ");
       PROFILE = p;
       show('<section class="pf"><div class="pfbk" aria-hidden="true"><i></i></div>' +
         '<a class="pfback" href="#">‹ Everyone</a>' + (p.me ? '<a class="pfedit" href="/app/join#name">' + PENCIL + "Edit profile</a>" : "") +
@@ -143,18 +145,48 @@
         '<dl class="pfstats">' + stat(p.tables, "Tables") + stat(p.hosted, "Hosted") + stat(p.coins, "Tips", true) + "</dl></section>" +
         (p.me && !p.tables ? '<p class="pffill"><span>Your profile fills in as you talk.</span><a href="#">Find your first table</a></p>' : "") +
         '<section class="pfsec"><div class="pftabs" role="group" aria-label="Profile sections"><button type="button" data-pt="tb" aria-pressed="true">Tables</button><button type="button" data-pt="fb" aria-pressed="false">Feedbacks</button></div>' +
-        '<div data-pp="tb" id="tbs">' + (theirs.length ? T.html(theirs, ME, ME.admin)
-          : '<p class="pfem">' + (p.me ? 'No tables yet. <a href="#">Save your first chair</a> or <a href="#">host one</a>.' : "No tables planned yet.") + "</p>") + "</div>" +
+        '<div data-pp="tb" id="tbs">' + (theirs.length || p.past.length ? '<ul class="list">' +
+          (theirs.length ? '<li class="tgrp"><h3>Current tables <span>' + theirs.length + "</span></h3></li>" + theirs.map(curRow).join("") : "") +
+          (p.past.length ? '<li class="tgrp"><h3>Past tables <span>' + p.past.length + "</span></h3></li>" + p.past.map(pastRow).join("") : "") + "</ul>"
+          : '<p class="pfem">' + (p.me ? 'No tables yet. <a href="#">Save your first chair</a> or <a href="#">host one</a>.' : "No tables yet.") + "</p>") + "</div>" +
         '<div data-pp="fb" hidden>' + (said.length ? '<p class="pfem">What guests said about ' + (p.me ? "your" : esc(p.name) + "'s") + ' tables</p><ul class="pfsaid">' + said.map(function (w) { return "<li><b>" + p.words[w[0]] + "</b>" + w[1] + "</li>"; }).join("") + "</ul>"
           : '<p class="pfem">Kind words people leave after a table will show here.</p>') + "</div></section>");
+      if (keep != null) window.scrollTo({ top: keep });
     });
   }
+  /* the rows of the Profile page's Tables tab: a date tile, the question, when and chairs, the topic, one button */
+  var tile = function (ms, live) { var d = new Date(ms); return live ? '<span class="dtile lv" aria-hidden="true"><b>LIVE</b></span>' : '<span class="dtile" aria-hidden="true"><u>' + d.toLocaleDateString("en-US", { month: "short" }) + "</u><b>" + d.getDate() + "</b></span>"; };
+  var dayOf = function (ms) { var d = new Date(ms); return d.toLocaleDateString("en-US", { weekday: "short" }) + " " + d.getDate() + " " + d.toLocaleDateString("en-US", { month: "short" }); };
+  var tag = function (t) { return '<span class="ttags"><i style="--c:' + (T.TOPICS[t] || "#A9B0D6") + '">' + esc(t) + "</i></span>"; };
+  function curRow(t) {
+    var free = Math.max(0, t.seats - t.people.length);
+    var when = t.live ? "Live now" : dayOf(t.starts_at) + " · " + new Date(t.starts_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    var b = t.open ? '<a class="tvb go" data-pjoin href="/live-table/timecapsule-live-table-real?table=' + encodeURIComponent(t.id) + "&title=" + encodeURIComponent(t.title) + '" target="_top">Join</a>'
+      : t.host === ME.id ? '<button class="tvb" type="button" data-pend>Remove</button>'
+      : t.mine ? '<button class="tvb" type="button" data-pchair="0" aria-pressed="true">Saved</button>'
+      : free ? '<button class="tvb" type="button" data-pchair="1" aria-pressed="false">Save</button>' : "";
+    return '<li class="trow" data-pid="' + esc(t.id) + '">' + tile(t.starts_at, t.live) + '<div class="tinfo"><b>' + esc(t.title) + "</b><small>" + when + " · " + t.people.length + " of " + t.seats + " chairs</small>" + tag(t.topic) + "</div>" + b + "</li>";
+  }
+  function pastRow(t) {
+    return '<li class="trow">' + tile(t.starts_at) + '<div class="tinfo"><b>' + esc(t.title) + "</b><small>" + dayOf(t.starts_at) + " · " + t.n + (t.n === 1 ? " person" : " people") + "</small>" + tag(t.topic) + "</div></li>";
+  }
+  view.addEventListener("click", function (e) {
+    if (!e.target.closest || !PROFILE) return;
+    var li = e.target.closest("[data-pid]"), c = e.target.closest("[data-pchair]"), x = e.target.closest("[data-pend]"), j = e.target.closest("[data-pjoin]");
+    if (!li) return;
+    var again = function () { return reload().then(function () { KEEP = window.scrollY; route(); }); };
+    var need = function () { view.querySelectorAll(".pfsec .tcmail").forEach(function (n) { n.remove(); }); li.closest(".list").insertAdjacentHTML("afterend", T.linkNote(ME.email, "to save a chair or join a table")); };
+    var sure = function () { return ME.confirmed ? Promise.resolve(true) : reload().then(function () { return ME.confirmed; }); };
+    if (c) sure().then(function (ok) { if (!ok) { need(); return; } c.disabled = true; api("chair", { table: li.dataset.pid, on: c.dataset.pchair === "1" }).then(again); });
+    if (x) { if (x.dataset.sure) { x.disabled = true; api("table-end", { id: li.dataset.pid }).then(again); } else { x.dataset.sure = "1"; x.textContent = "Tap again to remove"; } }
+    if (j) { try { localStorage.setItem("tc-video-name", ME.name); } catch (er) {} if (!ME.confirmed) { e.preventDefault(); sure().then(function (ok) { if (ok) location.href = j.href; else need(); }); } }
+  });
   view.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-pt]"); if (!t) return;
     view.querySelectorAll("[data-pt]").forEach(function (b) { b.setAttribute("aria-pressed", b === t); });
     view.querySelectorAll("[data-pp]").forEach(function (b) { b.hidden = b.dataset.pp !== t.dataset.pt; });
   });
-  var PROFILE = null;
+  var PROFILE = null, KEEP = null; /* KEEP: where the page was scrolled, when the profile is drawn again after a tap */
   /* your own few words: written and saved in place */
   view.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-bio]"); if (!b || !PROFILE || !PROFILE.me) return;
