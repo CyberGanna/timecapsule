@@ -1,6 +1,7 @@
-// Host controls for a real table: end the table, mute someone, remove someone.
+// Host controls for a real table: end the table, mute someone, turn someone's
+// camera off, remove someone.
 //
-// POST /api/video-host  { action: "end" | "mute" | "remove", identity? }
+// POST /api/video-host  { action: "end" | "mute" | "camoff" | "remove", identity? }
 // Header: X-Video-Pass: <the host's own pass from /api/video-token>
 //
 // The pass is checked here (signature, not expired, role "host"), so only the
@@ -47,6 +48,14 @@ export async function onRequestPost({ request, env }) {
       const p = await call("GetParticipant", { room, identity });
       for (const t of p.tracks || []) {
         if (t.type === "AUDIO" || t.source === "MICROPHONE") {
+          await call("MutePublishedTrack", { room, identity, track_sid: t.sid, muted: true });
+        }
+      }
+    } else if (action === "camoff" && identity) {
+      // The host can turn a camera off, never on: only that person can start it again.
+      const p = await call("GetParticipant", { room, identity });
+      for (const t of p.tracks || []) {
+        if (t.source === "CAMERA" || (t.type === "VIDEO" && t.source !== "SCREEN_SHARE")) {
           await call("MutePublishedTrack", { room, identity, track_sid: t.sid, muted: true });
         }
       }
