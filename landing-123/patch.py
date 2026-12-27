@@ -159,6 +159,11 @@ SWAP = [
   "Some questions are too good to think about alone. Find yours, and see where other people take it."),
  # phones: the tables that are not live are the "Starting soon" rows of the Tables page (Gabriele, 2026-12-25)
  ("list.className='lf-grid';list.innerHTML=lv.concat(up).map(function(r,i){return row(r,i)}).join('');", rd("soon.js").rstrip("\n")),
+ # pages that already hold soon.js: the countdown is amber only under 15 minutes (calm list look, 2026-12-27)
+ ("function(e){e.textContent=inMin(+e.getAttribute('data-at'))})},15000)}",
+  "function(e){var t=+e.getAttribute('data-at');e.textContent=inMin(t);e.classList.toggle('rw-soon',t-Date.now()<9e5)})},15000)}"),
+ ("""<span data-at="'+t+'">'+inMin(t)+'</span></div>'+""",
+  """<span data-at="'+t+'"'+(t-Date.now()<9e5?' class="rw-soon"':'')+'>'+inMin(t)+'</span></div>'+"""),
  ("' '+(free===1?'chair':'chairs')+' left</span>", "' '+(free===1?'chair':'chairs')+(render.q&&render.q.matches?' free':' left')+'</span>"),
  ('<a href="#about">About</a>', ""),
  ('<a href="#conversations" data-tc-landconv>Conversations</a>', ""),
