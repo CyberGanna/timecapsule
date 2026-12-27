@@ -114,7 +114,11 @@
   }
 
   /* ---------- a member's profile ---------- */
-  var num = function (n, one, many) { return "<span><b>" + n + "</b>" + (n === 1 ? one : many) + "</span>"; };
+  /* The look of the Profile page of the mock-up (profile/timecapsule-profile-v2.html, new-member-profile/):
+     starry backdrop, photo in the middle, name, city, topics, three numbers, then tabs. */
+  var PENCIL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L6 13l-3.4.8.8-3.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  var WORDS = [["mind", "Mind-blowing"], ["pleasant", "Pleasant"], ["not", "Not so inspiring"]];
+  var stat = function (n, label, gold) { return "<div><dd" + (gold ? ' class="gold"' : "") + ">" + n + "</dd><dt>" + label + "</dt></div>"; };
   function bioBlock(p) {
     if (!p.me) return p.bio ? '<p class="bio">' + esc(p.bio) + "</p>" : "";
     return '<div id="bio">' + (p.bio ? '<p class="bio">' + esc(p.bio) + '</p><button type="button" class="link" data-bio>Change these words</button>'
@@ -125,22 +129,31 @@
     show('<section class="intro"><p class="lead">One moment…</p></section>', true);
     api("person?id=" + encodeURIComponent(id)).then(function (r) {
       if (location.hash !== "#p=" + id) return; /* the person went somewhere else meanwhile */
-      if (!r.ok) { show('<section class="intro"><a class="link back" href="#">‹ Everyone</a><h1>This member isn\'t here any more.</h1></section>', true); return; }
+      if (!r.ok) { show('<section class="intro"><a class="link" href="#">‹ Everyone</a><h1>This member isn\'t here any more.</h1></section>', true); return; }
       var p = r.person, place = [p.city, p.country].filter(Boolean).join(", ");
       var theirs = DATA.tables.filter(function (t) { return t.people.some(function (x) { return x.id === p.id; }); });
-      var since = new Date(p.since).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      var said = WORDS.filter(function (w) { return p.words[w[0]]; });
+      var meta = [p.tables ? "" : "New member", place].filter(Boolean).map(esc).join(" · ");
       PROFILE = p;
-      show('<section class="prof"><a class="link back" href="#">‹ Everyone</a>' + av(p, "xl") + "<h1>" + esc(p.name) + "</h1>" +
-        '<p class="place">' + (place ? esc(place) + " · " : "") + "Member since " + since + "</p>" +
+      show('<section class="pf"><div class="pfbk" aria-hidden="true"><i></i></div>' +
+        '<a class="pfback" href="#">‹ Everyone</a>' + (p.me ? '<a class="pfedit" href="/app/join#name">' + PENCIL + "Edit profile</a>" : "") +
+        av(p, "xl") + "<h1>" + esc(p.name) + "</h1>" + (meta ? '<p class="pfmeta">' + meta + "</p>" : "") +
         (p.topics.length ? '<ul class="tops">' + p.topics.map(function (t) { return '<li><i style="--c:' + T.TOPICS[t] + '"></i>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         bioBlock(p) +
-        '<p class="nums">' + num(p.tables, "Table", "Tables") + num(p.hosted, "Hosted", "Hosted") + '<span class="gold"><b>' + p.coins + "</b>" + (p.coins === 1 ? "TimeCoin" : "TimeCoins") + "</span></p>" +
-        (p.me && !p.tables ? '<p class="fine">Your profile fills in as you talk.</p>' : "") +
-        (p.me ? '<p><a class="calm" href="/app/join#name">Edit name, photo, city and topics</a></p>' : "") + "</section>" +
-        '<section><h2>' + (p.me ? "Your next tables" : "Next tables with " + esc(p.name)) + '</h2><div id="tbs">' +
-        (theirs.length ? T.html(theirs, ME, ME.admin) : '<p class="empty">' + (p.me ? 'No chair saved yet. <a href="#">Find a table</a>' : "No table planned yet.") + "</p>") + "</div></section>");
+        '<dl class="pfstats">' + stat(p.tables, "Tables") + stat(p.hosted, "Hosted") + stat(p.coins, "Tips", true) + "</dl></section>" +
+        (p.me && !p.tables ? '<p class="pffill"><span>Your profile fills in as you talk.</span><a href="#">Find your first table</a></p>' : "") +
+        '<section class="pfsec"><div class="pftabs" role="group" aria-label="Profile sections"><button type="button" data-pt="tb" aria-pressed="true">Tables</button><button type="button" data-pt="fb" aria-pressed="false">Feedbacks</button></div>' +
+        '<div data-pp="tb" id="tbs">' + (theirs.length ? T.html(theirs, ME, ME.admin)
+          : '<p class="pfem">' + (p.me ? 'No tables yet. <a href="#">Save your first chair</a> or <a href="#">host one</a>.' : "No tables planned yet.") + "</p>") + "</div>" +
+        '<div data-pp="fb" hidden>' + (said.length ? '<p class="pfem">What guests said about ' + (p.me ? "your" : esc(p.name) + "'s") + ' tables</p><ul class="pfsaid">' + said.map(function (w) { return "<li><b>" + p.words[w[0]] + "</b>" + w[1] + "</li>"; }).join("") + "</ul>"
+          : '<p class="pfem">Kind words people leave after a table will show here.</p>') + "</div></section>");
     });
   }
+  view.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-pt]"); if (!t) return;
+    view.querySelectorAll("[data-pt]").forEach(function (b) { b.setAttribute("aria-pressed", b === t); });
+    view.querySelectorAll("[data-pp]").forEach(function (b) { b.hidden = b.dataset.pp !== t.dataset.pt; });
+  });
   var PROFILE = null;
   /* your own few words: written and saved in place */
   view.addEventListener("click", function (e) {

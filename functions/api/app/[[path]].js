@@ -266,7 +266,10 @@ async function person({ d, me, url }) {
   const sat = await d.prepare("SELECT COUNT(*) AS n FROM sat WHERE user_id = ?").bind(u.id).first();
   const hosted = await d.prepare("SELECT COUNT(*) AS n FROM sat s JOIN tbls t ON t.id = s.table_id WHERE s.user_id = ?1 AND t.host_id = ?1").bind(u.id).first();
   const coins = await d.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM tips WHERE to_id = ?").bind(u.id).first();
-  return json({ ok: true, person: { ...publicPerson(u), since: u.onboarded_at, tables: sat.n, hosted: hosted.n, coins: coins.n, me: u.id === me.id } });
+  // what guests said about the tables this person hosted: how many chose each word, never who
+  const said = (await d.prepare("SELECT r.word, COUNT(*) AS n FROM ratings r JOIN tbls t ON t.id = r.table_id WHERE t.host_id = ? GROUP BY r.word").bind(u.id).all()).results;
+  return json({ ok: true, person: { ...publicPerson(u), since: u.onboarded_at, tables: sat.n, hosted: hosted.n, coins: coins.n,
+    words: Object.fromEntries(said.map((r) => [r.word, r.n])), me: u.id === me.id } });
 }
 
 async function chair({ d, me, body }) {
