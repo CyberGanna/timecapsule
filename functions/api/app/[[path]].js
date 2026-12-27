@@ -1,0 +1,307 @@
+// The sign-up and members' API of the real SitDownSociety (first slice).
+// Everything under /api/app/. The shared part is in server/account.js, which
+// also lists what has to be set in Cloudflare.
+//
+//   GET  setup                 is everything in place? (no secrets shown)
+//   GET  invite?i=CODE         who invited, and is the invitation still good
+//   POST start {email, invite} sign up: makes the account, sends the link
+//   POST signin {email}        a link to sign in, for someone who has an account
+//   POST again                 the confirmation link once more
+//   POST enter {t}             the link from the email: confirms and signs in
+//   GET  me / POST me          the person's own answers (name, city, topics, photo)
+//   GET  photo/<id>            a member's photo
+//   GET  home                  tables and people, for the members' page
+//   POST chair {table, on}     save a chair, or give it back
+//   POST signout / POST delete
+//   admin (the owner only): GET admin, POST invite, POST invite-revoke,
+//                           POST table, POST table-end
+import { db, json, now, member, startSession, endSession, makeLink, useLink, mailReady, mayMail, sendMail, LETTERS,
+  cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, TOPICS } from "../../../server/account.js";
+
+const MAX_PHOTO = 90000; // a 256 x 256 JPEG as text is about 20,000 characters
+
+export async function onRequest(context) {
+  const { request, env, params } = context;
+  const path = (params.path || []).join("/");
+  const method = request.method;
+  if (!env.DB) return path === "setup" ? setup(env) : json({ error: "not_configured", missing: ["DB"] }, 503);
+
+  // a page of another site can't make a member's browser write here
+  if (method === "POST") {
+    const origin = request.headers.get("Origin");
+    if (origin && origin !== new URL(request.url).origin) return json({ error: "forbidden" }, 403);
+  } else if (method !== "GET") return json({ error: "bad_method" }, 405);
+
+  let body = {};
+  if (method === "POST") { try { body = await request.json(); } catch (e) { body = {}; } if (!body || typeof body !== "object") body = {}; }
+
+  try {
+    const d = await db(env);
+    const me = await member(request, env);
+    const ctx = { request, env, d, me, body, url: new URL(request.url) };
+    const key = method + " " + path.replace(/^photo\/.+$/, "photo");
+    const open = { "GET setup": () => setup(env), "GET invite": invite, "POST start": start, "POST signin": signin, "POST enter": enter, "POST signout": signout, "GET me": getMe };
+    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "POST chair": chair, "POST delete": removeMe };
+    const admin = { "GET admin": adminHome, "POST invite": newInvite, "POST invite-revoke": revokeInvite, "POST table": newTable, "POST table-end": endTable };
+    if (open[key]) return await open[key](ctx);
+    if (mine[key]) return me ? await mine[key](ctx, path) : json({ error: "signed_out" }, 401);
+    if (admin[key]) return isAdmin(env, me) ? await admin[key](ctx) : json({ error: "forbidden" }, 403);
+    return json({ error: "not_found" }, 404);
+  } catch (e) {
+    console.log("api error", path, String(e && e.stack || e));
+    return json({ error: "server" }, 500);
+  }
+}
+
+// ---- setup check ------------------------------------------------------------
+async function setup(env) {
+  const out = { database: !!env.DB, email: mailReady(env), owner: !!env.ADMIN_EMAIL, video: !!(env.LIVEKIT_URL && env.LIVEKIT_API_KEY && env.LIVEKIT_API_SECRET) };
+  if (env.DB) { try { await db(env); } catch (e) { out.database = false; out.problem = "The database is connected but can't be written to."; } }
+  out.ok = out.database && out.email && out.owner;
+  return json(out, out.ok ? 200 : 503);
+}
+
+// ---- invitations --------------------------------------------------------------
+async function goodInvite(d, code) {
+  if (!/^[a-z0-9]{6,20}$/.test(String(code || ""))) return null;
+  const inv = await d.prepare("SELECT i.*, u.name AS by_name FROM invites i LEFT JOIN users u ON u.id = i.created_by WHERE i.code = ?").bind(code).first();
+  if (!inv) return null;
+  inv.good = !inv.revoked_at && inv.uses < inv.max_uses;
+  return inv;
+}
+async function invite({ d, url }) {
+  const inv = await goodInvite(d, url.searchParams.get("i"));
+  if (!inv) return json({ error: "no_invite" }, 404);
+  if (!inv.good) return json({ error: "invite_used" }, 410);
+  return json({ ok: true, by: inv.by_name || "" });
+}
+
+// ---- sign up ------------------------------------------------------------------
+const ipOf = (request) => request.headers.get("CF-Connecting-IP") || "";
+
+async function start({ request, env, d, me, body, url }) {
+  const email = cleanEmail(body.email);
+  if (!validEmail(email)) return json({ error: "bad_email" }, 400);
+  if (!mailReady(env)) return json({ error: "not_configured", missing: ["RESEND_API_KEY"] }, 503);
+
+  const known = await d.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
+
+  // already signed in on this device and typing the same address again
+  if (me && known && known.id === me.id) {
+    if (me.confirmed_at) return json({ ok: true, state: "same", confirmed: true });
+    if (!(await mayMail(env, email, ipOf(request)))) return json({ error: "too_many" }, 429);
+    await sendMail(env, email, LETTERS.confirm(await makeLink(env, url.origin, me.id)));
+    return json({ ok: true, state: "same", confirmed: false });
+  }
+  // the address belongs to an account: the only way in is the link sent to it
+  if (known) {
+    if (!(await mayMail(env, email, ipOf(request)))) return json({ error: "too_many" }, 429);
+    await sendMail(env, email, LETTERS.signin(await makeLink(env, url.origin, known.id)));
+    return json({ ok: true, state: "member" });
+  }
+  // "Wrong address?" before the first one was confirmed: the same account gets the new address
+  if (me && !me.confirmed_at) {
+    if (!(await mayMail(env, email, ipOf(request)))) return json({ error: "too_many" }, 429);
+    await d.batch([d.prepare("UPDATE users SET email = ? WHERE id = ?").bind(email, me.id), d.prepare("DELETE FROM links WHERE user_id = ?").bind(me.id)]);
+    const sent = await sendMail(env, email, LETTERS.confirm(await makeLink(env, url.origin, me.id)));
+    return json({ ok: true, state: "changed", sent });
+  }
+  if (me) return json({ error: "signed_in" }, 409);
+
+  // a new person: needs an invitation, except the owner
+  const owner = !!env.ADMIN_EMAIL && email === cleanEmail(env.ADMIN_EMAIL);
+  let inv = null;
+  if (!owner) {
+    inv = await goodInvite(d, body.invite);
+    if (!inv) return json({ error: "no_invite" }, 403);
+    if (!inv.good) return json({ error: "invite_used" }, 410);
+  }
+  if (!(await mayMail(env, email, ipOf(request)))) return json({ error: "too_many" }, 429);
+  if (inv) {
+    // the chair of the invitation is taken first, so that two people can't share one
+    const took = await d.prepare("UPDATE invites SET uses = uses + 1 WHERE code = ? AND uses < max_uses AND revoked_at IS NULL").bind(inv.code).run();
+    if (!took.meta.changes) return json({ error: "invite_used" }, 410);
+  }
+  const id = randomToken(8);
+  await d.prepare("INSERT INTO users (id, email, invite, created_at) VALUES (?, ?, ?, ?)").bind(id, email, inv ? inv.code : null, now()).run();
+  const sent = await sendMail(env, email, LETTERS.confirm(await makeLink(env, url.origin, id)));
+  return json({ ok: true, state: "new", sent }, 200, { "Set-Cookie": await startSession(env, id) });
+}
+
+async function signin({ request, env, d, body, url }) {
+  const email = cleanEmail(body.email);
+  if (!validEmail(email)) return json({ error: "bad_email" }, 400);
+  if (!mailReady(env)) return json({ error: "not_configured", missing: ["RESEND_API_KEY"] }, 503);
+  let known = await d.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+  // the owner's first visit: their account is made here, no invitation needed
+  if (!known && env.ADMIN_EMAIL && email === cleanEmail(env.ADMIN_EMAIL)) {
+    known = { id: randomToken(8) };
+    await d.prepare("INSERT INTO users (id, email, created_at) VALUES (?, ?, ?)").bind(known.id, email, now()).run();
+  }
+  // the same answer whether the address is known or not
+  if (known && (await mayMail(env, email, ipOf(request)))) await sendMail(env, email, LETTERS.signin(await makeLink(env, url.origin, known.id)));
+  return json({ ok: true });
+}
+
+async function again({ request, env, me, url }) {
+  if (me.confirmed_at) return json({ ok: true, confirmed: true });
+  if (!mailReady(env)) return json({ error: "not_configured" }, 503);
+  if (!(await mayMail(env, me.email, ipOf(request)))) return json({ error: "too_many" }, 429);
+  const sent = await sendMail(env, me.email, LETTERS.confirm(await makeLink(env, url.origin, me.id)));
+  return json({ ok: true, sent });
+}
+
+async function enter({ env, d, body }) {
+  const id = await useLink(env, body.t);
+  if (!id) return json({ error: "bad_link" }, 410);
+  await d.prepare("UPDATE users SET confirmed_at = COALESCE(confirmed_at, ?) WHERE id = ?").bind(now(), id).run();
+  const u = await d.prepare("SELECT * FROM users WHERE id = ?").bind(id).first();
+  if (!u) return json({ error: "bad_link" }, 410);
+  return json({ ok: true, onboarded: !!u.onboarded_at }, 200, { "Set-Cookie": await startSession(env, id) });
+}
+
+async function signout({ request, env }) {
+  return json({ ok: true }, 200, { "Set-Cookie": await endSession(request, env) });
+}
+
+// ---- the person's own answers ---------------------------------------------------
+function own(env, u) {
+  return { ...publicPerson(u), email: u.email, lat: u.lat, lng: u.lng, confirmed: !!u.confirmed_at, onboarded: !!u.onboarded_at, admin: isAdmin(env, u) };
+}
+async function getMe({ env, me }) {
+  return me ? json({ ok: true, me: own(env, me) }) : json({ error: "signed_out" }, 401);
+}
+const line = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+
+async function saveMe({ env, d, me, body }) {
+  const set = [], val = [];
+  if ("name" in body) { set.push("name = ?"); val.push(line(body.name, 30)); }
+  if ("city" in body) {
+    // a city is kept only with its place on the map (it was picked from the list)
+    const lat = Number(body.lat), lng = Number(body.lng), city = line(body.city, 60);
+    const ok = city && Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+    set.push("city = ?", "country = ?", "lat = ?", "lng = ?");
+    val.push(ok ? city : "", ok ? line(body.country, 60) : "", ok ? lat : null, ok ? lng : null);
+  }
+  if ("topics" in body) { set.push("topics = ?"); val.push(JSON.stringify(safeTopics(body.topics))); }
+  if ("photo" in body) {
+    const p = String(body.photo || "");
+    if (!p) { await d.prepare("DELETE FROM photos WHERE user_id = ?").bind(me.id).run(); set.push("photo_v = 0"); }
+    else if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p) && p.length <= MAX_PHOTO) {
+      await d.prepare("INSERT INTO photos (user_id, data) VALUES (?, ?) ON CONFLICT (user_id) DO UPDATE SET data = excluded.data").bind(me.id, p.slice(23)).run();
+      set.push("photo_v = ?"); val.push(Math.floor(now() / 1000));
+    } else return json({ error: "bad_photo" }, 400);
+  }
+  if (body.done) {
+    const name = "name" in body ? line(body.name, 30) : me.name;
+    if (!name) return json({ error: "no_name" }, 400);
+    set.push("onboarded_at = COALESCE(onboarded_at, ?)"); val.push(now());
+  }
+  if (set.length) await d.prepare("UPDATE users SET " + set.join(", ") + " WHERE id = ?").bind(...val, me.id).run();
+  const u = await d.prepare("SELECT * FROM users WHERE id = ?").bind(me.id).first();
+  return json({ ok: true, me: own(env, u) });
+}
+
+async function photo({ d }, path) {
+  const id = path.slice(6);
+  const row = /^[a-f0-9]{16}$/.test(id) ? await d.prepare("SELECT data FROM photos WHERE user_id = ?").bind(id).first() : null;
+  if (!row) return new Response("Not found", { status: 404 });
+  const bin = atob(row.data), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Response(bytes, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable" } });
+}
+
+async function removeMe({ request, env, d, me }) {
+  await d.batch([
+    d.prepare("DELETE FROM chairs WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM chairs WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
+    d.prepare("DELETE FROM tbls WHERE host_id = ?").bind(me.id),
+    d.prepare("DELETE FROM photos WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM links WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM sessions WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM mail_log WHERE email = ?").bind(me.email),
+    d.prepare("DELETE FROM users WHERE id = ?").bind(me.id),
+  ]);
+  return json({ ok: true }, 200, { "Set-Cookie": await endSession(request, env) });
+}
+
+// ---- tables and people ----------------------------------------------------------
+const OPEN_BEFORE = 10 * 6e4;     // the door opens 10 minutes before the hour
+const LASTS = 3 * 36e5;           // a table leaves the list 3 hours after its start
+
+async function home({ env, d, me }) {
+  const t = now();
+  const tables = (await d.prepare("SELECT * FROM tbls WHERE ended_at IS NULL AND starts_at > ? ORDER BY starts_at").bind(t - LASTS).all()).results;
+  const people = (await d.prepare("SELECT * FROM users WHERE onboarded_at IS NOT NULL ORDER BY onboarded_at").all()).results;
+  const byId = Object.fromEntries(people.map((u) => [u.id, u]));
+  const chairs = tables.length ? (await d.prepare("SELECT table_id, user_id FROM chairs ORDER BY created_at").all()).results : [];
+  return json({
+    ok: true,
+    me: own(env, me),
+    now: t,
+    tables: tables.map((x) => {
+      const ids = [x.host_id, ...chairs.filter((c) => c.table_id === x.id && c.user_id !== x.host_id).map((c) => c.user_id)].filter((id) => byId[id]);
+      return { id: x.id, title: x.title, topic: x.topic, starts_at: x.starts_at, seats: x.seats, host: x.host_id,
+        people: ids.map((id) => publicPerson(byId[id])), mine: ids.includes(me.id), open: t >= x.starts_at - OPEN_BEFORE, live: t >= x.starts_at };
+    }),
+    people: people.map(publicPerson),
+  });
+}
+
+async function chair({ d, me, body }) {
+  if (!me.confirmed_at) return json({ error: "confirm_email" }, 403);
+  const t = await d.prepare("SELECT * FROM tbls WHERE id = ? AND ended_at IS NULL").bind(String(body.table || "")).first();
+  if (!t) return json({ error: "no_table" }, 404);
+  if (body.on) {
+    const n = await d.prepare("SELECT COUNT(*) AS n FROM chairs WHERE table_id = ? AND user_id != ?").bind(t.id, t.host_id).first();
+    if (me.id !== t.host_id && n.n + 1 >= t.seats) return json({ error: "table_full" }, 409);
+    await d.prepare("INSERT OR IGNORE INTO chairs (table_id, user_id, created_at) VALUES (?, ?, ?)").bind(t.id, me.id, now()).run();
+  } else await d.prepare("DELETE FROM chairs WHERE table_id = ? AND user_id = ?").bind(t.id, me.id).run();
+  return json({ ok: true });
+}
+
+// ---- the owner's tools ------------------------------------------------------------
+async function adminHome({ d, url }) {
+  const invites = (await d.prepare("SELECT * FROM invites ORDER BY created_at DESC").all()).results;
+  const users = (await d.prepare("SELECT id, email, name, city, country, invite, created_at, confirmed_at, onboarded_at, photo_v FROM users ORDER BY created_at DESC").all()).results;
+  return json({
+    ok: true,
+    invites: invites.map((i) => ({ code: i.code, note: i.note, email: i.email, max: i.max_uses, uses: i.uses, revoked: !!i.revoked_at, at: i.created_at,
+      link: url.origin + "/app/join?i=" + i.code, joined: users.filter((u) => u.invite === i.code).map((u) => u.name || u.email) })),
+    members: users.map((u) => ({ id: u.id, email: u.email, name: u.name, city: u.city, country: u.country, at: u.created_at, confirmed: !!u.confirmed_at, onboarded: !!u.onboarded_at })),
+  });
+}
+
+async function newInvite({ request, env, d, me, body, url }) {
+  const email = cleanEmail(body.email);
+  if (email && !validEmail(email)) return json({ error: "bad_email" }, 400);
+  const max = Math.max(1, Math.min(50, parseInt(body.uses, 10) || 1));
+  const code = randomCode();
+  await d.prepare("INSERT INTO invites (code, note, email, max_uses, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(code, line(body.note, 60), email, email ? 1 : max, me.id, now()).run();
+  const link = url.origin + "/app/join?i=" + code;
+  let sent = null;
+  if (email) sent = mailReady(env) && (await mayMail(env, email, "")) ? await sendMail(env, email, LETTERS.invite(link, me.name)) : false;
+  return json({ ok: true, code, link, sent });
+}
+async function revokeInvite({ d, body }) {
+  await d.prepare("UPDATE invites SET revoked_at = ? WHERE code = ? AND revoked_at IS NULL").bind(now(), String(body.code || "")).run();
+  return json({ ok: true });
+}
+
+async function newTable({ d, me, body }) {
+  const title = line(body.title, 140), topic = TOPICS.includes(body.topic) ? body.topic : "", at = Number(body.starts_at);
+  if (!title || !topic || !Number.isFinite(at) || at < now() - 36e5) return json({ error: "bad_table" }, 400);
+  const seats = Math.max(2, Math.min(8, parseInt(body.seats, 10) || 8));
+  const slug = title.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32).replace(/-+$/, "") || "table";
+  const id = slug + "-" + randomCode(5);
+  // the owner hosts, unless another member is named as the host
+  const host = body.host ? await d.prepare("SELECT id FROM users WHERE id = ? AND onboarded_at IS NOT NULL").bind(String(body.host)).first() : me;
+  if (!host) return json({ error: "bad_host" }, 400);
+  await d.prepare("INSERT INTO tbls (id, title, topic, starts_at, seats, host_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, title, topic, at, seats, host.id, now()).run();
+  return json({ ok: true, id });
+}
+async function endTable({ d, body }) {
+  await d.prepare("UPDATE tbls SET ended_at = ? WHERE id = ? AND ended_at IS NULL").bind(now(), String(body.id || "")).run();
+  return json({ ok: true });
+}
