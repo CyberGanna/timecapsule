@@ -109,7 +109,67 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
 .tb .more .note{margin:0}
 .empty{margin:0;padding:22px 18px;border-radius:16px;background:var(--panel);color:var(--soft);font-weight:300}
 
-/* host a table: a button under the list that opens the form in place */
+/* the members' home, in the look of the mock-up's Tables page (phone look at every width) */
+.tpi{gap:10px}
+.tpi h1{font-size:36px;font-weight:400;letter-spacing:-1.2px}
+.tpi .lead{margin:0;font-size:17px;font-weight:300;line-height:1.5;color:var(--soft);max-width:none}
+.inl{all:unset;color:var(--teal);font-weight:400;cursor:pointer}
+.inl:hover{text-decoration:underline;text-underline-offset:3px}
+.inl:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+.tpi #host:empty{display:none}
+.tpi #host{margin-top:10px}
+.tps{gap:0;margin-top:-18px}
+h2.cap{font-size:13px}
+.lcards,.drows{margin:0;padding:0;list-style:none}
+.lcards{display:grid;gap:12px}
+.lcard{display:grid;gap:8px;padding:16px;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
+.lcard .lt{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--mute)}
+.lcard .lv{display:inline-flex;align-items:center;gap:6px;color:#C9CEEA;font-weight:600;letter-spacing:.12em;font-size:12.5px}
+.lcard .lv i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.lcard .fr{margin-left:auto}
+.lcard>b{font-size:18px;font-weight:600;line-height:1.3;text-wrap:balance}
+.tsub{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:14.5px;color:#DDE1F7}
+.tsub i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none;margin-right:2px}
+.tsub .hs{color:var(--mute)}
+.tsub .hs b{font-weight:400;color:#C9CEEA}
+.lcard .lb{display:flex;align-items:center;gap:12px;margin-top:4px}
+.lf{display:flex;align-items:center;gap:5px;min-width:0}
+.lf .av{width:38px;height:38px;font-size:15px}
+.lf .av:first-child{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--green)}
+.lf em{font-style:normal;font-size:13px;color:var(--mute);margin-left:4px}
+.lj{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:92px;height:36px;padding:0 22px;border-radius:10px;background:var(--teal);color:#0E1430;font-size:15px;font-weight:600;text-decoration:none}
+.day{padding:30px 0 12px}
+.lcards+.day{padding-top:34px}
+.tps #tbs>.day:first-child{padding-top:6px}
+.day h2{font-size:24px;font-weight:500;letter-spacing:-.4px;text-transform:none;color:var(--text)}
+.day p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.drows{border-radius:16px;background:var(--panel);padding:0 16px}
+.drow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 0}
+.drow+.drow{border-top:1px solid rgba(255,255,255,.16)}
+.drow .tm{display:grid;gap:2px}
+.drow .tm b{font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.drow .tm small{font-size:10.5px;font-weight:500;margin-left:3px;color:#C9CEEA}
+.drow .tm i{font-style:normal;font-size:12.5px;color:var(--mute)}
+.drow .ti{display:grid;gap:4px;min-width:0}
+.drow .ti>b{font-size:16px;font-weight:500;line-height:1.3;text-wrap:balance}
+.drow .ta{display:grid;justify-items:center;gap:6px}
+.drow .ta small{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.sv{display:inline-flex;align-items:center;justify-content:center;min-width:70px;height:34px;padding:0 14px;border-radius:10px;border:1px solid #3D4474;background:#2B315C;color:var(--teal);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;position:relative}
+button.sv{cursor:pointer}
+button.sv::after{content:"";position:absolute;inset:-6px}
+.sv.on{background:none;border-color:var(--teal);color:var(--gold)}
+.sv.full{color:var(--text);font-size:12.5px}
+.tend{all:unset;justify-self:start;font-size:13px;color:var(--mute);cursor:pointer;min-height:28px;display:inline-flex;align-items:center}
+.tend:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.tend:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+#tbs .note{margin-top:12px}
+@media(max-width:640px){
+ .tpi h1{font-size:32px}
+ .drows{border-radius:0;margin:0 -16px}
+ .drow{grid-template-columns:64px minmax(0,1fr) auto}
+}
+
+/* host a table: opened in place from the line under the title */
 #host{display:grid;gap:12px;justify-items:start}
 .form.card{width:100%;max-width:none;padding:18px;border-radius:16px;background:var(--panel);box-shadow:0 8px 22px rgba(5,7,20,.3)}
 .form .acts{display:flex;gap:10px;flex-wrap:wrap}

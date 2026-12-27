@@ -101,9 +101,50 @@
   });
   document.addEventListener("keydown", function (e) { var mm = $("#mm"); if (e.key === "Escape" && mm && !mm.hidden) { menu(); $("#mb").focus(); } });
 
+  /* The list of the Tables page of the mock-up (help/live-pages/agenda.html, its phone look):
+     live tables as cards, the rest as rows under a heading for each day. */
+  var door = function (t) { return "/live-table/timecapsule-live-table-real?table=" + encodeURIComponent(t.id) + "&title=" + encodeURIComponent(t.title); };
+  var free = function (t) { var n = Math.max(0, t.seats - t.people.length); return n === 1 ? "1 chair free" : n + " chairs free"; };
+  var hostOf = function (t) { return t.people.filter(function (p) { return p.id === t.host; })[0] || { name: "", id: "" }; };
+  function sub(t) {
+    var h = hostOf(t);
+    return '<span class="tsub"><i style="--c:' + (T.TOPICS[t.topic] || "#A9B0D6") + '"></i>' + esc(t.topic) + ' <span class="hs">· Host <b>' + (h.id === ME.id ? "You" : esc(h.name)) + "</b></span></span>";
+  }
+  var mayEnd = function (t) { return t.host === ME.id || ME.admin; };
+  var endLink = function (t) { return mayEnd(t) ? '<button type="button" class="tend" data-pend>Remove</button>' : ""; };
+  function liveCard(t) {
+    var min = Math.max(0, Math.round((DATA.now - t.starts_at) / 6e4)), h = hostOf(t);
+    var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
+    return '<li class="lcard" data-pid="' + esc(t.id) + '"><div class="lt"><span class="lv"><i></i>LIVE</span>' + (t.live ? "<span>" + min + " min</span>" : "<span>Door open</span>") + '<span class="fr">' + free(t) + "</span></div>" +
+      "<b>" + esc(t.title) + "</b>" + sub(t) +
+      '<div class="lb"><span class="lf">' + faces.slice(0, 3).map(function (p) { return av(p); }).join("") + (faces.length > 3 ? "<em>+" + (faces.length - 3) + "</em>" : "") + "</span>" +
+      '<a class="lj" data-pjoin href="' + door(t) + '" target="_top">Join</a></div>' + endLink(t) + "</li>";
+  }
+  function dayRow(t) {
+    var d = new Date(t.starts_at), hm = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).split(" ");
+    var min = Math.round((t.starts_at - DATA.now) / 6e4);
+    var b = t.host === ME.id ? '<span class="sv on">Hosting</span>'
+      : t.mine ? '<button class="sv on" type="button" data-pchair="0" aria-pressed="true">Chair saved</button>'
+      : t.people.length >= t.seats ? '<span class="sv full">Table full</span>'
+      : '<button class="sv" type="button" data-pchair="1" aria-pressed="false">Save</button>';
+    return '<li class="drow" data-pid="' + esc(t.id) + '"><span class="tm"><b>' + hm[0] + "<small>" + (hm[1] || "") + "</small></b>" + (min > 0 && min <= 60 ? "<i>in " + min + " min</i>" : "") + "</span>" +
+      '<span class="ti"><b>' + esc(t.title) + "</b>" + sub(t) + endLink(t) + '</span><span class="ta">' + b + "<small>" + free(t) + "</small></span></li>";
+  }
+  function dayName(ms) {
+    var d = new Date(ms), n = new Date(DATA.now), day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    var days = Math.round((day(d) - day(n)) / 864e5);
+    if (days <= 0) return (ms - DATA.now) <= 36e5 ? "Starting soon" : "Today";
+    if (days === 1) return "Tomorrow";
+    return d.toLocaleDateString("en-US", { weekday: "short" }) + " " + d.getDate() + " " + d.toLocaleDateString("en-US", { month: "short" });
+  }
   function tablesBlock() {
-    return DATA.tables.length ? T.html(DATA.tables, ME, ME.admin)
-      : '<p class="empty">' + "No table is planned yet. Host the first one." + "</p>";
+    if (!DATA.tables.length) return '<p class="empty">No table is planned yet. Host the first one.</p>';
+    var now = DATA.tables.filter(function (t) { return t.open; }), later = DATA.tables.filter(function (t) { return !t.open; }), groups = [];
+    later.forEach(function (t) { var n = dayName(t.starts_at), g = groups[groups.length - 1]; if (!g || g.n !== n) groups.push(g = { n: n, t: [] }); g.t.push(t); });
+    return (now.length ? '<ul class="lcards">' + now.map(liveCard).join("") + "</ul>" : "") +
+      groups.map(function (g) {
+        return '<div class="day"><h2>' + g.n + "</h2><p>" + (g.n === "Starting soon" ? "within the next hour" : g.t.length + (g.t.length === 1 ? " table" : " tables")) + '</p></div><ul class="drows">' + g.t.map(dayRow).join("") + "</ul>";
+      }).join("");
   }
   function peopleBlock() {
     return '<ul class="people">' + DATA.people.map(function (p) {
@@ -171,11 +212,11 @@
     return '<li class="trow">' + tile(t.starts_at) + '<div class="tinfo"><b>' + esc(t.title) + "</b><small>" + dayOf(t.starts_at) + " · " + t.n + (t.n === 1 ? " person" : " people") + "</small>" + tag(t.topic) + "</div></li>";
   }
   view.addEventListener("click", function (e) {
-    if (!e.target.closest || !PROFILE) return;
+    if (!e.target.closest || !ME) return;
     var li = e.target.closest("[data-pid]"), c = e.target.closest("[data-pchair]"), x = e.target.closest("[data-pend]"), j = e.target.closest("[data-pjoin]");
     if (!li) return;
-    var again = function () { return reload().then(function () { KEEP = window.scrollY; route(); }); };
-    var need = function () { view.querySelectorAll(".pfsec .tcmail").forEach(function (n) { n.remove(); }); li.closest(".list").insertAdjacentHTML("afterend", T.linkNote(ME.email, "to save a chair or join a table")); };
+    var again = function () { return reload().then(function () { if (PROFILE) { KEEP = window.scrollY; route(); } else $("#tbs").innerHTML = tablesBlock(); }); };
+    var need = function () { view.querySelectorAll("ul + .tcmail").forEach(function (n) { n.remove(); }); li.closest("ul").insertAdjacentHTML("afterend", T.linkNote(ME.email, "to save a chair or join a table")); };
     var sure = function () { return ME.confirmed ? Promise.resolve(true) : reload().then(function () { return ME.confirmed; }); };
     if (c) sure().then(function (ok) { if (!ok) { need(); return; } c.disabled = true; api("chair", { table: li.dataset.pid, on: c.dataset.pchair === "1" }).then(again); });
     if (x) { if (x.dataset.sure) { x.disabled = true; api("table-end", { id: li.dataset.pid }).then(again); } else { x.dataset.sure = "1"; x.textContent = "Tap again to remove"; } }
@@ -211,14 +252,15 @@
   }
   function home() {
     menu();
-    show('<section class="intro"><h1>Pull up a chair.</h1>' + (ME.confirmed ? "" : T.linkNote(ME.email, "to save a chair or join a table")) + "</section>" +
-      '<section><h2>Tables</h2><div id="tbs">' + tablesBlock() + '</div><div id="host">' + hostButton() + "</div></section>" +
-      '<section><h2>Who\'s here</h2>' + peopleBlock() + "</section>" +
+    show('<section class="intro tpi"><h1>Pull up a chair</h1><p class="lead">No feeds, no algorithms. Just people, live.<br><button type="button" class="inl" data-host>Host your table today.</button></p><div id="host"></div>' +
+      (ME.confirmed ? "" : T.linkNote(ME.email, "to save a chair or join a table")) + "</section>" +
+      '<section class="tps"><div id="tbs">' + tablesBlock() + "</div></section>" +
+      '<section><h2 class="cap">Who\'s here</h2>' + peopleBlock() + "</section>" +
       (ME.admin && ADMIN ? tools() : ""));
     if (ME.admin && ADMIN) wireTools();
   }
   /* ---------- host a table: any member, opened in place ---------- */
-  function hostButton() { return '<button type="button" class="primary host" data-host>Host a table</button>'; }
+  function hostButton() { return ""; }
   function hostForm() {
     var d = new Date(Date.now() + 864e5), pad = function (n) { return String(n).padStart(2, "0"); };
     var day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
@@ -235,6 +277,7 @@
     var box = $("#host"); if (!box) return;
     if (e.target.closest("[data-host-no]")) { box.innerHTML = hostButton(); return; }
     if (!e.target.closest("[data-host]")) return;
+    if ($("#tbl")) { $("#tq").focus(); return; }
     var open = function () {
       box.innerHTML = hostForm();
       var tbl = $("#tbl"); $("#tq").focus();
@@ -248,7 +291,7 @@
           reload().then(function () {
             $("#tbs").innerHTML = tablesBlock();
             box.innerHTML = hostButton() + '<p class="msg" role="status">Your table is in the list. Friends can save a chair now.</p>';
-            var li = view.querySelector('.tb li[data-rid="' + r.id + '"]'); if (li) li.scrollIntoView({ block: "center", behavior: "smooth" });
+            var li = view.querySelector('[data-pid="' + r.id + '"]'); if (li) li.scrollIntoView({ block: "center", behavior: "smooth" });
           });
         });
       });
