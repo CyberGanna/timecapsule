@@ -4,6 +4,8 @@ regular titles?").
 - The days (All, Live now, Today, ... My tables) keep sliding sideways, on the left.
 - "All topics" no longer slides with them: it is pinned at the right end, after a thin upright line,
   with its small arrow right next to the word. A long topic name is cut with "…" so the days keep room.
+- No teal line under it after a topic is chosen ("I don't think we need the teal underline once we
+  selected"); the chosen topic simply turns white.
 - Not a round pill: round pills show a table's topic (controls rule).
 Phones only (<=640px); desktop unchanged. Idempotent, marker tc-topicpin.
 ORDER after a rebuild of help/live-pages/agenda.html: after tables-phone-v2/, pills-scroll/,
@@ -22,6 +24,7 @@ html body.tp2 .nav .navrow > .sels{flex:none!important;display:flex!important;al
 html body.tp2 .nav .navrow > .sels:before{content:"";position:absolute;left:0;top:50%;height:20px;margin-top:-10px;width:1px;background:rgba(255,255,255,.22)}
 html body.tp2 .nav .navrow > .sels select.tc-qm{max-width:34vw!important;padding-right:18px!important;text-overflow:ellipsis}
 html body.tp2 .nav .navrow > .sels select.tc-qm.on{color:#fff!important}
+html body.tp2 .nav .navrow > .sels select,html body.tp2 .nav .navrow > .sels select:focus,html body.tp2 .nav .navrow > .sels select:focus-visible{box-shadow:none!important;outline:0!important}
 }"""
 JS = r"""(function(){var d=document.getElementById('days');if(!d||d.__pin)return;d.__pin=1;
 function see(){if(!matchMedia('(max-width:640px)').matches)return;var b=d.querySelector('.day[aria-pressed="true"]');if(!b)return;

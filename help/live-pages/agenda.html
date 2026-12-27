@@ -4698,6 +4698,7 @@ html body.tp2 .nav .navrow > .sels{flex:none!important;display:flex!important;al
 html body.tp2 .nav .navrow > .sels:before{content:"";position:absolute;left:0;top:50%;height:20px;margin-top:-10px;width:1px;background:rgba(255,255,255,.22)}
 html body.tp2 .nav .navrow > .sels select.tc-qm{max-width:34vw!important;padding-right:18px!important;text-overflow:ellipsis}
 html body.tp2 .nav .navrow > .sels select.tc-qm.on{color:#fff!important}
+html body.tp2 .nav .navrow > .sels select,html body.tp2 .nav .navrow > .sels select:focus,html body.tp2 .nav .navrow > .sels select:focus-visible{box-shadow:none!important;outline:0!important}
 }</style><script>(function(){var d=document.getElementById('days');if(!d||d.__pin)return;d.__pin=1;
 function see(){if(!matchMedia('(max-width:640px)').matches)return;var b=d.querySelector('.day[aria-pressed="true"]');if(!b)return;
  var r=b.getBoundingClientRect(),q=d.getBoundingClientRect();if(r.left<q.left+4||r.right>q.right-30)d.scrollLeft+=r.left-q.left-(q.width-r.width)/2}
