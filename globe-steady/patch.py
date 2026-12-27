@@ -10,6 +10,10 @@ Two causes, both in how the fixed globe behaves while the page scrolls over it:
    size. On touch screens the globe now ignores a change of HEIGHT ONLY while the page is scrolled:
    it keeps its picture and its height. A change of width (turning the phone) still rebuilds it,
    and so does a height change while the page is at the very top.
+3. (second round, he said "Still does it") A swipe that starts ON the planet turns it and, past the tilt
+   limit, scrolls the page by hand (globe-touch/, his ask of 2026-12-14). That hand-made scroll is the
+   only scroll on the page not done by the phone itself; it is now steadier (see TOUCH below). This
+   patch REPLACES the tc-globe-touch script, so run it after globe-touch/.
 Not reproduced in the sandbox (no iPhone here): to be confirmed by him on his phone.
 Pages: the home page files that hold the globe. Idempotent (marker tc-globe-steady).
 ORDER: after globe-lower/ and the other globe patches; before lang-dormant/ and fouc/; then
@@ -38,6 +42,47 @@ JS = r"""<script id="tc-globe-steady">/* phones: the globe keeps its picture and
   },{passive:true});
   addEventListener("load",pin);pin();
 })();</script>"""
+TOUCH = r"""<script id="tc-globe-touch">/* phones: a drag on the planet turns it; past the tilt limit it scrolls the page.
+   v2 (globe-steady): the hand-made scroll measures the finger on the SCREEN (the window can shift under a
+   still finger when the browser's bars move, which fed back into the scroll), moves the page once per
+   frame by whole pixels, and lets go with a glide that slows like the phone's own. */
+(function(){
+  if(typeof cv==="undefined"||typeof rot==="undefined")return;
+  var on=false,x0=0,y0=0,lat0=0,lon0=0,sc0=0,ly=0,lt=0,v=0,raf=0,want=null,fr=0,r0=1;
+  function put(y){window.scrollTo({top:Math.max(0,Math.round(y)),left:0,behavior:"instant"})}
+  function frame(){fr=0;if(want!==null&&Math.abs(want-window.scrollY)>=1)put(want)}
+  function ask(y){want=y;if(!fr)fr=requestAnimationFrame(frame)}
+  function done(){
+    if(!on)return;on=false;want=null;
+    try{dragging=false}catch(e){}cv.classList.remove("drag");
+    if(v>0.15&&window.scrollY>0){
+      var last=performance.now(),pos=window.scrollY;v=Math.min(v,4);
+      (function glide(now){var dt=Math.min(40,now-last);last=now;pos+=v*dt;put(pos);v*=Math.pow(0.9965,dt);
+        if(v>0.02&&Math.abs(window.scrollY-Math.round(pos))<2)raf=requestAnimationFrame(glide)})(last);
+    }
+  }
+  cv.addEventListener("touchstart",function(e){
+    cancelAnimationFrame(raf);on=false;want=null;
+    if(!matchMedia("(max-width:760px)").matches||e.touches.length!==1||window.scrollY>8)return;
+    var t=e.touches[0];if(Math.hypot(t.clientX-CX,t.clientY-CY)>R)return;
+    on=true;r0=R;x0=t.screenX;y0=ly=t.screenY;lat0=rot.lat;lon0=rot.lon;sc0=window.scrollY;lt=e.timeStamp;v=0;
+  },{passive:true});
+  cv.addEventListener("touchmove",function(e){
+    if(!on)return;
+    if(e.touches.length!==1){done();return}
+    if(e.cancelable)e.preventDefault();
+    var t=e.touches[0],aim=lat0+(t.screenY-y0)*90/r0,lat=Math.max(-60,Math.min(60,aim));
+    rot.lat=lat;rot.lon=lon0+(t.screenX-x0)*90/r0;
+    var over=(lat-aim)*r0/90;
+    ask(Math.max(0,sc0+over));
+    var dt=e.timeStamp-lt;
+    if(dt>0){var inst=over>0?(ly-t.screenY)/dt:0;v=over>0?v*.6+inst*.4:0}
+    ly=t.screenY;lt=e.timeStamp;
+  },{passive:false});
+  cv.addEventListener("touchend",done);cv.addEventListener("touchcancel",done);
+  /* the browser took the drag over to scroll the page: let the planet spin again */
+  cv.addEventListener("pointercancel",function(){try{dragging=false}catch(e){}cv.classList.remove("drag")});
+})();</script>"""
 for rel in FILES:
     p = os.path.join(ROOT, rel)
     s = o = open(p, encoding='utf8').read()
@@ -48,6 +93,8 @@ for rel in FILES:
         assert i > 0, rel
         i = s.find('</script>', i) + len('</script>')
         s = s[:i] + JS + s[i:]
+    if '<script id="tc-globe-touch">' in s:      # the hand-made scroll of globe-touch/, steadier (see TOUCH)
+        s = re.sub(r'<script id="tc-globe-touch">.*?</script>', lambda m: TOUCH, s, count=1, flags=re.S)
     assert NEW in s, rel
     if s != o: open(p, 'w', encoding='utf8').write(s)
     print(rel, 'changed' if s != o else 'already done')
