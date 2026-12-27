@@ -7,6 +7,9 @@ Tables page (two lines, then "…"). No moving text. Instead:
   (Gabriele 2026-12-27, after trying the words "more" / "less": "Can we have an arrow instead?");
 - the arrow lets the row grow gently to show the whole question, the rows below slide down; it then points
   up and closes it;
+- the cut second line never runs further right than the top line: the fade and arrow end where the top line
+  ends (Gabriele 2026-12-27: "Can you avoid to go past the top line?", then a close-up: "Align it with the t
+  in this case", the last letter of the top line), at most 40% short;
 - tapping the arrow never opens the table (the rest of the row still does);
 - an opened question stays open when the list is redrawn (filters, countdown).
 Phones only (max-width 640px, body.tp2). Questions that fit are untouched. IT/ES words included (dormant).
@@ -26,7 +29,7 @@ CSS = f"""
 {H}.lq-cut .lq-more{{display:block;position:absolute;right:0;bottom:0;padding-left:34px;background:linear-gradient(90deg,rgba(32,38,74,0),{BG} 30px)}}
 {H}.lq-cut .lq-more:after{{content:"";position:absolute;left:14px;right:-10px;top:-10px;bottom:-12px}}
 {H}.lq-open,{H}.lq-closing{{display:block!important;-webkit-line-clamp:unset!important;overflow:hidden}}
-{H}.lq-open .lq-more{{display:inline-block;vertical-align:top;position:relative;padding-left:0;margin-left:6px;background:none}}
+{H}.lq-open .lq-more{{display:inline-block;vertical-align:top;position:relative;padding-left:0;padding-right:0!important;margin-left:6px;background:none}}
 {H}.lq-open .lq-more svg{{transform:rotate(180deg)}}
 {H}.lq-open .lq-more:after{{left:-10px}}
 {H}.lq-closing .lq-more{{display:none}}
@@ -38,7 +41,10 @@ var OPEN={},ARROW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4
 function lang(){var l=(window.TCI18N&&TCI18N.lang)||"en";return A[l]?l:"en"}
 function key(h){var a=h.querySelector("a");return(a||h).textContent.replace(/\s+/g," ").trim()}
 function label(h,open){var b=h.querySelector(".lq-more"),l=lang();if(!b.firstChild)b.innerHTML=ARROW;
- b.setAttribute("aria-expanded",open?"true":"false");b.setAttribute("aria-label",A[l][open?1:0])}
+ b.setAttribute("aria-expanded",open?"true":"false");
+ var pad="";if(!open&&h.classList.contains("lq-cut")){var a=h.querySelector("a"),rs=a&&a.getClientRects();
+  if(rs&&rs.length){var off=Math.round(Math.min(h.getBoundingClientRect().right-rs[0].right,h.clientWidth*.4))-3;if(off>0)pad=off+"px"}}
+ if(b.style.paddingRight!==pad)b.style.paddingRight=pad;b.setAttribute("aria-label",A[l][open?1:0])}
 function mark(){if(!document.body||!document.body.classList.contains("tp2"))return;
  var hs=document.querySelectorAll("main#main .agenda .ev h3");
  for(var i=0;i<hs.length;i++){var h=hs[i];if(h.classList.contains("lq-anim"))continue;
