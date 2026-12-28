@@ -205,3 +205,4 @@ Added by you|Aggiunto da te|Añadido por ti
 Added to your universe|Aggiunto al tuo universo|Añadido a tu universo
 you're here|sei qui|estás aquí
 Chat with guests|Chatta con gli ospiti|Chatear con los invitados
+You muted|Hai silenziato|Silenciaste
