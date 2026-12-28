@@ -3,6 +3,7 @@
 - The one-line box (#txt) becomes a box two lines tall; a long message wraps and the box scrolls.
   Enter sends as before; Shift+Enter starts a new line.
 - Messages use almost the whole width of the tab (max 96%, it was 88%), with a little less room at the sides.
+- 8:23 PM ET "maybe decrease the radius of the bubble so it's not so bubbly": corners 8px (they were 14).
 Idempotent, marker "tc-chatbox". Both live-table/*.html, after chat-font/, send-quiet/ and host-on-screen/,
 before lang-dormant/ and fouc/.
   python3 chat-box/patch.py
@@ -17,7 +18,9 @@ BLOCK = ('<style id="tc-chatbox">/* chat-box: two-line writing box, wider messag
          '.inrow textarea:focus{outline:none;border-color:var(--lamp)}\n'
          '.compose.tc-oson .inrow textarea{border-color:#2CC5C9!important;box-shadow:0 0 0 1px #2CC5C9}\n'
          '@media (max-width:640px){html .panel .inrow textarea{font-size:16px}}\n'
-         'html .panel #p-msg .bub{max-width:96%}\n'
+         'html .panel #p-msg .bub{max-width:96%;border-radius:8px 8px 3px 8px}\n'
+         'html .panel #p-msg .bub.in{border-radius:8px 8px 8px 3px}\n'
+         'html .panel #p-msg .bub.qasked{border-radius:8px}\n'
          '</style>\n'
          '<script id="tc-chatbox-js">(function(){try{var x=document.getElementById("txt");if(!x||x.tagName!=="TEXTAREA")return;'
          'x.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.shiftKey||e.isComposing)return;e.preventDefault();'

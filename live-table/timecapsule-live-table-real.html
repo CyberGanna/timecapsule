@@ -2232,8 +2232,17 @@ html body .stagewrap>.tc-htip,html body .stagewrap>.rp-tip{position:static;inset
 .inrow textarea:focus{outline:none;border-color:var(--lamp)}
 .compose.tc-oson .inrow textarea{border-color:#2CC5C9!important;box-shadow:0 0 0 1px #2CC5C9}
 @media (max-width:640px){html .panel .inrow textarea{font-size:16px}}
-html .panel #p-msg .bub{max-width:96%}
+html .panel #p-msg .bub{max-width:96%;border-radius:8px 8px 3px 8px}
+html .panel #p-msg .bub.in{border-radius:8px 8px 8px 3px}
+html .panel #p-msg .bub.qasked{border-radius:8px}
 </style>
 <script id="tc-chatbox-js">(function(){try{var x=document.getElementById("txt");if(!x||x.tagName!=="TEXTAREA")return;x.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.shiftKey||e.isComposing)return;e.preventDefault();var f=x.form;if(!f)return;if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))});}catch(e){}})();</script>
+<style id="tc-toquiet">/* to-quiet: the To menu is a bold name with a small arrow, also in a private chat */
+html .panel #p-msg .compose .to select{-webkit-appearance:none;appearance:none;flex:0 1 auto;field-sizing:content;min-width:0;max-width:100%;height:30px;border:0;border-radius:6px;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9CFF0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0 center/15px;padding:0 21px 0 0;color:#fff;font-weight:600;cursor:pointer;text-overflow:ellipsis}
+html .panel #p-msg .compose .to select:focus-visible{outline:2px solid #2CC5C9;outline-offset:3px}
+html .panel #p-msg .compose .to select option{color:#111;font-weight:400}
+html .panel #p-msg.pv .compose .to{display:flex}
+html .panel #p-msg .pvbar .pvback{display:none}
+</style>
 </body>
 </html>
