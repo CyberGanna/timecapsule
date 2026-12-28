@@ -4,6 +4,7 @@ the same system: To: Mia only. Instead of the Back to table. I will still mainta
 - The To menu is a quiet menu: "To", the chosen name in bold white and a small arrow; no box.
 - In a private chat the To line stays ("To Mia only"); choosing "Everyone at the table" there goes back
   to the table chat, so the "Table chat" button in the private header is gone. The header itself stays.
+- 8:27 PM ET "do we need avatars in the chat?": no; the small face in the private header is gone.
 Idempotent, marker "tc-toquiet". Both live-table/*.html, after private-chat/, chat-font/ and chat-box/,
 before lang-dormant/ and fouc/.
   python3 to-quiet/patch.py
@@ -21,6 +22,8 @@ CSS = ('<style id="tc-toquiet">/* to-quiet: the To menu is a bold name with a sm
        + S + ' option{color:#111;font-weight:400}\n'
        'html .panel #p-msg.pv .compose .to{display:flex}\n'
        'html .panel #p-msg .pvbar .pvback{display:none}\n'
+       '/* no face in the private header: the name says it, the person is on screen */\n'
+       'html .panel #p-msg .pvbar .pva{display:none}\n'
        '</style>')
 RX = re.compile(r'<style id="tc-toquiet">.*?</style>', re.S)
 for name in ("timecapsule-live-table.html", "timecapsule-live-table-real.html"):
