@@ -1502,7 +1502,7 @@ $("pfbio").addEventListener("input",cnt);
 $("vprof").addEventListener("click",function(e){if(e.target===this)$("pfback").click()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("vprof").hidden)$("pfback").click()});
 $("bdcam").onclick=function(){var p=$("bdpick");p.scrollIntoView({block:"nearest",behavior:"smooth"});var c=p.querySelector("[aria-checked=true]")||p.querySelector("button");c&&c.focus()};
-var TC={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Climate:"#4FD1A5",Design:"#FFB35C",Music:"#9FA8FF","Art & Design":"#FF6F91"};
+var TC={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Music:"#9FA8FF","Art & Design":"#FF6F91"};
 function tint(el,n){el.style.setProperty("--c",TC[n]||"#A9B0D6")}
 [].forEach.call($("herotags").children,function(x){tint(x,TCI18N.src(x).trim())});
 function drawTags(){var w=$("pftags");w.innerHTML="";TAGS.forEach(function(n){var b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed",sel.indexOf(n)>-1);tint(b,n);b.onclick=function(){var k=sel.indexOf(n);if(k>-1)sel.splice(k,1);else sel.push(n);drawTags()};w.appendChild(b)})}
@@ -1785,7 +1785,7 @@ const S={
  'new-profile'(){return `<div class="e-wrap"><section class="e-pf"><div class="e-bd"><button type="button" data-toast="Edit profile opens here">Change backdrop</button></div><div class="e-top"><span class="e-pav">${av('Sofia')}</span><div class="e-nm"><h1 class="e-h1">Sofia Marino</h1><small><span class="e-pill">New member</span>&nbsp; Milan, Italy · Joined today</small></div><div class="e-ed"><button class="e-btn e-sm" type="button" data-toast="Edit profile opens here">Edit profile</button></div></div>
  <div class="e-stats"><div><b>0</b><span>Tables</span></div><div><b>0</b><span>TimeCoins</span></div><div><b>0</b><span>Following</span></div></div>
  <div class="e-welcome"><div class="e-tx"><b>Your profile fills in as you talk</b><span>Tables, feedback and TimeCoins appear here after your first table.</span></div>${A(U.agenda,'Find your first table')}</div>
- <div class="e-pcols"><div><div class="e-ps"><h3>Interests</h3><div class="e-chips"><span><i style="background:${T.Philosophy}"></i>Philosophy</span><span><i style="background:${T.Books}"></i>Books</span><span><i style="background:${T.Psychology}"></i>Psychology</span></div></div><div class="e-ps"><h3>My readings</h3><p class="e-em">The Overstory, Richard Powers</p></div><div class="e-ps"><h3>Ratings</h3><p class="e-em">No ratings yet. They come from the people you sit with.</p></div></div>
+ <div class="e-pcols"><div><div class="e-ps"><h3>Interests</h3><div class="e-chips"><span><i style="background:${T.Philosophy}"></i>Philosophy</span><span><i style="background:#FFA8A8"></i>Books &amp; Films</span><span><i style="background:#9BE7C4"></i>Wellbeing</span></div></div><div class="e-ps"><h3>My readings</h3><p class="e-em">The Overstory, Richard Powers</p></div><div class="e-ps"><h3>Ratings</h3><p class="e-em">No ratings yet. They come from the people you sit with.</p></div></div>
  <div><div class="e-ps"><h3>Tables</h3><p class="e-em">No tables yet. <a href="${U.agenda}" target="_top">Save your first chair</a> or <a href="${U.create}" target="_top">host one</a>.</p></div><div class="e-ps"><h3>Feedbacks</h3><p class="e-em">Kind words people leave after a table will show here.</p></div><div class="e-ps"><h3>Following</h3><p class="e-em">Nobody yet. <a href="${U.people}" target="_top">Find your people</a>.</p></div></div></div></section></div>`}
 };
 const MT={up:{art:ART.chair,h:'No tables yet',p:['Save a chair at any table on the Tables page, or host your own. They’ll wait for you here.'],acts:A(U.agenda,'Find a table')+A(U.create,'Host a table','e-lnk')},
@@ -1868,7 +1868,7 @@ document.getElementById("t-fb").addEventListener("click",function(e){if(e.target
 document.querySelectorAll(".lbmsg").forEach(function(b){b.addEventListener("click",function(){if(window.tchOpenChat)tchOpenChat("g")})});
 </script>
 </body></html>
-<script>(function(){var C={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Repair:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Climate:"#4FD1A5",Design:"#FFB35C",Music:"#9FA8FF","Art & Design":"#FF6F91",Memoir:"#F6C177"};
+<script>(function(){var C={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Repair:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Music:"#9FA8FF","Art & Design":"#FF6F91",Memoir:"#F6C177"};
 document.querySelectorAll("#p-tb .ttags i").forEach(function(i){var c=C[TCI18N.src(i).trim()];if(c)i.style.setProperty("--c",c)})})();</script>
 
 <style>

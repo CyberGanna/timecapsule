@@ -1428,7 +1428,7 @@ $("pfbio").addEventListener("input",cnt);
 $("vprof").addEventListener("click",function(e){if(e.target===this)$("pfback").click()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("vprof").hidden)$("pfback").click()});
 $("bdcam").onclick=function(){var p=$("bdpick");p.scrollIntoView({block:"nearest",behavior:"smooth"});var c=p.querySelector("[aria-checked=true]")||p.querySelector("button");c&&c.focus()};
-var TC={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Climate:"#4FD1A5",Design:"#FFB35C",Music:"#9FA8FF","Art & Design":"#FF6F91"};
+var TC={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Music:"#9FA8FF","Art & Design":"#FF6F91"};
 function tint(el,n){el.style.setProperty("--c",TC[n]||"#A9B0D6")}
 [].forEach.call($("herotags").children,function(x){tint(x,TCI18N.src(x).trim())});
 function drawTags(){var w=$("pftags");w.innerHTML="";TAGS.forEach(function(n){var b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed",sel.indexOf(n)>-1);tint(b,n);b.onclick=function(){var k=sel.indexOf(n);if(k>-1)sel.splice(k,1);else sel.push(n);drawTags()};w.appendChild(b)})}
@@ -1486,7 +1486,7 @@ document.getElementById("t-fb").addEventListener("click",function(e){if(e.target
 document.querySelectorAll(".lbmsg").forEach(function(b){b.addEventListener("click",function(){if(window.tchOpenChat)tchOpenChat("g")})});
 </script>
 </body></html>
-<script>(function(){var C={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Repair:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Climate:"#4FD1A5",Design:"#FFB35C",Music:"#9FA8FF","Art & Design":"#FF6F91",Memoir:"#F6C177"};
+<script>(function(){var C={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Repair:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Music:"#9FA8FF","Art & Design":"#FF6F91",Memoir:"#F6C177"};
 document.querySelectorAll("#p-tb .ttags i").forEach(function(i){var c=C[TCI18N.src(i).trim()];if(c)i.style.setProperty("--c",c)})})();</script>
 
 <style>

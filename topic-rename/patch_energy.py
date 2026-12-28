@@ -120,10 +120,17 @@ def patch(s, rel=""):
     for a, b in (("<i>%s</i>", "<i>%s</i>"), ("<span>%s</span>", "<span>%s</span>"), ("<small>%s · ", "<small>%s · ")):
         s = s.replace(a % OLD, b % NEWH)
     s = s.replace("· %s table'" % OLD, "· %s table'" % NEW)
+    # tidy: a sample person's interests that were never table topics, and colours of tags that no longer exist
+    s = s.replace('<span style="--c:${T.Books}">Books</span><span style="--c:${T.Psychology}">Psychology</span>',
+                  '<span style="--c:#FFA8A8">Books &amp; Films</span><span style="--c:#9BE7C4">Wellbeing</span>')
+    s = s.replace('<i style="background:${T.Books}"></i>Books</span><span><i style="background:${T.Psychology}"></i>Psychology</span>',
+                  '<i style="background:#FFA8A8"></i>Books &amp; Films</span><span><i style="background:#9BE7C4"></i>Wellbeing</span>')
+    s = re.sub(r'\b(?:Climate|Design):"#[0-9A-Fa-f]{6}",', "", s)
+    s = re.sub(r'"(?:Climate|Design)": "#[0-9A-Fa-f]{6}", ', "", s)
     return s
 
 if __name__ == "__main__":
-    files = subprocess.run(['grep', '-rlE', r'\bEnergy\b', '--include=*.html', '--include=*.js', '--exclude-dir=node_modules',
+    files = subprocess.run(['grep', '-rlE', r'\bEnergy\b|Psychology|Climate|Design:', '--include=*.html', '--include=*.js', '--exclude-dir=node_modules',
                             '--exclude-dir=.wrangler', '--exclude-dir=.git', '.'], cwd=ROOT, capture_output=True, text=True).stdout.split()
     for rel in sorted(files):
         rel = rel[2:]
