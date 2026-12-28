@@ -1,6 +1,7 @@
 """Live Table: a soft harp sound when someone joins the table (Gabriele 2026-12-27 9:08 PM ET:
 "Probably need a sound for when people are joining" and "A harp sound maybe?").
 Four plucked notes going up (C E G C), made in the browser, no sound file. Quiet, a little over a second.
+9:12 PM ET: "lower tone harp. a bit softer": one octave lower (from middle C), quieter, gentler start.
 window.SDSJoinSound() plays it. The real table (live-real.js) calls it when a person takes a chair after
 you joined; listeners make no sound. The sample page plays it when a picture is added (try it with #grow).
 The browser only lets a page make sound after a first tap or key, so the first tap wakes the sound up.
@@ -15,13 +16,13 @@ JS = r'''<script id="tc-joinsound">/* join-sound: harp when someone joins */
   function wake(){try{if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C()}if(ctx.state==="suspended")ctx.resume()}catch(e){}}
   ["pointerdown","keydown","touchend"].forEach(function(ev){document.addEventListener(ev,wake,{capture:true,passive:true})});
   function pluck(f,t,v){
-    var g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+1.3);g.connect(ctx.destination);
-    [["triangle",1,1],["sine",2,0.35],["sine",3,0.12]].forEach(function(p){
+    var g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.014);g.gain.exponentialRampToValueAtTime(0.0001,t+1.3);g.connect(ctx.destination);
+    [["triangle",1,1],["sine",2,0.22],["sine",3,0.05]].forEach(function(p){
       var o=ctx.createOscillator(),pg=ctx.createGain();o.type=p[0];o.frequency.value=f*p[1];pg.gain.value=p[2];o.connect(pg);pg.connect(g);o.start(t);o.stop(t+1.35)});
   }
   window.SDSJoinSound=function(){
     try{wake();if(!ctx||ctx.state!=="running")return;var n=Date.now();if(n-last<1500)return;last=n;
-      var t=ctx.currentTime+0.02;[523.25,659.25,783.99,1046.5].forEach(function(f,i){pluck(f,t+i*0.085,0.09)})}catch(e){}
+      var t=ctx.currentTime+0.02;[261.63,329.63,392.00,523.25].forEach(function(f,i){pluck(f,t+i*0.095,0.055)})}catch(e){}
   };
   if(/-real(\.html)?$/.test(location.pathname))return; /* the real table calls it itself */
   var st=document.getElementById("stage");if(!st||!window.MutationObserver)return;
