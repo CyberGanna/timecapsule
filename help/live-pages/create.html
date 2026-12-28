@@ -3400,6 +3400,8 @@ window.addEventListener('click',function(e){
 #cpage .opt:has(.pkw) .optl{display:none}
 #ntcover:has(.pkw){display:block;width:100%;margin-top:10px}
 #ntcover .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:264px;grid-auto-rows:max-content;align-content:start;overflow-y:auto;overscroll-behavior:contain;margin-top:10px;padding:2px}
+/* phones: the pictures run down the page itself, so there is one scroll, not a box that scrolls inside the page */
+@media (max-width:640px){#ntcover .gal{max-height:none;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr))}}
 #ntcover .gal button{all:unset;cursor:pointer;border-radius:9px;overflow:hidden;aspect-ratio:3/2;display:block}
 #ntcover .gal img{display:block;width:100%;height:100%;object-fit:cover}
 #ntcover .gal button[aria-pressed="true"]{outline:2px solid #17C3C8;outline-offset:-2px}
