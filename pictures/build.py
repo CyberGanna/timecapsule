@@ -16,7 +16,7 @@ js = """/* Table pictures, one set per topic. Built by pictures/build.py: do not
 window.SDSPics = (function () {
   var DIR = %s, FILES = %s;
   var at = function (topic, i) { return "/pictures/" + DIR[topic] + "/" + FILES[topic][i] + ".webp"; };
-  return { random: function (topic, not) {   /* "Change picture": another one of the topic's, at random */
+  return { all: function (topic) { return (FILES[topic] || []).map(function (x, i) { return at(topic, i); }); }, random: function (topic, not) {   /* "Change picture": another one of the topic's, at random */
     var f = FILES[topic]; if (!f || !f.length) return null;
     var i = Math.floor(Math.random() * f.length);
     return at(topic, i) === not ? at(topic, (i + 1) %% f.length) : at(topic, i);

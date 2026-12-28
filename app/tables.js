@@ -27,7 +27,7 @@ window.SDSTables = (function () {
   function picture(t) { return t.picture || (window.SDSPics && window.SDSPics.url(t.topic, t.id)) || ""; }
   /* the host's two buttons: shuffle through our pictures, or their own */
   function pictureButtons(t, cls, attr) {
-    return (window.SDSPics ? '<button type="button" class="' + cls + '" ' + attr + '="ours">Shuffle</button>' : "") +
+    return (window.SDSPics ? '<button type="button" class="' + cls + '" ' + attr + '="ours">Shuffle</button><button type="button" class="' + cls + '" ' + attr + '="all" aria-expanded="false">See all</button>' : "") +
       '<button type="button" class="' + cls + '" ' + attr + '="own">Use my own</button>';
   }
   /* like a slot machine: the topic's pictures run past, slow down and stop on one; done(src) gets it */
@@ -67,6 +67,20 @@ window.SDSTables = (function () {
     };
     document.body.appendChild(i); i.click();
   }
+  /* every picture of the topic, opened in place under "after"; a tap picks one. A second tap on "See all" closes it */
+  function gallery(btn, after, topic, current, pick) {
+    var old = after.nextElementSibling;
+    if (old && old.classList.contains("gal")) { old.remove(); btn.setAttribute("aria-expanded", "false"); return; }
+    var box = document.createElement("div"); box.className = "gal"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Pictures for " + topic);
+    box.innerHTML = window.SDSPics.all(topic).map(function (src, i) {
+      return '<button type="button" data-gp="' + esc(src) + '" aria-label="Picture ' + (i + 1) + '" aria-pressed="' + (src === current) + '"><img src="' + esc(src) + '" alt="" loading="lazy"></button>';
+    }).join("");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-gp]"); if (!b) return;
+      e.stopPropagation(); box.remove(); btn.setAttribute("aria-expanded", "false"); pick(b.dataset.gp);
+    });
+    after.insertAdjacentElement("afterend", box); btn.setAttribute("aria-expanded", "true");
+  }
   /* one tap on either button. img: the picture on screen; done() once it is saved */
   function changePicture(btn, kind, t, img, api, done) {
     var word = btn.textContent, all = btn.parentNode.querySelectorAll("button");
@@ -78,6 +92,7 @@ window.SDSTables = (function () {
         return done();
       });
     };
+    if (kind === "all") { gallery(btn, btn.closest(".cc-hd") || btn.parentNode, t.topic, picture(t), function (src) { busy(true); if (img) img.src = src; save({ pick: src }); }); return; }
     if (kind === "ours") { busy(true); spin(img, t.topic, picture(t), function (src) { save({ pick: src }); }); return; }
     choosePicture(function (data) { if (!data) { btn.textContent = "Try another picture"; return; } btn.textContent = "Saving…"; busy(true); save({ photo: data }); });
   }
@@ -172,5 +187,5 @@ window.SDSTables = (function () {
       }
     });
   }
-  return { TOPICS: TOPICS, esc: esc, html: html, bind: bind, linkNote: linkNote, when: when, picture: picture, pictureButtons: pictureButtons, spin: spin, changePicture: changePicture, choosePicture: choosePicture };
+  return { TOPICS: TOPICS, esc: esc, html: html, bind: bind, linkNote: linkNote, when: when, picture: picture, pictureButtons: pictureButtons, spin: spin, gallery: gallery, changePicture: changePicture, choosePicture: choosePicture };
 })();

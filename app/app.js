@@ -496,7 +496,7 @@
       '<div class="field"><label for="tt">Topic</label><select class="inp" id="tt"><option value="">Choose a topic</option>' + Object.keys(T.TOPICS).map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>" +
       '<div class="row2"><div class="field"><label for="td">Day</label><input class="inp" id="td" type="date" value="' + day + '"></div><div class="field"><label for="th">Hour · your time</label><input class="inp" id="th" type="time" value="19:00"></div></div>' +
       (ME.admin ? '<div class="field"><label for="tw">Host</label><select class="inp" id="tw">' + DATA.people.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === ME.id ? " selected" : "") + ">" + esc(p.name) + (p.id === ME.id ? " (you)" : "") + "</option>"; }).join("") + "</select></div>" : "") +
-      '<div class="field picf"><label>Picture</label><img alt="" hidden><span class="acts"><button type="button" class="calm" data-newpic="ours">Shuffle</button><button type="button" class="calm" data-newpic="own">Use my own</button></span><span class="fine">Choose a topic and we pick a picture for you.</span></div>' +
+      '<div class="field picf"><label>Picture</label><img alt="" hidden><span class="acts"><button type="button" class="calm" data-newpic="ours">Shuffle</button><button type="button" class="calm" data-newpic="all" aria-expanded="false">See all</button><button type="button" class="calm" data-newpic="own">Use my own</button></span><span class="fine">Choose a topic and we pick a picture for you.</span></div>' +
       '<p class="fine">Up to 8 people, about an hour, on video. The door opens 10 minutes before.</p>' +
       '<span class="acts"><button class="primary host" type="submit">Host this table</button><button class="calm" type="button" data-host-no>Cancel</button></span><p class="msg" role="status"></p></form>';
   }
@@ -509,10 +509,11 @@
     var open = function () {
       box.innerHTML = hostForm();
       var tbl = $("#tbl"), own = "", ours = ""; $("#tq").focus();
-      var im = $(".picf img", tbl), ourBtn = $('[data-newpic="ours"]', tbl), note = $(".picf .fine", tbl);
-      var preview = function () { var src = own || ours; im.hidden = !src; if (src) im.src = src; ourBtn.hidden = !window.SDSPics || !$("#tt").value; note.hidden = !!src; };
-      $("#tt").addEventListener("change", function () { ours = (window.SDSPics && window.SDSPics.random($("#tt").value)) || ""; preview(); });
+      var im = $(".picf img", tbl), ourBtn = $('[data-newpic="ours"]', tbl), allBtn = $('[data-newpic="all"]', tbl), note = $(".picf .fine", tbl);
+      var preview = function () { var src = own || ours; im.hidden = !src; if (src) im.src = src; ourBtn.hidden = allBtn.hidden = !window.SDSPics || !$("#tt").value; note.hidden = !!src; };
+      $("#tt").addEventListener("change", function () { var g = $(".picf .gal", tbl); if (g) g.remove(); allBtn.setAttribute("aria-expanded", "false"); ours = (window.SDSPics && window.SDSPics.random($("#tt").value)) || ""; preview(); });
       ourBtn.addEventListener("click", function () { own = ""; ourBtn.disabled = true; T.spin(im, $("#tt").value, ours, function (src) { ours = src; ourBtn.disabled = false; preview(); }); });
+      allBtn.addEventListener("click", function () { T.gallery(allBtn, allBtn.parentNode, $("#tt").value, own || ours, function (src) { own = ""; ours = src; preview(); }); });
       $('[data-newpic="own"]', tbl).addEventListener("click", function () {
         T.choosePicture(function (data) { if (!data) { $(".msg", tbl).textContent = "That picture couldn't be read. Try another."; return; } own = data; preview(); });
       });
