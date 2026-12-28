@@ -501,7 +501,7 @@ $("reqs").onclick=function(e){var b=e.target.closest(".ra button");if(!b)return;
 $("gAsk").onclick=function(){$("gAskBox").hidden=true;$("gAsked").hidden=false};
 $("vSend").onclick=function(){$("vForm").hidden=true;$("vSent").hidden=false};
 // save (host)
-var TOP=["Philosophy","Religion","Energy","Travel","Home","Craft"],SUB={Philosophy:["Free will","Phenomenology","Ethics","Mind","Meaning","Time"],Religion:["Faith","Ritual","Sacred texts"],Energy:["Wind","Nuclear","Solar"],Travel:["Road trips","Slow travel","Walking"],Home:["Belonging","Neighbours"],Craft:["Repair","Woodwork"]},AI={t:"Philosophy",s:"Free will"},P={t:AI.t,s:AI.s},NEWS={};
+var TOP=["Philosophy","Religion","Science & Tech","Travel","Home","Craft"],SUB={Philosophy:["Free will","Phenomenology","Ethics","Mind","Meaning","Time"],Religion:["Faith","Ritual","Sacred texts"],Travel:["Road trips","Slow travel","Walking"],Home:["Belonging","Neighbours"],Craft:["Repair","Woodwork"],"Science & Tech":["Wind","Nuclear","Solar"]},AI={t:"Philosophy",s:"Free will"},P={t:AI.t,s:AI.s},NEWS={};
 var SPARK='<svg class="ai" viewBox="0 0 24 24" aria-label="Suggested"><path fill="currentColor" d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/></svg>';
 function nrm(x){return x.toLowerCase().replace(/[^a-z]/g,"")}
 function pills(){

@@ -8,13 +8,13 @@ let OB={paid:{}};
 /* the same 15 topics as the tables */
 const MOVE={Climate:"Science & Tech",Design:"Art & Design",Memoir:"Books & Films",Repair:"Craft"};
 for(const k in TOPICS)delete TOPICS[k];
-Object.assign(TOPICS,{Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"});
+Object.assign(TOPICS,{Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"});
 [...BOOKS,...FILMS].forEach(b=>{b.tp=[...new Set(b.tp.map(t=>MOVE[t]||t))]});
 
 /* sample tables, the same ones as on the Tables page: min = minutes from now, day+h = later this week */
 const TBL=[
  {id:16,title:"Who owns the past? Museums and stolen objects",theme:"History",host:"Omar",country:"Egypt",live:33,seats:8,people:["Omar","Sofia","David","Mia","Kofi"]},
- {id:3,title:"Home batteries: are they worth it yet?",theme:"Energy",host:"Jonas",country:"United States",live:8,seats:6,people:["Jonas","Elif","Marco"]},
+ {id:3,title:"Home batteries: are they worth it yet?",theme:"Science & Tech",host:"Jonas",country:"United States",live:8,seats:6,people:["Jonas","Elif","Marco"]},
  {id:18,title:"What makes a good question?",theme:"Science & Tech",host:"Sofia",country:"Italy",live:5,seats:8,people:["Sofia","Priya","Marco"]},
  {id:19,title:"Learning a craft as an adult",theme:"Craft",host:"Ana",country:"Spain",min:10,seats:6,people:["Ana","Jonas","Lena"]},
  {id:14,title:"Does travel still change us?",theme:"Travel",host:"Priya",country:"India",min:20,seats:8,people:["Priya","Lena","Jonas","Mia"]},

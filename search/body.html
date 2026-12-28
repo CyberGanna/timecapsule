@@ -179,13 +179,12 @@ mark{background:none;color:var(--fg);font-weight:inherit;box-shadow:inset 0 -2px
 
 <script>
 __AVATARS__
-const C={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"};
+const C={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"};
 const TICON={
  Philosophy:'<path d="M4 20h16M5 17h14M6 17V9m4 8V9m4 8V9m4 8V9M4 9h16L12 4z"/>',
  Religion:'<circle cx="12" cy="9.5" r="6.5" style="stroke-dasharray:0 3.4;stroke-width:2.6;stroke-linecap:round"/><path d="M12 16v3.2M10.3 21l1.7-1.8 1.7 1.8"/>',
  Home:'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
  Craft:'<g transform="rotate(-45 12 12)"><path d="M6.5 3.5h7.5c2 0 3.5 1.2 4 3-1.2-.6-2.3-.7-4-.7v1.7H6.5z"/><path d="M11 7.5V10M13 7.5V10M11 14v6.5a1 1 0 0 0 2 0V14"/></g><g transform="rotate(45 12 12)"><path d="M12 2.5c-1.7 1.9-2.5 3.5-2.5 5h5c0-1.5-.8-3.1-2.5-5zM9.5 7.5h5v3h-5zM10.3 10.5l.7 10.2a1 1 0 0 0 2 0l.7-10.2"/></g>',
- Energy:'<path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/>',
  Travel:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/>',
  "Science & Tech":'<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/>',
  History:'<path d="M7 5.5A2.5 2.5 0 0 1 9.5 3H19a2 2 0 0 1 0 4h-2.5v11.5A2.5 2.5 0 0 1 14 21H5a2 2 0 0 1 0-4h2z"/><path d="M5 17h9.5a2 2 0 0 1-.5 4M10.5 8.5h3M10.5 12h3"/>',Society:'<circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="16.5" cy="9" r="2.4"/><path d="M16 14.6c2.8.1 4.5 2.1 4.5 5"/>',Wellbeing:'<path d="M5 19.5C5 11 10 5 20 4.5c-.3 9.8-6 15-14.5 15"/><path d="M5 19.5c3-4.3 6.3-7.3 10-9.5"/>',"Books & Films":'<path d="M3.5 5.5c2.8-1 5.8-.9 8.5.8 2.7-1.7 5.7-1.8 8.5-.8V19c-2.8-1-5.8-.9-8.5.8-2.7-1.7-5.7-1.8-8.5-.8z"/><path d="M12 6.3v13.5"/>',"Work & Money":'<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/>',Languages:'<path d="M3.5 4.5h10v7.5H8.5l-3 2.5V12h-2z"/><path d="M15.5 8.5h5v8h-1.5V19l-3-2.5H11V14"/>',Sport:'<circle cx="12" cy="12" r="8.5"/><path d="M5.6 6.4c3 2.7 3 8.5 0 11.2M18.4 6.4c-3 2.7-3 8.5 0 11.2M3.5 12h17"/>',"Art & Design":'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.9-1.6h2.2c2.3 0 3.8-1.7 3.8-3.8 0-4-3.8-7.1-8.5-7.1z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',Music:'<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'};
@@ -196,15 +195,15 @@ const at=(d,h,m)=>{const x=new Date(NOW);x.setDate(x.getDate()+d);x.setHours(h,m
 /* same tables as the Tables page, plus a few that already happened */
 const T=[
  {id:1,title:"Is free will an illusion?",theme:"Philosophy",host:"Gregory",city:"Zurich",lang:"English",live:41,seats:8,people:["Gregory","Mia","Omar","Priya","Lena","Tom"]},
- {id:2,title:"Green technology versus nuclear: what should power our future?",theme:"Energy",host:"Lena",city:"Berlin",lang:"English",live:24,seats:8,people:["Lena","Kofi","David","Ana","Yuki"]},
- {id:3,title:"Home batteries: are they worth it yet?",theme:"Energy",host:"Jonas",city:"Boston",lang:"English",live:8,seats:6,people:["Jonas","Elif","Marco"]},
+ {id:2,title:"Green technology versus nuclear: what should power our future?",theme:"Science & Tech",host:"Lena",city:"Berlin",lang:"English",live:24,seats:8,people:["Lena","Kofi","David","Ana","Yuki"]},
+ {id:3,title:"Home batteries: are they worth it yet?",theme:"Science & Tech",host:"Jonas",city:"Boston",lang:"English",live:8,seats:6,people:["Jonas","Elif","Marco"]},
  {id:16,title:"Who owns the past? Museums and stolen objects",theme:"History",host:"Omar",city:"Rabat",lang:"English",live:33,seats:8,people:["Omar","Sofia","David","Mia","Kofi"]},
  {id:17,title:"Do we still need to own a home?",theme:"Home",host:"Yuki",city:"Kyoto",lang:"English",live:17,seats:6,people:["Yuki","Tom","Ana","Jonas","Sofia","Marco"]},
  {id:18,title:"What makes a good question?",theme:"Science & Tech",host:"Sofia",city:"Florence",lang:"English",live:5,seats:8,people:["Sofia","Priya","Marco"]},
  {id:19,title:"Learning a craft as an adult",theme:"Craft",host:"Ana",city:"Lisbon",lang:"English",at:mins(10),seats:6,people:["Ana","Jonas","Lena"]},
  {id:14,title:"Does travel still change us?",theme:"Travel",host:"Priya",city:"Pune",lang:"English",at:mins(20),seats:8,people:["Priya","Lena","Jonas","Mia"]},
  {id:20,title:"Is happiness a skill?",theme:"Philosophy",host:"Mia",city:"Vienna",lang:"English",at:mins(30),seats:8,people:["Mia","Kofi","Elif","Omar","Yuki"]},
- {id:21,title:"Will we ever stop flying?",theme:"Energy",host:"Kofi",city:"Accra",lang:"English",at:mins(35),seats:8,people:["Kofi","Lena"]},
+ {id:21,title:"Will we ever stop flying?",theme:"Science & Tech",host:"Kofi",city:"Accra",lang:"English",at:mins(35),seats:8,people:["Kofi","Lena"]},
  {id:15,title:"Can we be good without God? A conversation for believers, doubters and everyone in between",theme:"Religion",host:"Elif",city:"Istanbul",lang:"English",at:mins(45),seats:6,people:["Elif","Omar","Ana"]},
  {id:4,title:"How do minds make decisions?",theme:"Science & Tech",host:"David",city:"London",lang:"English",at:mins(95),seats:8,people:["David","Sofia","Tom","Priya","Mia","Kofi","Ana","Noah"]},
  {id:5,title:"What do rituals give us, even without belief?",theme:"Religion",host:"Elif",city:"Istanbul",lang:"English",at:mins(150),seats:8,people:["Elif","Yuki","Marco"]},
@@ -215,27 +214,27 @@ const T=[
  {id:10,title:"Who writes history?",theme:"History",host:"Omar",city:"Rabat",lang:"English",at:at(2,17,0),seats:8,people:["Omar","Priya","Tom"]},
  {id:13,title:"Il bello del fare a mano",theme:"Craft",host:"Ana",city:"Lisbon",lang:"Italiano",at:at(2,20,0),seats:6,people:["Ana","Marco"]},
  {id:11,title:"Happiness at work, with Camus",theme:"Philosophy",host:"Priya",city:"Pune",lang:"English",at:at(3,19,0),seats:8,people:["Priya","Ana","Marco","Lena","Gregory"]},
- {id:12,title:"Nuclear or renewables?",theme:"Energy",host:"Kofi",city:"Accra",lang:"English",at:at(4,18,0),seats:8,people:["Kofi","David"]},
+ {id:12,title:"Nuclear or renewables?",theme:"Science & Tech",host:"Kofi",city:"Accra",lang:"English",at:at(4,18,0),seats:8,people:["Kofi","David"]},
  {id:30,title:"Phenomenology vs. God",theme:"Philosophy",host:"Gregory",city:"Zurich",lang:"English",at:at(-1,20,0),seats:8,people:["Gregory","Priya","Elif","Omar","Mia","Noah"],kept:[["Gregory","Husserl wanted to go back to the things themselves. Maybe God is what's left when you do."],["Elif","For me faith isn't a conclusion. It's the way I pay attention."]]},
  {id:31,title:"Is free will an illusion? (first table)",theme:"Philosophy",host:"Gregory",city:"Zurich",lang:"English",at:at(-7,19,0),seats:8,people:["Gregory","Omar","Mia","Amara","Lena"],kept:[["Omar","The brain decides before you notice. But noticing might be where you come in."],["Mia","If it's an illusion, it's the one I'd keep."]]},
  {id:32,title:"Where is home?",theme:"Home",host:"Yuki",city:"Kyoto",lang:"English",at:at(-3,18,0),seats:6,people:["Yuki","Ana","Tom","Kofi"],kept:[["Yuki","Home is the place where you don't have to explain yourself."]]},
  {id:33,title:"What do we owe strangers?",theme:"Philosophy",host:"Mia",city:"Vienna",lang:"English",at:at(-5,20,0),seats:8,people:["Mia","Amara","David","Priya","Elif"],kept:[["Amara","Trees share water with seedlings that aren't theirs. We could at least share a chair."]]},
- {id:34,title:"Nuclear after Fukushima",theme:"Energy",host:"Lena",city:"Berlin",lang:"English",at:at(-6,17,30),seats:8,people:["Lena","Kofi","Yuki","Jonas"]}
+ {id:34,title:"Nuclear after Fukushima",theme:"Science & Tech",host:"Lena",city:"Berlin",lang:"English",at:at(-6,17,30),seats:8,people:["Lena","Kofi","Yuki","Jonas"]}
 ];
 /* same people as the People page; only hosts or people who chose to be found */
 const U=[
  {n:"Gregory",city:"Zurich",t:1,bio:"Philosophy teacher. Hosts the free will table on Tuesdays.",tags:["Philosophy","Religion"],r:4.9,tb:48,nx:1},
- {n:"Lena",city:"Berlin",t:1,bio:"Energy engineer. Asks the awkward cost question.",tags:["Energy","Religion"],r:4.8,tb:39,nx:2},
+ {n:"Lena",city:"Berlin",t:1,bio:"Energy engineer. Asks the awkward cost question.",tags:["Science & Tech","Religion"],r:4.8,tb:39,nx:2},
  {n:"Omar",city:"Rabat",t:0,bio:"Neuroscience PhD, part-time skeptic.",tags:["History","Philosophy"],r:4.7,tb:22,nx:16},
  {n:"Ana",city:"Lisbon",t:0,bio:"Anthropology student. Loves rituals and footnotes.",tags:["Craft","Religion","Home"],r:4.8,tb:17,nx:19},
  {n:"Priya",city:"Pune",t:1,bio:"Product manager, slow traveller, Camus reader.",tags:["Travel","Philosophy"],r:4.9,tb:31,nx:14},
  {n:"Mia",city:"Vienna",t:0,bio:"Minimalist in progress. Collects good questions.",tags:["Philosophy","Home","Travel"],r:4.6,tb:14,nx:20},
- {n:"Kofi",city:"Accra",t:0,bio:"Battery storage installer. Thinks in kilowatts.",tags:["Energy","Travel"],r:4.7,tb:19,nx:21},
+ {n:"Kofi",city:"Accra",t:0,bio:"Battery storage installer. Thinks in kilowatts.",tags:["Science & Tech","Travel"],r:4.7,tb:19,nx:21},
  {n:"Elif",city:"Istanbul",t:1,bio:"Musician. Hosts tables for believers, doubters and everyone in between.",tags:["Religion"],r:5.0,tb:27,nx:15},
  {n:"Marco",city:"Bologna",t:0,bio:"Fixes things, travels slowly, cooks loudly.",tags:["Craft","Travel","Philosophy"],r:4.6,tb:21,nx:8},
  {n:"Yuki",city:"Kyoto",t:0,bio:"Writes short stories about choices.",tags:["Home","Travel"],r:4.8,tb:16,nx:17},
  {n:"Amara",city:"Lagos",t:0,bio:"Reads everything about trees. Joins Philosophy and Science tables.",tags:["Science & Tech","Philosophy"],r:4.9,tb:23,nx:null},
- {n:"Tom",city:"Cork",t:0,bio:"Retired electrician. Duct tape optimist.",tags:["Craft","Energy"],r:4.7,tb:12,nx:7},
+ {n:"Tom",city:"Cork",t:0,bio:"Retired electrician. Duct tape optimist.",tags:["Craft","Science & Tech"],r:4.7,tb:12,nx:7},
  {n:"Sofia",city:"Florence",t:0,bio:"Science writer. Asks what a good question looks like.",tags:["Science & Tech","Travel"],r:4.8,tb:20,nx:18},
  {n:"David",city:"London",t:0,bio:"Cognitive scientist. Draws maps of decisions.",tags:["Science & Tech","History"],r:4.7,tb:15,nx:4},
  {n:"Noah",city:"Montréal",t:0,bio:"History teacher on sabbatical. Mostly listens.",tags:["History","Science & Tech"],r:4.8,tb:9,nx:null}
