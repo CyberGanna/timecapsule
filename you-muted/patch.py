@@ -2,6 +2,8 @@
 two lines (Gabriele 2026-12-27 9:24 PM ET, on a picture of "Muted by / you": "can we avoid to go on two lines?
 Maybe You muted."). The lines under a name stay on one line; a long name is cut with three dots rather than
 pushing the buttons.
+9:28 PM ET, after seeing first and last names cut: "we could put the badge on the top right like a facebook
+check. Show me the example on two lines": a long name takes two lines, the Trusted mark sits on the face.
 Idempotent, marker "tc-youmuted". Both live-table/*.html, after the people-* patches and chat-font/,
 before lang-dormant/ and fouc/.
   python3 you-muted/patch.py
@@ -10,7 +12,11 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS = ('<style id="tc-youmuted">/* you-muted: one line under a name, long names cut with dots */\n'
        'html .panel #p-pp .pp .i small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n'
-       'html .panel #p-pp .pp .i div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n'
+       '/* a long name takes two lines; the Trusted mark sits on the top right of the face */\n'
+       'html .panel #p-pp .pp .i div{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.2;overflow-wrap:anywhere}\n'
+       'html .panel #p-pp .pp{position:relative}\n'
+       'html .panel #p-pp .pp .i div .tchip{position:absolute;left:27px;top:50%;margin:-23px 0 0;padding:2px;border-radius:50%;box-shadow:0 0 0 2px var(--panel,#1F2548);line-height:0}\n'
+       'html .panel #p-pp .pp .i div .tchip svg{width:12px;height:12px;display:block}\n'
        '</style>')
 RX = re.compile(r'<style id="tc-youmuted">.*?</style>', re.S)
 OLD = '(S.role==="mod"?"Muted by you":"Muted")'

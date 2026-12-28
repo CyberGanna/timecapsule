@@ -2475,7 +2475,11 @@ html .panel .tc-js button:focus-visible{outline:2px solid #2CC5C9;outline-offset
 })();</script>
 <style id="tc-youmuted">/* you-muted: one line under a name, long names cut with dots */
 html .panel #p-pp .pp .i small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html .panel #p-pp .pp .i div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* a long name takes two lines; the Trusted mark sits on the top right of the face */
+html .panel #p-pp .pp .i div{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.2;overflow-wrap:anywhere}
+html .panel #p-pp .pp{position:relative}
+html .panel #p-pp .pp .i div .tchip{position:absolute;left:27px;top:50%;margin:-23px 0 0;padding:2px;border-radius:50%;box-shadow:0 0 0 2px var(--panel,#1F2548);line-height:0}
+html .panel #p-pp .pp .i div .tchip svg{width:12px;height:12px;display:block}
 </style>
 </body>
 </html>
