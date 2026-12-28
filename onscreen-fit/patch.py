@@ -7,6 +7,9 @@ host's name in gold, then the words, centred; long messages wrap. Same on phones
 8:03 PM ET, asked whether the same goes for the rules tip and the double-tap tip: "Same for tooltips of rules
 and double click for emoji?" So the welcome rules (.tc-fr, teal edge, close button) and the tips (.tc-htip swipe, .rp-tip double tap)
 sit in that same line too.
+8:36 PM ET: "should every tip box have an x to close instead of the countdown?" Every line now has an x
+(tips close on a click anywhere; a guest closes the host's message for themself; the host takes it down from Chat).
+The timers stay as a fallback so a line nobody closes does not stay for the whole table.
 Idempotent, marker "tc-osfit" (the block is replaced in place). Both live-table/*.html, after host-on-screen/,
 first-rules/ and chat-font/, before lang-dormant/ and fouc/.
   python3 onscreen-fit/patch.py
@@ -28,8 +31,23 @@ CSS = ('<style id="tc-osfit">/* onscreen-fit: host message, welcome rules and ti
        'html body .stagewrap>.tc-htip,html body .stagewrap>.rp-tip{position:static;inset:auto;width:auto;background:#0E1430;color:#fff;text-align:center;font-weight:500;line-height:1.35;transform:none;left:auto;top:auto;max-width:none;order:-1;flex:none;margin:0 0 12px;'
        'padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.16);box-shadow:none;font-size:15px;animation:tcosf .3s ease-out}\n'
        '@media (max-width:640px){' + S + ',html body .stagewrap>.tc-htip,html body .stagewrap>.rp-tip{margin:0 0 8px;padding:9px 14px}' + S + '.tc-fr{padding-left:40px;padding-right:40px}}\n'
-       '</style>')
-RX = re.compile(r'<style id="tc-osfit">.*?</style>', re.S)
+       '/* every line can be closed with an x (it still leaves by itself) */\n'
+       'html body .stagewrap>.tc-htip,html body .stagewrap>.rp-tip{position:relative;padding-left:46px;padding-right:46px;cursor:pointer}\n'
+       'html body .stagewrap>.tc-htip::after,html body .stagewrap>.rp-tip::after{content:"";position:absolute;top:50%;right:16px;width:16px;height:16px;margin-top:-8px;'
+       'background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23C9CFF0\' stroke-width=\'2\' stroke-linecap=\'round\'%3E%3Cpath d=\'M6 6l12 12M18 6L6 18\'/%3E%3C/svg%3E") center/16px no-repeat}\n'
+       + S + '.tc-osc{padding-left:46px;padding-right:46px}\n'
+       '@media (max-width:640px){html body .stagewrap>.tc-htip,html body .stagewrap>.rp-tip,' + S + '.tc-osc{padding-left:40px;padding-right:40px}}\n'
+       '</style>\n'
+       '<script id="tc-osfit-js">(function(){try{var b=document.getElementById("qban");if(!b)return;'
+       'var X=\'<button type="button" class="tc-frx tc-osx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>\';'
+       '/* the host takes a message down for everyone from Chat; everyone else can close it for themselves */'
+       'function host(){try{return typeof S!=="undefined"&&S.role==="mod"}catch(e){return false}}'
+       'function deco(){var fr=b.classList.contains("tc-fr"),on=!fr&&!b.hidden&&!host()&&!!b.firstChild;b.classList.toggle("tc-osc",on);'
+       'if(on&&!b.querySelector(".tc-frx"))b.insertAdjacentHTML("beforeend",X)}'
+       'new MutationObserver(deco).observe(b,{childList:true,attributes:true,attributeFilter:["hidden","class"]});'
+       'b.addEventListener("click",function(e){if(e.target.closest(".tc-osx")&&!b.classList.contains("tc-fr"))b.hidden=true});deco();'
+       '}catch(e){}})();</script>')
+RX = re.compile(r'<style id="tc-osfit">.*?</style>(\s*<script id="tc-osfit-js">.*?</script>)?', re.S)
 for name in ("timecapsule-live-table.html", "timecapsule-live-table-real.html"):
     p = os.path.join(ROOT, "live-table", name); t = open(p, encoding="utf8").read(); o = t
     if RX.search(t): t = RX.sub(lambda m: CSS, t, 1)
