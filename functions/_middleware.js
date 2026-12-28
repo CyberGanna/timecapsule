@@ -40,7 +40,7 @@ const OPEN_PAGES = [
 // page, real tables). These open without the site password: who may do what is
 // decided by the person's own account (server/account.js). /places/ is the
 // world list of cities that the sign-up screen searches.
-const REAL = /^\/(app|api\/app|places)(\/|$)/;
+const REAL = /^\/(app|api\/app|places|pictures)(\/|$)/;
 // What a signed-in member may open without the site password: the real video
 // table and its two services. Any other page still belongs to the mock-up: a
 // member who follows a link there is taken back to the members' page.
