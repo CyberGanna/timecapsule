@@ -40,3 +40,8 @@ Thirty minutes before a table its host and everyone with a chair get one email a
 Every visit to the members' pages does the same look in passing. A table is reminded once (`tbls.reminded_at`).
 GitHub can be a few minutes late, and it switches timers off in a repository with no activity for 60 days:
 turn it back on under Actions > Table reminders.
+
+GitHub's timer proved unreliable (one run in sixteen hours on the first day), so the steady timer is a small
+Cloudflare Worker, `reminders-timer/worker.js`, made by hand in the dashboard: Workers & Pages > Create >
+Worker, paste the file, deploy, then Settings > Trigger Events > Cron Trigger `*/5 * * * *`. It holds no keys.
+The GitHub workflow stays as a second, slower look.
