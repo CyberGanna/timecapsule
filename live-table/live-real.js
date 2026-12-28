@@ -35,7 +35,7 @@
   var HANDS = {};        // identity -> true when the hand is up
   var ROWS = {};         // identity -> the person's row in S.people, kept between renders
   var VIDEOS = {};       // identity -> <video> element, reused between renders
-  var room = null, pass = null, myName = "", myRole = "chair", joinedAt = 0, ending = 0, leaving = false;
+  var room = null, live = false /* true once the connection is complete and everyone has a name */, pass = null, myName = "", myRole = "chair", joinedAt = 0, ending = 0, leaving = false;
   var allMuted = false, allSeen = false, unread = 0;
   var PHOTO = {};        /* identity -> a member's photo address */
   var member = null;     /* the signed-in account, when there is one: {name} */
@@ -137,7 +137,9 @@
     list.sort(function (a, b) { return rank(a) - rank(b) || (a.joinedAt || 0) - (b.joinedAt || 0) || (a.identity < b.identity ? -1 : a.identity > b.identity ? 1 : 0); });
     S.people = list.map(function (p) {
       var id = p.identity, me = p === lp, row = ROWS[id];
+      if (!LAB[id]) learn(p);
       if (!row) row = ROWS[id] = { n: LAB[id], muted: false, hand: false, out: false };
+      row.n = LAB[id];
       /* the page lowers a hand by itself once that person starts speaking: keep that, and tell the others when it's mine */
       if (row._h === true && row.hand === false && HANDS[id]) { delete HANDS[id]; if (me) data({ type: "hand", up: false }); }
       var mic = p.getTrackPublication(LK.Track.Source.Microphone), cam = p.getTrackPublication(LK.Track.Source.Camera);
@@ -177,13 +179,14 @@
   /* ---------- the stage: real tiles, video elements kept between renders ---------- */
   window.renderStage = function () {
     var stage = $("stage"); if (!stage) return;
-    if (room) syncPeople();
+    if (room && live) syncPeople();
     var seen = {};
     var lis = myRole === "listen";
     S.people.forEach(function (row, i) {
       var l = row.n, me = l === ME, p = byLabel(l);
       if (!p) return;
       seen[l] = 1;
+      try {
       var t = null;
       stage.querySelectorAll(".tile").forEach(function (x) { if (x.dataset.n === l) t = x; });
       if (!t) {
@@ -206,6 +209,7 @@
         (me || lis ? "" : '<button class="mbb" type="button" data-mb="' + dn + '" title="Mind-blown" aria-label="Mind-blown: ' + who + '">' + MB_SVG + "</button>") +
         (canHost ? '<div class="acts"><button class="act' + (muted ? " on" : "") + '" data-a="mute" data-n="' + dn + '" title="' + esc(T("Mute")) + " " + who + '" aria-label="' + esc(T("Mute")) + " " + who + '">' + (muted ? I.micOff : I.mic) + '</button><button class="act" data-a="msg" data-n="' + dn + '" title="' + esc(T("Chat with")) + " " + who + '" aria-label="' + esc(T("Chat with")) + " " + who + '">' + I.msg + '</button><button class="act danger" data-a="out" data-n="' + dn + '" title="' + esc(T("Remove")) + " " + who + '" aria-label="' + esc(T("Remove")) + " " + who + '">' + I.out + "</button></div>" : "");
       var o = t.querySelector(".ov"); if (o._h !== ov) { o.innerHTML = ov; o._h = ov; }
+      } catch (e) {} /* one picture that fails never empties the table */
     });
     Array.from(stage.querySelectorAll(".tile")).forEach(function (t) { if (!seen[t.dataset.n]) t.remove(); });
     var empty = stage.querySelector(".rempty");
@@ -411,7 +415,7 @@
   function rerender() { window.renderStage(); if (S.tab === "pp") window.renderPeople(); if (S.tab === "msg") window.renderTo(); }
 
   /* ---------- the "Ready to join?" sheet ---------- */
-  var previewTracks = [];
+  var previewTracks = [], preDenied = false;
   var JMIC = '<svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg>';
   var JCAM = '<svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/><path class="sl" d="M4 4l16 16"/></svg>';
   function lobby(msg) {
@@ -476,11 +480,11 @@
     pv.classList.add("off");
     LK.createLocalTracks({ audio: true, video: { resolution: LK.VideoPresets.h720.resolution, facingMode: "user" } }).then(function (tr) {
       if (myRole === "listen" || !$("rpv")) { tr.forEach(function (t) { t.stop(); }); return; }
-      previewTracks = tr;
+      previewTracks = tr; preDenied = false;
       var v = tr.find(function (t) { return t.kind === "video"; });
       if (v) { var el = v.attach(); el.setAttribute("playsinline", ""); pv.insertBefore(el, pv.firstChild); pv.classList.remove("off"); }
       paintPre();
-    }).catch(function () { pv.querySelector(".offt span").textContent = T("Camera or microphone not allowed. Check your browser settings."); });
+    }).catch(function () { preDenied = true; var pv = $("rpv"); if (pv) pv.querySelector(".offt span").textContent = T("Camera or microphone not allowed. Check your browser settings."); });
   }
   function stopPreview() {
     previewTracks.forEach(function (t) { t.detach().forEach(function (el) { el.remove(); }); t.stop(); });
@@ -536,6 +540,9 @@
           .on(E.AudioPlaybackStatusChanged, function () { var b = $("raudioon"); if (b) b.hidden = room.canPlaybackAudio; });
         return room.connect(p.url, p.token).then(function () {
           var lp = room.localParticipant;
+          /* events can arrive before this point (a slow phone joining a table with people in it):
+             nothing is drawn from them until everyone here has their name */
+          ROWS = {}; live = true;
           learn(lp); room.remoteParticipants.forEach(learn);
           ME = LAB[lp.identity];
           joinedAt = joinedAt || Date.now();
@@ -552,7 +559,10 @@
                 return ready.then(function () { return lp.publishTrack(t); });
               }));
             } else {
-              pub = Promise.all([lp.setCameraEnabled(pre.cam), lp.setMicrophoneEnabled(pre.mic)]);
+              /* no preview: ask at most once more, and not at all when the browser already said no */
+              if (preDenied) { pub = Promise.resolve(); setTimeout(function () { toast(T("Your camera and microphone are off. Tap the buttons below to switch them on.")); }, 2500); }
+              else if (pre.cam && pre.mic && lp.enableCameraAndMicrophone) pub = lp.enableCameraAndMicrophone();
+              else pub = pre.cam ? lp.setCameraEnabled(true) : pre.mic ? lp.setMicrophoneEnabled(true) : Promise.resolve();
             }
             return pub.catch(function () {});
           }
@@ -616,7 +626,7 @@
     var sc = document.createElement("script"); sc.src = "/app/rate.js"; sc.onload = go; document.head.appendChild(sc);
   }
   function reset() {
-    room = null; S.people = []; S.speaking = null; S.to = "all"; HANDS = {}; ROWS = {}; LAB = {}; IDS = {}; ROLES = {};
+    room = null; live = false; S.people = []; S.speaking = null; S.to = "all"; HANDS = {}; ROWS = {}; LAB = {}; IDS = {}; ROLES = {};
     want.cam = want.mic = null; allMuted = false;
     window.renderStage();
   }
@@ -713,7 +723,7 @@
   function switchTo(role) {
     if (!room) return;
     leaving = "switch";
-    var old = room; room = null;
+    var old = room; room = null; live = false;
     old.disconnect().then(function () {
       reset();
       myRole = role; leaving = false;
