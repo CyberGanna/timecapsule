@@ -2135,6 +2135,8 @@ window.tcMail=(function(){
 </style><style id="tc-chatfont">/* chat-font: Chat tab text one point larger */
 html .panel #p-msg{--tc-t1:14px;--tc-t2:12px}
 @media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}
+/* Notes tab: same sizes as Chat on desktop; phones keep theirs */
+@media (min-width:641px){html .panel #p-notes{--tc-t1:14px;--tc-t2:12px}}
 html .panel #p-msg>.phead{font-size:13px}
 @media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}
 /* the grey lines (who, when, "Only X sees this") stay small, so the message itself leads */
