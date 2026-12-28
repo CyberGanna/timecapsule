@@ -211,6 +211,12 @@ export const LETTERS = {
     lines: ["Open the link to sign in."],
     button: "Sign in", url,
     foot: "The link works once, for 24 hours. If you didn't ask for it, ignore this email." }) }),
+  /* someone who started signing up and never finished: "Welcome back" would be wrong for them (Gabriele 2026-12-27) */
+  resume: (url) => ({ subject: "Your link to SitDownSociety", ...letter({
+    title: "Your chair is waiting.",
+    lines: ["Open the link to carry on setting up your account. It takes about a minute."],
+    button: "Carry on", url,
+    foot: "The link works once, for 24 hours. If you didn't ask for it, ignore this email." }) }),
   /* the words of the sample invitation (emails/templates/invite-join.en.html), without its TimeCoins box: no coins are given in the test */
   invite: (url, from) => ({ subject: (from || "A friend") + " invited you to SitDownSociety", ...letter({
     title: (from || "A friend") + " invited you to SitDownSociety.",

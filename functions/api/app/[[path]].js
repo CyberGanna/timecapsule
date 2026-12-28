@@ -112,7 +112,7 @@ async function start({ request, env, d, me, body, url }) {
   // the address belongs to an account: the only way in is the link sent to it
   if (known) {
     if (!(await mayMail(env, email, ipOf(request)))) return json({ error: "too_many" }, 429);
-    await sendMail(env, email, LETTERS.signin(await makeLink(env, url.origin, known.id)));
+    await sendMail(env, email, (known.onboarded_at ? LETTERS.signin : LETTERS.resume)(await makeLink(env, url.origin, known.id)));
     return json({ ok: true, state: "member" });
   }
   // "Wrong address?" before the first one was confirmed: the same account gets the new address
@@ -155,7 +155,7 @@ async function signin({ request, env, d, body, url }) {
     await d.prepare("INSERT INTO users (id, email, created_at) VALUES (?, ?, ?)").bind(known.id, email, now()).run();
   }
   // the same answer whether the address is known or not
-  if (known && (await mayMail(env, email, ipOf(request)))) await sendMail(env, email, LETTERS.signin(await makeLink(env, url.origin, known.id)));
+  if (known && (await mayMail(env, email, ipOf(request)))) await sendMail(env, email, (known.onboarded_at ? LETTERS.signin : LETTERS.resume)(await makeLink(env, url.origin, known.id)));
   return json({ ok: true });
 }
 
