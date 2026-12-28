@@ -186,3 +186,6 @@ Languages|Lingue|Idiomas
 Art|Arte|Arte
 Music|Musica|Música
 Sport|Sport|Deporte
+Art & Design|Arte e design|Arte y diseño
+Science & Tech|Scienza e tecnologia|Ciencia y tecnología
+Work & Money|Lavoro e denaro|Trabajo y dinero

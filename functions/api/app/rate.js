@@ -19,7 +19,7 @@
 //     included, at least 2, to give to the others. Nobody can give to themselves;
 //   - TimeCoins received are reputation: they are only ever counted, never spent here;
 //   - the host sees how many people chose each word, never who.
-import { db, json, now, member, publicPerson } from "../../../server/account.js";
+import { db, json, now, member, publicPerson, topicName } from "../../../server/account.js";
 
 const WORDS = ["mind", "pleasant", "not"];
 const WEEK = 7 * 864e5;
@@ -48,7 +48,7 @@ export async function onRequest({ request, env }) {
       const word = await d.prepare("SELECT word FROM ratings WHERE table_id = ? AND user_id = ?").bind(x.id, me.id).first();
       const given = (await d.prepare("SELECT to_id, n FROM tips WHERE table_id = ? AND from_id = ?").bind(x.id, me.id).all()).results;
       return {
-        id: x.id, title: x.title, topic: x.topic, host: x.host_id, mine: x.host_id === me.id,
+        id: x.id, title: x.title, topic: topicName(x.topic), host: x.host_id, mine: x.host_id === me.id,
         people: people.filter((u) => u.id !== me.id).map((u) => { const p = publicPerson(u); return { id: p.id, name: p.name, photo: p.photo }; }),
         coins: Math.max(2, people.length), word: word ? word.word : "", given: Object.fromEntries(given.map((g) => [g.to_id, g.n])),
       };
