@@ -65,7 +65,7 @@ BLOCK = r"""<!--tc-table-picture--><style id="tc-table-picture">
 </script>
 <!--/tc-table-picture-->
 """
-for name in ["help/live-pages/create.html", "invite/pages/create.html"]:
+for name in ["help/live-pages/create.html", "invite/pages/create.html", "help/live-pages/agenda.html", "invite/pages/agenda.html"]:
     f = ROOT / name
     s = f.read_text(encoding="utf-8")
     start, stop = "<!--" + MARK + "-->", "<!--/" + MARK + "-->"
