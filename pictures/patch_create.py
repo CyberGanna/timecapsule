@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Mock-up "Host a table": the table gets one of our pictures at once, with Shuffle, See all
-and Use my own, (the spin and the grid are in pictures/picker.js).
+"""Mock-up "Host a table": the table gets one of our pictures at once, with See all and Use my own
+(the grid is in pictures/picker.js).
 Safe to run again. Run it again after create.html is rebuilt."""
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -34,7 +34,7 @@ BLOCK = r"""<!--tc-table-picture--><style id="tc-table-picture">
   if (!window.SDSPics || !window.SDSPicker) return;
   var drawCover = coverHTML, preview = ntPreview, take = setCover, slot = {};
   var box = function () { return document.getElementById("ntcover"); };
-  var buttons = '<div class="pkb"><button type="button" data-pk="ours">Shuffle</button><button type="button" data-pk="all" aria-expanded="false">See all</button><button type="button" data-pk="own">Use my own</button></div>';
+  var buttons = '<div class="pkb"><button type="button" data-pk="all" aria-expanded="false">See all</button><button type="button" data-pk="own">Use my own</button></div>';
   function redraw() { if (box()) box().innerHTML = coverHTML(); }
   function use(src) {
     if (slot[src] == null) { IMGS.push(src); slot[src] = IMGS.length - 1; }

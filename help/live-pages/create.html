@@ -3418,7 +3418,7 @@ window.addEventListener('click',function(e){
   if (!window.SDSPics || !window.SDSPicker) return;
   var drawCover = coverHTML, preview = ntPreview, take = setCover, slot = {};
   var box = function () { return document.getElementById("ntcover"); };
-  var buttons = '<div class="pkb"><button type="button" data-pk="ours">Shuffle</button><button type="button" data-pk="all" aria-expanded="false">See all</button><button type="button" data-pk="own">Use my own</button></div>';
+  var buttons = '<div class="pkb"><button type="button" data-pk="all" aria-expanded="false">See all</button><button type="button" data-pk="own">Use my own</button></div>';
   function redraw() { if (box()) box().innerHTML = coverHTML(); }
   function use(src) {
     if (slot[src] == null) { IMGS.push(src); slot[src] = IMGS.length - 1; }
