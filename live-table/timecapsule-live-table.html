@@ -2475,11 +2475,20 @@ html .panel .tc-js button:focus-visible{outline:2px solid #2CC5C9;outline-offset
 })();</script>
 <style id="tc-youmuted">/* you-muted: one line under a name, long names cut with dots */
 html .panel #p-pp .pp .i small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* a long name takes two lines; the Trusted mark sits on the top right of the face */
-html .panel #p-pp .pp .i div{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.2;overflow-wrap:anywhere}
+/* a long name stays on one line, cut with dots, and shows whole on hover; the Trusted mark sits on the top right of the face */
+html .panel #p-pp .pp .i div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html .panel #p-pp .pp{position:relative}
 html .panel #p-pp .pp .i div .tchip{position:absolute;left:27px;top:50%;margin:-23px 0 0;padding:2px;border-radius:50%;box-shadow:0 0 0 2px var(--panel,#1F2548);line-height:0}
 html .panel #p-pp .pp .i div .tchip svg{width:12px;height:12px;display:block}
-</style>
+</style><script id="tc-youmuted-js">/* the whole name in the small bubble when a cut name is hovered */
+(function(){if(!window.matchMedia||!matchMedia("(hover:hover)").matches)return;var cur=null;
+function tip(){return document.querySelector(".pptip")}
+function hide(){var t=tip();if(cur&&t)t.classList.remove("on");cur=null}
+document.addEventListener("mouseover",function(e){var el=e.target&&e.target.closest?e.target.closest("#p-pp .pp .i div"):null;
+ if(!el||el.scrollWidth<=el.clientWidth+1){if(cur)hide();return}if(el===cur)return;var t=tip();if(!t)return;cur=el;
+ var n="";el.childNodes.forEach(function(c){if(c.nodeType===3)n+=c.textContent});t.textContent=n.trim();
+ var r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,x=Math.min(Math.max(8,r.left),innerWidth-w-8),y=r.top-h-6;if(y<8)y=r.bottom+6;
+ t.style.transform="translate("+Math.round(x)+"px,"+Math.round(y)+"px)";t.classList.add("on")});
+document.addEventListener("scroll",hide,true);})();</script>
 </body>
 </html>
