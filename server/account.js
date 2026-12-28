@@ -235,5 +235,5 @@ export function publicPerson(u) {
   return { id: u.id, name: u.name, city: u.city, country: u.country, topics: safeTopics(u.topics), bio: u.bio || "", photo: u.photo_v ? `/api/app/photo/${u.id}?v=${u.photo_v}` : "" };
 }
 export function safeTopics(t) {
-  try { const a = typeof t === "string" ? JSON.parse(t) : t; return Array.isArray(a) ? a.filter((x) => TOPICS.includes(x)).slice(0, 5) : []; } catch (e) { return []; }
+  try { const a = typeof t === "string" ? JSON.parse(t) : t; return Array.isArray(a) ? a.filter((x) => TOPICS.includes(x)).slice(0, 8) : []; } catch (e) { return []; }
 }
