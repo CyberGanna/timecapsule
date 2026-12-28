@@ -11,7 +11,7 @@ function tableURL(t,extra){
   return U("../../table-detail/timecapsule-table.html#tbd="+btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")+(extra||""));
 }
 var BK=[
- {id:901,bk:10,title:"Wind and the future of energy",theme:"Energy",host:"Lena",country:"Germany",at:at(3,19,0),seats:8,people:["Lena","Kofi","Ana"],n:12},
+ {id:901,bk:10,title:"Wind and the future of energy",theme:"Science & Tech",host:"Lena",country:"Germany",at:at(3,19,0),seats:8,people:["Lena","Kofi","Ana"],n:12},
  {id:902,bk:5,wait:21,title:"Can a city be built for walking?",theme:"Travel",people:[],n:7},
  {id:903,bk:10,past:true,title:"Is boredom good for us?",theme:"Wellbeing",host:"Gregory",at:at(-1,19,0),seats:8,people:["Gregory","Mia","Tom","Priya"],n:9}
 ];
