@@ -1495,7 +1495,7 @@ CUR.forEach(function(c,ci){var li=base.cloneNode(true);li.classList.add("cur");(
 ul.insertBefore(head("Past tables",past),first);
 var t=document.getElementById("t-tb");if(t){var b=t.querySelector("b");if(b)b.textContent=past}
 })();
-(function(){var $=function(i){return document.getElementById(i)},sel=[],img=null,TAGS=["Philosophy","Religion","Energy","Travel","Climate","Craft","Home","Design","Music","Science & Tech","History","Art & Design"];
+(function(){var $=function(i){return document.getElementById(i)},sel=[],img=null,TAGS=["Philosophy","Religion","Energy","Travel","Science & Tech","Craft","Home","Art & Design","Music","History"];
 function show(v){$("vprof").hidden=!v;document.documentElement.style.overflow=v?"hidden":"";if(v){var d=$("vprof").querySelector(".dlg");d.scrollTop=0}}
 function cnt(){$("pfcnt").textContent=$("pfbio").value.length+" / 200"}
 $("pfbio").addEventListener("input",cnt);

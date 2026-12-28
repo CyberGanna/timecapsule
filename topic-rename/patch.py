@@ -11,6 +11,8 @@ NEW = {"Art": "Art & Design", "Science": "Science & Tech"}
 IT_ES = {"Art & Design": ("Arte e design", "Arte y diseño"), "Science & Tech": ("Scienza e tecnologia", "Ciencia y tecnología"),
          "Work & Money": ("Lavoro e denaro", "Trabajo y dinero")}
 
+OLD_IT_ES = {"Art & Design": ("Arte", "Arte"), "Science & Tech": ("Scienza", "Ciencia"), "Work & Money": ("Lavoro e tecnologia", "Trabajo y tecnología")}
+
 def patch(s):
     s = s.replace("Work & Tech", "Work & Money").replace("Work &amp; Tech", "Work &amp; Money").replace("Work%20%26%20Tech", "Work%20%26%20Money")
     for a, b in NEW.items():
@@ -19,8 +21,9 @@ def patch(s):
         s = s.replace("'%s:#" % a, "'%s:#" % b).replace("</span>%s</div>" % a, "</span>%s</div>" % b.replace("&", "&amp;"))  # host-steps/mock.html
         s = s.replace('"%s/' % a, '"%s/' % b)                                         # "Science/Space": conversation cover keys
         s = re.sub(r'>%s<(?=/(?:option|button|span|b|i|a|li|td|em|strong|label)>)' % a, '>%s<' % b.replace("&", "&amp;"), s)
-    for k, (it, es) in IT_ES.items():                                                 # dictionary entries
-        s = re.sub(r'("%s":\s*\[)"[^"]*",\s*"[^"]*"' % re.escape(k), lambda m: '%s"%s","%s"' % (m.group(1), it, es), s)
+    for k, (it, es) in IT_ES.items():                                                 # dictionary entries only: the array must start with the old words
+        o = OLD_IT_ES[k]
+        s = s.replace('"%s":["%s","%s"' % (k, o[0], o[1]), '"%s":["%s","%s"' % (k, it, es)).replace('"%s": ["%s", "%s"' % (k, o[0], o[1]), '"%s": ["%s", "%s"' % (k, it, es))
     return s
 
 if __name__ == "__main__":
