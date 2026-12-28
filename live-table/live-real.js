@@ -521,7 +521,7 @@
         });
         var E = LK.RoomEvent;
         room
-          .on(E.ParticipantConnected, function (q) { learn(q); var me = room && room.localParticipant.identity; if (me && HANDS[me]) data({ type: "hand", up: true }, [q.identity]); rerender(); })
+          .on(E.ParticipantConnected, function (q) { learn(q); if (ROLES[q.identity] !== "listen" && window.SDSJoinSound) window.SDSJoinSound(); /* harp: someone took a chair */ var me = room && room.localParticipant.identity; if (me && HANDS[me]) data({ type: "hand", up: true }, [q.identity]); rerender(); })
           .on(E.ParticipantDisconnected, function (q) { forget(q.identity); rerender(); })
           .on(E.ParticipantMetadataChanged, function (m, q) { learn(q); rerender(); })
           .on(E.TrackSubscribed, function (track, pub, q) { if (track.kind === "audio") { var a = track.attach(); a.dataset.for = q.identity; $("raudio").appendChild(a); } rerender(); })
