@@ -11,6 +11,8 @@
    the Chat tab is 15/13 (it was 17/15); phones keep 18/16.
    Minutes later: "decrease font size on chat again": 14/12 on desktop.
    Then "use same font size for notes too": the Notes tab is 14/12 on desktop as well.
+   8:59 PM ET: "font size too big on mobile. use iphone standards": phones 16/14, grey lines 12 (were 18/16/13),
+   Notes too (was 17/15). The box you type in stays 16 (smaller makes iPhone zoom in).
 Idempotent, marker "tc-chatfont". Run after every other patch of these pages (Chats: after controls-rule/;
 Live Table: after panel-type/, private-chat/, host-on-screen/), before lang-dormant/ and fouc/.
   python3 chat-font/patch.py
@@ -35,17 +37,20 @@ CSS_CHATS = '<style id="tc-chatfont">/* chat-font: chat text one point larger */
     '\n'.join('html body %s{font-size:%s}' % (s, px(v + 1)) for s, v in CHATS) + '\n</style>'
 CSS_LIVE = ('<style id="tc-chatfont">/* chat-font: Chat tab text one point larger */\n'
             'html .panel #p-msg{--tc-t1:14px;--tc-t2:12px}\n'
-            '@media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}\n'
+            '/* lines closer together (Gabriele, 2026-12-27 9:01 PM ET: "space between lines maybe tight it a bit"): 1.3, was 1.45 */\n'
+            'html .panel #p-msg .bub,html .panel #p-notes .nb p,html .panel .inrow textarea{line-height:1.3}\n'
+            '/* phones: iPhone text sizes (16 for what you read, 14 around it, 12 for the grey lines) */\n'
+            '@media (max-width:640px){html .panel #p-msg,html .panel #p-notes{--tc-t1:16px;--tc-t2:14px}}\n'
             '/* Notes tab: same sizes as Chat on desktop; phones keep theirs */\n'
             '@media (min-width:641px){html .panel #p-notes{--tc-t1:14px;--tc-t2:12px}}\n'
             'html .panel #p-msg>.phead{font-size:13px}\n'
-            '@media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}\n'
+            '@media (max-width:640px){html .panel #p-msg>.phead{font-size:13px}}\n'
             '/* the grey lines (who, when, "Only X sees this") stay small, so the message itself leads */\n'
             'html .panel #p-msg .bub small{font-size:12px;opacity:.7;margin-bottom:2px}\n'
             'html .panel #p-msg .pvbar .pvi{font-size:14px}\n'
             'html .panel #p-msg .pvbar .pvi small{font-size:12px}\n'
-            '@media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:13px}'
-            'html .panel #p-msg .pvbar .pvi{font-size:16px}}\n'
+            '@media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:12px}'
+            'html .panel #p-msg .pvbar .pvi{font-size:15px}}\n'
             '/* who the message goes to is plain to see: white, heavier, teal edge */\n'
             'html .panel #p-msg .compose .to select{color:#fff;font-weight:600;border-color:rgba(46,196,198,.7)}\n</style>')
 JOBS = [('help/live-pages/chats.html', CSS_CHATS),
