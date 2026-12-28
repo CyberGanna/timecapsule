@@ -1,7 +1,6 @@
 /* After a real table: "How was the conversation?" and TimeCoins for the people who made it.
  * One file for two places:
- *   - the members' page (/app/): tables that are over and still wait for an answer, what guests
- *     said about a table you hosted, and the TimeCoins you have received;
+ *   - the members' page (/app/): tables that are over and still wait for an answer;
  *   - the ending screen of the real video table (live-table/live-real.js loads this file and calls
  *     SDSRate.one(box, tableId)).
  * The service and its rules are in functions/api/app/rate.js. */
@@ -94,11 +93,8 @@ window.SDSRate = (function () {
   function html() {
     var out = "";
     if (data.todo.length) out += "<h2>How was it?</h2>" + data.todo.map(function (t) { return '<div class="rt"><b>' + esc(t.title) + "</b>" + card(t) + "</div>"; }).join("");
-    if (data.hosted.length) out += "<h2>What guests said</h2>" + data.hosted.map(function (t) {
-      var said = WORDS.filter(function (w) { return t.words[w[0]]; }).map(function (w) { return t.words[w[0]] + " " + w[1]; }).join(" · ");
-      return '<div class="rt"><b>' + esc(t.title) + "</b><small>" + esc(said) + "</small></div>";
-    }).join("");
-    if (data.received) out += '<p class="got">You have received <b>' + data.received + " TimeCoin" + (data.received === 1 ? "" : "s") + "</b> from people you sat with.</p>";
+    /* what guests said about a table you hosted and the TimeCoins you received are on your profile (Feedbacks tab, Tips),
+       as in the mock-up; they used to sit here too */
     return out;
   }
   function place() {

@@ -294,7 +294,11 @@ async function person({ d, me, url }) {
   // the tables this person sat at that are over, newest first
   const past = (await d.prepare("SELECT t.id, t.title, t.topic, t.starts_at, (SELECT COUNT(*) FROM sat x WHERE x.table_id = t.id) AS n FROM sat s JOIN tbls t ON t.id = s.table_id " +
     "WHERE s.user_id = ?1 AND (t.ended_at IS NOT NULL OR t.starts_at < ?2) ORDER BY t.starts_at DESC LIMIT 20").bind(u.id, now() - LASTS).all()).results;
-  return json({ ok: true, person: { ...publicPerson(u), since: u.onboarded_at, tables: sat.n, hosted: hosted.n, coins: coins.n, past: past.map((t) => ({ ...t, topic: topicName(t.topic) })),
+  // the same, table by table, for the person's own eyes only
+  const rows = u.id === me.id ? (await d.prepare("SELECT t.id, t.title, t.starts_at, r.word, COUNT(*) AS n FROM ratings r JOIN tbls t ON t.id = r.table_id WHERE t.host_id = ? GROUP BY t.id, r.word ORDER BY t.starts_at DESC").bind(u.id).all()).results : [];
+  const byTable = [];
+  for (const r of rows) { let x = byTable.find((b) => b.id === r.id); if (!x) byTable.push(x = { id: r.id, title: r.title, starts_at: r.starts_at, words: {} }); x.words[r.word] = r.n; }
+  return json({ ok: true, person: { ...publicPerson(u), since: u.onboarded_at, tables: sat.n, hosted: hosted.n, coins: coins.n, past: past.map((t) => ({ ...t, topic: topicName(t.topic) })), said: byTable.slice(0, 20),
     words: Object.fromEntries(said.map((r) => [r.word, r.n])), me: u.id === me.id } });
 }
 
