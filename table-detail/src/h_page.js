@@ -9,17 +9,17 @@ const URL_MYT="https://claude.ai/artifact/GPnp3CiH7iGDpkbqvA4cLB";
 const tt=s=>s;
 
 /* ---------- data ---------- */
-const TOPIC_C={Philosophy:"#F29BD0",Memoir:"#E8B577",Science:"#8BE38B",History:"#E8B577"};
+const TOPIC_C={Philosophy:"#F29BD0",Memoir:"#E8B577","Science & Tech":"#8BE38B",History:"#E8B577"};
 const TICON={
  Philosophy:'<path d="M4 20h16M5 17h14M6 17V9m4 8V9m4 8V9m4 8V9M4 9h16L12 4z"/>',
  Memoir:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/>'};
 const PROF={
  Gregory:["Switzerland","Philosophy teacher. Hosts the free will table.",["Philosophy"],2023,true],
  Mia:["France","Writes letters she never sends. Hosts small circles.",["Philosophy","Memoir"],2024,false],
- Omar:["Morocco","Neuroscience PhD, part-time skeptic.",["Philosophy","Science"],2025,false],
+ Omar:["Morocco","Neuroscience PhD, part-time skeptic.",["Philosophy","Science & Tech"],2025,false],
  Priya:["India","Product manager, slow traveller.",["Philosophy"],2024,false],
- Lena:["Germany","Engineer. Asks the second question.",["Science"],2024,false],
- Tom:["Ireland","Retired electrician. Duct tape optimist.",["Science"],2025,false],
+ Lena:["Germany","Engineer. Asks the second question.",["Science & Tech"],2024,false],
+ Tom:["Ireland","Retired electrician. Duct tape optimist.",["Science & Tech"],2025,false],
  Yuki:["Japan","Writes short stories about choices.",["Philosophy","Memoir"],2024,false],
  Elif:["Turkey","Musician. Thinks in rhythms.",["Philosophy"],2025,false],
  Ana:["Spain","Ceramicist. Learning to be patient.",["Memoir"],2024,false]

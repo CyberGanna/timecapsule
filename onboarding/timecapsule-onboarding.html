@@ -244,7 +244,7 @@ h1{margin:0;font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-1px;
 </div>
 
 <script>
-const TOPICS={Philosophy:"#F29BD0",Religion:"#B99BFF",History:"#E8B577",Science:"#8BE38B",Art:"#FF6F91",Music:"#9FA8FF",Travel:"#D9E35F",Climate:"#4FD1A5",Design:"#FFB35C",Craft:"#FF9478",Memoir:"#F6C177",Home:"#5FE0DE",Energy:"#6CB8FF",Repair:"#FF9478"};
+const TOPICS={Philosophy:"#F29BD0",Religion:"#B99BFF",History:"#E8B577","Science & Tech":"#8BE38B","Art & Design":"#FF6F91",Music:"#9FA8FF",Travel:"#D9E35F",Climate:"#4FD1A5",Design:"#FFB35C",Craft:"#FF9478",Memoir:"#F6C177",Home:"#5FE0DE",Energy:"#6CB8FF",Repair:"#FF9478"};
 const PAL=[["#2B1B5E","#7C5CFF"],["#0F3B47","#17C3C8"],["#4A1F2E","#E05B78"],["#3A2A0E","#E0A33C"],["#14321F","#4FB06D"],["#1D2450","#6C8CFF"],["#4A2614","#E07A45"],["#2E1440","#B05CD6"],["#0E2E3A","#3FA7C4"],["#3B3510","#C9B23A"]];
 const B=(t,a,y,tp)=>({t,a,y,tp});
 const BOOKS=[
@@ -253,26 +253,26 @@ B("Meditations","Marcus Aurelius",180,["Philosophy"]),
 B("One Hundred Years of Solitude","Gabriel García Márquez",1967,["History","Memoir"]),
 B("Siddhartha","Hermann Hesse",1922,["Religion","Philosophy"]),
 B("Invisible Cities","Italo Calvino",1972,["Travel","Design"]),
-B("Sapiens","Yuval Noah Harari",2011,["History","Science"]),
+B("Sapiens","Yuval Noah Harari",2011,["History","Science & Tech"]),
 B("Man's Search for Meaning","Viktor E. Frankl",1946,["Philosophy","Memoir"]),
-B("Cosmos","Carl Sagan",1980,["Science"]),
+B("Cosmos","Carl Sagan",1980,["Science & Tech"]),
 B("The Leopard","Giuseppe Tomasi di Lampedusa",1958,["History"]),
 B("Braiding Sweetgrass","Robin Wall Kimmerer",2013,["Climate","Craft"]),
 B("The Name of the Rose","Umberto Eco",1980,["Religion","History"]),
 B("Zen and the Art of Motorcycle Maintenance","Robert M. Pirsig",1974,["Repair","Philosophy"]),
 B("The Brothers Karamazov","Fyodor Dostoevsky",1880,["Religion","Philosophy"]),
 B("Educated","Tara Westover",2018,["Memoir"]),
-B("Just Kids","Patti Smith",2010,["Music","Art","Memoir"]),
-B("Ways of Seeing","John Berger",1972,["Art"]),
+B("Just Kids","Patti Smith",2010,["Music","Art & Design","Memoir"]),
+B("Ways of Seeing","John Berger",1972,["Art & Design"]),
 B("The Design of Everyday Things","Don Norman",1988,["Design"]),
 B("The Overstory","Richard Powers",2018,["Climate"]),
-B("Silent Spring","Rachel Carson",1962,["Climate","Science"]),
+B("Silent Spring","Rachel Carson",1962,["Climate","Science & Tech"]),
 B("The Alchemist","Paulo Coelho",1988,["Travel","Philosophy"]),
 B("Things Fall Apart","Chinua Achebe",1958,["History"]),
 B("Norwegian Wood","Haruki Murakami",1987,["Music","Memoir"]),
 B("Nineteen Eighty-Four","George Orwell",1949,["History"]),
 B("Pride and Prejudice","Jane Austen",1813,["Home"]),
-B("The Sixth Extinction","Elizabeth Kolbert",2014,["Climate","Science"]),
+B("The Sixth Extinction","Elizabeth Kolbert",2014,["Climate","Science & Tech"]),
 B("The Craftsman","Richard Sennett",2008,["Craft","Repair"]),
 B("The Prize","Daniel Yergin",1990,["Energy","History"]),
 B("If on a Winter's Night a Traveler","Italo Calvino",1979,["Travel"]),
@@ -280,15 +280,15 @@ B("The Hobbit","J.R.R. Tolkien",1937,["Travel"]),
 B("Beloved","Toni Morrison",1987,["History","Memoir"])];
 const FILMS=[
 B("Cinema Paradiso","Giuseppe Tornatore",1988,["Memoir"]),
-B("2001: A Space Odyssey","Stanley Kubrick",1968,["Science","Philosophy"]),
-B("Spirited Away","Hayao Miyazaki",2001,["Art"]),
+B("2001: A Space Odyssey","Stanley Kubrick",1968,["Science & Tech","Philosophy"]),
+B("Spirited Away","Hayao Miyazaki",2001,["Art & Design"]),
 B("Perfect Days","Wim Wenders",2023,["Home","Music"]),
 B("Life Is Beautiful","Roberto Benigni",1997,["History"]),
 B("Before Sunrise","Richard Linklater",1995,["Travel","Philosophy"]),
-B("Arrival","Denis Villeneuve",2016,["Science"]),
-B("In the Mood for Love","Wong Kar-wai",2000,["Art"]),
+B("Arrival","Denis Villeneuve",2016,["Science & Tech"]),
+B("In the Mood for Love","Wong Kar-wai",2000,["Art & Design"]),
 B("The Seventh Seal","Ingmar Bergman",1957,["Religion","Philosophy"]),
-B("Interstellar","Christopher Nolan",2014,["Science"]),
+B("Interstellar","Christopher Nolan",2014,["Science & Tech"]),
 B("Amélie","Jean-Pierre Jeunet",2001,["Home"]),
 B("Wings of Desire","Wim Wenders",1987,["Philosophy"]),
 B("Parasite","Bong Joon-ho",2019,["Home"]),
@@ -296,8 +296,8 @@ B("The Truman Show","Peter Weir",1998,["Philosophy"]),
 B("Into the Wild","Sean Penn",2007,["Travel"]),
 B("Whiplash","Damien Chazelle",2014,["Music"]),
 B("Nausicaä of the Valley of the Wind","Hayao Miyazaki",1984,["Climate"]),
-B("The Matrix","Lana and Lilly Wachowski",1999,["Philosophy","Science"]),
-B("The Great Beauty","Paolo Sorrentino",2013,["Art"]),
+B("The Matrix","Lana and Lilly Wachowski",1999,["Philosophy","Science & Tech"]),
+B("The Great Beauty","Paolo Sorrentino",2013,["Art & Design"]),
 B("Dead Poets Society","Peter Weir",1989,["Philosophy"]),
 B("Roma","Alfonso Cuarón",2018,["Memoir"]),
 B("My Neighbor Totoro","Hayao Miyazaki",1988,["Home"]),
@@ -702,16 +702,16 @@ const PAY={book:2,film:2,photo:1};
 let OB={paid:{}};
 
 /* the same 15 topics as the tables */
-const MOVE={Climate:"Science",Design:"Craft",Memoir:"Books & Films",Repair:"Craft"};
+const MOVE={Climate:"Science & Tech",Design:"Craft",Memoir:"Books & Films",Repair:"Craft"};
 for(const k in TOPICS)delete TOPICS[k];
-Object.assign(TOPICS,{Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F",Science:"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Tech":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C",Art:"#FF6F91",Music:"#9FA8FF"});
+Object.assign(TOPICS,{Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"});
 [...BOOKS,...FILMS].forEach(b=>{b.tp=[...new Set(b.tp.map(t=>MOVE[t]||t))]});
 
 /* sample tables, the same ones as on the Tables page: min = minutes from now, day+h = later this week */
 const TBL=[
  {id:16,title:"Who owns the past? Museums and stolen objects",theme:"History",host:"Omar",country:"Egypt",live:33,seats:8,people:["Omar","Sofia","David","Mia","Kofi"]},
  {id:3,title:"Home batteries: are they worth it yet?",theme:"Energy",host:"Jonas",country:"United States",live:8,seats:6,people:["Jonas","Elif","Marco"]},
- {id:18,title:"What makes a good question?",theme:"Science",host:"Sofia",country:"Italy",live:5,seats:8,people:["Sofia","Priya","Marco"]},
+ {id:18,title:"What makes a good question?",theme:"Science & Tech",host:"Sofia",country:"Italy",live:5,seats:8,people:["Sofia","Priya","Marco"]},
  {id:19,title:"Learning a craft as an adult",theme:"Craft",host:"Ana",country:"Spain",min:10,seats:6,people:["Ana","Jonas","Lena"]},
  {id:14,title:"Does travel still change us?",theme:"Travel",host:"Priya",country:"India",min:20,seats:8,people:["Priya","Lena","Jonas","Mia"]},
  {id:20,title:"Is happiness a skill?",theme:"Philosophy",host:"Mia",country:"France",min:30,seats:8,people:["Mia","Kofi","Elif","Omar","Yuki"]},
@@ -721,8 +721,8 @@ const TBL=[
  {id:31,title:"Rest is not laziness",theme:"Wellbeing",host:"Yuki",country:"Japan",day:2,h:[9,0],seats:6,people:["Yuki","Mia"]},
  {id:32,title:"The book that changed your mind",theme:"Books & Films",host:"Sofia",country:"Italy",day:2,h:[19,30],seats:8,people:["Sofia","David","Elif","Tom"]},
  {id:34,title:"Slow Italian for beginners",theme:"Languages",host:"Marco",country:"Italy",day:3,h:[10,0],seats:6,people:["Marco","Ana","Yuki"]},
- {id:33,title:"Will AI change what work means?",theme:"Work & Tech",host:"Jonas",country:"United States",day:3,h:[18,30],seats:8,people:["Jonas","Kofi"]},
- {id:35,title:"Why do we keep making art?",theme:"Art",host:"Mia",country:"France",day:4,h:[19,0],seats:8,people:["Mia","Gabriele"]},
+ {id:33,title:"Will AI change what work means?",theme:"Work & Money",host:"Jonas",country:"United States",day:3,h:[18,30],seats:8,people:["Jonas","Kofi"]},
+ {id:35,title:"Why do we keep making art?",theme:"Art & Design",host:"Mia",country:"France",day:4,h:[19,0],seats:8,people:["Mia","Gabriele"]},
  {id:36,title:"Songs that carry a place",theme:"Music",host:"Kofi",country:"Ghana",day:5,h:[20,0],seats:8,people:["Kofi","Sofia","Omar"]}];
 const TABLES_URL="../help/live-pages/agenda.html",PROFILE_URL="../profile/timecapsule-profile-v2.html#new&me";
 function startOf(t){if(t.live)return null;const d=new Date();if(t.min)return new Date(Math.ceil((+d+t.min*6e4)/3e5)*3e5);d.setDate(d.getDate()+t.day);d.setHours(t.h[0],t.h[1],0,0);return d}

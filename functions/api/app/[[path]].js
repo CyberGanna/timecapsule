@@ -21,7 +21,7 @@
 //   POST signout / POST delete
 //   admin (the owner only): GET admin, POST invite, POST invite-revoke
 import { db, json, now, member, startSession, endSession, makeLink, useLink, mailReady, mayMail, sendMail, LETTERS,
-  remind, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, TOPICS } from "../../../server/account.js";
+  remind, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, topicName, TOPICS } from "../../../server/account.js";
 
 const MAX_PHOTO = 90000; // a 256 x 256 JPEG as text is about 20,000 characters
 
@@ -274,7 +274,7 @@ async function home({ env, d, me }) {
     notes: notes.map((n) => ({ id: n.id, kind: n.kind, table: n.table_id, title: n.title, starts_at: n.starts_at, at: n.at, unread: !n.read_at })),
     tables: tables.map((x) => {
       const ids = [x.host_id, ...chairs.filter((c) => c.table_id === x.id && c.user_id !== x.host_id).map((c) => c.user_id)].filter((id) => byId[id]);
-      return { id: x.id, title: x.title, topic: x.topic, starts_at: x.starts_at, seats: x.seats, host: x.host_id,
+      return { id: x.id, title: x.title, topic: topicName(x.topic), starts_at: x.starts_at, seats: x.seats, host: x.host_id,
         people: ids.map((id) => publicPerson(byId[id])), mine: ids.includes(me.id), open: t >= x.starts_at - OPEN_BEFORE, live: t >= x.starts_at };
     }),
     people: people.map((u) => ({ ...publicPerson(u), tables: sat[u.id] || 0, coins: coins[u.id] || 0, met: met[u.id] || "" })),
@@ -294,7 +294,7 @@ async function person({ d, me, url }) {
   // the tables this person sat at that are over, newest first
   const past = (await d.prepare("SELECT t.id, t.title, t.topic, t.starts_at, (SELECT COUNT(*) FROM sat x WHERE x.table_id = t.id) AS n FROM sat s JOIN tbls t ON t.id = s.table_id " +
     "WHERE s.user_id = ?1 AND (t.ended_at IS NOT NULL OR t.starts_at < ?2) ORDER BY t.starts_at DESC LIMIT 20").bind(u.id, now() - LASTS).all()).results;
-  return json({ ok: true, person: { ...publicPerson(u), since: u.onboarded_at, tables: sat.n, hosted: hosted.n, coins: coins.n, past,
+  return json({ ok: true, person: { ...publicPerson(u), since: u.onboarded_at, tables: sat.n, hosted: hosted.n, coins: coins.n, past: past.map((t) => ({ ...t, topic: topicName(t.topic) })),
     words: Object.fromEntries(said.map((r) => [r.word, r.n])), me: u.id === me.id } });
 }
 
@@ -344,7 +344,7 @@ const MAX_AHEAD = 3; // tables a member can have waiting at one time
 async function newTable({ env, d, me, body }) {
   if (!me.confirmed_at) return json({ error: "confirm_email" }, 403);
   if (!me.onboarded_at) return json({ error: "no_name" }, 403);
-  const title = line(body.title, 140), topic = TOPICS.includes(body.topic) ? body.topic : "", at = Number(body.starts_at);
+  const title = line(body.title, 140), named = topicName(body.topic), topic = TOPICS.includes(named) ? named : "", at = Number(body.starts_at);
   if (!title || !topic || !Number.isFinite(at) || at < now() - 5 * 6e4 || at > now() + 60 * 864e5) return json({ error: "bad_table" }, 400);
   const seats = Math.max(2, Math.min(8, parseInt(body.seats, 10) || 8));
   const slug = title.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32).replace(/-+$/, "") || "table";
