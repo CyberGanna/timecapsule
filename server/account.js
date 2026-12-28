@@ -162,7 +162,8 @@ function letter({ title, lines, button, url, foot, peek }) {
   // in a plain line, words between ** and ** are shown bold and dark too
   const B = (x) => `<strong style="font-weight:600;color:#1B2144">${x}</strong>`;
   const plain = (l) => typeof l === "string" ? l.replace(/\*\*/g, "") : "“" + l.b + "”" + (l.rest || "");
-  const rich = (l) => typeof l === "string" ? esc(l).replace(/\*\*(.+?)\*\*/g, (m, x) => B(x)) : B(esc(l.b)) + esc(l.rest || "");
+  // a line break inside a line starts a new line without the space between paragraphs
+  const rich = (l) => typeof l === "string" ? esc(l).replace(/\*\*(.+?)\*\*/g, (m, x) => B(x)).replace(/\n/g, "<br>") : B(esc(l.b)) + esc(l.rest || "");
   const text = [title, "", ...lines.map(plain), "", button + ": " + url, "", foot, "", "SitDownSociety · Small tables, real people."].join("\n");
   let home = "", logo = "";
   try { const o = new URL(url).origin; home = o + "/app/"; logo = o + "/app/logo-email.png"; } catch (e) {}
@@ -219,7 +220,7 @@ export const LETTERS = {
   /* someone who started signing up and never finished: "Welcome back" would be wrong for them (Gabriele 2026-12-27) */
   resume: (url) => ({ subject: "Your link to SitDownSociety", ...letter({
     title: "Your chair is waiting.",
-    lines: ["Open the link to finish setting up your account. It takes about a minute."],
+    lines: ["Open the link to finish setting up your account.\nIt takes about a minute."],
     button: "Carry on", url,
     foot: "The link works once and expires after 24 hours. If you didn't request it, simply ignore this email." }) }),
   /* the words of the sample invitation (emails/templates/invite-join.en.html), without its TimeCoins box: no coins are given in the test */
