@@ -7,6 +7,8 @@
    2026-12-27 (his iPhone test: "that grayish text on the chat should be smaller so they don't compete
    with the actual chat message"; "highlight more the selection in the to: menu"): the chosen name in the
    To menu is white, heavier, with a teal edge; the small grey lines in the Chat tab are 12px (13px on phones).
+   2026-12-27 evening (on his computer: "decrease the font size on desktop"): on screens wider than a phone
+   the Chat tab is 15/13 (it was 17/15); phones keep 18/16.
 Idempotent, marker "tc-chatfont". Run after every other patch of these pages (Chats: after controls-rule/;
 Live Table: after panel-type/, private-chat/, host-on-screen/), before lang-dormant/ and fouc/.
   python3 chat-font/patch.py
@@ -30,13 +32,13 @@ def px(v): return ('%g' % v) + 'px'
 CSS_CHATS = '<style id="tc-chatfont">/* chat-font: chat text one point larger */\n' + \
     '\n'.join('html body %s{font-size:%s}' % (s, px(v + 1)) for s, v in CHATS) + '\n</style>'
 CSS_LIVE = ('<style id="tc-chatfont">/* chat-font: Chat tab text one point larger */\n'
-            'html .panel #p-msg{--tc-t1:17px;--tc-t2:15px}\n'
+            'html .panel #p-msg{--tc-t1:15px;--tc-t2:13px}\n'
             '@media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}\n'
-            'html .panel #p-msg>.phead{font-size:14px}\n'
+            'html .panel #p-msg>.phead{font-size:13px}\n'
             '@media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}\n'
             '/* the grey lines (who, when, "Only X sees this") stay small, so the message itself leads */\n'
             'html .panel #p-msg .bub small{font-size:12px;opacity:.7;margin-bottom:2px}\n'
-            'html .panel #p-msg .pvbar .pvi{font-size:15px}\n'
+            'html .panel #p-msg .pvbar .pvi{font-size:14px}\n'
             'html .panel #p-msg .pvbar .pvi small{font-size:12px}\n'
             '@media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:13px}'
             'html .panel #p-msg .pvbar .pvi{font-size:16px}}\n'

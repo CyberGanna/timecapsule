@@ -2133,13 +2133,13 @@ window.tcMail=(function(){
 .toast,.bktoast,.e-toast{background:#2A3270!important;color:#EEF1FF!important;box-shadow:0 12px 32px rgba(6,9,28,.5)}
 .toast button,.toast .tundo,.bktoast button,.e-toast button,.toast a,.bktoast a,.e-toast a{color:#17C3C8!important}
 </style><style id="tc-chatfont">/* chat-font: Chat tab text one point larger */
-html .panel #p-msg{--tc-t1:17px;--tc-t2:15px}
+html .panel #p-msg{--tc-t1:15px;--tc-t2:13px}
 @media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}
-html .panel #p-msg>.phead{font-size:14px}
+html .panel #p-msg>.phead{font-size:13px}
 @media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}
 /* the grey lines (who, when, "Only X sees this") stay small, so the message itself leads */
 html .panel #p-msg .bub small{font-size:12px;opacity:.7;margin-bottom:2px}
-html .panel #p-msg .pvbar .pvi{font-size:15px}
+html .panel #p-msg .pvbar .pvi{font-size:14px}
 html .panel #p-msg .pvbar .pvi small{font-size:12px}
 @media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:13px}html .panel #p-msg .pvbar .pvi{font-size:16px}}
 /* who the message goes to is plain to see: white, heavier, teal edge */
@@ -2373,5 +2373,12 @@ window.addEventListener('click',function(e){
 },true);
 })();
 </script><!--/tc-menuout-->
+<style id="tc-osfit">/* onscreen-fit: the box over the video is as wide as its words */
+@keyframes tcosf{from{opacity:0}to{opacity:1}}
+/* centred with side margins, so the widest it can be is the room it has, not half of it */
+html body .qban:not(.tc-fr){left:16px;right:16px;margin:0 auto;transform:none;width:-moz-fit-content;width:fit-content;min-width:0;max-width:min(720px,calc(100% - 32px));padding:12px 20px;animation:tcosf .3s ease-out}
+html body .qban:not(.tc-fr) p{overflow-wrap:anywhere}
+@media (max-width:640px){html body .qban:not(.tc-fr){transform:translateY(-50%);max-width:min(420px,calc(100% - 32px));padding:14px 20px}}
+</style>
 </body>
 </html>
