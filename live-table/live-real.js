@@ -426,6 +426,8 @@
     w.innerHTML = '<div class="lc"><div><div class="pv" id="rpv"><div class="me"></div><span class="offt"><span>' + esc(T("Camera is off")) + '</span></span></div>' +
       '<div class="ctl" id="rctl"><button type="button" class="jic" data-rc="mic" aria-label="' + esc(T("Microphone")) + '" title="' + esc(T("Microphone")) + '">' + JMIC + '</button><button type="button" class="jic" data-rc="cam" aria-label="' + esc(T("Camera")) + '" title="' + esc(T("Camera")) + '">' + JCAM + "</button></div></div>" +
       '<div><span class="lv">LIVE</span><h2 id="ljsh">' + esc(T("Ready to join?")) + '</h2><p class="tt" data-noi18n>' + esc(TITLE) + '</p><p class="sub" id="rsub">' + esc(T("A real table with camera and sound.")) + "</p>" +
+      /* iPhone browsers other than Safari ask for the camera again and again: one quiet line */
+      (/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent) ? '<p class="sub" id="rsaf">' + esc(T("On an iPhone, Safari works best here. It remembers that you allowed the camera.")) + "</p>" : "") +
       '<p class="lab">' + esc(T("Your name")) + '</p><div class="al"><input id="rname" maxlength="40" autocomplete="name" value="' + esc(name) + '" placeholder="' + esc(T("How others will see you")) + '"></div>' +
       '<p class="lab" style="margin-top:14px">' + esc(T("Where you sit")) + '</p><div class="seg" id="rseat"><button type="button" data-rs="host"><span>' + esc(T("Host")) + '</span></button><button type="button" data-rs="chair"><span>' + esc(T("Take a chair")) + '</span></button><button type="button" data-rs="listen"><span>' + esc(T("Listen in")) + "</span></button></div>" +
       '<p class="rmsg" id="rmsg" role="status">' + esc(msg || "") + "</p>" +
