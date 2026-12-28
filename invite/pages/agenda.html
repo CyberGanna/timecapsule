@@ -1734,7 +1734,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur) closeSheet()})
 const REP={none:"Just once",weekly:"Every week",biweekly:"Every 2 weeks",monthly:"Every month"};
 const SPARKS=[["Happiness at work, with Camus","Philosophy"],["Stoicism for hard times","Philosophy"],["Rituals without belief","Religion"],["Nuclear or renewables?","Energy"]];
 const pad2=n=>String(n).padStart(2,"0"), ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
-const nt={title:"",theme:"Philosophy",whenK:"today",time:"19:00",date:ymd(new Date(Date.now()+3*864e5)),rep:"none",dur:60,seats:8,lang:"English",capsule:true,img:null,vis:"open"};
+const nt={title:"",theme:"",whenK:"today",time:"19:00",date:ymd(new Date(Date.now()+3*864e5)),rep:"none",dur:60,seats:8,lang:"English",capsule:true,img:null,vis:"open"};
 const VISH={open:"Anyone can find it on the Tables page and take a free chair.",private:"Only people you invite with the link can join. It stays off the Tables page."};
 function ntWhen(){
   if(nt.whenK==="now") return -1;
@@ -3027,7 +3027,7 @@ window.addEventListener('click',function(e){
 <!--tc-table-picture--><style id="tc-table-picture">
 #ntcover .pkw{display:block;width:100%;min-width:0}
 #ntcover .pkimg{display:block;width:100%;max-width:320px;aspect-ratio:40/21;object-fit:cover;border-radius:14px}
-#cpage #ntcover .pkw .cvimg{width:100%;max-width:320px;height:auto!important;aspect-ratio:40/21}
+#cpage #ntcover .pkw .cvimg{width:100%;max-width:320px;height:auto!important;aspect-ratio:40/21!important}
 #ntcover .pkw .cvside{width:100%;max-width:320px;margin-top:8px}
 .pkb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pkb button{border:0;border-radius:10px;padding:10px 16px;font:500 14px/1.2 inherit;font-family:inherit;color:#EEF1FF;background:rgba(238,241,255,.1);cursor:pointer}
@@ -3040,6 +3040,8 @@ window.addEventListener('click',function(e){
 #ntcover .gal img{display:block;width:100%;height:100%;object-fit:cover}
 #ntcover .gal button[aria-pressed="true"]{outline:2px solid #17C3C8;outline-offset:-2px}
 #ntcover .gal button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.pknote{margin:0 0 2px;font-size:14px;line-height:1.45;color:#A9B0D6}
+html.tcph #cpage .hb-topic .hb-v:empty::after{content:"Choose a topic";color:#17C3C8}
 </style>
 <script src="/pictures/list.js"></script>
 <script src="/pictures/picker.js"></script>
@@ -3059,15 +3061,37 @@ window.addEventListener('click',function(e){
   coverHTML = function () {
     if (nt.img != null && nt.kind === "own") return '<div class="pkw">' + drawCover() + buttons + "</div>";
     var src = nt.img != null ? IMGS[nt.img] : "";
+    /* no topic yet: nothing of ours to show, their own picture is still welcome */
+    if (!src && !nt.theme) return '<div class="pkw"><p class="pknote">Choose a topic and a picture for it appears here.</p><div class="pkb"><button type="button" data-pk="own">Use my own</button></div></div>';
     return '<div class="pkw">' + (src ? '<img class="pkimg" src="' + src + '" alt="Table picture">' : "") + buttons + "</div>";
   };
   setCover = function (file) { if (file && /^image\//.test(file.type)) nt.kind = "own"; take(file); };
   ntPreview = function () {
     /* no picture yet, their own removed, or the topic changed under one of ours: pick one for the topic */
-    if (nt.img == null || (nt.kind === "ours" && nt.ourTopic !== nt.theme)) { var s = SDSPics.random(nt.theme); if (s) use(s); }
+    if (nt.theme && (nt.img == null || (nt.kind === "ours" && nt.ourTopic !== nt.theme))) { var s = SDSPics.random(nt.theme); if (s) use(s); }
     preview();
+    if (box() && !box().querySelector(".pkw")) redraw();
+    /* the form opens with no topic: the table needs one before it can be hosted */
+    var b = document.getElementById("create"), h = document.getElementById("nthint");
+    if (b && !nt.theme) {
+      b.disabled = true;
+      if (h && nt.title.trim().length >= 3) h.textContent = "Choose a topic to open the table.";
+    }
   };
+  /* phone: a tap on the greyed Host button says what is missing and opens the Topic row */
+  var NEED = "Add what you want to discuss to open the table.";
   document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("#cpage .hb-foot")) return;
+    var p = document.getElementById("cpage"), need = p.querySelector(".hs-need"), c = p.querySelector("#create");
+    if (!need || !c || !c.disabled) return;
+    var noTopic = !nt.theme && nt.title.trim().length >= 3;
+    need.textContent = noTopic ? "Choose a topic to open the table." : NEED;
+    if (!noTopic) return;
+    e.stopPropagation(); need.hidden = false;
+    var row = p.querySelector(".hb-topic"); if (row && !row.classList.contains("open")) row.querySelector(".hb-row").click();
+  }, true);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("#cpage [data-nth],#cpage [data-spark]")) setTimeout(function () { var n = document.querySelector("#cpage .hs-need"); if (n && nt.theme) n.hidden = true; }, 0);
     var b = e.target.closest && e.target.closest("#ntcover [data-pk]"); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     var kind = b.dataset.pk, now = nt.img != null ? IMGS[nt.img] : "";
