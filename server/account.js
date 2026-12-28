@@ -225,7 +225,7 @@ export const LETTERS = {
   /* the words of the sample invitation (emails/templates/invite-join.en.html), without its TimeCoins box: no coins are given in the test */
   invite: (url, from) => ({ subject: (from || "A friend") + " invited you to SitDownSociety", ...letter({
     title: (from || "A friend") + " invited you to SitDownSociety.",
-    lines: ["Conversations are better with people you know.", "It's a place to **share ideas, brainstorm and learn**.", "**Live video conversations in small groups**, where you can host your own or join others.", "It is opening to a few friends first.", "Setting up takes **about a minute**."],
+    lines: ["Conversations are better with people you know.", "SitDownSociety is a place to **share ideas, brainstorm and learn**.", "Join **live video conversations in small groups**. Host your own or join others.", "We're opening to a small circle of friends first. Setting up takes **about a minute**."],
     button: "Join SitDownSociety", url,
     foot: (from || "A friend") + " entered your email address to invite you. We won't write to you again unless you join." }) }),
   /* the words of the sample reminder (emails/templates/reminder.en.html), 30 minutes before (Gabriele 2026-12-27: "just one 30min before") */
