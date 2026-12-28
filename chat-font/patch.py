@@ -10,6 +10,7 @@
    2026-12-27 evening (on his computer: "decrease the font size on desktop"): on screens wider than a phone
    the Chat tab is 15/13 (it was 17/15); phones keep 18/16.
    Minutes later: "decrease font size on chat again": 14/12 on desktop.
+   Then "use same font size for notes too": the Notes tab is 14/12 on desktop as well.
 Idempotent, marker "tc-chatfont". Run after every other patch of these pages (Chats: after controls-rule/;
 Live Table: after panel-type/, private-chat/, host-on-screen/), before lang-dormant/ and fouc/.
   python3 chat-font/patch.py
@@ -35,6 +36,8 @@ CSS_CHATS = '<style id="tc-chatfont">/* chat-font: chat text one point larger */
 CSS_LIVE = ('<style id="tc-chatfont">/* chat-font: Chat tab text one point larger */\n'
             'html .panel #p-msg{--tc-t1:14px;--tc-t2:12px}\n'
             '@media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}\n'
+            '/* Notes tab: same sizes as Chat on desktop; phones keep theirs */\n'
+            '@media (min-width:641px){html .panel #p-notes{--tc-t1:14px;--tc-t2:12px}}\n'
             'html .panel #p-msg>.phead{font-size:13px}\n'
             '@media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}\n'
             '/* the grey lines (who, when, "Only X sees this") stay small, so the message itself leads */\n'
