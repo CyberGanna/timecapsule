@@ -1267,24 +1267,23 @@ const TICON={
  Religion:'<circle cx="12" cy="9.5" r="6.5" style="stroke-dasharray:0 3.4;stroke-width:2.6;stroke-linecap:round"/><path d="M12 16v3.2M10.3 21l1.7-1.8 1.7 1.8"/>',
  Home:'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
  Craft:'<g transform="rotate(-45 12 12)"><path d="M6.5 3.5h7.5c2 0 3.5 1.2 4 3-1.2-.6-2.3-.7-4-.7v1.7H6.5z"/><path d="M11 7.5V10M13 7.5V10M11 14v6.5a1 1 0 0 0 2 0V14"/></g><g transform="rotate(45 12 12)"><path d="M12 2.5c-1.7 1.9-2.5 3.5-2.5 5h5c0-1.5-.8-3.1-2.5-5zM9.5 7.5h5v3h-5zM10.3 10.5l.7 10.2a1 1 0 0 0 2 0l.7-10.2"/></g>',
- Energy:'<path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/>',
  Travel:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/>',
  "Science & Tech":'<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/>',
  History:'<path d="M7 5.5A2.5 2.5 0 0 1 9.5 3H19a2 2 0 0 1 0 4h-2.5v11.5A2.5 2.5 0 0 1 14 21H5a2 2 0 0 1 0-4h2z"/><path d="M5 17h9.5a2 2 0 0 1-.5 4M10.5 8.5h3M10.5 12h3"/>',Society:'<circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="16.5" cy="9" r="2.4"/><path d="M16 14.6c2.8.1 4.5 2.1 4.5 5"/>',Wellbeing:'<path d="M5 19.5C5 11 10 5 20 4.5c-.3 9.8-6 15-14.5 15"/><path d="M5 19.5c3-4.3 6.3-7.3 10-9.5"/>',"Books & Films":'<path d="M3.5 5.5c2.8-1 5.8-.9 8.5.8 2.7-1.7 5.7-1.8 8.5-.8V19c-2.8-1-5.8-.9-8.5.8-2.7-1.7-5.7-1.8-8.5-.8z"/><path d="M12 6.3v13.5"/>',"Work & Money":'<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/>',Languages:'<path d="M3.5 4.5h10v7.5H8.5l-3 2.5V12h-2z"/><path d="M15.5 8.5h5v8h-1.5V19l-3-2.5H11V14"/>',Sport:'<circle cx="12" cy="12" r="8.5"/><path d="M5.6 6.4c3 2.7 3 8.5 0 11.2M18.4 6.4c-3 2.7-3 8.5 0 11.2M3.5 12h17"/>',"Art & Design":'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.9-1.6h2.2c2.3 0 3.8-1.7 3.8-3.8 0-4-3.8-7.1-8.5-7.1z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',Music:'<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'};
-const THEMES={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"};
+const THEMES={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"};
 const NOW=new Date();
 const at=(dayOff,h,m)=>{const d=new Date(NOW);d.setDate(d.getDate()+dayOff);d.setHours(h,m,0,0);return d};
 const T=[
  {id:41,title:"Which smell takes you back to childhood?",theme:"Home",host:"Elif",country:"Turkey",lang:"English",live:2,seats:6,people:["Elif"],talk:null},
  {id:1,title:"Is free will an illusion?",theme:"Philosophy",host:"Gregory",country:"Switzerland",lang:"English",live:41,seats:8,people:["Gregory","Mia","Omar","Priya","Lena","Tom"],talk:"Omar",profile:"https://claude.ai/artifact/Byey28bvK2jfJUAisVQpGL"},
- {id:2,title:"Green technology versus nuclear: what should power our future?",theme:"Energy",host:"Lena",country:"Germany",lang:"English",live:24,seats:8,people:["Lena","Kofi","David","Ana","Yuki"],talk:"Kofi",img:1},
- {id:3,title:"Home batteries: are they worth it yet?",theme:"Energy",host:"Jonas",country:"United States",lang:"English",live:8,seats:6,people:["Jonas","Elif","Marco"],talk:"Elif"},
+ {id:2,title:"Green technology versus nuclear: what should power our future?",theme:"Science & Tech",host:"Lena",country:"Germany",lang:"English",live:24,seats:8,people:["Lena","Kofi","David","Ana","Yuki"],talk:"Kofi",img:1},
+ {id:3,title:"Home batteries: are they worth it yet?",theme:"Science & Tech",host:"Jonas",country:"United States",lang:"English",live:8,seats:6,people:["Jonas","Elif","Marco"],talk:"Elif"},
  {id:16,title:"Who owns the past? Museums and stolen objects",theme:"History",host:"Omar",country:"Egypt",lang:"English",live:33,seats:8,people:["Omar","Sofia","David","Mia","Kofi"],talk:"Sofia"},
  {id:17,title:"Do we still need to own a home?",theme:"Home",host:"Yuki",country:"Japan",lang:"English",live:17,seats:6,people:["Yuki","Tom","Ana","Jonas"],talk:"Tom",img:2},
  {id:18,title:"What makes a good question?",theme:"Science & Tech",host:"Sofia",country:"Italy",lang:"English",live:5,seats:8,people:["Sofia","Priya","Marco"],talk:"Priya"},
  {id:19,title:"Learning a craft as an adult",theme:"Craft",host:"Ana",country:"Spain",lang:"English",at:new Date(Math.ceil((NOW.getTime()+10*60000)/3e5)*3e5),seats:6,people:["Ana","Jonas","Lena"],img:0},
  {id:20,title:"Is happiness a skill?",theme:"Philosophy",host:"Mia",country:"France",lang:"English",at:new Date(Math.ceil((NOW.getTime()+30*60000)/3e5)*3e5),seats:8,people:["Mia","Kofi","Elif","Omar","Yuki"]},
- {id:21,title:"Will we ever stop flying?",theme:"Energy",host:"Kofi",country:"Ghana",lang:"English",at:new Date(Math.ceil((NOW.getTime()+35*60000)/3e5)*3e5),seats:8,people:["Kofi","Lena"],img:1},
+ {id:21,title:"Will we ever stop flying?",theme:"Science & Tech",host:"Kofi",country:"Ghana",lang:"English",at:new Date(Math.ceil((NOW.getTime()+35*60000)/3e5)*3e5),seats:8,people:["Kofi","Lena"],img:1},
  {id:22,title:"Old maps, new eyes",theme:"History",host:"David",country:"United Kingdom",lang:"English",at:new Date(Math.ceil((NOW.getTime()+55*60000)/3e5)*3e5),seats:6,people:["David","Sofia","Tom","Marco"]},
  {id:14,title:"Does travel still change us?",theme:"Travel",host:"Priya",country:"India",lang:"English",at:new Date(Math.ceil((NOW.getTime()+20*60000)/3e5)*3e5),seats:8,people:["Priya","Lena","Jonas","Mia"],img:4},
  {id:15,title:"Can we be good without God? A conversation for believers, doubters and everyone in between",theme:"Religion",host:"Elif",country:"Turkey",lang:"English",at:new Date(Math.ceil((NOW.getTime()+45*60000)/3e5)*3e5),seats:6,people:["Elif","Omar","Ana"]},
@@ -1296,7 +1295,7 @@ const T=[
  {id:9,title:"Small homes, big lives",theme:"Home",host:"Yuki",country:"Japan",lang:"English",at:at(1,19,0),seats:8,people:["Yuki","Sofia"],img:2},
  {id:10,title:"Who writes history?",theme:"History",host:"Omar",country:"Egypt",lang:"English",at:at(2,17,0),seats:8,people:["Omar","Priya","Tom"]},
  {id:11,title:"Happiness at work, with Camus",theme:"Philosophy",host:"Priya",country:"India",lang:"English",at:at(3,19,0),seats:8,people:["Priya","Ana","Marco","Lena","Gregory"]},
- {id:12,title:"Nuclear or renewables?",theme:"Energy",host:"Kofi",country:"Ghana",lang:"English",at:at(4,18,0),seats:8,people:["Kofi","David"]},
+ {id:12,title:"Nuclear or renewables?",theme:"Science & Tech",host:"Kofi",country:"Ghana",lang:"English",at:at(4,18,0),seats:8,people:["Kofi","David"]},
  {id:13,title:"Il bello del fare a mano",theme:"Craft",host:"Ana",country:"Italy",lang:"Italiano",at:at(2,20,0),seats:6,people:["Ana","Marco"],img:0}
 ];
 const MOB=()=>matchMedia("(max-width:640px)").matches;
@@ -1445,15 +1444,15 @@ document.getElementById("topic").addEventListener("change",e=>{S.topic=e.target.
 /* after a filter change, bring the top of the results back under the sticky bar */
 function toFeed(){const nb=document.querySelector(".nav").getBoundingClientRect().bottom,mt=document.getElementById("main").getBoundingClientRect().top;if(mt<nb)window.scrollTo({top:scrollY+mt-nb,behavior:"smooth"})}
 const PROF={
- Lena:["Germany","Energy engineer. Asks the awkward cost question.",["Energy","Religion"],2023],
- David:["United Kingdom","Behavioural science nerd, recovering lawyer.",["Philosophy","Energy"],2024],
+ Lena:["Germany","Energy engineer. Asks the awkward cost question.",["Science & Tech","Religion"],2023],
+ David:["United Kingdom","Behavioural science nerd, recovering lawyer.",["Philosophy","Science & Tech"],2024],
  Marco:["Italy","Fixes things, travels slowly, cooks loudly.",["Craft","Travel"],2023],
  Ana:["Portugal","Anthropology student. Loves rituals and footnotes.",["Religion","Home","Craft"],2025],
  Sofia:["Spain","Interior designer on a budget.",["Home","Philosophy"],2024],
- Jonas:["United States","Off-road weekends, solar panels on weekdays.",["Travel","Energy"],2024],
+ Jonas:["United States","Off-road weekends, solar panels on weekdays.",["Travel","Science & Tech"],2024],
  Mia:["Austria","Minimalist in progress.",["Home","Philosophy","Travel"],2025],
- Tom:["Ireland","Retired electrician. Duct tape optimist.",["Craft","Energy"],2025],
- Kofi:["Ghana","Battery storage installer.",["Energy","Religion","Travel"],2024],
+ Tom:["Ireland","Retired electrician. Duct tape optimist.",["Craft","Science & Tech"],2025],
+ Kofi:["Ghana","Battery storage installer.",["Science & Tech","Religion","Travel"],2024],
  Gregory:["Switzerland","Philosophy teacher. Hosts the free will table.",["Philosophy"],2023],
  Omar:["Morocco","Neuroscience PhD, part-time skeptic.",["Philosophy"],2025],
  Yuki:["Japan","Writes short stories about choices.",["Philosophy","Travel"],2024],
@@ -1732,7 +1731,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur) closeSheet()})
 
 /* ---------- create a table ---------- */
 const REP={none:"Just once",weekly:"Every week",biweekly:"Every 2 weeks",monthly:"Every month"};
-const SPARKS=[["Happiness at work, with Camus","Philosophy"],["Stoicism for hard times","Philosophy"],["Rituals without belief","Religion"],["Nuclear or renewables?","Energy"]];
+const SPARKS=[["Happiness at work, with Camus","Philosophy"],["Stoicism for hard times","Philosophy"],["Rituals without belief","Religion"],["Nuclear or renewables?","Science & Tech"]];
 const pad2=n=>String(n).padStart(2,"0"), ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
 const nt={title:"",theme:"",whenK:"today",time:"19:00",date:ymd(new Date(Date.now()+3*864e5)),rep:"none",dur:60,seats:8,lang:"English",capsule:true,img:null,vis:"open"};
 const VISH={open:"Anyone can find it on the Tables page and take a free chair.",private:"Only people you invite with the link can join. It stays off the Tables page."};

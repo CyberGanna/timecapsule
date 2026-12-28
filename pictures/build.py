@@ -4,7 +4,7 @@ The pictures are from Unsplash (credits.csv in each folder) and served by us.
 Run it after adding, removing or replacing a picture."""
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
-TOPICS = {"Philosophy": "philosophy", "Religion": "religion", "Home": "home", "Craft": "craft", "Energy": "energy",
+TOPICS = {"Philosophy": "philosophy", "Religion": "religion", "Home": "home", "Craft": "craft",
           "Travel": "travel", "Science & Tech": "science", "History": "history", "Society": "society", "Wellbeing": "wellbeing",
           "Books & Films": "books", "Work & Money": "work", "Languages": "languages", "Art & Design": "art", "Music": "music", "Sport": "sport"}
 # Never picked automatically: the Olympic rings are protected by law, whatever the photo licence says

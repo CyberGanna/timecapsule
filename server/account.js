@@ -19,7 +19,7 @@ const LINK_HOURS = 24;
 const DEFAULT_FROM = "SitDownSociety <hello@sitdownsociety.com>";
 const MAIL_API = "https://api.resend.com/emails";
 
-export const TOPICS = ["Philosophy", "Religion", "Home", "Craft", "Energy", "Travel", "Science & Tech", "History", "Society", "Wellbeing", "Books & Films", "Work & Money", "Languages", "Sport", "Art & Design", "Music"];
+export const TOPICS = ["Philosophy", "Religion", "Home", "Craft", "Travel", "Science & Tech", "History", "Society", "Wellbeing", "Books & Films", "Work & Money", "Languages", "Sport", "Art & Design", "Music"];
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
@@ -277,10 +277,11 @@ export async function sendMail(env, to, letterOf) {
 export function publicPerson(u) {
   return { id: u.id, name: u.name, city: u.city, country: u.country, topics: safeTopics(u.topics), bio: u.bio || "", photo: u.photo_v ? `/api/app/photo/${u.id}?v=${u.photo_v}` : "" };
 }
-// Three topics were renamed on 2026-12-28. Answers and tables saved before that keep the old word in the database:
-// they are read under the new name, so nothing saved is lost.
-const RENAMED = { "Art & Design": "Art & Design", "Science & Tech": "Science & Tech", "Work & Money": "Work & Money" };
-export const topicName = (t) => RENAMED[t] || t;
+// Topics renamed or folded on 2026-12-28. Answers and tables saved before that keep the old word in the database:
+// they are read under the new name, so nothing saved is lost. Old names are written in small letters here so that
+// the topic patches, which look for the old names as written on the pages, leave this list alone.
+const RENAMED = { "art": "Art & Design", "science": "Science & Tech", "work & tech": "Work & Money", "energy": "Science & Tech" };
+export const topicName = (t) => RENAMED[String(t || "").toLowerCase()] || t;
 export function safeTopics(t) {
   try { const a = typeof t === "string" ? JSON.parse(t) : t; return Array.isArray(a) ? [...new Set(a.map(topicName))].filter((x) => TOPICS.includes(x)).slice(0, 8) : []; } catch (e) { return []; }
 }

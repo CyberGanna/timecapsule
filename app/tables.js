@@ -4,7 +4,7 @@
  * Saving a chair and joining need a confirmed email: until then a line under the button asks for the link. */
 window.SDSTables = (function () {
   "use strict";
-  var TOPICS = { Philosophy: "#F29BD0", Religion: "#B99BFF", Home: "#5FE0DE", Craft: "#FF9478", Energy: "#6CB8FF", Travel: "#D9E35F", "Science & Tech": "#8BE38B", History: "#E8B577", Society: "#FFD166", Wellbeing: "#9BE7C4", "Books & Films": "#FFA8A8", "Work & Money": "#A9B8D9", Languages: "#E8E4D8", Sport: "#FFA24C", "Art & Design": "#FF6F91", Music: "#9FA8FF" };
+  var TOPICS = { Philosophy: "#F29BD0", Religion: "#B99BFF", Home: "#5FE0DE", Craft: "#FF9478", Travel: "#D9E35F", "Science & Tech": "#8BE38B", History: "#E8B577", Society: "#FFD166", Wellbeing: "#9BE7C4", "Books & Films": "#FFA8A8", "Work & Money": "#A9B8D9", Languages: "#E8E4D8", Sport: "#FFA24C", "Art & Design": "#FF6F91", Music: "#9FA8FF" };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
   function when(t) {
