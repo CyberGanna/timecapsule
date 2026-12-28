@@ -1,8 +1,8 @@
 (function(){
-const C={Philosophy:'#F28BC0',History:'#F2A65A',Energy:'#5AA9F5',Craft:'#F28C6B',Travel:'#E6E34E',Science:'#7DD87D',Religion:'#B79CF5'};
+const C={Philosophy:'#F28BC0',History:'#F2A65A',Energy:'#5AA9F5',Craft:'#F28C6B',Travel:'#E6E34E',"Science & Tech":'#7DD87D',Religion:'#B79CF5'};
 const live=[['41','Is free will an illusion?','Philosophy','Gregory',1],['33','Who owns the past? Museums and stolen objects','History','Omar',3],['24','Green technology versus nuclear: what should power our future?','Energy','Lena',0]];
 const soon=[['00:55','in 13 min','Learning a craft as an adult','Craft','Ana',5],['01:05','in 23 min','Does travel still change us?','Travel','Priya',4],['01:15','in 33 min','Is happiness a skill?','Philosophy','Mia',3]];
-const later=[['02:17','','How do minds make decisions?','Science','David',1],['03:15','','What do rituals give us, even without belief?','Religion','Elif',5],['04:45','','Slow travel: is it a privilege?','Travel','Sofia',4]];
+const later=[['02:17','','How do minds make decisions?','Science & Tech','David',1],['03:15','','What do rituals give us, even without belief?','Religion','Elif',5],['04:45','','Slow travel: is it a privilege?','Travel','Sofia',4]];
 const left=n=>n+(n==1?' chair left':' chairs left');
 const meta=(t,h)=>`<div class="m"><i style="background:${C[t]}"></i>${t} · Host <b>${h}</b></div>`;
 const lr=r=>`<div class="row"><div><div class="lv">LIVE</div><div class="t2">${r[0]} min in</div></div><div><div class="q">${r[1]}</div>${meta(r[2],r[3])}</div><div class="act">${r[4]?`<div class="btn j">Join</div><div class="left">${left(r[4])}</div>`:`<div class="btn s lt">Listen in</div><div class="left full">Table full</div>`}</div></div>`;

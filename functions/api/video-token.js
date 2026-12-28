@@ -15,9 +15,15 @@
 //   LIVEKIT_MAX_CHAIRS  optional, default 8 (host + chairs together)
 //
 // The whole site is behind the shared password in functions/_middleware.js,
-// so only people who can open the site can ask for a pass. When accounts
-// exist, this is where we check who the person is and whether they were
-// invited to this table.
+// so only people who can open the site can ask for a pass.
+//
+// Someone signed in to the real SitDownSociety (server/account.js) sits down
+// under their account: the name comes from the account, not from what the
+// browser sends; the email has to be confirmed; the table has to be one from
+// the members' page; and only that table's host may take the Host seat. Their
+// pass also carries their id and photo address ("uid", "photo" next to "role").
+
+import { member, db, isAdmin, publicPerson } from "../../server/account.js";
 
 const ROLES = ["host", "chair", "listen"];
 const PASS_MINUTES = 6 * 60; // a pass works for 6 hours
@@ -32,8 +38,25 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch (e) { return json({ error: "bad_request" }, 400); }
 
   const room = String(body.table || "").toLowerCase();
-  const name = String(body.name || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  let name = String(body.name || "").trim().replace(/\s+/g, " ").slice(0, 40);
   const role = String(body.role || "");
+
+  // a signed-in member
+  let who = null, extra = {}, seatOf = null;
+  try { who = await member(request, env); } catch (e) {}
+  if (who) {
+    if (!who.confirmed_at) return json({ error: "confirm_email" }, 403);
+    if (!who.name) return json({ error: "bad_name" }, 400);
+    const d = await db(env);
+    const table = await d.prepare("SELECT host_id, ended_at FROM tbls WHERE id = ?").bind(room).first();
+    const owner = isAdmin(env, who);
+    if (table ? table.ended_at : !owner) return json({ error: "no_table" }, 404);
+    if (role === "host" && table && table.host_id !== who.id && !owner) return json({ error: "not_host" }, 403);
+    name = who.name;
+    // remembered, so that this person can rate the table afterwards (functions/api/app/rate.js)
+    if (table && role !== "listen") seatOf = () => d.prepare("INSERT OR IGNORE INTO sat (table_id, user_id, at) VALUES (?, ?, ?)").bind(room, who.id, Date.now()).run();
+    extra = { uid: who.id, photo: publicPerson(who).photo };
+  }
   if (!/^[a-z0-9][a-z0-9-]{0,47}$/.test(room)) return json({ error: "bad_table" }, 400);
   if (!name) return json({ error: "bad_name" }, 400);
   if (!ROLES.includes(role)) return json({ error: "bad_role" }, 400);
@@ -51,7 +74,9 @@ export async function onRequestPost({ request, env }) {
     if (roles.filter((r) => r === "host" || r === "chair").length >= max) return json({ error: "table_full", max }, 409);
   }
 
-  const identity = role + "-" + crypto.randomUUID().slice(0, 8);
+  // a member has one seat: sitting down on a second device takes them off the first
+  if (seatOf) { try { await seatOf(); } catch (e) {} }
+  const identity = role + "-" + (who ? "m" + who.id : crypto.randomUUID().slice(0, 8));
   const now = Math.floor(Date.now() / 1000);
   const token = await sign({
     iss: key,
@@ -59,7 +84,7 @@ export async function onRequestPost({ request, env }) {
     name,
     nbf: now - 10,
     exp: now + PASS_MINUTES * 60,
-    metadata: JSON.stringify({ role }),
+    metadata: JSON.stringify({ role, ...extra }),
     video: {
       room,
       roomJoin: true,

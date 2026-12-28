@@ -6,16 +6,16 @@ const PAY={book:2,film:2,photo:1};
 let OB={paid:{}};
 
 /* the same 15 topics as the tables */
-const MOVE={Climate:"Science",Design:"Craft",Memoir:"Books & Films",Repair:"Craft"};
+const MOVE={Climate:"Science & Tech",Design:"Art & Design",Memoir:"Books & Films",Repair:"Craft"};
 for(const k in TOPICS)delete TOPICS[k];
-Object.assign(TOPICS,{Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Energy:"#6CB8FF",Travel:"#D9E35F",Science:"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Tech":"#A9B8D9",Languages:"#E8E4D8",Art:"#FF6F91",Music:"#9FA8FF"});
+Object.assign(TOPICS,{Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"});
 [...BOOKS,...FILMS].forEach(b=>{b.tp=[...new Set(b.tp.map(t=>MOVE[t]||t))]});
 
 /* sample tables, the same ones as on the Tables page: min = minutes from now, day+h = later this week */
 const TBL=[
  {id:16,title:"Who owns the past? Museums and stolen objects",theme:"History",host:"Omar",country:"Egypt",live:33,seats:8,people:["Omar","Sofia","David","Mia","Kofi"]},
- {id:3,title:"Home batteries: are they worth it yet?",theme:"Energy",host:"Jonas",country:"United States",live:8,seats:6,people:["Jonas","Elif","Marco"]},
- {id:18,title:"What makes a good question?",theme:"Science",host:"Sofia",country:"Italy",live:5,seats:8,people:["Sofia","Priya","Marco"]},
+ {id:3,title:"Home batteries: are they worth it yet?",theme:"Science & Tech",host:"Jonas",country:"United States",live:8,seats:6,people:["Jonas","Elif","Marco"]},
+ {id:18,title:"What makes a good question?",theme:"Science & Tech",host:"Sofia",country:"Italy",live:5,seats:8,people:["Sofia","Priya","Marco"]},
  {id:19,title:"Learning a craft as an adult",theme:"Craft",host:"Ana",country:"Spain",min:10,seats:6,people:["Ana","Jonas","Lena"]},
  {id:14,title:"Does travel still change us?",theme:"Travel",host:"Priya",country:"India",min:20,seats:8,people:["Priya","Lena","Jonas","Mia"]},
  {id:20,title:"Is happiness a skill?",theme:"Philosophy",host:"Mia",country:"France",min:30,seats:8,people:["Mia","Kofi","Elif","Omar","Yuki"]},
@@ -25,8 +25,8 @@ const TBL=[
  {id:31,title:"Rest is not laziness",theme:"Wellbeing",host:"Yuki",country:"Japan",day:2,h:[9,0],seats:6,people:["Yuki","Mia"]},
  {id:32,title:"The book that changed your mind",theme:"Books & Films",host:"Sofia",country:"Italy",day:2,h:[19,30],seats:8,people:["Sofia","David","Elif","Tom"]},
  {id:34,title:"Slow Italian for beginners",theme:"Languages",host:"Marco",country:"Italy",day:3,h:[10,0],seats:6,people:["Marco","Ana","Yuki"]},
- {id:33,title:"Will AI change what work means?",theme:"Work & Tech",host:"Jonas",country:"United States",day:3,h:[18,30],seats:8,people:["Jonas","Kofi"]},
- {id:35,title:"Why do we keep making art?",theme:"Art",host:"Mia",country:"France",day:4,h:[19,0],seats:8,people:["Mia","Gabriele"]},
+ {id:33,title:"Will AI change what work means?",theme:"Work & Money",host:"Jonas",country:"United States",day:3,h:[18,30],seats:8,people:["Jonas","Kofi"]},
+ {id:35,title:"Why do we keep making art?",theme:"Art & Design",host:"Mia",country:"France",day:4,h:[19,0],seats:8,people:["Mia","Gabriele"]},
  {id:36,title:"Songs that carry a place",theme:"Music",host:"Kofi",country:"Ghana",day:5,h:[20,0],seats:8,people:["Kofi","Sofia","Omar"]}];
 const TABLES_URL="../help/live-pages/agenda.html",PROFILE_URL="../profile/timecapsule-profile-v2.html#new&me";
 function startOf(t){if(t.live)return null;const d=new Date();if(t.min)return new Date(Math.ceil((+d+t.min*6e4)/3e5)*3e5);d.setDate(d.getDate()+t.day);d.setHours(t.h[0],t.h[1],0,0);return d}

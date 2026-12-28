@@ -8,6 +8,9 @@ What this does:
   the note under "Always free", the sample History lines, the rule view ("What coins can buy", "Paid with coins",
   "Open questions") no longer name anything that is gone.
 - "Always free" (list and rule view) no longer lists the live transcript or Keep and Ask notes: neither exists any more.
+- Fourth card "Something else?" (Gabriele 2026-12-28: "in the 4th empty space we could ask for suggestions? So we know
+  what user would want"): Suggest turns the card into a field with Send, in place, no pop-up; then a thank-you line.
+  The site has no backend: nothing is stored yet.
 - Guides: "Coins you can use" names the three uses instead of "a recap of a past table".
 - FAQ (Gabriele: "Update faq etc"): new question "What can I use TimeCoins for?" before "Can I buy TimeCoins?",
   with IT/ES in its own small script (tc-coin-uses-dict).
@@ -70,6 +73,31 @@ W = {
          "8 TimeCoins, una vez por mesa. Apoyar una idea de mesa: 5, 10 o 20 TimeCoins para una mesa que te gustaría ver. Todo lo demás es gratis."),
 }
 MARK = '<!--tc-coin-uses-->'
+SG_T, SG_D, SG_PH, SG_B, SG_S, SG_OK = ("Something else?", "Tell us what else you would use TimeCoins for.", "Your idea", "Suggest", "Send",
+                                        "Thank you. We read every suggestion.")
+W.update({
+ SG_T: ("Qualcos'altro?", "¿Algo más?"),
+ SG_D: ("Dicci per cos'altro useresti i TimeCoins.", "Cuéntanos para qué más usarías los TimeCoins."),
+ SG_PH: ("La tua idea", "Tu idea"), SG_B: ("Suggerisci", "Sugerir"), SG_S: ("Invia", "Enviar"),
+ SG_OK: ("Grazie. Leggiamo ogni suggerimento.", "Gracias. Leemos todas las sugerencias."),
+})
+SUGG = ('<style id="tc-coin-sugg-css">.tcsg .tcsg-f{display:none;margin-top:10px;width:100%%;height:42px;background:var(--bg);border:1px solid var(--line);'
+        'border-radius:10px;padding:0 12px;color:var(--fg);font:inherit;font-size:16px;outline:none}.tcsg .tcsg-f:focus{border-color:var(--teal,#17C3C8)}'
+        '.tcsg.on .tcsg-f{display:block}.tcsg.done .go{display:none}</style>'
+        '<script id="tc-coin-sugg">(function(){var st=0,val="";var T=function(s){return(window.TCI18N&&TCI18N.t)?TCI18N.t(s):s};'
+        'var ic=\'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v5M9.5 10.5h5"/></svg>\';'
+        'window.tcSugg=function(){return \'<li class="it tcsg\'+(st==1?" on":st==2?" done":"")+\'"><span class="ic">\'+ic+\'</span><div class="tx"><b>\'+T(%s)+\'</b>'
+        '<span>\'+T(st==2?%s:%s)+\'</span><input class="tcsg-f" type="text" maxlength="200" autocomplete="off" value="\'+val.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+\'" placeholder="\'+T(%s)+\'" aria-label="\'+T(%s)+\'"></div>'
+        '<div class="go"><span class="price"><span>&nbsp;</span></span><button class="btn \'+(st==1?"teal":"ghost")+\'" type="button" data-sugg\'+(st==1&&!val.trim()?" disabled":"")+\'>\'+T(st==1?%s:%s)+\'</button></div></li>\'};'
+        'function draw(focus){var li=document.querySelector(".tcsg");if(!li)return;var t=document.createElement("ul");t.innerHTML=tcSugg();var n=t.firstChild;li.replaceWith(n);'
+        'var f=n.querySelector(".tcsg-f");f.value=val;if(focus)f.focus()}'
+        'function send(){if(!val.trim())return;st=2;val="";draw()}'
+        'document.addEventListener("click",function(e){if(!e.target.closest("[data-sugg]"))return;if(st==0){st=1;draw(1)}else if(st==1)send()});'
+        'document.addEventListener("input",function(e){if(!e.target.classList||!e.target.classList.contains("tcsg-f"))return;val=e.target.value;'
+        'var b=document.querySelector("[data-sugg]");if(b)b.disabled=!val.trim()});'
+        'document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.classList&&e.target.classList.contains("tcsg-f"))send()});'
+        '})();</script>') % tuple(json.dumps(x, ensure_ascii=False) for x in (SG_T, SG_OK, SG_D, SG_PH, SG_PH, SG_S, SG_B))
 
 def add_dict(h):
     h = re.sub(r'<script id="tc-coin-uses-dict">.*?</script>', '', h, flags=re.S)
@@ -108,6 +136,14 @@ def coins_page(h):
                '<div class="grp"><ul class="items" data-g="all"></ul></div>', h)
     h = h.replace("['host','you','give'].forEach(g=>{$(`[data-g=\"${g}\"]`).innerHTML=X.filter(x=>x.g===g).map(",
                   "['all'].forEach(g=>{$(`[data-g=\"${g}\"]`).innerHTML=X.map(")
+    # fourth card: "Something else?" asks for suggestions, in place
+    h = re.sub(r'<style id="tc-coin-sugg-css">.*?</style><script id="tc-coin-sugg">.*?</script>', '', h, flags=re.S)
+    a = '<script>\n(function(){\nconst $=s=>document.querySelector(s)'
+    if a in h:
+        h = h.replace(a, SUGG + a, 1)
+        h = h.replace("""data-use="${x.id}"${dis?' disabled':''}>Use</button></div></li>`}).join('')});""",
+                      """data-use="${x.id}"${dis?' disabled':''}>Use</button></div></li>`}).join('')+(window.tcSugg?tcSugg():'')});""")
+        h = add_dict(h)
     # sample History: only uses that still exist
     h = h.replace("['out','Mon 2 Nov','Library edition','“Can a city be kind?”',15]",
                   "['out','Mon 2 Nov','Thirty more minutes','“Can a city be kind?”',8]")

@@ -7,6 +7,12 @@
 // The pass is checked here (signature, not expired, role "host"), so only the
 // person who sat down as Host of that table can use these controls. The same
 // Cloudflare secrets as video-token.js are used.
+//
+// When the host ends a table that is in the database of the real
+// SitDownSociety, the table is marked as ended there, so that the people who
+// sat at it can rate it (functions/api/app/rate.js).
+
+import { db } from "../../server/account.js";
 
 export async function onRequestPost({ request, env }) {
   const url = env.LIVEKIT_URL, key = env.LIVEKIT_API_KEY, secret = env.LIVEKIT_API_SECRET;
@@ -41,6 +47,7 @@ export async function onRequestPost({ request, env }) {
 
   try {
     if (action === "end") {
+      try { const d = await db(env); if (d) await d.prepare("UPDATE tbls SET ended_at = ? WHERE id = ? AND ended_at IS NULL").bind(Date.now(), room).run(); } catch (e) {}
       await call("DeleteRoom", { room });
     } else if (action === "remove" && identity) {
       await call("RemoveParticipant", { room, identity });

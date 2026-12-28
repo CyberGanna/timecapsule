@@ -35,8 +35,11 @@
   var HANDS = {};        // identity -> true when the hand is up
   var ROWS = {};         // identity -> the person's row in S.people, kept between renders
   var VIDEOS = {};       // identity -> <video> element, reused between renders
-  var room = null, pass = null, myName = "", myRole = "chair", joinedAt = 0, ending = 0, leaving = false;
+  var room = null, live = false /* true once the connection is complete and everyone has a name */, pass = null, myName = "", myRole = "chair", joinedAt = 0, ending = 0, leaving = false;
   var allMuted = false, allSeen = false, unread = 0;
+  var PHOTO = {};        /* identity -> a member's photo address */
+  var member = null;     /* the signed-in account, when there is one: {name} */
+  var satAsMember = false;
   var want = { cam: null, mic: null }, busy = { cam: false, mic: false };
   var pre = { mic: true, cam: true };   // the choice made on the join sheet
   var enc = new TextEncoder(), dec = new TextDecoder();
@@ -91,7 +94,8 @@
   window.av = function (l) {
     if (!(l in IDS)) return origAv ? origAv(l) : "";
     var n = l.trim(), w = wall(IDS[l]);
-    return '<svg viewBox="0 0 64 64" role="img" aria-label="' + esc(n) + '"><rect width="64" height="64" fill="' + w[0] + '"/><text x="32" y="41" text-anchor="middle" font-size="26" font-family="Sora,sans-serif" fill="' + w[1] + '">' + esc(n.charAt(0).toUpperCase()) + "</text></svg>";
+    return '<svg viewBox="0 0 64 64" role="img" aria-label="' + esc(n) + '"><rect width="64" height="64" fill="' + w[0] + '"/><text x="32" y="41" text-anchor="middle" font-size="26" font-family="Sora,sans-serif" fill="' + w[1] + '">' + esc(n.charAt(0).toUpperCase()) + "</text>" +
+      (PHOTO[IDS[l]] ? '<image href="' + esc(PHOTO[IDS[l]]) + '" width="64" height="64" preserveAspectRatio="xMidYMid slice"/>' : "") + "</svg>";
   };
 
   /* ---------- the people at the table ---------- */
@@ -106,7 +110,10 @@
   }
   function learn(p) {
     var id = p.identity;
-    try { ROLES[id] = JSON.parse(p.metadata || "{}").role || "chair"; } catch (e) { ROLES[id] = "chair"; }
+    var md = {}; try { md = JSON.parse(p.metadata || "{}") || {}; } catch (e) {}
+    ROLES[id] = md.role || "chair";
+    /* a member's photo: only an address of this site's own photo service is shown */
+    if (/^\/api\/app\/photo\/[a-f0-9]+(\?v=\d+)?$/.test(md.photo || "")) PHOTO[id] = md.photo; else delete PHOTO[id];
     if (LAB[id]) return;
     var base = (p.name || "").trim() || T("Guest");
     if (RESERVED[base]) base += "\u200B";
@@ -115,7 +122,7 @@
     LAB[id] = l; IDS[l] = id;
   }
   function forget(id) {
-    delete HANDS[id]; delete ROWS[id]; delete ROLES[id];
+    delete HANDS[id]; delete ROWS[id]; delete ROLES[id]; delete PHOTO[id];
     var v = VIDEOS[id]; if (v) { v.remove(); delete VIDEOS[id]; }
     if (LAB[id]) { delete IDS[LAB[id]]; delete LAB[id]; }
   }
@@ -130,7 +137,9 @@
     list.sort(function (a, b) { return rank(a) - rank(b) || (a.joinedAt || 0) - (b.joinedAt || 0) || (a.identity < b.identity ? -1 : a.identity > b.identity ? 1 : 0); });
     S.people = list.map(function (p) {
       var id = p.identity, me = p === lp, row = ROWS[id];
+      if (!LAB[id]) learn(p);
       if (!row) row = ROWS[id] = { n: LAB[id], muted: false, hand: false, out: false };
+      row.n = LAB[id];
       /* the page lowers a hand by itself once that person starts speaking: keep that, and tell the others when it's mine */
       if (row._h === true && row.hand === false && HANDS[id]) { delete HANDS[id]; if (me) data({ type: "hand", up: false }); }
       var mic = p.getTrackPublication(LK.Track.Source.Microphone), cam = p.getTrackPublication(LK.Track.Source.Camera);
@@ -170,13 +179,14 @@
   /* ---------- the stage: real tiles, video elements kept between renders ---------- */
   window.renderStage = function () {
     var stage = $("stage"); if (!stage) return;
-    if (room) syncPeople();
+    if (room && live) syncPeople();
     var seen = {};
     var lis = myRole === "listen";
     S.people.forEach(function (row, i) {
       var l = row.n, me = l === ME, p = byLabel(l);
       if (!p) return;
       seen[l] = 1;
+      try {
       var t = null;
       stage.querySelectorAll(".tile").forEach(function (x) { if (x.dataset.n === l) t = x; });
       if (!t) {
@@ -199,6 +209,7 @@
         (me || lis ? "" : '<button class="mbb" type="button" data-mb="' + dn + '" title="Mind-blown" aria-label="Mind-blown: ' + who + '">' + MB_SVG + "</button>") +
         (canHost ? '<div class="acts"><button class="act' + (muted ? " on" : "") + '" data-a="mute" data-n="' + dn + '" title="' + esc(T("Mute")) + " " + who + '" aria-label="' + esc(T("Mute")) + " " + who + '">' + (muted ? I.micOff : I.mic) + '</button><button class="act" data-a="msg" data-n="' + dn + '" title="' + esc(T("Chat with")) + " " + who + '" aria-label="' + esc(T("Chat with")) + " " + who + '">' + I.msg + '</button><button class="act danger" data-a="out" data-n="' + dn + '" title="' + esc(T("Remove")) + " " + who + '" aria-label="' + esc(T("Remove")) + " " + who + '">' + I.out + "</button></div>" : "");
       var o = t.querySelector(".ov"); if (o._h !== ov) { o.innerHTML = ov; o._h = ov; }
+      } catch (e) {} /* one picture that fails never empties the table */
     });
     Array.from(stage.querySelectorAll(".tile")).forEach(function (t) { if (!seen[t.dataset.n]) t.remove(); });
     var empty = stage.querySelector(".rempty");
@@ -339,6 +350,7 @@
   }
 
   /* ---------- data messages between people ---------- */
+  window.addEventListener("sds-joinsound", function (e) { if (myRole === "host") data({ type: "joinsound", on: !!(e.detail && e.detail.on) }); });
   function data(obj, to) {
     if (!room) return;
     var opts = { reliable: true, topic: obj.type };
@@ -362,6 +374,7 @@
     }
     if (m.type === "screen" && host) onScreen(l, String(m.t).slice(0, 500));
     if (m.type === "screenoff" && host) offScreen();
+    if (m.type === "joinsound" && host) window.SDSJoinOff = !m.on; /* the host switched the join sound for the table */
     if (m.type === "hand") { if (m.up) HANDS[id] = true; else delete HANDS[id]; rerender(); }
     if (m.type === "mb" && m.to && LAB[m.to]) window.mindBlown(LAB[m.to], l, true);
     if (m.type === "floor" && host && myRole !== "listen") { floorPrompt(); }
@@ -402,7 +415,7 @@
   function rerender() { window.renderStage(); if (S.tab === "pp") window.renderPeople(); if (S.tab === "msg") window.renderTo(); }
 
   /* ---------- the "Ready to join?" sheet ---------- */
-  var previewTracks = [];
+  var previewTracks = [], preDenied = false;
   var JMIC = '<svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg>';
   var JCAM = '<svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/><path class="sl" d="M4 4l16 16"/></svg>';
   function lobby(msg) {
@@ -413,6 +426,8 @@
     w.innerHTML = '<div class="lc"><div><div class="pv" id="rpv"><div class="me"></div><span class="offt"><span>' + esc(T("Camera is off")) + '</span></span></div>' +
       '<div class="ctl" id="rctl"><button type="button" class="jic" data-rc="mic" aria-label="' + esc(T("Microphone")) + '" title="' + esc(T("Microphone")) + '">' + JMIC + '</button><button type="button" class="jic" data-rc="cam" aria-label="' + esc(T("Camera")) + '" title="' + esc(T("Camera")) + '">' + JCAM + "</button></div></div>" +
       '<div><span class="lv">LIVE</span><h2 id="ljsh">' + esc(T("Ready to join?")) + '</h2><p class="tt" data-noi18n>' + esc(TITLE) + '</p><p class="sub" id="rsub">' + esc(T("A real table with camera and sound.")) + "</p>" +
+      /* iPhone browsers other than Safari ask for the camera again and again: one quiet line */
+      (/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent) ? '<p class="sub" id="rsaf">' + esc(T("On an iPhone, Safari works best here. It remembers that you allowed the camera.")) + "</p>" : "") +
       '<p class="lab">' + esc(T("Your name")) + '</p><div class="al"><input id="rname" maxlength="40" autocomplete="name" value="' + esc(name) + '" placeholder="' + esc(T("How others will see you")) + '"></div>' +
       '<p class="lab" style="margin-top:14px">' + esc(T("Where you sit")) + '</p><div class="seg" id="rseat"><button type="button" data-rs="host"><span>' + esc(T("Host")) + '</span></button><button type="button" data-rs="chair"><span>' + esc(T("Take a chair")) + '</span></button><button type="button" data-rs="listen"><span>' + esc(T("Listen in")) + "</span></button></div>" +
       '<p class="rmsg" id="rmsg" role="status">' + esc(msg || "") + "</p>" +
@@ -420,6 +435,23 @@
     w.hidden = false;
     seat(myRole);
     var i = $("rname"); if (i && !i.value) i.focus();
+    account();
+  }
+  /* Someone signed in to SitDownSociety sits down under their account name:
+     the name can't be changed here. Everyone else types a name as before. */
+  function hasAccount(token) {
+    try { return !!JSON.parse(JSON.parse(atob(String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).metadata).uid; } catch (e) { return false; }
+  }
+  function account() {
+    var lock = function () {
+      var i = $("rname"); if (!i || !member) return;
+      i.value = member.name; i.readOnly = true; i.classList.add("locked"); if (document.activeElement === i) i.blur();
+    };
+    if (member) { lock(); return; }
+    if (member === false) return;
+    fetch("../api/app/me", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.ok && j.me && j.me.name) { member = { name: j.me.name }; myName = j.me.name; lock(); } else member = false;
+    }).catch(function () { member = false; });
   }
   function paintPre() {
     var pv = $("rpv"), ctl = $("rctl"); if (!pv || !ctl) return;
@@ -450,11 +482,11 @@
     pv.classList.add("off");
     LK.createLocalTracks({ audio: true, video: { resolution: LK.VideoPresets.h720.resolution, facingMode: "user" } }).then(function (tr) {
       if (myRole === "listen" || !$("rpv")) { tr.forEach(function (t) { t.stop(); }); return; }
-      previewTracks = tr;
+      previewTracks = tr; preDenied = false;
       var v = tr.find(function (t) { return t.kind === "video"; });
       if (v) { var el = v.attach(); el.setAttribute("playsinline", ""); pv.insertBefore(el, pv.firstChild); pv.classList.remove("off"); }
       paintPre();
-    }).catch(function () { pv.querySelector(".offt span").textContent = T("Camera or microphone not allowed. Check your browser settings."); });
+    }).catch(function () { preDenied = true; var pv = $("rpv"); if (pv) pv.querySelector(".offt span").textContent = T("Camera or microphone not allowed. Check your browser settings."); });
   }
   function stopPreview() {
     previewTracks.forEach(function (t) { t.detach().forEach(function (el) { el.remove(); }); t.stop(); });
@@ -467,6 +499,9 @@
     table_full: "All the chairs are taken. You can still listen in.",
     host_taken: "This table already has a host. Take a chair or listen in.",
     bad_name: "Write your name first.",
+    not_host: "Only the host of this table can take the Host seat. Take a chair or listen in.",
+    confirm_email: "Open the link in the email we sent you first, then come back.",
+    no_table: "This table isn't open anymore.",
   };
   function join() {
     var i = $("rname"), name = i ? i.value.trim() : myName;
@@ -486,7 +521,7 @@
     return fetch("../api/video-token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: myName, table: TABLE, role: role }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "error"); return j; }); })
       .then(function (p) {
-        pass = p; myRole = p.role;
+        pass = p; myRole = p.role; satAsMember = (!!member || hasAccount(p.token)) && p.role !== "listen";
         room = new LK.Room({
           adaptiveStream: { pixelDensity: "screen" }, dynacast: true,
           videoCaptureDefaults: { resolution: LK.VideoPresets.h720.resolution, facingMode: "user" },
@@ -494,7 +529,7 @@
         });
         var E = LK.RoomEvent;
         room
-          .on(E.ParticipantConnected, function (q) { learn(q); var me = room && room.localParticipant.identity; if (me && HANDS[me]) data({ type: "hand", up: true }, [q.identity]); rerender(); })
+          .on(E.ParticipantConnected, function (q) { learn(q); if (ROLES[q.identity] !== "listen" && window.SDSJoinSound) window.SDSJoinSound(); /* harp: someone took a chair */ if (myRole === "host" && window.SDSJoinOff) data({ type: "joinsound", on: false }, [q.identity]); var me = room && room.localParticipant.identity; if (me && HANDS[me]) data({ type: "hand", up: true }, [q.identity]); rerender(); })
           .on(E.ParticipantDisconnected, function (q) { forget(q.identity); rerender(); })
           .on(E.ParticipantMetadataChanged, function (m, q) { learn(q); rerender(); })
           .on(E.TrackSubscribed, function (track, pub, q) { if (track.kind === "audio") { var a = track.attach(); a.dataset.for = q.identity; $("raudio").appendChild(a); } rerender(); })
@@ -507,6 +542,9 @@
           .on(E.AudioPlaybackStatusChanged, function () { var b = $("raudioon"); if (b) b.hidden = room.canPlaybackAudio; });
         return room.connect(p.url, p.token).then(function () {
           var lp = room.localParticipant;
+          /* events can arrive before this point (a slow phone joining a table with people in it):
+             nothing is drawn from them until everyone here has their name */
+          ROWS = {}; live = true;
           learn(lp); room.remoteParticipants.forEach(learn);
           ME = LAB[lp.identity];
           joinedAt = joinedAt || Date.now();
@@ -523,7 +561,10 @@
                 return ready.then(function () { return lp.publishTrack(t); });
               }));
             } else {
-              pub = Promise.all([lp.setCameraEnabled(pre.cam), lp.setMicrophoneEnabled(pre.mic)]);
+              /* no preview: ask at most once more, and not at all when the browser already said no */
+              if (preDenied) { pub = Promise.resolve(); setTimeout(function () { toast(T("Your camera and microphone are off. Tap the buttons below to switch them on.")); }, 2500); }
+              else if (pre.cam && pre.mic && lp.enableCameraAndMicrophone) pub = lp.enableCameraAndMicrophone();
+              else pub = pre.cam ? lp.setCameraEnabled(true) : pre.mic ? lp.setMicrophoneEnabled(true) : Promise.resolve();
             }
             return pub.catch(function () {});
           }
@@ -568,11 +609,26 @@
     if (ps[0]) ps[0].textContent = T(ended ? "Thank you for sitting at this table." : removed ? "You can't go back into this table." : "The table is still going. You can go back in while it's live.");
     if (ps[1]) ps[1].hidden = true;
     back.hidden = ended || removed;
+    var rr = $("rrate"); if (rr) rr.remove();
+    if (satAsMember) {
+      if (ended) rate(ov.querySelector(".lacts"));
+      else if (!removed && ps[1]) { ps[1].hidden = false; ps[1].textContent = T("Rating and tips open when the table ends. You'll have 7 days."); }
+    }
     ov.hidden = false;
     reset();
   }
+  /* ---------- after the table: how was it, and TimeCoins (members only, saved to their account) ----------
+     The card is the members' page's own (app/rate.js), so both places look and work the same. */
+  function rate(before) {
+    if (!before) return;
+    before.insertAdjacentHTML("beforebegin", '<div id="rrate"></div>');
+    var box = $("rrate"), table = TABLE;
+    var go = function () { if (window.SDSRate) window.SDSRate.one(box, table); };
+    if (window.SDSRate) { go(); return; }
+    var sc = document.createElement("script"); sc.src = "/app/rate.js"; sc.onload = go; document.head.appendChild(sc);
+  }
   function reset() {
-    room = null; S.people = []; S.speaking = null; S.to = "all"; HANDS = {}; ROWS = {}; LAB = {}; IDS = {}; ROLES = {};
+    room = null; live = false; S.people = []; S.speaking = null; S.to = "all"; HANDS = {}; ROWS = {}; LAB = {}; IDS = {}; ROLES = {};
     want.cam = want.mic = null; allMuted = false;
     window.renderStage();
   }
@@ -634,7 +690,7 @@
     if (!e.target || !room) return;
     if (e.target.id === "compose") {
       e.preventDefault(); e.stopImmediatePropagation();
-      var i = $("txt"), v = i.value; i.value = ""; say(v); return;
+      var i = $("txt"), v = i.value; i.value = ""; try { i.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} /* the writing box goes back to one line */ say(v); return;
     }
     if (e.target.id !== "lform") return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -669,7 +725,7 @@
   function switchTo(role) {
     if (!room) return;
     leaving = "switch";
-    var old = room; room = null;
+    var old = room; room = null; live = false;
     old.disconnect().then(function () {
       reset();
       myRole = role; leaving = false;
@@ -690,7 +746,17 @@
       var target = want[kind];
       return (kind === "cam" ? lp.setCameraEnabled(target) : lp.setMicrophoneEnabled(target)).then(function () { return step(n + 1); });
     };
-    step(0).catch(function () {}).then(function () { want[kind] = null; busy[kind] = false; rerender(); });
+    step(0).catch(function (e) { return e || true; }).then(function (err) {
+      var asked = want[kind]; want[kind] = null; busy[kind] = false; rerender();
+      var cur = kind === "cam" ? lp.isCameraEnabled : lp.isMicrophoneEnabled;
+      /* switching on did not work: say why, so nobody keeps tapping a button that does nothing */
+      if (asked === true && !cur) {
+        var nm = err && err.name, what = T(kind === "cam" ? "camera" : "microphone");
+        toast(nm === "NotAllowedError" || nm === "SecurityError" ? T("This browser is blocking your") + " " + what + ". " + T("Allow it for this site in the browser's settings, then reload the page.")
+          : nm === "NotFoundError" || nm === "NotReadableError" ? T("Your") + " " + what + " " + T("can't be reached. Close other apps that use it, then reload the page.")
+          : T("Your") + " " + what + " " + T("didn't switch on. Reload the page and join again."));
+      }
+    });
   }
   function copyLink() {
     var u = new URL(location.href); u.hash = ""; u.search = "";

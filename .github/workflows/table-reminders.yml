@@ -1,0 +1,20 @@
+# The timer for table reminders. Every five minutes it asks the site to send the reminders that are due:
+# one email and one line on the bell, 30 minutes before a table, to its host and to everyone with a chair.
+# The address is open and gives nothing away; calling it twice sends nothing twice. No keys are needed here.
+# GitHub can run a timer a few minutes late, so a reminder arrives between 30 and about 20 minutes before.
+name: Table reminders
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: table-reminders
+  cancel-in-progress: true
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ask the site to send the reminders that are due
+        run: curl --fail --silent --show-error --max-time 30 https://timecapsule-9hb.pages.dev/api/app/tick

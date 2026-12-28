@@ -1,0 +1,608 @@
+/* The members' page of the real SitDownSociety (app/index.html), first slice.
+ *   signed out            a field for the email; a link to sign in is sent
+ *   #enter=...            the link from the email: confirms the address and signs in
+ *   signed in             the Tables page: real tables (save a chair, join); the bars of the mock-up
+ *   #people               the members, in the look of the People page
+ *   #conversations #chats #notifications   there, and empty until they are real
+ *   #q=<words>            search in the real tables and members
+ *   #p=<member>           a member's profile (your own: a few words about you can be written there)
+ *                         any member can host a table (three waiting at most) and remove their own
+ *   the owner (ADMIN_EMAIL in Cloudflare) also gets: invite a friend, members, removing any table
+ * Everything comes from /api/app/ (functions/api/app/, server/account.js). */
+(function () {
+  "use strict";
+  var API = "/api/app/", T = window.SDSTables, esc = T.esc;
+  var ME = null, DATA = null, ADMIN = null;
+  var view = document.getElementById("view"), meBox = document.getElementById("me");
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  function api(path, body) {
+    return fetch(API + path, {
+      method: body ? "POST" : "GET", credentials: "same-origin",
+      headers: body ? { "Content-Type": "application/json" } : {},
+      body: body ? JSON.stringify(body) : undefined,
+    }).then(function (r) { return r.json().catch(function () { return { error: "server" }; }); }, function () { return { error: "offline" }; });
+  }
+  var SAY = {
+    too_many: "Too many tries. Wait an hour and try again.",
+    not_configured: "SitDownSociety isn't open yet. Try again soon.",
+    bad_email: "This doesn't look like an email address.",
+    signed_in: "This address can't be changed here any more.",
+    bad_table: "Give the table a question, a topic, a day and an hour that is still to come.",
+    too_many_tables: "You have three tables waiting. Hold one of them first, or remove one.",
+    confirm_email: "Open the link we sent to your email first.",
+  };
+  var say = function (r) { return SAY[r.error] || "That didn't work. Check your connection and try again."; };
+  var validMail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+  function av(p, cls) { return '<span class="av ' + (cls || "") + '" aria-hidden="true">' + esc((p.name || "?").charAt(0).toUpperCase()) + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" onerror="this.remove()">' : "") + "</span>"; }
+  var app = document.querySelector(".app"), topBar = document.getElementById("top"), bnav = document.getElementById("bnav");
+  /* narrow: true = a small column (signed out), "wide" = the width of the mock-up's pages */
+  function show(html, narrow) { var k = KEEP; KEEP = null; view.className = narrow === "wide" ? "wide" : narrow ? "narrow" : ""; view.innerHTML = html; window.scrollTo({ top: k || 0 }); }
+  function bars(on) { app.classList.toggle("in", on); bnav.hidden = !on; if (!on) meBox.hidden = true; }
+
+  /* ---------- signed out ---------- */
+  function signin(title, lead) {
+    bars(false);
+    show('<section class="intro"><h1>' + (title || "Welcome back.") + '</h1><p class="lead">' + (lead || "Type your email and we'll send you a link to sign in.") + "</p></section>" +
+      '<section><form class="form" id="si" novalidate><div class="field"><label for="em">Your email</label><input class="inp" id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com"></div>' +
+      '<button class="primary" type="submit">Send me a link</button><p class="msg" role="status"></p></form>' +
+      '<p class="fine">New here? SitDownSociety is opening to a few friends first. To join, you need an invitation from a member.</p></section>', true);
+    var f = $("#si"), i = $("#em"), msg = $(".msg", f);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = i.value.trim();
+      if (!validMail(v)) { msg.textContent = SAY.bad_email; i.focus(); return; }
+      var b = $("button", f); b.disabled = true; msg.textContent = "";
+      api("signin", { email: v }).then(function (r) {
+        if (!r.ok) { b.disabled = false; msg.textContent = say(r); return; }
+        show('<section class="intro"><h1>Check your email.</h1><p class="lead">If <b style="font-weight:500;color:var(--text)">' + esc(v) + "</b> has an account, a link to sign in is on its way. It works once, for 24 hours. Look in your spam folder too.</p></section>", true);
+      });
+    });
+  }
+
+  /* ---------- the link from the email ---------- */
+  function enter(t) {
+    show('<section class="intro"><p class="lead">One moment…</p></section>', true);
+    api("enter", { t: t }).then(function (r) {
+      if (!r.ok) { signin("This link doesn't work any more.", "A link works once, for 24 hours. Type your email and we'll send you a new one."); return; }
+      if (r.onboarded) { load(); return; }
+      show('<section class="intro"><h1>Your email is confirmed.</h1><p class="lead">A few answers more and your chair is ready.</p><p><a class="primary" href="/app/join#name">Continue</a></p></section>', true);
+    });
+  }
+
+  /* ---------- signed in ---------- */
+  function load() {
+    return api("home").then(function (r) {
+      if (r.ok) {
+        if (!r.me.onboarded) { location.replace("/app/join#name"); return; }
+        DATA = r; ME = r.me;
+        return (ME.admin ? api("admin").then(function (a) { ADMIN = a.ok ? a : null; }) : Promise.resolve()).then(route);
+      }
+      if (r.error === "signed_out") signin();
+      else if (r.error === "not_configured") { bars(false); show('<section class="intro"><h1>Not open yet.</h1><p class="lead">SitDownSociety is being set up. Come back soon.</p></section>', true); }
+      else { bars(false); show('<section class="intro"><h1>That didn\'t work.</h1><p class="lead">Check your connection and open the page again.</p></section>', true); }
+    });
+  }
+  var reload = function () { return api("home").then(function (r) { if (r.ok) { DATA = r; ME = r.me; } }); };
+
+  function menu() {
+    bars(true); meBox.hidden = false;
+    meBox.innerHTML = '<button type="button" id="mb" aria-haspopup="true" aria-expanded="false" aria-label="Your account">' + av(ME) + '</button><div class="menu" id="mm" hidden>' +
+      '<div class="who"><b>' + esc(ME.name) + "</b>" + esc(ME.email) + "</div>" +
+      '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="/app/join#name">Edit my profile</a>' + (ME.admin ? '<a href="#people">Invite a friend</a>' : "") + '<a href="/app/terms">Terms &amp; Privacy</a><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+  }
+  document.addEventListener("click", function (e) {
+    var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
+    var k = e.target.closest && e.target.closest("[data-m]");
+    if (e.target.closest && e.target.closest("#mb")) { mm.hidden = !mm.hidden; mb.setAttribute("aria-expanded", !mm.hidden); if (mm.hidden) menu(); return; }
+    if (k) {
+      var w = k.dataset.m;
+      if (w === "out") api("signout", {}).then(function () { location.href = "/app/"; });
+      if (w === "del") k.outerHTML = '<div class="sure">Delete your account and everything in it?<span><button type="button" class="del" data-m="gone">Delete</button><button type="button" data-m="keep">Keep it</button></span></div>';
+      if (w === "keep") menu();
+      if (w === "gone") api("delete", {}).then(function () { location.href = "/app/"; });
+      return;
+    }
+    if (!mm.hidden && !e.target.closest("#mm")) menu(); /* a tap outside only closes it */
+  });
+  document.addEventListener("keydown", function (e) { var mm = $("#mm"); if (e.key === "Escape" && mm && !mm.hidden) { menu(); $("#mb").focus(); } });
+
+  /* The list of the Tables page of the mock-up (help/live-pages/agenda.html, its phone look):
+     live tables as cards, the rest as rows under a heading for each day. */
+  var door = function (t) { return "/live-table/timecapsule-live-table-real?table=" + encodeURIComponent(t.id) + "&title=" + encodeURIComponent(t.title); };
+  var free = function (t) { var n = Math.max(0, t.seats - t.people.length); return n === 1 ? "1 chair free" : n + " chairs free"; };
+  var hostOf = function (t) { return t.people.filter(function (p) { return p.id === t.host; })[0] || { name: "", id: "" }; };
+  function sub(t) {
+    var h = hostOf(t);
+    return '<span class="tsub"><i style="--c:' + (T.TOPICS[t.topic] || "#A9B0D6") + '"></i>' + esc(t.topic) + ' <span class="hs">· Host <b>' + (h.id === ME.id ? "You" : esc(h.name)) + "</b></span></span>";
+  }
+  var mayEnd = function (t) { return t.host === ME.id || ME.admin; };
+  var endLink = function (t) { return mayEnd(t) ? '<button type="button" class="tend" data-pend>Remove</button>' : ""; };
+  function liveCard(t) {
+    var min = Math.max(0, Math.round((DATA.now - t.starts_at) / 6e4)), h = hostOf(t);
+    var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
+    return '<li class="lcard" data-pid="' + esc(t.id) + '"><div class="lt"><span class="lv"><i></i>LIVE</span>' + (t.live ? "<span>" + min + " min</span>" : "<span>Door open</span>") + '<span class="fr">' + free(t) + "</span></div>" +
+      "<b>" + esc(t.title) + "</b>" + sub(t) +
+      '<div class="lb"><span class="lf">' + faces.slice(0, 3).map(function (p) { return av(p); }).join("") + (faces.length > 3 ? "<em>+" + (faces.length - 3) + "</em>" : "") + "</span>" +
+      '<a class="lj" data-pjoin href="' + door(t) + '" target="_top">Join</a></div>' + endLink(t) + "</li>";
+  }
+  function dayRow(t) {
+    var d = new Date(t.starts_at), hm = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).split(" ");
+    var min = Math.round((t.starts_at - DATA.now) / 6e4);
+    var b = t.host === ME.id ? '<span class="sv on">Hosting</span>'
+      : t.mine ? '<button class="sv on" type="button" data-pchair="0" aria-pressed="true">Chair saved</button>'
+      : t.people.length >= t.seats ? '<span class="sv full">Table full</span>'
+      : '<button class="sv" type="button" data-pchair="1" aria-pressed="false">Save</button>';
+    return '<li class="drow" data-pid="' + esc(t.id) + '"><span class="tm"><b>' + hm[0] + "<small>" + (hm[1] || "") + "</small></b>" + (min > 0 && min <= 60 ? "<i>in " + min + " min</i>" : "") + "</span>" +
+      '<span class="ti"><b>' + esc(t.title) + "</b>" + sub(t) + endLink(t) + '</span><span class="ta">' + b + "<small>" + free(t) + "</small></span></li>";
+  }
+  function dayName(ms) {
+    var d = new Date(ms), n = new Date(DATA.now), day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    var days = Math.round((day(d) - day(n)) / 864e5);
+    if (days <= 0) return (ms - DATA.now) <= 36e5 ? "Starting soon" : "Today";
+    if (days === 1) return "Tomorrow";
+    return d.toLocaleDateString("en-US", { weekday: "short" }) + " " + d.getDate() + " " + d.toLocaleDateString("en-US", { month: "short" });
+  }
+  /* the row above the list. Phone: All | Live now and the topics as a quiet menu. Wide screen: the mock-up's pills. */
+  var FILTER = { day: "all", topic: "" };
+  var dayDiff = function (ms) { var day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); }; return Math.round((day(new Date(ms)) - day(new Date(DATA.now))) / 864e5); };
+  var waiting = function (t) { return t.open && t.people.length <= 1; };
+  function fits(t) {
+    var d = FILTER.day;
+    if (FILTER.topic && t.topic !== FILTER.topic) return false;
+    return d === "all" || (d === "live" && t.open) || (d === "wait" && waiting(t)) || (d === "0" && dayDiff(t.starts_at) <= 0) || (d === "1" && dayDiff(t.starts_at) === 1) ||
+      (d === "week" && dayDiff(t.starts_at) < 7) || (d === "mine" && (t.mine || t.host === ME.id));
+  }
+  function filterRow() {
+    var n = DATA.tables.filter(function (t) { return t.open; }).length, w = DATA.tables.filter(waiting).length;
+    var topics = '<select class="tfq" data-ftop aria-label="Topic"><option value="">All topics</option>' + Object.keys(T.TOPICS).map(function (t) { return "<option" + (FILTER.topic === t ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("") + "</select>";
+    var pill = function (k, label, extra) { return '<button type="button" class="tp" data-day="' + k + '" aria-pressed="' + (FILTER.day === k) + '">' + (extra || "") + label + "</button>"; };
+    return '<div class="tfil ph"><span class="tft" role="group" aria-label="Show"><button type="button" data-day="all" aria-pressed="' + (FILTER.day !== "live") + '">All</button><button type="button" data-day="live" aria-pressed="' + (FILTER.day === "live") + '">Live now' + (n ? " <i>" + n + "</i>" : "") + "</button></span>" + topics + "</div>" +
+      '<div class="frow dk"><div class="pills" role="group" aria-label="When">' + pill("all", "All") + pill("live", "Live now" + (n ? " <i>" + n + "</i>" : ""), '<span class="dot"></span>') + pill("wait", "Waiting for guests" + (w ? " <i>" + w + "</i>" : "")) +
+      pill("0", "Today") + pill("1", "Tomorrow") + pill("week", "This week") + pill("mine", "My tables") + "</div>" + topics + "</div>";
+  }
+  var TICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M8.34 5.11A7.8 7.8 0 0 1 15.66 5.11M18.89 8.34A7.8 7.8 0 0 1 18.89 15.66M15.66 18.89A7.8 7.8 0 0 1 8.34 18.89M5.11 15.66A7.8 7.8 0 0 1 5.11 8.34"/></svg>';
+  var clock = function (ms) { return new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); };
+  var left = function (t) { var n = Math.max(0, t.seats - t.people.length); return n ? '<span class="cc-seats">' + (n === 1 ? "1 chair left" : n + " chairs left") + "</span>" : '<span class="cc-seats none">Table full</span>'; };
+  /* the one button of a table that has not opened yet */
+  function act(t, long) {
+    return t.host === ME.id ? '<span class="jbtn on">Hosting</span>'
+      : t.mine ? '<button class="jbtn on" type="button" data-pchair="0" aria-pressed="true">Chair saved</button>'
+      : t.people.length >= t.seats ? '<span class="jbtn soft">Table full</span>'
+      : '<button class="jbtn soft" type="button" data-pchair="1" aria-pressed="false">' + (long ? "Save a chair" : "Save") + "</button>";
+  }
+  /* wide screen: a card of the mock-up's Tables page. A table has no picture yet, so the card shows the mock-up's plain top. */
+  function card(t) {
+    var h = hostOf(t), min = Math.round((DATA.now - t.starts_at) / 6e4), to = Math.round((t.starts_at - DATA.now) / 6e4);
+    var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
+    var empty = Math.max(0, t.seats - faces.length), ems = "";
+    for (var i = 0; i < empty; i++) ems += '<em aria-hidden="true"' + (i ? "" : ' class="first"') + "></em>";
+    var when = t.live ? '<span class="cc-live">LIVE<span>' + min + " of 60 min</span></span>" : t.open ? '<span class="cc-when">Door open · starts ' + clock(t.starts_at) + "</span>" : '<span class="cc-when">Starts in ' + to + " min · " + clock(t.starts_at) + "</span>";
+    return '<li class="cc' + (t.open ? "" : " soon") + '" data-pid="' + esc(t.id) + '" style="--c:' + (T.TOPICS[t.topic] || "#A9B0D6") + '"><div class="cc-hd">' + TICON + '</div><div class="cc-in">' +
+      (t.live ? '<div class="cc-hour"><i style="width:' + Math.min(100, min / 0.6) + '%"></i></div>' : "") +
+      '<div class="cc-top"><span class="cc-topic"><i></i>' + esc(t.topic) + "</span>" + when + "</div><h3>" + esc(t.title) + '</h3><div class="cc-host">with <b>' + (h.id === ME.id ? "you" : esc(h.name)) + "</b>" + (h.country ? " · " + esc(h.country) : "") + "</div>" +
+      '<div class="cc-foot"><span class="cc-faces">' + faces.map(function (p) { return av(p); }).join("") + ems + "</span>" + left(t) +
+      (t.open ? '<a class="jbtn" data-pjoin href="' + door(t) + '" target="_top">Join table</a>' : act(t, true)) + endLink(t) + "</div></div></li>";
+  }
+  function evRow(t) {
+    var hm = clock(t.starts_at).split(" "), h = hostOf(t);
+    var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
+    return '<li class="ev" data-pid="' + esc(t.id) + '" style="--c:' + (T.TOPICS[t.topic] || "#A9B0D6") + '"><div class="tm"><b>' + hm[0] + "<small>" + (hm[1] || "") + '</small></b></div><div class="ei"><div class="th">' + TICON + '</div><div class="et"><h3>' + esc(t.title) + "</h3>" + sub(t) + "</div></div>" +
+      '<div class="chairs"><span class="fc">' + faces.map(function (p) { return av(p); }).join("") + '</span><span class="cfr">' + free(t) + "</span></div>" + '<span class="eva">' + act(t, true) + endLink(t) + "</span></li>";
+  }
+  function tablesBlock(list) {
+    var all = list || DATA.tables.filter(fits);
+    if (!all.length) return '<p class="pfem">' + (list ? "No table matches." : DATA.tables.length ? "No table here right now." : "No table is planned yet. Host the first one.") + "</p>";
+    var now = all.filter(function (t) { return t.open; }), later = all.filter(function (t) { return !t.open; }), groups = [];
+    later.forEach(function (t) { var n = dayName(t.starts_at), g = groups[groups.length - 1]; if (!g || g.n !== n) groups.push(g = { n: n, t: [] }); g.t.push(t); });
+    var count = function (g) { return g.t.length + (g.t.length === 1 ? " table" : " tables"); };
+    /* phone look */
+    return '<div class="ph">' + (now.length ? '<ul class="lcards">' + now.map(liveCard).join("") + "</ul>" : "") +
+      groups.map(function (g) {
+        return '<div class="day"><h2>' + g.n + "</h2><p>" + (g.n === "Starting soon" ? "within the next hour" : count(g)) + '</p></div><ul class="drows">' + g.t.map(dayRow).join("") + "</ul>";
+      }).join("") + "</div>" +
+      /* wide screen: cards for what is on now or within the hour, list rows for the days after */
+      '<div class="dk">' + (now.length ? '<div class="sec"><div class="sh"><h2>Happening now</h2><span class="lv"><i></i>' + now.length + (now.length === 1 ? " open table" : " open tables") + '</span></div><ul class="cgrid">' + now.map(card).join("") + "</ul></div>" : "") +
+      groups.map(function (g) {
+        return '<div class="sec"><div class="sh"><h2>' + g.n + "</h2><span>" + (g.n === "Starting soon" ? "within the next hour" : count(g)) + "</span></div>" +
+          (g.n === "Starting soon" ? '<ul class="cgrid">' + g.t.map(card).join("") + "</ul>" : '<ul class="agenda">' + g.t.map(evRow).join("") + "</ul>") + "</div>";
+      }).join("") + "</div>";
+  }
+  /* ---------- People, in the look of the mock-up's People page ---------- */
+  var PF = { f: "all", topic: "", sort: "soon" };
+  var hosting = function (p) { return DATA.tables.filter(function (t) { return t.host === p.id; })[0]; };
+  function personCard(p) {
+    var t = hosting(p), place = [p.city, p.met ? "Met at “" + p.met + "”" : ""].filter(Boolean).map(esc).join(" · ");
+    var next = !t ? '<div class="next idle">No table planned yet</div>'
+      : t.open ? '<div class="next" data-pid="' + esc(t.id) + '"><div class="w"><small class="lv">Live now</small><span>' + esc(t.title) + '</span></div><a class="jb" data-pjoin href="' + door(t) + '" target="_top">Join</a></div>'
+      : '<div class="next" data-pid="' + esc(t.id) + '"><div class="w"><small>Hosting ' + dayName(t.starts_at).replace("Starting soon", "soon") + " · " + clock(t.starts_at) + "</small><span>" + esc(t.title) + "</span></div>" +
+        (t.mine ? '<button class="jb save" type="button" data-pchair="0" aria-pressed="true">Saved</button>' : t.people.length >= t.seats ? "" : '<button class="jb save" type="button" data-pchair="1" aria-pressed="false">Save</button>') + "</div>";
+    return '<li class="pc' + (t && t.open ? " live" : "") + '"><a class="cover" href="#p=' + esc(p.id) + '" aria-label="Open ' + esc(p.name) + '\'s profile"></a><div class="bd"></div><div class="pb">' + av(p) +
+      '<div class="nm">' + esc(p.name) + "</div>" + (place ? '<div class="loc">' + place + "</div>" : "") + (p.bio ? '<p class="bio">' + esc(p.bio) + "</p>" : "") +
+      (p.topics.length ? '<div class="tags">' + p.topics.map(function (x) { return '<span><i style="--c:' + T.TOPICS[x] + '"></i>' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
+      '<div class="stats"><span><b>' + p.tables + '</b>tables</span><span class="co"><b>' + p.coins + "</b>TimeCoins</span></div>" + next + "</div></li>";
+  }
+  var others = function () { return DATA.people.filter(function (p) { return p.id !== ME.id; }); };
+  function peopleGrid(list) {
+    var all = list || others().filter(function (p) {
+      var t = hosting(p), f = PF.f;
+      if (PF.topic && p.topics.indexOf(PF.topic) < 0) return false;
+      return f === "all" || (f === "live" && DATA.tables.some(function (x) { return x.open && x.people.some(function (y) { return y.id === p.id; }); })) || (f === "today" && t && dayDiff(t.starts_at) <= 0);
+    });
+    if (!list && PF.sort === "soon") all = all.slice().sort(function (a, b) { var x = hosting(a), y = hosting(b); return (x ? x.starts_at : Infinity) - (y ? y.starts_at : Infinity); });
+    if (!list && PF.sort === "new") all = all.slice().reverse();
+    var none = { cross: "Nobody yet. People who love the same books and films as you will show here.", trusted: "Nobody is Trusted yet.", follow: "You are not following anyone yet.", live: "Nobody is at a table right now.", today: "Nobody is hosting today." };
+    return '<div class="sh"><h2>' + (list ? "People" : "Hosts and regulars") + "</h2><span>" + all.length + (all.length === 1 ? " person" : " people") + "</span></div>" +
+      (all.length ? '<ul class="pgrid">' + all.map(personCard).join("") + "</ul>" : '<p class="pfem">' + (list ? "No member matches." : none[PF.f] || (others().length ? "Nobody here for this topic." : "Nobody else is here yet. Friends you invite will show here.")) + "</p>");
+  }
+  function people() {
+    menu();
+    var met = others().filter(function (p) { return p.met; });
+    var pill = function (k, label, dot) { return '<button type="button" class="tp" data-pf="' + k + '" aria-pressed="' + (PF.f === k) + '">' + (dot ? '<span class="dot"></span>' : "") + label + "</button>"; };
+    show('<section class="hero"><h1>Find your people</h1><p>Meet the hosts and regulars behind the tables.</p></section>' +
+      '<div class="frow"><div class="pills" role="group" aria-label="Show">' + pill("all", "Everyone") + pill("cross", "Crossing universes") + pill("live", "Live now", 1) + pill("today", "Hosting today") + pill("trusted", "Trusted") + pill("follow", "Following") + "</div>" +
+      '<select class="tfq" data-pftop aria-label="Topic"><option value="">All topics</option>' + Object.keys(T.TOPICS).map(function (t) { return "<option" + (PF.topic === t ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("") + "</select>" +
+      '<select class="tfq" data-pfsort aria-label="Order"><option value="soon"' + (PF.sort === "soon" ? " selected" : "") + '>Hosting soonest</option><option value="new"' + (PF.sort === "new" ? " selected" : "") + ">Newest members</option></select></div>" +
+      '<section class="sec"><div class="sh"><h2>You\'ve sat with</h2><span>Say hello, or sit with them again</span></div>' +
+      (met.length ? '<div class="met">' + met.map(function (p) { return '<a class="mc" href="#p=' + esc(p.id) + '">' + av(p) + '<span style="min-width:0"><b>' + esc(p.name) + "</b><small>Met at “" + esc(p.met) + "”</small></span></a>"; }).join("") + "</div>"
+        : '<p class="pfem">After your first table, the people you sat with will show here.</p>') + "</section>" +
+      '<section class="sec" id="pgrid">' + peopleGrid() + "</section>" +
+      (ME.admin && ADMIN ? tools() : ""), "wide");
+    if (ME.admin && ADMIN) wireTools();
+  }
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pf]"); if (!b) return;
+    PF.f = b.dataset.pf; view.querySelectorAll("[data-pf]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); $("#pgrid").innerHTML = peopleGrid();
+  });
+  view.addEventListener("change", function (e) {
+    if (e.target.matches("[data-pftop]")) PF.topic = e.target.value; else if (e.target.matches("[data-pfsort]")) PF.sort = e.target.value; else return;
+    $("#pgrid").innerHTML = peopleGrid();
+  });
+
+  /* ---------- Conversations, Chats, Notifications: the mock-up's pages, with nothing in them yet ---------- */
+  var GLASS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.75" cy="10.75" r="6.25"/><path d="M15.5 15.5l4.5 4.5"/></svg>';
+  var pillRow = function (names) { return '<div class="pills" role="group" aria-label="Show">' + names.map(function (n, i) { return '<button type="button" class="tp" data-quiet aria-pressed="' + !i + '">' + n + "</button>"; }).join("") + "</div>"; };
+  function conversations() {
+    menu();
+    show('<section class="hero"><h1>Conversations</h1><p>Conversations are what a table leaves behind. Organized by topic, they let you revisit what was said, then ask the host for a chair at the next round and help write what comes next.</p></section>' +
+      '<section class="page"><label class="sfield">' + GLASS + '<input type="search" placeholder="Search conversations" aria-label="Search conversations" autocomplete="off"></label>' + pillRow(["All"]) +
+      '<p class="count"><b>0</b> conversations · <b>0</b> topics</p><p class="pfem">No conversations yet. The first ones will show here after the first tables.</p></section>', "wide");
+  }
+  function chats() {
+    menu();
+    show('<section class="page"><h1 class="sm">Chats</h1><label class="sfield">' + GLASS + '<input type="search" placeholder="Search people and tables" aria-label="Search chats" autocomplete="off"></label>' + pillRow(["All", "People", "Tables", "Unread"]) +
+      '<p class="pfem">No chats yet. Messages with people you meet at a table will show here.</p></section>');
+  }
+  /* The bell: a teal dot while a line is unread. Today the only line is "your table starts in 30 minutes". */
+  function bell() {
+    var a = document.querySelector('.tic[href="#notifications"]'); if (!a) return;
+    var n = ((DATA && DATA.notes) || []).filter(function (x) { return x.unread; }).length, dot = a.querySelector(".tdot");
+    if (n && !dot) a.insertAdjacentHTML("beforeend", '<i class="tdot" aria-hidden="true"></i>'); else if (!n && dot) dot.remove();
+    a.setAttribute("aria-label", n ? "Notifications, " + n + " new" : "Notifications");
+  }
+  function ago(ms) {
+    var m = Math.max(0, Math.round((Date.now() - ms) / 6e4));
+    return m < 1 ? "Just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : dayOf(ms);
+  }
+  function noteRow(n) {
+    var hm = new Date(n.starts_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    var over = Date.now() > n.starts_at;
+    return '<a class="nrow' + (n.unread ? " new" : "") + '" href="#">' + '<span class="nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>' +
+      '<span class="ntx"><b>' + (over ? "Your table started at " + esc(hm) + "." : "Your table starts at " + esc(hm) + ".") + "</b><span>" + esc(n.title) + '</span></span><span class="nwhen">' + esc(ago(n.at)) + "</span></a>";
+  }
+  function notifications() {
+    menu();
+    var notes = (DATA && DATA.notes) || [];
+    show('<section class="hero"><h1>Notifications</h1><p>What happened at your tables while you were away.</p></section>' +
+      '<section class="page">' + pillRow(["All", "Unread", "Tables", "Tips and feedback", "People"]) +
+      (notes.length ? '<div class="nlist">' + notes.map(noteRow).join("") + "</div>" : '<p class="pfem">Nothing new.</p>') + "</section>");
+    if (notes.some(function (x) { return x.unread; })) api("notes-read", {}).then(function () { notes.forEach(function (x) { x.unread = false; }); bell(); });
+  }
+  /* while the page is open, look once a minute: the bell fills in by itself (and the look also lets a due reminder go out) */
+  setInterval(function () {
+    if (!ME || document.hidden) return;
+    reload().then(function () { bell(); if (PAGE === "notifications") notifications(); });
+  }, 60000);
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-quiet]"); if (!b) return;
+    b.parentNode.querySelectorAll("[data-quiet]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+  });
+
+  /* ---------- search: the real tables and members ---------- */
+  function search(q) {
+    menu();
+    var w = q.toLowerCase(), has = function (v) { return String(v || "").toLowerCase().indexOf(w) >= 0; };
+    var tb = DATA.tables.filter(function (t) { return has(t.title) || has(t.topic) || has(hostOf(t).name); });
+    var pp = DATA.people.filter(function (p) { return has(p.name) || has(p.city) || has(p.country) || has(p.bio) || p.topics.some(has); });
+    show('<section class="hero"><h1>“' + esc(q) + '”</h1><p>' + (tb.length + pp.length ? "What we found in the tables and among the members." : "Nothing found. Try another word.") + "</p></section>" +
+      (tb.length ? '<section class="tps" id="tbs">' + tablesBlock(tb) + "</section>" : "") + (pp.length ? '<section class="sec">' + peopleGrid(pp) + "</section>" : ""), "wide");
+  }
+  var BACK = "";
+  topBar.addEventListener("input", function (e) {
+    if (!e.target.matches("[data-q]") || !ME) return;
+    var v = e.target.value.trim(), was = /^#q=/.test(location.hash);
+    if (!was) BACK = location.hash;
+    topBar.querySelectorAll("[data-q]").forEach(function (i) { if (i !== e.target) i.value = e.target.value; });
+    try { history.replaceState(null, "", v ? "#q=" + encodeURIComponent(v) : (BACK || location.pathname)); } catch (er) {}
+    route();
+  });
+  topBar.addEventListener("click", function (e) {
+    if (e.target.closest("[data-sopen]")) { topBar.classList.add("sopen"); $(".tsbar input", topBar).focus(); }
+    if (e.target.closest("[data-sclose]")) {
+      topBar.classList.remove("sopen");
+      var i = $(".tsbar input", topBar); if (i.value) { i.value = ""; i.dispatchEvent(new Event("input", { bubbles: true })); }
+    }
+  });
+
+  /* ---------- a member's profile ---------- */
+  /* The look of the Profile page of the mock-up (profile/timecapsule-profile-v2.html, new-member-profile/):
+     starry backdrop, photo in the middle, name, city, topics, three numbers, then tabs. */
+  var PENCIL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L6 13l-3.4.8.8-3.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  var WORDS = [["mind", "Mind-blowing"], ["pleasant", "Pleasant"], ["not", "Not so inspiring"]];
+  var stat = function (n, label, gold) { return "<div><dd" + (gold ? ' class="gold"' : n ? ' class="on"' : "") + ">" + n + "</dd><dt>" + label + "</dt></div>"; };
+  function bioBlock(p) {
+    if (!p.me) return p.bio ? '<p class="bio">' + esc(p.bio) + "</p>" : "";
+    return '<div id="bio">' + (p.bio ? '<p class="bio">' + esc(p.bio) + '</p><button type="button" class="link" data-bio>Change these words</button>'
+      : '<button type="button" class="link" data-bio>Add a few words about you</button>') + "</div>";
+  }
+  function profile(id) {
+    menu();
+    var keep = KEEP; KEEP = null;
+    if (keep == null) show('<section class="intro"><p class="lead">One moment…</p></section>', true);
+    api("person?id=" + encodeURIComponent(id)).then(function (r) {
+      if (location.hash !== "#p=" + id) return; /* the person went somewhere else meanwhile */
+      if (!r.ok) { show('<section class="intro"><a class="link" href="#people">‹ Everyone</a><h1>This member isn\'t here any more.</h1></section>', true); return; }
+      var p = r.person, place = [p.city, p.country].filter(Boolean).join(", ");
+      var theirs = DATA.tables.filter(function (t) { return t.people.some(function (x) { return x.id === p.id; }); });
+      var said = WORDS.filter(function (w) { return p.words[w[0]]; });
+      var since = "Member since " + new Date(p.since).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      var meta = (p.tables ? [place, since] : ["New member", place]).filter(Boolean).map(esc).join(" · ");
+      PROFILE = p;
+      show('<section class="pf"><div class="pfbk" aria-hidden="true"><i></i></div>' +
+        '<a class="pfback" href="#people">‹ Everyone</a>' + (p.me ? '<a class="pfedit" href="/app/join#name">' + PENCIL + "Edit profile</a>" : "") +
+        av(p, "xl") + "<h1>" + esc(p.name) + "</h1>" + (meta ? '<p class="pfmeta">' + meta + "</p>" : "") +
+        (p.topics.length ? '<ul class="tops">' + p.topics.map(function (t) { return '<li><i style="--c:' + T.TOPICS[t] + '"></i>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+        bioBlock(p) +
+        '<dl class="pfstats">' + stat(p.tables, "Tables") + stat(0, "Conversations") + stat(p.coins, "Tips", true) + "</dl></section>" +
+        (p.me && !p.tables ? '<p class="pffill"><span>Your profile fills in as you talk.</span><a href="#">Find your first table</a></p>' : "") +
+        /* every section of the Profile page is here; what has nothing real behind it yet stays empty */
+        '<section class="pfuni"><h2 class="pfh2">Universe</h2><p class="pfem">' + (p.me ? "Books and films you love will show here." : "Nothing here yet.") + "</p></section>" +
+        '<section class="pfsec"><div class="pftabs" role="group" aria-label="Profile sections">' +
+        [["tb", "Tables"], ["cv", "Conversations"], ["fb", "Feedbacks"]].concat(p.me ? [["fw", "Following"]] : []).map(function (x, i) { return '<button type="button" data-pt="' + x[0] + '" aria-pressed="' + !i + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+        '<div data-pp="tb" id="tbs">' + (theirs.length || p.past.length ? '<ul class="list">' +
+          (theirs.length ? '<li class="tgrp"><h3>Current tables <span>' + theirs.length + "</span></h3></li>" + theirs.map(curRow).join("") : "") +
+          (p.past.length ? '<li class="tgrp"><h3>Past tables <span>' + p.past.length + "</span></h3></li>" + p.past.map(pastRow).join("") : "") + "</ul>"
+          : '<p class="pfem">' + (p.me ? 'No tables yet. <a href="#">Save your first chair</a> or <a href="#host">host one</a>.' : "No tables yet.") + "</p>") + "</div>" +
+        '<div data-pp="fb" hidden>' + (said.length ? '<p class="pfem">What guests said about ' + (p.me ? "your" : esc(p.name) + "'s") + ' tables</p><ul class="pfsaid">' + said.map(function (w) { return "<li><b>" + p.words[w[0]] + "</b>" + w[1] + "</li>"; }).join("") + "</ul>"
+          : '<p class="pfem">Kind words people leave after a table will show here.</p>') + "</div>" +
+        '<div data-pp="cv" hidden><p class="pfem">' + (p.me ? "After a table, its Conversation appears here for you to revisit." : "No conversations yet.") + "</p></div>" +
+        (p.me ? '<div data-pp="fw" hidden><p class="pfem">Nobody yet. <a href="#people">Find your people</a>.</p></div>' : "") + "</section>");
+      if (keep != null) window.scrollTo({ top: keep });
+    });
+  }
+  /* the rows of the Profile page's Tables tab: a date tile, the question, when and chairs, the topic, one button */
+  var tile = function (ms, live) { var d = new Date(ms); return live ? '<span class="dtile lv" aria-hidden="true"><b>LIVE</b></span>' : '<span class="dtile" aria-hidden="true"><u>' + d.toLocaleDateString("en-US", { month: "short" }) + "</u><b>" + d.getDate() + "</b></span>"; };
+  var dayOf = function (ms) { var d = new Date(ms); return d.toLocaleDateString("en-US", { weekday: "short" }) + " " + d.getDate() + " " + d.toLocaleDateString("en-US", { month: "short" }); };
+  var tag = function (t) { return '<span class="ttags"><i style="--c:' + (T.TOPICS[t] || "#A9B0D6") + '">' + esc(t) + "</i></span>"; };
+  function curRow(t) {
+    var free = Math.max(0, t.seats - t.people.length);
+    var when = t.live ? "Live now" : dayOf(t.starts_at) + " · " + new Date(t.starts_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    var b = t.open ? '<a class="tvb go" data-pjoin href="/live-table/timecapsule-live-table-real?table=' + encodeURIComponent(t.id) + "&title=" + encodeURIComponent(t.title) + '" target="_top">Join</a>'
+      : t.host === ME.id ? '<button class="tvb" type="button" data-pend>Remove</button>'
+      : t.mine ? '<button class="tvb" type="button" data-pchair="0" aria-pressed="true">Saved</button>'
+      : free ? '<button class="tvb" type="button" data-pchair="1" aria-pressed="false">Save</button>' : "";
+    return '<li class="trow" data-pid="' + esc(t.id) + '">' + tile(t.starts_at, t.live) + '<div class="tinfo"><b>' + esc(t.title) + "</b><small>" + when + " · " + t.people.length + " of " + t.seats + " chairs</small>" + tag(t.topic) + "</div>" + b + "</li>";
+  }
+  function pastRow(t) {
+    return '<li class="trow">' + tile(t.starts_at) + '<div class="tinfo"><b>' + esc(t.title) + "</b><small>" + dayOf(t.starts_at) + " · " + t.n + (t.n === 1 ? " person" : " people") + "</small>" + tag(t.topic) + "</div></li>";
+  }
+  view.addEventListener("click", function (e) {
+    if (!e.target.closest || !ME) return;
+    var li = e.target.closest("[data-pid]"), c = e.target.closest("[data-pchair]"), x = e.target.closest("[data-pend]"), j = e.target.closest("[data-pjoin]");
+    if (!li) return;
+    var again = function () { return reload().then(redraw); };
+    var need = function () { view.querySelectorAll("ul + .tcmail").forEach(function (n) { n.remove(); }); li.closest("ul").insertAdjacentHTML("afterend", T.linkNote(ME.email, "to save a chair or join a table")); };
+    var sure = function () { return ME.confirmed ? Promise.resolve(true) : reload().then(function () { return ME.confirmed; }); };
+    if (c) sure().then(function (ok) { if (!ok) { need(); return; } c.disabled = true; api("chair", { table: li.dataset.pid, on: c.dataset.pchair === "1" }).then(again); });
+    if (x) { if (x.dataset.sure) { x.disabled = true; api("table-end", { id: li.dataset.pid }).then(again); } else { x.dataset.sure = "1"; x.textContent = "Tap again to remove"; } }
+    if (j) { try { localStorage.setItem("tc-video-name", ME.name); } catch (er) {} if (!ME.confirmed) { e.preventDefault(); sure().then(function (ok) { if (ok) location.href = j.href; else need(); }); } }
+  });
+  view.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-pt]"); if (!t) return;
+    view.querySelectorAll("[data-pt]").forEach(function (b) { b.setAttribute("aria-pressed", b === t); });
+    view.querySelectorAll("[data-pp]").forEach(function (b) { b.hidden = b.dataset.pp !== t.dataset.pt; });
+  });
+  var PROFILE = null, KEEP = null; /* KEEP: where the page was scrolled, when the profile is drawn again after a tap */
+  /* your own few words: written and saved in place */
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-bio]"); if (!b || !PROFILE || !PROFILE.me) return;
+    var box = $("#bio");
+    box.innerHTML = '<form class="form" novalidate><div class="field"><label for="bt">A few words about you</label><textarea class="inp" id="bt" rows="3" maxlength="200">' + esc(PROFILE.bio) + '</textarea></div>' +
+      '<span class="acts"><button class="primary" type="submit">Save</button><button class="calm" type="button" data-bio-no>Cancel</button></span><p class="msg" role="status"></p></form>';
+    var f = $("form", box), ta = $("#bt"); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    $("[data-bio-no]", f).addEventListener("click", function () { box.outerHTML = bioBlock(PROFILE); });
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var sb = $("button", f); sb.disabled = true;
+      api("me", { bio: ta.value }).then(function (r) {
+        if (!r.ok) { sb.disabled = false; $(".msg", f).textContent = say(r); return; }
+        PROFILE.bio = r.me.bio; ME = r.me; box.outerHTML = bioBlock(PROFILE);
+      });
+    });
+  });
+  var PAGE = "";
+  /* after a tap changed something: the Tables page draws its list again, any other page is drawn again where it was */
+  function redraw() {
+    if (PAGE === "tables") { $("#tfil").innerHTML = filterRow(); $("#tbs").innerHTML = tablesBlock(); }
+    else { KEEP = window.scrollY; route(); }
+  }
+  function route() {
+    var h = location.hash, m = h.match(/^#p=([a-f0-9]{16})$/), q = h.match(/^#q=(.+)$/), words = "";
+    if (q) { try { words = decodeURIComponent(q[1]).trim(); } catch (e) {} }
+    PROFILE = null;
+    PAGE = m ? "profile" : words ? "search" : { "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
+    document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    topBar.querySelectorAll(".tic").forEach(function (a) { if (a.getAttribute("href") === "#" + PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    bell();
+    if (!words) { topBar.classList.remove("sopen"); topBar.querySelectorAll("[data-q]").forEach(function (i) { i.value = ""; }); }
+    if (m) profile(m[1]);
+    else if (words) search(words);
+    else if (PAGE === "people") people();
+    else if (PAGE === "conversations") conversations();
+    else if (PAGE === "chats") chats();
+    else if (PAGE === "notifications") notifications();
+    else {
+      home();
+      /* "Host a table" in the bars: the form opens in place on the Tables page */
+      if (h === "#host") { try { history.replaceState(null, "", location.pathname); } catch (e) {} var b = $("[data-host]"); if (b) b.click(); }
+    }
+  }
+  function home() {
+    menu();
+    show('<section class="intro tpi"><h1>Pull up a chair</h1><p class="lead">No feeds, no algorithms. Just people, live.<br><button type="button" class="inl" data-host>Host your table today.</button></p><div id="host"></div>' +
+      (ME.confirmed ? "" : T.linkNote(ME.email, "to save a chair or join a table")) + "</section>" +
+      '<section class="tps"><div id="tfil">' + filterRow() + '</div><div id="tbs">' + tablesBlock() + "</div></section>" +
+      /* on the Tables page of the mock-up; nothing real behind it yet, so it is there and empty */
+      '<section class="tasked"><div class="day"><h2>Tables people are asking for</h2><p>Not ready to host yet? Soon you can suggest a topic here.</p></div><p class="pfem">No suggestions yet.</p></section>', "wide");
+  }
+  /* ---------- host a table: any member, opened in place ---------- */
+  function hostButton() { return ""; }
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-day]"); if (!b) return;
+    FILTER.day = b.dataset.day; $("#tfil").innerHTML = filterRow(); $("#tbs").innerHTML = tablesBlock();
+  });
+  view.addEventListener("change", function (e) {
+    if (!e.target.matches("[data-ftop]")) return;
+    FILTER.topic = e.target.value; $("#tfil").innerHTML = filterRow(); $("#tbs").innerHTML = tablesBlock();
+  });
+  function hostForm() {
+    var d = new Date(Date.now() + 864e5), pad = function (n) { return String(n).padStart(2, "0"); };
+    var day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    return '<form class="form card" id="tbl" novalidate>' +
+      '<div class="field"><label for="tq">Your question</label><input class="inp" id="tq" maxlength="140" autocomplete="off" placeholder="What do you want to talk about?"></div>' +
+      '<div class="field"><label for="tt">Topic</label><select class="inp" id="tt"><option value="">Choose a topic</option>' + Object.keys(T.TOPICS).map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="row2"><div class="field"><label for="td">Day</label><input class="inp" id="td" type="date" value="' + day + '"></div><div class="field"><label for="th">Hour · your time</label><input class="inp" id="th" type="time" value="19:00"></div></div>' +
+      (ME.admin ? '<div class="field"><label for="tw">Host</label><select class="inp" id="tw">' + DATA.people.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === ME.id ? " selected" : "") + ">" + esc(p.name) + (p.id === ME.id ? " (you)" : "") + "</option>"; }).join("") + "</select></div>" : "") +
+      '<p class="fine">Up to 8 people, about an hour, on video. The door opens 10 minutes before.</p>' +
+      '<span class="acts"><button class="primary host" type="submit">Host this table</button><button class="calm" type="button" data-host-no>Cancel</button></span><p class="msg" role="status"></p></form>';
+  }
+  view.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var box = $("#host"); if (!box) return;
+    if (e.target.closest("[data-host-no]")) { box.innerHTML = hostButton(); return; }
+    if (!e.target.closest("[data-host]")) return;
+    if ($("#tbl")) { $("#tq").focus(); return; }
+    var open = function () {
+      box.innerHTML = hostForm();
+      var tbl = $("#tbl"); $("#tq").focus();
+      tbl.addEventListener("input", function () { $(".msg", tbl).textContent = ""; });
+      tbl.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var msg = $(".msg", tbl), b = $("button", tbl), at = new Date($("#td").value + "T" + ($("#th").value || "00:00")).getTime();
+        b.disabled = true; msg.textContent = "";
+        api("table", { title: $("#tq").value, topic: $("#tt").value, starts_at: at, host: ME.admin ? $("#tw").value : undefined }).then(function (r) {
+          if (!r.ok) { b.disabled = false; msg.textContent = say(r); return; }
+          reload().then(function () {
+            $("#tbs").innerHTML = tablesBlock();
+            box.innerHTML = hostButton() + '<p class="msg" role="status">Your table is in the list. Friends can save a chair now.</p>';
+            var li = [].filter.call(view.querySelectorAll('[data-pid="' + r.id + '"]'), function (n) { return n.offsetParent; })[0]; if (li) li.scrollIntoView({ block: "center", behavior: "smooth" });
+          });
+        });
+      });
+    };
+    /* hosting needs the confirmed email, like saving a chair */
+    if (ME.confirmed) open();
+    else reload().then(function () { if (ME.confirmed) open(); else box.innerHTML = hostButton() + T.linkNote(ME.email, "to host a table"); });
+  });
+  T.bind(view, {
+    me: function () { return ME; }, tables: function () { return DATA ? DATA.tables : []; }, api: api, reload: reload, toggle: true,
+    get owner() { return !!(ME && ME.admin); },
+    confirmed: function () { return ME.confirmed ? Promise.resolve(true) : reload().then(function () { if (ME.confirmed) { var n = $(".intro .tcmail"); if (n) n.remove(); } return ME.confirmed; }); },
+    gone: function () { redraw(); },
+    /* "Wrong address?": a small field in the same line */
+    wrong: function (note) {
+      note.innerHTML = '<form class="fix" novalidate><input class="inp" type="email" inputmode="email" autocomplete="email" autocapitalize="off" aria-label="Your email" value="' + esc(ME.email) + '"><button class="calm" type="submit">Send the link</button><p class="msg" role="status"></p></form>';
+      var f = $("form", note), i = $("input", f), msg = $(".msg", f); i.focus(); i.select();
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = i.value.trim();
+        if (!validMail(v)) { msg.textContent = SAY.bad_email; return; }
+        api("start", { email: v }).then(function (r) {
+          if (r.ok && r.state === "member") { msg.textContent = "This address already has an account. Sign out and sign in with it."; return; }
+          if (!r.ok) { msg.textContent = say(r); return; }
+          reload().then(function () { note.outerHTML = T.linkNote(ME.email).replace('<span class="lk">', '<span class="lk"><span class="sent">Sent.</span>'); });
+        });
+      });
+    },
+  });
+  /* coming back to the page after opening the link in another tab */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || !ME || ME.confirmed) return;
+    reload().then(function () { if (ME.confirmed) view.querySelectorAll(".tcmail").forEach(function (e) { e.remove(); }); });
+  });
+
+  /* ---------- the owner's tools ---------- */
+  function inviteRows() {
+    return ADMIN.invites.length ? '<ul class="rows">' + ADMIN.invites.map(function (i) {
+      var st = i.revoked ? "Removed" : i.joined.length ? "Joined: " + i.joined.join(", ") + (i.uses < i.max ? " · " + (i.max - i.uses) + " left" : "") : i.email ? "Sent, not used yet" : "Not used yet";
+      return '<li data-code="' + esc(i.code) + '"><span class="t"><b>' + esc(i.note || i.email || "Invitation") + "</b><small>" + (i.email && i.note ? esc(i.email) + " · " : "") + (i.max > 1 ? "for " + i.max + " people · " : "") + "<code>" + esc(i.link) + '</code></small></span><span class="st' + (i.joined.length ? " ok" : "") + '">' + esc(st) + "</span>" +
+        (i.revoked || i.uses >= i.max ? "" : '<span class="acts"><button type="button" class="link" data-copy="' + esc(i.link) + '">Copy link</button><button type="button" class="link soft" data-revoke>Remove</button></span>') + "</li>";
+    }).join("") + "</ul>" : "";
+  }
+  function memberRows() {
+    return '<ul class="rows">' + ADMIN.members.map(function (m) {
+      var st = !m.confirmed ? "Link not opened" : m.onboarded ? "Member" : "Signing up";
+      return '<li><span class="t"><b>' + esc(m.name || "No name yet") + "</b><small>" + esc(m.email) + (m.city ? " · " + esc(m.city) : "") + '</small></span><span class="st' + (m.confirmed && m.onboarded ? " ok" : "") + '">' + st + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  function tools() {
+    return '<div class="tools">' +
+      '<section><h2>Invite a friend</h2><form class="form" id="inv" novalidate>' +
+      '<div class="field"><label for="in">Friend\'s name</label><input class="inp" id="in" maxlength="60" autocomplete="off"></div>' +
+      '<div class="field"><label for="ie">Their email · optional</label><input class="inp" id="ie" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="name@example.com"></div>' +
+      '<p class="fine">With an email, the invitation is sent for you. Without one, you get a link to send yourself. Each invitation is for one person.</p>' +
+      '<button class="primary" type="submit">Make the invitation</button><p class="msg" role="status"></p></form><div id="made"></div><div id="invs">' + inviteRows() + "</div></section>" +
+      "<section><h2>Members · " + ADMIN.members.length + '</h2><div id="mems">' + memberRows() + "</div></section></div>";
+  }
+  var refreshAdmin = function () { return api("admin").then(function (a) { if (a.ok) ADMIN = a; }); };
+  function wireTools() {
+    var inv = $("#inv");
+    inv.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = $(".msg", inv), email = $("#ie").value.trim(), b = $("button", inv);
+      if (email && !validMail(email)) { msg.textContent = SAY.bad_email; return; }
+      b.disabled = true; msg.textContent = "";
+      api("invite", { note: $("#in").value, email: email }).then(function (r) {
+        b.disabled = false;
+        if (!r.ok) { msg.textContent = say(r); return; }
+        $("#made").innerHTML = '<div class="made" role="status"><b style="font-weight:500">' + (email ? r.sent ? "Invitation sent to " + esc(email) + "." : "The email could not be sent. Send this link yourself:" : "Here is the link to send:") + "</b><code>" + esc(r.link) + '</code><span><button type="button" class="calm" data-copy="' + esc(r.link) + '">Copy link</button></span></div>';
+        inv.reset();
+        refreshAdmin().then(function () { $("#invs").innerHTML = inviteRows(); });
+      });
+    });
+  }
+  view.addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest("[data-copy]"), r = e.target.closest && e.target.closest("[data-revoke]");
+    if (c) {
+      var done = function () { var t = c.textContent; c.textContent = "Copied"; setTimeout(function () { c.textContent = t; }, 1600); };
+      /* if the browser won't copy, the link is selected so that it can be copied by hand */
+      var pick = function () { var code = (c.closest("li") || c.closest(".made")).querySelector("code"); if (code) getSelection().selectAllChildren(code); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.dataset.copy).then(done, pick);
+      else pick();
+    }
+    if (r) {
+      var li = r.closest("li");
+      if (!r.dataset.sure) { r.dataset.sure = "1"; r.textContent = "Tap again to remove"; return; }
+      api("invite-revoke", { code: li.dataset.code }).then(refreshAdmin).then(function () { $("#invs").innerHTML = inviteRows(); });
+    }
+  });
+
+  /* ---------- start ---------- */
+  function start() {
+    var m = location.hash.match(/enter=([a-f0-9]{64})/);
+    if (m) { try { history.replaceState(null, "", location.pathname); } catch (e) {} enter(m[1]); return true; }
+  }
+  /* the link pasted into a tab that already shows this page */
+  addEventListener("hashchange", function () { if (!start() && ME) route(); });
+  if (!start()) load();
+})();
