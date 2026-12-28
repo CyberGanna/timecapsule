@@ -25,6 +25,7 @@ BLOCK = r"""<!--tc-table-picture--><style id="tc-table-picture">
 #cpage .opt:has(.pk0){display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 #cpage .opt:has(.pk0) .l{margin:0!important;padding:0!important}
 #cpage #ntcover:has(.pk0){display:block;width:auto;margin:0}
+html.tchost #cpage .hb-topic{order:0}
 #cpage .hb-topic .hb-v:empty::after{content:"Choose a topic";color:#17C3C8}
 </style>
 <script src="/pictures/list.js"></script>
