@@ -2434,6 +2434,14 @@ html body .panel{border-radius:14px!important}
 html body .tile .hand{transform:scale(1.22);transform-origin:0 0}
 html body .tile .hand~.tc-hb{top:47px}
 </style>
+<style id="tc-joinsound-css">html .panel #p-pp .phead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html .panel .tc-js{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft,#B9C0DE);cursor:pointer;white-space:nowrap}
+html .panel .tc-js[hidden]{display:none}
+html .panel .tc-js button{position:relative;width:34px;height:20px;border-radius:10px;border:0;padding:0;background:rgba(255,255,255,.18);cursor:pointer;transition:background .15s}
+html .panel .tc-js button i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+html .panel .tc-js button[aria-checked="true"]{background:#2CC5C9}
+html .panel .tc-js button[aria-checked="true"] i{transform:translateX(14px)}
+html .panel .tc-js button:focus-visible{outline:2px solid #2CC5C9;outline-offset:2px}</style>
 <script id="tc-joinsound">/* join-sound: harp when someone joins */
 (function(){
   var ctx=null,last=0;
@@ -2445,9 +2453,21 @@ html body .tile .hand~.tc-hb{top:47px}
       var o=ctx.createOscillator(),pg=ctx.createGain();o.type=p[0];o.frequency.value=f*p[1];pg.gain.value=p[2];o.connect(pg);pg.connect(g);o.start(t);o.stop(t+1.35)});
   }
   window.SDSJoinSound=function(){
-    try{wake();if(!ctx||ctx.state!=="running")return;var n=Date.now();if(n-last<1500)return;last=n;
+    try{if(window.SDSJoinOff)return;wake();if(!ctx||ctx.state!=="running")return;var n=Date.now();if(n-last<1500)return;last=n;
       var t=ctx.currentTime+0.02;[261.63,329.63,392.00,523.25].forEach(function(f,i){pluck(f,t+i*0.095,0.055)})}catch(e){}
   };
+  /* the host's switch: "Join sound" at the right end of the People tab's top line, host only */
+  (function(){
+    var ph=document.getElementById("pphead");if(!ph||!ph.parentNode)return;var bar=ph.parentNode;
+    var w=document.createElement("label");w.className="tc-js";w.hidden=true;
+    w.innerHTML='<span>Join sound</span><button type="button" role="switch" aria-checked="true" aria-label="Join sound"><i></i></button>';
+    bar.appendChild(w);var b=w.querySelector("button");
+    b.addEventListener("click",function(){var on=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",on?"true":"false");window.SDSJoinOff=!on;
+      try{window.dispatchEvent(new CustomEvent("sds-joinsound",{detail:{on:on}}))}catch(e){}});
+    function host(){try{return typeof S!=="undefined"&&S&&S.role==="mod"}catch(e){return false}}
+    function see(){var h=host();if(w.hidden===h)w.hidden=!h}
+    see();setInterval(see,700);
+  })();
   if(/-real(\.html)?$/.test(location.pathname))return; /* the real table calls it itself */
   var st=document.getElementById("stage");if(!st||!window.MutationObserver)return;
   var seen=-1,ready=false;setTimeout(function(){ready=true;seen=st.querySelectorAll(".tile").length},3000);
