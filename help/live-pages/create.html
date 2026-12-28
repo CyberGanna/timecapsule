@@ -3407,10 +3407,10 @@ window.addEventListener('click',function(e){
 #ntcover .gal button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 </style>
 <script src="/pictures/list.js"></script>
-<script src="/app/tables.js"></script>
+<script src="/pictures/picker.js"></script>
 <script>
 (function () {
-  if (!window.SDSPics || !window.SDSTables) return;
+  if (!window.SDSPics || !window.SDSPicker) return;
   var drawCover = coverHTML, preview = ntPreview, take = setCover, slot = {};
   var box = function () { return document.getElementById("ntcover"); };
   var buttons = '<div class="pkb"><button type="button" data-pk="ours">Shuffle</button><button type="button" data-pk="all" aria-expanded="false">See all</button><button type="button" data-pk="own">Use my own</button></div>';
@@ -3438,11 +3438,11 @@ window.addEventListener('click',function(e){
     var kind = b.dataset.pk, now = nt.img != null ? IMGS[nt.img] : "";
     var done = function (src) { use(src); preview(); };
     if (kind === "own") document.getElementById("ntfile").click();
-    else if (kind === "all") SDSTables.gallery(b, b.parentNode, nt.theme, now, done);
+    else if (kind === "all") SDSPicker.gallery(b, b.parentNode, nt.theme, now, done);
     else {
       var img = box().querySelector(".pkimg");
       if (!img) { done(SDSPics.random(nt.theme, now)); return; }
-      b.disabled = true; SDSTables.spin(img, nt.theme, now, done);
+      b.disabled = true; SDSPicker.spin(img, nt.theme, now, done);
     }
   }, true);
 })();

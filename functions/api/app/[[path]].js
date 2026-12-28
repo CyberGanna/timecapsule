@@ -14,8 +14,6 @@
 //   GET  person?id=ID          one member's profile: what they said about themselves and what they did here
 //   POST chair {table, on}     save a chair, or give it back
 //   POST table {title, topic, starts_at}   host a table (any member with a confirmed email)
-//   POST table-photo {id, photo} or {id, pick}  the table's picture, their own or one of ours: its host, or the owner
-//   GET  table-photo/<id>    that picture
 //   POST table-end {id}        take a table away: its host, or the owner
 //   GET  rate / POST rate      what a person says about a table afterwards: in rate.js, next to this file
 //   GET  tick                  sends the reminders that are due (anyone may call it; it gives nothing away)
@@ -26,7 +24,6 @@ import { db, json, now, member, startSession, endSession, makeLink, useLink, mai
   remind, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, TOPICS } from "../../../server/account.js";
 
 const MAX_PHOTO = 90000; // a 256 x 256 JPEG as text is about 20,000 characters
-const MAX_TABLE_PHOTO = 400000; // an 800 x 420 JPEG as text is about 150,000 characters
 
 export async function onRequest(context) {
   const { request, env, params } = context;
@@ -49,9 +46,9 @@ export async function onRequest(context) {
     const ctx = { request, env, d, me, body, url: new URL(request.url) };
     // every visit also looks whether a reminder is due, without making the visitor wait
     if (path !== "tick" && context.waitUntil) context.waitUntil(remind(env, ctx.url.origin).catch((e) => console.log("remind failed", String(e))));
-    const key = method + " " + path.replace(/^(photo|table-photo)\/.+$/, "$1");
+    const key = method + " " + path.replace(/^photo\/.+$/, "photo");
     const open = { "GET setup": () => setup(env), "GET invite": invite, "POST start": start, "POST signin": signin, "POST enter": enter, "POST signout": signout, "GET me": getMe, "GET tick": tick };
-    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable, "GET table-photo": tablePhoto, "POST table-photo": saveTablePhoto, "POST notes-read": notesRead };
+    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable, "POST notes-read": notesRead };
     const admin = { "GET admin": adminHome, "POST invite": newInvite, "POST invite-revoke": revokeInvite };
     if (open[key]) return await open[key](ctx);
     if (mine[key]) return me ? await mine[key](ctx, path) : json({ error: "signed_out" }, 401);
@@ -231,37 +228,6 @@ async function photo({ d }, path) {
   return new Response(bytes, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable" } });
 }
 
-async function tablePhoto({ d }, path) {
-  const row = await d.prepare("SELECT data FROM table_photos WHERE table_id = ?").bind(path.slice("table-photo/".length)).first();
-  if (!row) return new Response("Not found", { status: 404 });
-  const bin = atob(row.data), bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Response(bytes, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable" } });
-}
-
-async function saveTablePhoto({ env, d, me, body }) {
-  if (!me.confirmed_at) return json({ error: "confirm_email" }, 403);
-  const t = await d.prepare("SELECT * FROM tbls WHERE id = ? AND ended_at IS NULL").bind(String(body.id || "")).first();
-  if (!t) return json({ error: "no_table" }, 404);
-  if (t.host_id !== me.id && !isAdmin(env, me)) return json({ error: "forbidden" }, 403);
-  const pick = String(body.pick || "");
-  if (pick) { // one of our own pictures
-    if (!/^\/pictures\/[a-z]+\/[a-z0-9_-]+\.webp$/.test(pick)) return json({ error: "bad_photo" }, 400);
-    await d.batch([
-      d.prepare("DELETE FROM table_photos WHERE table_id = ?").bind(t.id),
-      d.prepare("UPDATE tbls SET pic_v = 0, pic = ? WHERE id = ?").bind(pick, t.id),
-    ]);
-    return json({ ok: true });
-  }
-  const p = String(body.photo || "");
-  if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p) || p.length > MAX_TABLE_PHOTO) return json({ error: "bad_photo" }, 400);
-  await d.batch([
-    d.prepare("INSERT INTO table_photos (table_id, data) VALUES (?, ?) ON CONFLICT (table_id) DO UPDATE SET data = excluded.data").bind(t.id, p.slice(23)),
-    d.prepare("UPDATE tbls SET pic_v = ? WHERE id = ?").bind(now(), t.id),
-  ]);
-  return json({ ok: true });
-}
-
 async function removeMe({ request, env, d, me }) {
   await d.batch([
     d.prepare("DELETE FROM chairs WHERE user_id = ?").bind(me.id),
@@ -272,7 +238,6 @@ async function removeMe({ request, env, d, me }) {
     d.prepare("DELETE FROM tips WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM sat WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM chairs WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
-    d.prepare("DELETE FROM table_photos WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM tbls WHERE host_id = ?").bind(me.id),
     d.prepare("DELETE FROM notes WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM notes WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
@@ -310,8 +275,7 @@ async function home({ env, d, me }) {
     tables: tables.map((x) => {
       const ids = [x.host_id, ...chairs.filter((c) => c.table_id === x.id && c.user_id !== x.host_id).map((c) => c.user_id)].filter((id) => byId[id]);
       return { id: x.id, title: x.title, topic: x.topic, starts_at: x.starts_at, seats: x.seats, host: x.host_id,
-        people: ids.map((id) => publicPerson(byId[id])), mine: ids.includes(me.id), open: t >= x.starts_at - OPEN_BEFORE, live: t >= x.starts_at,
-        picture: x.pic_v ? `/api/app/table-photo/${x.id}?v=${x.pic_v}` : x.pic || "" };
+        people: ids.map((id) => publicPerson(byId[id])), mine: ids.includes(me.id), open: t >= x.starts_at - OPEN_BEFORE, live: t >= x.starts_at };
     }),
     people: people.map((u) => ({ ...publicPerson(u), tables: sat[u.id] || 0, coins: coins[u.id] || 0, met: met[u.id] || "" })),
   });

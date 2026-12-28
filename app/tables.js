@@ -23,110 +23,6 @@ window.SDSTables = (function () {
   function face(p) { return "<i>" + esc((p.name || "?").charAt(0).toUpperCase()) + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</i>"; }
   function door(t) { return "/live-table/timecapsule-live-table-real?table=" + encodeURIComponent(t.id) + "&title=" + encodeURIComponent(t.title); }
 
-  /* every table has a picture: its host's own one, or one picked for its topic (/pictures/list.js) */
-  function picture(t) { return t.picture || (window.SDSPics && window.SDSPics.url(t.topic, t.id)) || ""; }
-  /* the host's two buttons: shuffle through our pictures, or their own */
-  function pictureButtons(t, cls, attr) {
-    return (window.SDSPics ? '<button type="button" class="' + cls + '" ' + attr + '="ours">Shuffle</button><button type="button" class="' + cls + '" ' + attr + '="all" aria-expanded="false">See all</button>' : "") +
-      '<button type="button" class="' + cls + '" ' + attr + '="own">Use my own</button>';
-  }
-  /* like a slot machine: the topic's pictures run past, slow down and stop on one; done(src) gets it */
-  function spin(img, topic, from, done) {
-    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var reel = [], last = from;
-    for (var i = 0; i < (still ? 1 : 12); i++) reel.push(last = window.SDSPics.random(topic, last));
-    if (!reel[0]) return;
-    var loading = reel.map(function (src) { return new Promise(function (ok) { var p = new Image(); p.onload = p.onerror = ok; p.src = src; }); });
-    var started = false, start = function () {
-      if (started) return; started = true;
-      var k = 0;
-      (function step() {
-        if (img) { img.hidden = false; img.src = reel[k]; if (!still && img.animate) img.animate([{ transform: "translateY(-35%)", opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 60 + k * 8, easing: "ease-out" }); }
-        if (++k < reel.length) setTimeout(step, 60 + k * k * 1.6); else setTimeout(function () { done(reel[reel.length - 1]); }, 220);
-      })();
-    };
-    Promise.all(loading).then(start); setTimeout(start, 1500); /* a slow line: don't keep the person waiting */
-  }
-  /* opens the person's photos, then lets them drag and zoom the one they chose, in place under "after" (as on the mock-up).
-     done() gets what they see as an 800 x 420 JPEG, or "" when the file can't be read */
-  function choosePicture(after, done) {
-    var i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.hidden = true;
-    i.onchange = function () {
-      var f = i.files && i.files[0]; i.remove(); if (!f) return;
-      var url = URL.createObjectURL(f), im = new Image();
-      im.onload = function () { adjust(after, im, url, done); };
-      im.onerror = function () { URL.revokeObjectURL(url); done(""); };
-      im.src = url;
-    };
-    document.body.appendChild(i); i.click();
-  }
-  function adjust(after, im, url, done) {
-    var old = after.parentNode.querySelector(".crop"); if (old) old.remove();
-    var box = document.createElement("div"); box.className = "crop";
-    box.innerHTML = '<div class="cropv" tabindex="0" role="group" aria-label="Your picture. Drag it, or use the arrow keys, to choose what shows."></div><p>Drag the picture to choose what shows.</p>' +
-      '<label class="cropz"><span>Zoom</span><input type="range" min="1" max="3" step="0.05" value="1"></label>' +
-      '<div class="crops"><button type="button" data-crop="ok">Use this picture</button><button type="button" data-crop="no">Cancel</button></div>';
-    var view = box.firstChild; im.alt = ""; im.draggable = false; view.appendChild(im);
-    after.insertAdjacentElement("afterend", box);
-    var zoom = 1, x = 0.5, y = 0.5, from = null; /* x, y: which part shows, 0 to 1, like object-position */
-    var size = function () { var W = view.clientWidth, H = view.clientHeight, k = Math.max(W / im.naturalWidth, H / im.naturalHeight) * zoom; return { W: W, H: H, w: im.naturalWidth * k, h: im.naturalHeight * k }; };
-    var draw = function () { var s = size(); im.style.width = s.w + "px"; im.style.height = s.h + "px"; im.style.left = (s.W - s.w) * x + "px"; im.style.top = (s.H - s.h) * y + "px"; };
-    var move = function (dx, dy) {
-      var s = size(), clamp = function (v) { return Math.min(1, Math.max(0, v)); };
-      if (s.w > s.W + 0.5) x = clamp(x - dx / (s.w - s.W)); if (s.h > s.H + 0.5) y = clamp(y - dy / (s.h - s.H)); draw();
-    };
-    view.addEventListener("pointerdown", function (e) { e.preventDefault(); from = { x: e.clientX, y: e.clientY }; view.setPointerCapture(e.pointerId); });
-    view.addEventListener("pointermove", function (e) { if (!from) return; move(e.clientX - from.x, e.clientY - from.y); from = { x: e.clientX, y: e.clientY }; });
-    view.addEventListener("pointerup", function () { from = null; }); view.addEventListener("pointercancel", function () { from = null; });
-    view.addEventListener("keydown", function (e) {
-      var d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (!d) return; e.preventDefault(); move(d[0], d[1]);
-    });
-    box.querySelector("input").addEventListener("input", function (e) { zoom = +e.target.value; draw(); });
-    box.querySelector("input").addEventListener("change", function (e) { e.stopPropagation(); });
-    var close = function () { box.remove(); URL.revokeObjectURL(url); };
-    box.addEventListener("click", function (e) {
-      e.stopPropagation(); var b = e.target.closest("[data-crop]"); if (!b) return; e.preventDefault();
-      if (b.dataset.crop === "no") { close(); return; }
-      var out = "";
-      try {
-        var s = size(), k = 800 / s.W, c = document.createElement("canvas"), g = c.getContext("2d");
-        c.width = 800; c.height = 420; g.fillStyle = "#20264A"; g.fillRect(0, 0, 800, 420);
-        g.drawImage(im, (s.W - s.w) * x * k, (s.H - s.h) * y * k, s.w * k, s.h * k);
-        out = c.toDataURL("image/jpeg", 0.82);
-      } catch (er) {}
-      close(); done(out);
-    });
-    draw();
-  }
-  /* every picture of the topic, opened in place under "after"; a tap picks one. A second tap on "See all" closes it */
-  function gallery(btn, after, topic, current, pick) {
-    var old = after.nextElementSibling;
-    if (old && old.classList.contains("gal")) { old.remove(); btn.setAttribute("aria-expanded", "false"); return; }
-    var box = document.createElement("div"); box.className = "gal"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Pictures for " + topic);
-    box.innerHTML = window.SDSPics.all(topic).map(function (src, i) {
-      return '<button type="button" data-gp="' + esc(src) + '" aria-label="Picture ' + (i + 1) + '" aria-pressed="' + (src === current) + '"><img src="' + esc(src) + '" alt="" loading="lazy"></button>';
-    }).join("");
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-gp]"); if (!b) return;
-      e.stopPropagation(); box.remove(); btn.setAttribute("aria-expanded", "false"); pick(b.dataset.gp);
-    });
-    after.insertAdjacentElement("afterend", box); btn.setAttribute("aria-expanded", "true");
-  }
-  /* one tap on either button. img: the picture on screen; done() once it is saved */
-  function changePicture(btn, kind, t, img, api, done) {
-    var word = btn.textContent, all = btn.parentNode.querySelectorAll("button");
-    var busy = function (on) { all.forEach(function (b) { b.disabled = on; }); };
-    var save = function (body) {
-      body.id = t.id;
-      api("table-photo", body).then(function (r) {
-        if (!r.ok) { busy(false); btn.textContent = "Didn't save. Try again"; return; }
-        return done();
-      });
-    };
-    if (kind === "all") { gallery(btn, btn.closest(".cc-hd") || btn.parentNode, t.topic, picture(t), function (src) { busy(true); if (img) img.src = src; save({ pick: src }); }); return; }
-    if (kind === "ours") { busy(true); spin(img, t.topic, picture(t), function (src) { save({ pick: src }); }); return; }
-    choosePicture(btn.closest(".cc-hd") || btn.parentNode, function (data) { if (!data) { btn.textContent = "Try another picture"; return; } btn.textContent = word; busy(true); save({ photo: data }); });
-  }
   function act(t, me) {
     if (t.open) return '<a class="b" data-rjoin href="' + door(t) + '" target="_top">Join table</a>';
     if (t.host === me.id) return '<span class="s">You host this table. The door opens 10 minutes before.</span>';
@@ -140,10 +36,7 @@ window.SDSTables = (function () {
     var shown = others.length > 3 ? others.slice(0, 2).concat((others.length - 2) + " others") : others;
     var who = host.id === me.id ? "You host this table." : "<strong>" + esc(host.name) + "</strong> hosts" + (host.country ? " from " + esc(host.country.replace(/^United/, "the United")) : "") + ".";
     var rest = shown.length ? " " + names(shown) + " " + (others.length === 1 ? "is" : "are") + (t.live ? " there." : " coming.") : "";
-    var pic = picture(t);
-    return (pic ? '<img class="tpic" src="' + esc(pic) + '" alt="" loading="lazy">' : "") +
-      (t.host === me.id ? '<div class="pics">' + pictureButtons(t, "link soft", "data-rpic") + "</div>" : "") +
-      '<div class="ppl"><span class="fc" aria-hidden="true">' + t.people.map(face).join("") + "</span><p>" + who + rest + "</p></div>" +
+    return '<div class="ppl"><span class="fc" aria-hidden="true">' + t.people.map(face).join("") + "</span><p>" + who + rest + "</p></div>" +
       "<p>" + (t.live ? "The table has started. Come in when you are ready." : "You meet on video and talk for about an hour.") + "</p>" +
       '<div class="do">' + act(t, me) + "</div>" +
       (owner || t.host === me.id ? '<button type="button" class="link soft" data-rend>Remove this table</button>' : "");
@@ -207,16 +100,11 @@ window.SDSTables = (function () {
         o.confirmed().then(function (ok) { if (ok) { name(); location.href = j.href; } else ask(li); });
         return;
       }
-      var pb = e.target.closest("[data-rpic]");
-      if (pb && t) {
-        changePicture(pb, pb.dataset.rpic, t, li.querySelector(".tpic"), o.api, function () { return o.reload().then(function () { redraw(li, t); }); });
-        return;
-      }
       if (x && t && (o.owner || t.host === o.me().id)) {
         if (x.dataset.sure) { x.disabled = true; o.api("table-end", { id: t.id }).then(function () { return o.reload(); }).then(function () { if (o.gone) o.gone(); }); }
         else { x.dataset.sure = "1"; x.textContent = "Tap again to remove it for everyone"; }
       }
     });
   }
-  return { TOPICS: TOPICS, esc: esc, html: html, bind: bind, linkNote: linkNote, when: when, picture: picture, pictureButtons: pictureButtons, spin: spin, gallery: gallery, changePicture: changePicture, choosePicture: choosePicture };
+  return { TOPICS: TOPICS, esc: esc, html: html, bind: bind, linkNote: linkNote, when: when };
 })();

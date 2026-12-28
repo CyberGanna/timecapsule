@@ -37,8 +37,6 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS tbls (
      id TEXT PRIMARY KEY, title TEXT NOT NULL, topic TEXT NOT NULL, starts_at INTEGER NOT NULL,
      seats INTEGER NOT NULL DEFAULT 8, host_id TEXT NOT NULL, created_at INTEGER NOT NULL, ended_at INTEGER)`,
-  // a table's own picture, when its host added one (otherwise the pages pick one for its topic: /pictures/list.js)
-  `CREATE TABLE IF NOT EXISTS table_photos (table_id TEXT PRIMARY KEY, data TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS chairs (table_id TEXT NOT NULL, user_id TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (table_id, user_id))`,
   // who sat at a table (written when their video pass is made) and what they said about it afterwards
   `CREATE TABLE IF NOT EXISTS sat (table_id TEXT NOT NULL, user_id TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (table_id, user_id))`,
@@ -53,7 +51,7 @@ const SCHEMA = [
 ];
 
 // Columns added after the first people signed up: a database made earlier gets them here.
-const LATER = { users: { bio: "TEXT NOT NULL DEFAULT ''" }, tbls: { reminded_at: "INTEGER", pic_v: "INTEGER NOT NULL DEFAULT 0", pic: "TEXT NOT NULL DEFAULT ''" } };
+const LATER = { users: { bio: "TEXT NOT NULL DEFAULT ''" }, tbls: { reminded_at: "INTEGER" } };
 async function grow(d) {
   for (const [table, cols] of Object.entries(LATER)) {
     const have = (await d.prepare(`PRAGMA table_info(${table})`).all()).results.map((c) => c.name);

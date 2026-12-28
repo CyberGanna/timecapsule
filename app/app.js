@@ -118,20 +118,13 @@
   }
   var mayEnd = function (t) { return t.host === ME.id || ME.admin; };
   var endLink = function (t) { return mayEnd(t) ? '<button type="button" class="tend" data-pend>Remove</button>' : ""; };
-  /* the host's way to the picture, on rows that show none or only a small one */
-  var picLink = function (t) { return t.host === ME.id ? '<button class="tend" type="button" data-popen aria-expanded="' + (PICOPEN === t.id) + '">Change picture</button>' : ""; };
-  var picPanel = function (t) {
-    if (t.host !== ME.id || PICOPEN !== t.id) return "";
-    var src = T.picture(t);
-    return '<div class="picp">' + (src ? '<img class="tpic" src="' + esc(src) + '" alt="">' : "") + '<div class="pics">' + T.pictureButtons(t, "calm", "data-ppic") + "</div></div>";
-  };
   function liveCard(t) {
     var min = Math.max(0, Math.round((DATA.now - t.starts_at) / 6e4)), h = hostOf(t);
     var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
     return '<li class="lcard" data-pid="' + esc(t.id) + '"><div class="lt"><span class="lv"><i></i>LIVE</span>' + (t.live ? "<span>" + min + " min</span>" : "<span>Door open</span>") + '<span class="fr">' + free(t) + "</span></div>" +
       "<b>" + esc(t.title) + "</b>" + sub(t) +
       '<div class="lb"><span class="lf">' + faces.slice(0, 3).map(function (p) { return av(p); }).join("") + (faces.length > 3 ? "<em>+" + (faces.length - 3) + "</em>" : "") + "</span>" +
-      '<a class="lj" data-pjoin href="' + door(t) + '" target="_top">Join</a></div>' + picLink(t) + endLink(t) + picPanel(t) + "</li>";
+      '<a class="lj" data-pjoin href="' + door(t) + '" target="_top">Join</a></div>' + endLink(t) + "</li>";
   }
   function dayRow(t) {
     var d = new Date(t.starts_at), hm = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).split(" ");
@@ -141,7 +134,7 @@
       : t.people.length >= t.seats ? '<span class="sv full">Table full</span>'
       : '<button class="sv" type="button" data-pchair="1" aria-pressed="false">Save</button>';
     return '<li class="drow" data-pid="' + esc(t.id) + '"><span class="tm"><b>' + hm[0] + "<small>" + (hm[1] || "") + "</small></b>" + (min > 0 && min <= 60 ? "<i>in " + min + " min</i>" : "") + "</span>" +
-      '<span class="ti"><b>' + esc(t.title) + "</b>" + sub(t) + picLink(t) + endLink(t) + '</span><span class="ta">' + b + "<small>" + free(t) + "</small></span>" + picPanel(t) + "</li>";
+      '<span class="ti"><b>' + esc(t.title) + "</b>" + sub(t) + endLink(t) + '</span><span class="ta">' + b + "<small>" + free(t) + "</small></span></li>";
   }
   function dayName(ms) {
     var d = new Date(ms), n = new Date(DATA.now), day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
@@ -178,16 +171,14 @@
       : t.people.length >= t.seats ? '<span class="jbtn soft">Table full</span>'
       : '<button class="jbtn soft" type="button" data-pchair="1" aria-pressed="false">' + (long ? "Save a chair" : "Save") + "</button>";
   }
-  /* wide screen: a card of the mock-up's Tables page, with the table's picture on top; its host can change it there */
-  var PICOPEN = ""; /* the row of a list whose picture panel is open (rows on a phone show no picture) */
-  function thumb(t) { var s = T.picture(t); return s ? '<img src="' + esc(s) + '" alt="" loading="lazy">' : TICON; }
+  /* wide screen: a card of the mock-up's Tables page. A table has no picture yet, so the card shows the mock-up's plain top. */
   function card(t) {
     var h = hostOf(t), min = Math.round((DATA.now - t.starts_at) / 6e4), to = Math.round((t.starts_at - DATA.now) / 6e4);
     var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
     var empty = Math.max(0, t.seats - faces.length), ems = "";
     for (var i = 0; i < empty; i++) ems += '<em aria-hidden="true"' + (i ? "" : ' class="first"') + "></em>";
     var when = t.live ? '<span class="cc-live">LIVE<span>' + min + " of 60 min</span></span>" : t.open ? '<span class="cc-when">Door open · starts ' + clock(t.starts_at) + "</span>" : '<span class="cc-when">Starts in ' + to + " min · " + clock(t.starts_at) + "</span>";
-    return '<li class="cc' + (t.open ? "" : " soon") + '" data-pid="' + esc(t.id) + '" style="--c:' + (T.TOPICS[t.topic] || "#A9B0D6") + '"><div class="cc-hd">' + thumb(t) + (t.host === ME.id ? '<span class="picbs">' + T.pictureButtons(t, "picb", "data-ppic") + "</span>" : "") + '</div><div class="cc-in">' +
+    return '<li class="cc' + (t.open ? "" : " soon") + '" data-pid="' + esc(t.id) + '" style="--c:' + (T.TOPICS[t.topic] || "#A9B0D6") + '"><div class="cc-hd">' + TICON + '</div><div class="cc-in">' +
       (t.live ? '<div class="cc-hour"><i style="width:' + Math.min(100, min / 0.6) + '%"></i></div>' : "") +
       '<div class="cc-top"><span class="cc-topic"><i></i>' + esc(t.topic) + "</span>" + when + "</div><h3>" + esc(t.title) + '</h3><div class="cc-host">with <b>' + (h.id === ME.id ? "you" : esc(h.name)) + "</b>" + (h.country ? " · " + esc(h.country) : "") + "</div>" +
       '<div class="cc-foot"><span class="cc-faces">' + faces.map(function (p) { return av(p); }).join("") + ems + "</span>" + left(t) +
@@ -196,8 +187,8 @@
   function evRow(t) {
     var hm = clock(t.starts_at).split(" "), h = hostOf(t);
     var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
-    return '<li class="ev" data-pid="' + esc(t.id) + '" style="--c:' + (T.TOPICS[t.topic] || "#A9B0D6") + '"><div class="tm"><b>' + hm[0] + "<small>" + (hm[1] || "") + '</small></b></div><div class="ei"><div class="th">' + thumb(t) + '</div><div class="et"><h3>' + esc(t.title) + "</h3>" + sub(t) + "</div></div>" +
-      '<div class="chairs"><span class="fc">' + faces.map(function (p) { return av(p); }).join("") + '</span><span class="cfr">' + free(t) + "</span></div>" + '<span class="eva">' + act(t, true) + picLink(t) + endLink(t) + "</span>" + picPanel(t) + "</li>";
+    return '<li class="ev" data-pid="' + esc(t.id) + '" style="--c:' + (T.TOPICS[t.topic] || "#A9B0D6") + '"><div class="tm"><b>' + hm[0] + "<small>" + (hm[1] || "") + '</small></b></div><div class="ei"><div class="th">' + TICON + '</div><div class="et"><h3>' + esc(t.title) + "</h3>" + sub(t) + "</div></div>" +
+      '<div class="chairs"><span class="fc">' + faces.map(function (p) { return av(p); }).join("") + '</span><span class="cfr">' + free(t) + "</span></div>" + '<span class="eva">' + act(t, true) + endLink(t) + "</span></li>";
   }
   function tablesBlock(list) {
     var all = list || DATA.tables.filter(fits);
@@ -410,10 +401,6 @@
     var li = e.target.closest("[data-pid]"), c = e.target.closest("[data-pchair]"), x = e.target.closest("[data-pend]"), j = e.target.closest("[data-pjoin]");
     if (!li) return;
     var again = function () { return reload().then(redraw); };
-    var po = e.target.closest("[data-popen]");
-    if (po) { PICOPEN = PICOPEN === li.dataset.pid ? "" : li.dataset.pid; redraw(); }
-    var pb = e.target.closest("[data-ppic]");
-    if (pb) T.changePicture(pb, pb.dataset.ppic, DATA.tables.filter(function (t) { return t.id === li.dataset.pid; })[0], li.querySelector(".picp img") || li.querySelector(".cc-hd img, .th img"), api, again);
     var need = function () { view.querySelectorAll("ul + .tcmail").forEach(function (n) { n.remove(); }); li.closest("ul").insertAdjacentHTML("afterend", T.linkNote(ME.email, "to save a chair or join a table")); };
     var sure = function () { return ME.confirmed ? Promise.resolve(true) : reload().then(function () { return ME.confirmed; }); };
     if (c) sure().then(function (ok) { if (!ok) { need(); return; } c.disabled = true; api("chair", { table: li.dataset.pid, on: c.dataset.pchair === "1" }).then(again); });
@@ -496,7 +483,6 @@
       '<div class="field"><label for="tt">Topic</label><select class="inp" id="tt"><option value="">Choose a topic</option>' + Object.keys(T.TOPICS).map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>" +
       '<div class="row2"><div class="field"><label for="td">Day</label><input class="inp" id="td" type="date" value="' + day + '"></div><div class="field"><label for="th">Hour · your time</label><input class="inp" id="th" type="time" value="19:00"></div></div>' +
       (ME.admin ? '<div class="field"><label for="tw">Host</label><select class="inp" id="tw">' + DATA.people.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === ME.id ? " selected" : "") + ">" + esc(p.name) + (p.id === ME.id ? " (you)" : "") + "</option>"; }).join("") + "</select></div>" : "") +
-      '<div class="field picf"><label>Picture</label><img alt="" hidden><span class="acts"><button type="button" class="calm" data-newpic="ours">Shuffle</button><button type="button" class="calm" data-newpic="all" aria-expanded="false">See all</button><button type="button" class="calm" data-newpic="own">Use my own</button></span><span class="fine">Choose a topic and we pick a picture for you.</span></div>' +
       '<p class="fine">Up to 8 people, about an hour, on video. The door opens 10 minutes before.</p>' +
       '<span class="acts"><button class="primary host" type="submit">Host this table</button><button class="calm" type="button" data-host-no>Cancel</button></span><p class="msg" role="status"></p></form>';
   }
@@ -508,26 +494,17 @@
     if ($("#tbl")) { $("#tq").focus(); return; }
     var open = function () {
       box.innerHTML = hostForm();
-      var tbl = $("#tbl"), own = "", ours = ""; $("#tq").focus();
-      var im = $(".picf img", tbl), ourBtn = $('[data-newpic="ours"]', tbl), allBtn = $('[data-newpic="all"]', tbl), note = $(".picf .fine", tbl);
-      var preview = function () { var src = own || ours; im.hidden = !src; if (src) im.src = src; ourBtn.hidden = allBtn.hidden = !window.SDSPics || !$("#tt").value; note.hidden = !!src; };
-      $("#tt").addEventListener("change", function () { var g = $(".picf .gal", tbl); if (g) g.remove(); allBtn.setAttribute("aria-expanded", "false"); ours = (window.SDSPics && window.SDSPics.random($("#tt").value)) || ""; preview(); });
-      ourBtn.addEventListener("click", function () { own = ""; ourBtn.disabled = true; T.spin(im, $("#tt").value, ours, function (src) { ours = src; ourBtn.disabled = false; preview(); }); });
-      allBtn.addEventListener("click", function () { T.gallery(allBtn, allBtn.parentNode, $("#tt").value, own || ours, function (src) { own = ""; ours = src; preview(); }); });
-      $('[data-newpic="own"]', tbl).addEventListener("click", function () {
-        T.choosePicture(this.parentNode, function (data) { if (!data) { $(".msg", tbl).textContent = "That picture couldn't be read. Try another."; return; } own = data; preview(); });
-      });
-      preview();
+      var tbl = $("#tbl"); $("#tq").focus();
       tbl.addEventListener("input", function () { $(".msg", tbl).textContent = ""; });
       tbl.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        var msg = $(".msg", tbl), b = $("button[type=submit]", tbl), at = new Date($("#td").value + "T" + ($("#th").value || "00:00")).getTime();
+        var msg = $(".msg", tbl), b = $("button", tbl), at = new Date($("#td").value + "T" + ($("#th").value || "00:00")).getTime();
         b.disabled = true; msg.textContent = "";
         api("table", { title: $("#tq").value, topic: $("#tt").value, starts_at: at, host: ME.admin ? $("#tw").value : undefined }).then(function (r) {
           if (!r.ok) { b.disabled = false; msg.textContent = say(r); return; }
-          (own || ours ? api("table-photo", own ? { id: r.id, photo: own } : { id: r.id, pick: ours }) : Promise.resolve({ ok: true })).then(function (saved) { own = saved.ok ? "" : "failed"; return reload(); }).then(function () {
+          reload().then(function () {
             $("#tbs").innerHTML = tablesBlock();
-            box.innerHTML = hostButton() + '<p class="msg" role="status">Your table is in the list. Friends can save a chair now.' + (own === "failed" ? " The picture didn\'t save: add it again on your table." : "") + "</p>";
+            box.innerHTML = hostButton() + '<p class="msg" role="status">Your table is in the list. Friends can save a chair now.</p>';
             var li = [].filter.call(view.querySelectorAll('[data-pid="' + r.id + '"]'), function (n) { return n.offsetParent; })[0]; if (li) li.scrollIntoView({ block: "center", behavior: "smooth" });
           });
         });

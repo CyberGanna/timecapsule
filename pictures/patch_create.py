@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mock-up "Host a table": the table gets one of our pictures at once, with Shuffle, See all
-and Use my own, as on the real app (the spin and the grid come from app/tables.js).
+and Use my own, (the spin and the grid are in pictures/picker.js).
 Safe to run again. Run it again after create.html is rebuilt."""
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -23,10 +23,10 @@ BLOCK = r"""<!--tc-table-picture--><style id="tc-table-picture">
 #ntcover .gal button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 </style>
 <script src="/pictures/list.js"></script>
-<script src="/app/tables.js"></script>
+<script src="/pictures/picker.js"></script>
 <script>
 (function () {
-  if (!window.SDSPics || !window.SDSTables) return;
+  if (!window.SDSPics || !window.SDSPicker) return;
   var drawCover = coverHTML, preview = ntPreview, take = setCover, slot = {};
   var box = function () { return document.getElementById("ntcover"); };
   var buttons = '<div class="pkb"><button type="button" data-pk="ours">Shuffle</button><button type="button" data-pk="all" aria-expanded="false">See all</button><button type="button" data-pk="own">Use my own</button></div>';
@@ -54,11 +54,11 @@ BLOCK = r"""<!--tc-table-picture--><style id="tc-table-picture">
     var kind = b.dataset.pk, now = nt.img != null ? IMGS[nt.img] : "";
     var done = function (src) { use(src); preview(); };
     if (kind === "own") document.getElementById("ntfile").click();
-    else if (kind === "all") SDSTables.gallery(b, b.parentNode, nt.theme, now, done);
+    else if (kind === "all") SDSPicker.gallery(b, b.parentNode, nt.theme, now, done);
     else {
       var img = box().querySelector(".pkimg");
       if (!img) { done(SDSPics.random(nt.theme, now)); return; }
-      b.disabled = true; SDSTables.spin(img, nt.theme, now, done);
+      b.disabled = true; SDSPicker.spin(img, nt.theme, now, done);
     }
   }, true);
 })();
