@@ -158,9 +158,11 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": 
    a white card, Sora, a violet button, a small grey line under it. */
 const F = "font-family:'Sora','Helvetica Neue',Helvetica,Arial,sans-serif;";
 function letter({ title, lines, button, url, foot, peek }) {
-  // a line may be { b, rest }: b is shown bold and dark (a table's title), rest follows in the usual grey
-  const plain = (l) => typeof l === "string" ? l : "“" + l.b + "”" + (l.rest || "");
-  const rich = (l) => typeof l === "string" ? esc(l) : `<strong style="font-weight:600;color:#1B2144">${esc(l.b)}</strong>${esc(l.rest || "")}`;
+  // a line may be { b, rest }: b is shown bold and dark (a table's title), rest follows in the usual grey.
+  // in a plain line, words between ** and ** are shown bold and dark too
+  const B = (x) => `<strong style="font-weight:600;color:#1B2144">${x}</strong>`;
+  const plain = (l) => typeof l === "string" ? l.replace(/\*\*/g, "") : "“" + l.b + "”" + (l.rest || "");
+  const rich = (l) => typeof l === "string" ? esc(l).replace(/\*\*(.+?)\*\*/g, (m, x) => B(x)) : B(esc(l.b)) + esc(l.rest || "");
   const text = [title, "", ...lines.map(plain), "", button + ": " + url, "", foot, "", "SitDownSociety · Small tables, real people."].join("\n");
   let home = "", logo = "";
   try { const o = new URL(url).origin; home = o + "/app/"; logo = o + "/app/logo-email.png"; } catch (e) {}
@@ -223,7 +225,7 @@ export const LETTERS = {
   /* the words of the sample invitation (emails/templates/invite-join.en.html), without its TimeCoins box: no coins are given in the test */
   invite: (url, from) => ({ subject: (from || "A friend") + " invited you to SitDownSociety", ...letter({
     title: (from || "A friend") + " invited you to SitDownSociety.",
-    lines: ["Conversations are better with people you know.", "SitDownSociety is a place for small tables of real people from all over the world, talking about the things that matter.", "It is opening to a few friends first. Setting up takes about a minute."],
+    lines: ["Conversations are better with people you know.", "SitDownSociety is where **a few people sit down together on live video** and talk through **one question** for about an hour. You can host a table of your own or take a chair at someone else's.", "It is opening to a few friends first. Setting up takes **about a minute**."],
     button: "Join SitDownSociety", url,
     foot: (from || "A friend") + " entered your email address to invite you. We won't write to you again unless you join." }) }),
   /* the words of the sample reminder (emails/templates/reminder.en.html), 30 minutes before (Gabriele 2026-12-27: "just one 30min before") */
