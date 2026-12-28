@@ -31,3 +31,12 @@ Set up in Cloudflare (nothing secret is in this repository)
 5. Open `/api/app/setup`: it says which piece is still missing. Then open `/app/`, type the owner's address and follow the link in the email.
 
 The tables of the database are made by the code the first time it runs.
+
+## Table reminders
+
+Thirty minutes before a table its host and everyone with a chair get one email and one line on the bell
+(`remind()` in `server/account.js`). Nothing in Cloudflare Pages runs on a timer, so the timer is
+`.github/workflows/table-reminders.yml`: every five minutes it opens `/api/app/tick`, which sends what is due.
+Every visit to the members' pages does the same look in passing. A table is reminded once (`tbls.reminded_at`).
+GitHub can be a few minutes late, and it switches timers off in a repository with no activity for 60 days:
+turn it back on under Actions > Table reminders.

@@ -273,11 +273,36 @@
     show('<section class="page"><h1 class="sm">Chats</h1><label class="sfield">' + GLASS + '<input type="search" placeholder="Search people and tables" aria-label="Search chats" autocomplete="off"></label>' + pillRow(["All", "People", "Tables", "Unread"]) +
       '<p class="pfem">No chats yet. Messages with people you meet at a table will show here.</p></section>');
   }
+  /* The bell: a teal dot while a line is unread. Today the only line is "your table starts in 30 minutes". */
+  function bell() {
+    var a = document.querySelector('.tic[href="#notifications"]'); if (!a) return;
+    var n = ((DATA && DATA.notes) || []).filter(function (x) { return x.unread; }).length, dot = a.querySelector(".tdot");
+    if (n && !dot) a.insertAdjacentHTML("beforeend", '<i class="tdot" aria-hidden="true"></i>'); else if (!n && dot) dot.remove();
+    a.setAttribute("aria-label", n ? "Notifications, " + n + " new" : "Notifications");
+  }
+  function ago(ms) {
+    var m = Math.max(0, Math.round((Date.now() - ms) / 6e4));
+    return m < 1 ? "Just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : dayOf(ms);
+  }
+  function noteRow(n) {
+    var hm = new Date(n.starts_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    var over = Date.now() > n.starts_at;
+    return '<a class="nrow' + (n.unread ? " new" : "") + '" href="#">' + '<span class="nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>' +
+      '<span class="ntx"><b>' + (over ? "Your table started at " + esc(hm) + "." : "Your table starts at " + esc(hm) + ".") + "</b><span>" + esc(n.title) + '</span></span><span class="nwhen">' + esc(ago(n.at)) + "</span></a>";
+  }
   function notifications() {
     menu();
+    var notes = (DATA && DATA.notes) || [];
     show('<section class="hero"><h1>Notifications</h1><p>What happened at your tables while you were away.</p></section>' +
-      '<section class="page">' + pillRow(["All", "Unread", "Tables", "Tips and feedback", "People"]) + '<p class="pfem">Nothing new.</p></section>');
+      '<section class="page">' + pillRow(["All", "Unread", "Tables", "Tips and feedback", "People"]) +
+      (notes.length ? '<div class="nlist">' + notes.map(noteRow).join("") + "</div>" : '<p class="pfem">Nothing new.</p>') + "</section>");
+    if (notes.some(function (x) { return x.unread; })) api("notes-read", {}).then(function () { notes.forEach(function (x) { x.unread = false; }); bell(); });
   }
+  /* while the page is open, look once a minute: the bell fills in by itself (and the look also lets a due reminder go out) */
+  setInterval(function () {
+    if (!ME || document.hidden) return;
+    reload().then(function () { bell(); if (PAGE === "notifications") notifications(); });
+  }, 60000);
   view.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-quiet]"); if (!b) return;
     b.parentNode.querySelectorAll("[data-quiet]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
@@ -418,6 +443,7 @@
     PAGE = m ? "profile" : words ? "search" : { "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
     document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     topBar.querySelectorAll(".tic").forEach(function (a) { if (a.getAttribute("href") === "#" + PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    bell();
     if (!words) { topBar.classList.remove("sopen"); topBar.querySelectorAll("[data-q]").forEach(function (i) { i.value = ""; }); }
     if (m) profile(m[1]);
     else if (words) search(words);

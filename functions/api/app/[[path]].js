@@ -16,10 +16,12 @@
 //   POST table {title, topic, starts_at}   host a table (any member with a confirmed email)
 //   POST table-end {id}        take a table away: its host, or the owner
 //   GET  rate / POST rate      what a person says about a table afterwards: in rate.js, next to this file
+//   GET  tick                  sends the reminders that are due (anyone may call it; it gives nothing away)
+//   POST notes-read            the bell's lines have been seen
 //   POST signout / POST delete
 //   admin (the owner only): GET admin, POST invite, POST invite-revoke
 import { db, json, now, member, startSession, endSession, makeLink, useLink, mailReady, mayMail, sendMail, LETTERS,
-  cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, TOPICS } from "../../../server/account.js";
+  remind, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, TOPICS } from "../../../server/account.js";
 
 const MAX_PHOTO = 90000; // a 256 x 256 JPEG as text is about 20,000 characters
 
@@ -42,9 +44,11 @@ export async function onRequest(context) {
     const d = await db(env);
     const me = await member(request, env);
     const ctx = { request, env, d, me, body, url: new URL(request.url) };
+    // every visit also looks whether a reminder is due, without making the visitor wait
+    if (path !== "tick" && context.waitUntil) context.waitUntil(remind(env, ctx.url.origin).catch((e) => console.log("remind failed", String(e))));
     const key = method + " " + path.replace(/^photo\/.+$/, "photo");
-    const open = { "GET setup": () => setup(env), "GET invite": invite, "POST start": start, "POST signin": signin, "POST enter": enter, "POST signout": signout, "GET me": getMe };
-    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable };
+    const open = { "GET setup": () => setup(env), "GET invite": invite, "POST start": start, "POST signin": signin, "POST enter": enter, "POST signout": signout, "GET me": getMe, "GET tick": tick };
+    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable, "POST notes-read": notesRead };
     const admin = { "GET admin": adminHome, "POST invite": newInvite, "POST invite-revoke": revokeInvite };
     if (open[key]) return await open[key](ctx);
     if (mine[key]) return me ? await mine[key](ctx, path) : json({ error: "signed_out" }, 401);
@@ -62,6 +66,15 @@ async function setup(env) {
   if (env.DB) { try { await db(env); } catch (e) { out.database = false; out.problem = "The database is connected but can't be written to."; } }
   out.ok = out.database && out.email && out.owner;
   return json(out, out.ok ? 200 : 503);
+}
+
+// ---- reminders: a timer calls this every few minutes ---------------------------
+async function tick({ env, url }) {
+  return json({ ok: true, reminded: await remind(env, url.origin, true) });
+}
+async function notesRead({ d, me }) {
+  await d.prepare("UPDATE notes SET read_at = ? WHERE user_id = ? AND read_at IS NULL").bind(now(), me.id).run();
+  return json({ ok: true });
 }
 
 // ---- invitations --------------------------------------------------------------
@@ -226,6 +239,8 @@ async function removeMe({ request, env, d, me }) {
     d.prepare("DELETE FROM sat WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM chairs WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM tbls WHERE host_id = ?").bind(me.id),
+    d.prepare("DELETE FROM notes WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM notes WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM photos WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM links WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM sessions WHERE user_id = ?").bind(me.id),
@@ -249,10 +264,14 @@ async function home({ env, d, me }) {
   const sat = Object.fromEntries((await d.prepare("SELECT user_id, COUNT(*) AS n FROM sat GROUP BY user_id").all()).results.map((r) => [r.user_id, r.n]));
   const coins = Object.fromEntries((await d.prepare("SELECT to_id, SUM(n) AS n FROM tips GROUP BY to_id").all()).results.map((r) => [r.to_id, r.n]));
   const met = Object.fromEntries((await d.prepare("SELECT s.user_id, t.title FROM sat s JOIN sat m ON m.table_id = s.table_id AND m.user_id = ?1 JOIN tbls t ON t.id = s.table_id WHERE s.user_id != ?1 ORDER BY t.starts_at").bind(me.id).all()).results.map((r) => [r.user_id, r.title]));
+  // the bell: the last lines for this person, newest first; a month is kept
+  await d.prepare("DELETE FROM notes WHERE at < ?").bind(t - 30 * 864e5).run();
+  const notes = (await d.prepare("SELECT id, kind, table_id, title, starts_at, at, read_at FROM notes WHERE user_id = ? ORDER BY at DESC LIMIT 30").bind(me.id).all()).results;
   return json({
     ok: true,
     me: own(env, me),
     now: t,
+    notes: notes.map((n) => ({ id: n.id, kind: n.kind, table: n.table_id, title: n.title, starts_at: n.starts_at, at: n.at, unread: !n.read_at })),
     tables: tables.map((x) => {
       const ids = [x.host_id, ...chairs.filter((c) => c.table_id === x.id && c.user_id !== x.host_id).map((c) => c.user_id)].filter((id) => byId[id]);
       return { id: x.id, title: x.title, topic: x.topic, starts_at: x.starts_at, seats: x.seats, host: x.host_id,
