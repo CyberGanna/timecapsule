@@ -37,6 +37,8 @@ CSS_CHATS = '<style id="tc-chatfont">/* chat-font: chat text one point larger */
     '\n'.join('html body %s{font-size:%s}' % (s, px(v + 1)) for s, v in CHATS) + '\n</style>'
 CSS_LIVE = ('<style id="tc-chatfont">/* chat-font: Chat tab text one point larger */\n'
             'html .panel #p-msg{--tc-t1:14px;--tc-t2:12px}\n'
+            '/* lines closer together (Gabriele, 2026-12-27 9:01 PM ET: "space between lines maybe tight it a bit"): 1.3, was 1.45 */\n'
+            'html .panel #p-msg .bub,html .panel #p-notes .nb p,html .panel .inrow textarea{line-height:1.3}\n'
             '/* phones: iPhone text sizes (16 for what you read, 14 around it, 12 for the grey lines) */\n'
             '@media (max-width:640px){html .panel #p-msg,html .panel #p-notes{--tc-t1:16px;--tc-t2:14px}}\n'
             '/* Notes tab: same sizes as Chat on desktop; phones keep theirs */\n'
