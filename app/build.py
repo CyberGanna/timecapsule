@@ -27,6 +27,11 @@ s = once(s, '<script src="../places/places.js"></script>', '<script src="/places
 s = once(s, '<script src="../titles/titles.js"></script>', "", "titles script")
 s = once(s, 'href="../landing/timecapsule-landing.html"', 'href="/app/"', "logo link")
 
+# topics: five at sign-up; a member who comes back to edit their profile may keep up to eight (app/join.js sets SDS_TOPICS_MAX)
+s = once(s, "else if(S.topics.length<5)S.topics.push(t)", "else if(S.topics.length<(window.SDS_TOPICS_MAX||5))S.topics.push(t)", "topics limit")
+s = once(s, "vTopics=()=>{const full=S.topics.length>=5;", "vTopics=()=>{const full=S.topics.length>=(window.SDS_TOPICS_MAX||5);", "topics full")
+s = once(s, "Pick up to five. We'll show you tables about them first.", "Pick up to ${window.SDS_TOPICS_MAX===8?'eight':'five'}. We'll show you tables about them first.", "topics lead")
+
 HEAD = """<meta name="robots" content="noindex">
 <style id="real-css">
 /* the real page: no prototype tools, and nothing shows until we know who is here */

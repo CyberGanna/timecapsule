@@ -162,6 +162,7 @@
     INV = { code: code, by: r[1].by || "", state: r[1].ok ? "good" : r[1].error === "invite_used" ? "used" : "none" };
     if (r[0].ok) {
       ME = r[0].me;
+      if (ME.onboarded) window.SDS_TOPICS_MAX = 8; /* editing a profile: up to eight topics; sign-up stays at five */
       Object.assign(S, { name: ME.name || "", city: ME.city || "", country: ME.country || "", lat: ME.city ? ME.lat : "", lng: ME.city ? ME.lng : "", topics: (ME.topics || []).slice(), photo: ME.photo || "" });
       sentPhoto = S.photo; doneSent = false;
       var want = at(here());
