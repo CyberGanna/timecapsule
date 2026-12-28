@@ -10,6 +10,8 @@ sit in that same line too.
 8:36 PM ET: "should every tip box have an x to close instead of the countdown?" Every line now has an x
 (tips close on a click anywhere; a guest closes the host's message for themself; the host takes it down from Chat).
 The timers stay as a fallback so a line nobody closes does not stay for the whole table.
+On phones the line sits in the same place but OVER the top edge of the pictures: pushing them down made the
+grid change from two to three a row for a few seconds (found 8:44 PM ET when he asked "on mobile?").
 Idempotent, marker "tc-osfit" (the block is replaced in place). Both live-table/*.html, after host-on-screen/,
 first-rules/ and chat-font/, before lang-dormant/ and fouc/.
   python3 onscreen-fit/patch.py
@@ -37,6 +39,8 @@ CSS = ('<style id="tc-osfit">/* onscreen-fit: host message, welcome rules and ti
        'background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23C9CFF0\' stroke-width=\'2\' stroke-linecap=\'round\'%3E%3Cpath d=\'M6 6l12 12M18 6L6 18\'/%3E%3C/svg%3E") center/16px no-repeat}\n'
        + S + '.tc-osc{padding-left:46px;padding-right:46px}\n'
        '@media (max-width:640px){html body .stagewrap>.tc-htip,html body .stagewrap>.rp-tip,' + S + '.tc-osc{padding-left:40px;padding-right:40px}}\n'
+       '/* phones: same place, but laid over the top edge of the pictures, so the pictures keep their size and order */\n'
+       '@media (max-width:640px){' + S + ',html body .stagewrap>.tc-htip,html body .stagewrap>.rp-tip{position:absolute;top:0;left:0;right:0;margin:0;z-index:9;box-shadow:0 10px 24px rgba(0,0,0,.45)}}\n'
        '</style>\n'
        '<script id="tc-osfit-js">(function(){try{var b=document.getElementById("qban");if(!b)return;'
        'var X=\'<button type="button" class="tc-frx tc-osx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>\';'
@@ -46,6 +50,9 @@ CSS = ('<style id="tc-osfit">/* onscreen-fit: host message, welcome rules and ti
        'if(on&&!b.querySelector(".tc-frx"))b.insertAdjacentHTML("beforeend",X)}'
        'new MutationObserver(deco).observe(b,{childList:true,attributes:true,attributeFilter:["hidden","class"]});'
        'b.addEventListener("click",function(e){if(e.target.closest(".tc-osx")&&!b.classList.contains("tc-fr"))b.hidden=true});deco();'
+       '/* a line that comes or goes changes the room left for the pictures: have them fitted again */'
+       'var w=b.parentNode,last=-1,tm=0;function refit(){clearTimeout(tm);tm=setTimeout(function(){var st=document.getElementById("stage");var y=st?st.offsetTop:0;if(y!==last){last=y;window.dispatchEvent(new Event("resize"))}},60)}'
+       'new MutationObserver(refit).observe(w,{childList:true});new MutationObserver(refit).observe(b,{childList:true,attributes:true,attributeFilter:["hidden"]});'
        '}catch(e){}})();</script>')
 RX = re.compile(r'<style id="tc-osfit">.*?</style>(\s*<script id="tc-osfit-js">.*?</script>)?', re.S)
 for name in ("timecapsule-live-table.html", "timecapsule-live-table-real.html"):
