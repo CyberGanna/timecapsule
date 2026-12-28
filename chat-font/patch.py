@@ -9,6 +9,7 @@
    To menu is white, heavier, with a teal edge; the small grey lines in the Chat tab are 12px (13px on phones).
    2026-12-27 evening (on his computer: "decrease the font size on desktop"): on screens wider than a phone
    the Chat tab is 15/13 (it was 17/15); phones keep 18/16.
+   Minutes later: "decrease font size on chat again": 14/12 on desktop.
 Idempotent, marker "tc-chatfont". Run after every other patch of these pages (Chats: after controls-rule/;
 Live Table: after panel-type/, private-chat/, host-on-screen/), before lang-dormant/ and fouc/.
   python3 chat-font/patch.py
@@ -32,7 +33,7 @@ def px(v): return ('%g' % v) + 'px'
 CSS_CHATS = '<style id="tc-chatfont">/* chat-font: chat text one point larger */\n' + \
     '\n'.join('html body %s{font-size:%s}' % (s, px(v + 1)) for s, v in CHATS) + '\n</style>'
 CSS_LIVE = ('<style id="tc-chatfont">/* chat-font: Chat tab text one point larger */\n'
-            'html .panel #p-msg{--tc-t1:15px;--tc-t2:13px}\n'
+            'html .panel #p-msg{--tc-t1:14px;--tc-t2:12px}\n'
             '@media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}\n'
             'html .panel #p-msg>.phead{font-size:13px}\n'
             '@media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}\n'
