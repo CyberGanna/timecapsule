@@ -25,12 +25,18 @@ window.SDSPicker = (function () {
     var old = after.nextElementSibling;
     if (old && old.classList.contains("gal")) { old.remove(); btn.setAttribute("aria-expanded", "false"); return; }
     var box = document.createElement("div"); box.className = "gal"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Pictures for " + topic);
-    box.innerHTML = window.SDSPics.all(topic).map(function (src, i) {
+    /* mixed afresh each time, so look-alike pictures don't sit together; the chosen one comes first */
+    var list = window.SDSPics.all(topic).slice();
+    for (var n = list.length - 1; n > 0; n--) { var r = Math.floor(Math.random() * (n + 1)), t = list[n]; list[n] = list[r]; list[r] = t; }
+    var at = list.indexOf(current); if (at > 0) { list.splice(at, 1); list.unshift(current); }
+    box.innerHTML = list.map(function (src, i) {
       return '<button type="button" data-gp="' + esc(src) + '" aria-label="Picture ' + (i + 1) + '" aria-pressed="' + (src === current) + '"><img src="' + esc(src) + '" alt="" loading="lazy"></button>';
     }).join("");
     box.addEventListener("click", function (e) {
       var b = e.target.closest("[data-gp]"); if (!b) return;
       e.stopPropagation(); box.remove(); btn.setAttribute("aria-expanded", "false"); pick(b.dataset.gp);
+      /* the long list is gone: bring the chosen picture back into view */
+      if (after.getBoundingClientRect().top < 0 && after.parentNode.scrollIntoView) after.parentNode.scrollIntoView({ block: "center" });
     });
     after.insertAdjacentElement("afterend", box); btn.setAttribute("aria-expanded", "true");
   }
