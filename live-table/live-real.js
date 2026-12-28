@@ -744,7 +744,17 @@
       var target = want[kind];
       return (kind === "cam" ? lp.setCameraEnabled(target) : lp.setMicrophoneEnabled(target)).then(function () { return step(n + 1); });
     };
-    step(0).catch(function () {}).then(function () { want[kind] = null; busy[kind] = false; rerender(); });
+    step(0).catch(function (e) { return e || true; }).then(function (err) {
+      var asked = want[kind]; want[kind] = null; busy[kind] = false; rerender();
+      var cur = kind === "cam" ? lp.isCameraEnabled : lp.isMicrophoneEnabled;
+      /* switching on did not work: say why, so nobody keeps tapping a button that does nothing */
+      if (asked === true && !cur) {
+        var nm = err && err.name, what = T(kind === "cam" ? "camera" : "microphone");
+        toast(nm === "NotAllowedError" || nm === "SecurityError" ? T("This browser is blocking your") + " " + what + ". " + T("Allow it for this site in the browser's settings, then reload the page.")
+          : nm === "NotFoundError" || nm === "NotReadableError" ? T("Your") + " " + what + " " + T("can't be reached. Close other apps that use it, then reload the page.")
+          : T("Your") + " " + what + " " + T("didn't switch on. Reload the page and join again."));
+      }
+    });
   }
   function copyLink() {
     var u = new URL(location.href); u.hash = ""; u.search = "";
