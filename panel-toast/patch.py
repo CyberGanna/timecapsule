@@ -4,6 +4,7 @@ or notes they should appear in the chat box not on the top of the frames").
 - The page's short notes ("Shown on screen", "Note deleted", "Sent to ...") all come from toast(). When the
   note follows something the person just did inside the panel (a tap or a key there in the last two seconds)
   and the panel is in view, the note sits just above the writing box of the open tab, centred on the panel.
+- "Note deleted · Undo" is written into the same box without toast(), so the box itself is watched too.
 - Everything else (the host muted you, someone was removed, ...) stays at the top, as before. So does a note
   when the panel is closed, or on a phone when the tab is not open full screen.
 Idempotent, marker "tc-paneltoast". Both live-table/*.html, after chat-box/, before lang-dormant/ and fouc/.
@@ -30,6 +31,8 @@ BLOCK = ('<style id="tc-paneltoast">/* panel-toast: notes about Chat or Notes si
          '/* the panel can change height right after (a line appears under the box): place again */'
          'function again(){try{if(!el.hidden&&el.classList.contains("tc-inp"))place()}catch(e){}}'
          'window.toast=function(t){orig.apply(this,arguments);try{place()}catch(e){clear()}setTimeout(again,60);setTimeout(again,350)};'
+         '/* notes written straight into the box ("Note deleted · Undo") do not pass through toast(): watch the box itself */'
+         'var busy=false;new MutationObserver(function(){if(busy||el.hidden)return;busy=true;try{place()}catch(e){clear()}setTimeout(again,60);setTimeout(function(){busy=false},0)}).observe(el,{childList:true,attributes:true,attributeFilter:["hidden"]});'
          '}catch(e){}})();</script>\n')
 RX = re.compile(r'<style id="tc-paneltoast">.*?</script>\n', re.S)
 for name in ("timecapsule-live-table.html", "timecapsule-live-table-real.html"):
