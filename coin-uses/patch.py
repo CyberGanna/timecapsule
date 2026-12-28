@@ -10,7 +10,7 @@ What this does:
 - "Always free" (list and rule view) no longer lists the live transcript or Keep and Ask notes: neither exists any more.
 - Fourth card "Something else?" (Gabriele 2026-12-28: "in the 4th empty space we could ask for suggestions? So we know
   what user would want"): Suggest turns the card into a field with Send, in place, no pop-up; then a thank-you line.
-  The site has no backend: nothing is stored yet.
+  The site has no backend: nothing is stored yet. The FAQ answer and the Guides sentence mention it too.
 - Guides: "Coins you can use" names the three uses instead of "a recap of a past table".
 - FAQ (Gabriele: "Update faq etc"): new question "What can I use TimeCoins for?" before "Can I buy TimeCoins?",
   with IT/ES in its own small script (tc-coin-uses-dict).
@@ -59,18 +59,24 @@ TEXT = [
  ("un saldo che puoi spendere in extra, come posti in più a un tavolo che ospiti (5 TimeCoins ciascuno, fino a 12 posti) o il riassunto di un tavolo passato.",
   "un saldo che puoi usare per posti in più a un tavolo che ospiti (5 TimeCoins ciascuno, fino a 12 posti), per minuti in più, o per sostenere un'idea di tavolo."),
  ("un saldo que puedes gastar en extras, como sitios extra en una mesa que organizas (5 TimeCoins cada uno, hasta 12 sitios) o el resumen de una mesa pasada.",
-  "un saldo que puedes usar para sitios extra en una mesa que organizas (5 TimeCoins cada uno, hasta 12 sitios), para minutos extra, o para apoyar una idea de mesa."),
+  "un saldo que puedes usar para sitios extra en una mesa que organizas (5 TimeCoins cada uno, hasta 12 sitios), para minutos extra, o para apoyar una idea de mesa."), # Guides: the suggestion card (2026-12-28). Safe to run again: once added, the old join no longer exists.
+ ("or to back a table idea. Spending never", "or to back a table idea. You can also suggest another use on the TimeCoins page. Spending never"),
+ ("o per sostenere un'idea di tavolo. Spendere non", "o per sostenere un'idea di tavolo. Puoi anche suggerire un altro uso nella pagina TimeCoins. Spendere non"),
+ ("o para apoyar una idea de mesa. Gastar nunca", "o para apoyar una idea de mesa. También puedes sugerir otro uso en la página de TimeCoins. Gastar nunca"),
 ]
 
 FAQ_Q = "What can I use TimeCoins for?"
 FAQ_A = ("Three things. One more chair at a table you host: 5 TimeCoins each, up to 12 chairs. Thirty more minutes at a table you host: "
-         "8 TimeCoins, once per table. Backing a table idea: 5, 10 or 20 TimeCoins behind a table you would love to see. Everything else is free.")
+         "8 TimeCoins, once per table. Backing a table idea: 5, 10 or 20 TimeCoins behind a table you would love to see. Everything else is free. "
+         "Have another idea? Suggest it on the TimeCoins page.")
 W = {
  FAQ_Q: ("Per cosa posso usare i TimeCoins?", "¿Para qué puedo usar los TimeCoins?"),
  FAQ_A: ("Tre cose. Un posto in più a un tavolo che ospiti: 5 TimeCoins ciascuno, fino a 12 posti. Trenta minuti in più a un tavolo che ospiti: "
-         "8 TimeCoins, una volta per tavolo. Sostenere un'idea di tavolo: 5, 10 o 20 TimeCoins per un tavolo che ti piacerebbe vedere. Tutto il resto è gratis.",
+         "8 TimeCoins, una volta per tavolo. Sostenere un'idea di tavolo: 5, 10 o 20 TimeCoins per un tavolo che ti piacerebbe vedere. Tutto il resto è gratis. "
+         "Hai un'altra idea? Suggeriscila nella pagina TimeCoins.",
          "Tres cosas. Una silla más en una mesa que organizas: 5 TimeCoins cada una, hasta 12 sillas. Treinta minutos más en una mesa que organizas: "
-         "8 TimeCoins, una vez por mesa. Apoyar una idea de mesa: 5, 10 o 20 TimeCoins para una mesa que te gustaría ver. Todo lo demás es gratis."),
+         "8 TimeCoins, una vez por mesa. Apoyar una idea de mesa: 5, 10 o 20 TimeCoins para una mesa que te gustaría ver. Todo lo demás es gratis. "
+         "¿Tienes otra idea? Sugiérela en la página de TimeCoins."),
 }
 MARK = '<!--tc-coin-uses-->'
 SG_T, SG_D, SG_PH, SG_B, SG_S, SG_OK = ("Something else?", "Tell us what else you would use TimeCoins for.", "Your idea", "Suggest", "Send",
@@ -113,6 +119,7 @@ def help_page(h):
     a = '<details><summary><span>Can I buy TimeCoins?</span>'
     if a in h and FAQ_Q not in h:
         h = h.replace(a, '<details>%s<summary><span>%s</span><svg><use href="#i-plus"/></svg></summary><p>%s</p></details>\n ' % (MARK, FAQ_Q, FAQ_A) + a, 1)
+    h = h.replace('Everything else is free.</p>', 'Everything else is free. Have another idea? Suggest it on the TimeCoins page.</p>')
     if '<span>%s</span>' % FAQ_Q in h: h = add_dict(h)
     return h
 
