@@ -2134,16 +2134,17 @@ window.tcMail=(function(){
 .toast button,.toast .tundo,.bktoast button,.e-toast button,.toast a,.bktoast a,.e-toast a{color:#17C3C8!important}
 </style><style id="tc-chatfont">/* chat-font: Chat tab text one point larger */
 html .panel #p-msg{--tc-t1:14px;--tc-t2:12px}
-@media (max-width:640px){html .panel #p-msg{--tc-t1:18px;--tc-t2:16px}}
+/* phones: iPhone text sizes (16 for what you read, 14 around it, 12 for the grey lines) */
+@media (max-width:640px){html .panel #p-msg,html .panel #p-notes{--tc-t1:16px;--tc-t2:14px}}
 /* Notes tab: same sizes as Chat on desktop; phones keep theirs */
 @media (min-width:641px){html .panel #p-notes{--tc-t1:14px;--tc-t2:12px}}
 html .panel #p-msg>.phead{font-size:13px}
-@media (max-width:640px){html .panel #p-msg>.phead{font-size:15px}}
+@media (max-width:640px){html .panel #p-msg>.phead{font-size:13px}}
 /* the grey lines (who, when, "Only X sees this") stay small, so the message itself leads */
 html .panel #p-msg .bub small{font-size:12px;opacity:.7;margin-bottom:2px}
 html .panel #p-msg .pvbar .pvi{font-size:14px}
 html .panel #p-msg .pvbar .pvi small{font-size:12px}
-@media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:13px}html .panel #p-msg .pvbar .pvi{font-size:16px}}
+@media (max-width:640px){html .panel #p-msg .bub small,html .panel #p-msg .pvbar .pvi small{font-size:12px}html .panel #p-msg .pvbar .pvi{font-size:15px}}
 /* who the message goes to is plain to see: white, heavier, teal edge */
 html .panel #p-msg .compose .to select{color:#fff;font-weight:600;border-color:rgba(46,196,198,.7)}
 </style><style id="tc-safeconfirm">.tc-arm{pointer-events:none!important;opacity:.55}
