@@ -158,7 +158,12 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": 
    a white card, Sora, a violet button, a small grey line under it. */
 const F = "font-family:'Sora','Helvetica Neue',Helvetica,Arial,sans-serif;";
 function letter({ title, lines, button, url, foot, peek }) {
-  const text = [title, "", ...lines, "", button + ": " + url, "", foot, "", "SitDownSociety · Small tables, real people."].join("\n");
+  // a line may be { b, rest }: b is shown bold and dark (a table's title), rest follows in the usual grey.
+  // in a plain line, words between ** and ** are shown bold and dark too
+  const B = (x) => `<strong style="font-weight:600;color:#1B2144">${x}</strong>`;
+  const plain = (l) => typeof l === "string" ? l.replace(/\*\*/g, "") : "“" + l.b + "”" + (l.rest || "");
+  const rich = (l) => typeof l === "string" ? esc(l).replace(/\*\*(.+?)\*\*/g, (m, x) => B(x)) : B(esc(l.b)) + esc(l.rest || "");
+  const text = [title, "", ...lines.map(plain), "", button + ": " + url, "", foot, "", "SitDownSociety · Small tables, real people."].join("\n");
   let home = "", logo = "";
   try { const o = new URL(url).origin; home = o + "/app/"; logo = o + "/app/logo-email.png"; } catch (e) {}
   const html = `<!doctype html>
@@ -178,14 +183,14 @@ a.btn:hover{background:#6A4BEB!important}
 }
 </style></head>
 <body style="margin:0;padding:0;background:#F4F5FC">
-<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F4F5FC">${esc(peek || lines[0] || "")}</div>
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F4F5FC">${esc(peek || plain(lines[0] || ""))}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F4F5FC" style="background:#F4F5FC"><tr><td align="center" style="padding:24px 0">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px">
 <tr><td class="hpad card" bgcolor="#1B2144" style="background:#1B2144;padding:18px 40px;border-radius:16px 16px 0 0"><a href="${esc(home)}" style="text-decoration:none"><img src="${esc(logo)}" width="154" height="38" alt="SitDownSociety" style="display:block;border:0;color:#EEF1FF;${F}font-size:20px"></a></td></tr>
 <tr><td class="pad card" bgcolor="#FFFFFF" style="background:#FFFFFF;padding:36px 40px 28px;border-radius:0 0 16px 16px">
 <h1 style="margin:0 0 16px;${F}font-size:26px;line-height:1.3;font-weight:400;letter-spacing:-.02em;color:#1B2144">${esc(title)}</h1>
-${lines.map((l) => `<p style="margin:0 0 16px;${F}font-size:16px;line-height:1.6;font-weight:300;color:#555D86;">${esc(l)}</p>`).join("")}
+${lines.map((l) => `<p style="margin:0 0 16px;${F}font-size:16px;line-height:1.6;font-weight:300;color:#555D86;">${rich(l)}</p>`).join("")}
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 8px"><tr><td align="center" bgcolor="#7C5CFF" style="border-radius:10px;background:#7C5CFF">
 <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="${esc(url)}" style="height:48px;v-text-anchor:middle;width:240px" arcsize="20%" stroke="f" fillcolor="#7C5CFF"><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px">${esc(button)}</center></v:roundrect><![endif]-->
 <!--[if !mso]><!--><a href="${esc(url)}" class="btn" style="display:inline-block;padding:14px 28px;${F}font-size:16px;font-weight:500;line-height:20px;color:#ffffff;text-decoration:none;border-radius:10px;mso-hide:all">${esc(button)}</a><!--<![endif]-->
@@ -220,13 +225,13 @@ export const LETTERS = {
   /* the words of the sample invitation (emails/templates/invite-join.en.html), without its TimeCoins box: no coins are given in the test */
   invite: (url, from) => ({ subject: (from || "A friend") + " invited you to SitDownSociety", ...letter({
     title: (from || "A friend") + " invited you to SitDownSociety.",
-    lines: ["Conversations are better with people you know.", "SitDownSociety is a place for small tables of real people from all over the world, talking about the things that matter.", "It is opening to a few friends first. Setting up takes about a minute."],
+    lines: ["Conversations are better with people you know.", "SitDownSociety is a place to **share ideas, brainstorm and learn**.", "Join **live video conversations in small groups**. Host your own or join others.", "We're opening to a small circle of friends first. Setting up takes **about a minute**."],
     button: "Join SitDownSociety", url,
     foot: (from || "A friend") + " entered your email address to invite you. We won't write to you again unless you join." }) }),
   /* the words of the sample reminder (emails/templates/reminder.en.html), 30 minutes before (Gabriele 2026-12-27: "just one 30min before") */
   reminder: (url, t) => ({ subject: "Starts in " + t.mins + " minutes: " + t.title, ...letter({
     title: "Your table starts in " + t.mins + " minutes.",
-    lines: ["“" + t.title + "”" + (t.host ? ", hosted by " + t.host + "." : ""), "Find a quiet spot, and check your camera and microphone a minute before you join.", "The door opens 10 minutes before the start."],
+    lines: [{ b: t.title, rest: t.host ? ", hosted by " + t.host + "." : "" }, "Find a quiet spot, and check your camera and microphone a minute before you join.", "The door opens 10 minutes before the start."],
     button: "Open the table", url, peek: t.title,
     foot: "You're getting this email because you " + (t.mine ? "are hosting this table" : "saved a chair at this table") + ". Can't make it? Give your chair back on the Tables page so someone else can sit." }) }),
 };
