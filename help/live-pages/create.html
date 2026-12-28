@@ -2018,63 +2018,7 @@ set(".a",String(k));set(".ai",T("invited"));set(".c",String(free));set(".ci",T(f
 document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("#tcasked"))run()});
 document.addEventListener("click",function(){setTimeout(run,0)});
 var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden","lang"]});
-[300,1200,2500].forEach(function(ms){setTimeout(run,ms)})})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style><!--tc-table-picture--><style id="tc-table-picture">
-#ntcover .pkw{display:block;width:100%;min-width:0}
-#ntcover .pkimg{display:block;width:100%;max-width:320px;aspect-ratio:40/21;object-fit:cover;border-radius:14px}
-.pkb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pkb button{border:0;border-radius:10px;padding:10px 16px;font:500 14px/1.2 inherit;font-family:inherit;color:#EEF1FF;background:rgba(238,241,255,.1);cursor:pointer}
-.pkb button:hover{background:rgba(238,241,255,.17)}
-#cpage .opt:has(.pkw){display:block}
-#cpage .opt:has(.pkw) .optl{display:none}
-#ntcover:has(.pkw){display:block;width:100%;margin-top:10px}
-#ntcover .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:264px;grid-auto-rows:max-content;align-content:start;overflow-y:auto;overscroll-behavior:contain;margin-top:10px;padding:2px}
-#ntcover .gal button{all:unset;cursor:pointer;border-radius:9px;overflow:hidden;aspect-ratio:3/2;display:block}
-#ntcover .gal img{display:block;width:100%;height:100%;object-fit:cover}
-#ntcover .gal button[aria-pressed="true"]{outline:2px solid #17C3C8;outline-offset:-2px}
-#ntcover .gal button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-</style>
-<script src="/pictures/list.js"></script>
-<script src="/app/tables.js"></script>
-<script>
-(function () {
-  if (!window.SDSPics || !window.SDSTables) return;
-  var drawCover = coverHTML, preview = ntPreview, take = setCover, slot = {};
-  var box = function () { return document.getElementById("ntcover"); };
-  var buttons = '<div class="pkb"><button type="button" data-pk="ours">Shuffle</button><button type="button" data-pk="all" aria-expanded="false">See all</button><button type="button" data-pk="own">Use my own</button></div>';
-  function redraw() { if (box()) box().innerHTML = coverHTML(); }
-  function use(src) {
-    if (slot[src] == null) { IMGS.push(src); slot[src] = IMGS.length - 1; }
-    if (window.tcSetPos) tcSetPos(); if (window.tcSetZoom) tcSetZoom(1);
-    nt.img = slot[src]; nt.kind = "ours"; nt.ourTopic = nt.theme;
-    redraw();
-  }
-  coverHTML = function () {
-    if (nt.img != null && nt.kind === "own") return '<div class="pkw">' + drawCover() + buttons + "</div>";
-    var src = nt.img != null ? IMGS[nt.img] : "";
-    return '<div class="pkw">' + (src ? '<img class="pkimg" src="' + src + '" alt="Table picture">' : "") + buttons + "</div>";
-  };
-  setCover = function (file) { if (file && /^image\//.test(file.type)) nt.kind = "own"; take(file); };
-  ntPreview = function () {
-    /* no picture yet, their own removed, or the topic changed under one of ours: pick one for the topic */
-    if (nt.img == null || (nt.kind === "ours" && nt.ourTopic !== nt.theme)) { var s = SDSPics.random(nt.theme); if (s) use(s); }
-    preview();
-  };
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("#ntcover [data-pk]"); if (!b) return;
-    e.preventDefault(); e.stopPropagation();
-    var kind = b.dataset.pk, now = nt.img != null ? IMGS[nt.img] : "";
-    var done = function (src) { use(src); preview(); };
-    if (kind === "own") document.getElementById("ntfile").click();
-    else if (kind === "all") SDSTables.gallery(b, b.parentNode, nt.theme, now, done);
-    else {
-      var img = box().querySelector(".pkimg");
-      if (!img) { done(SDSPics.random(nt.theme, now)); return; }
-      b.disabled = true; SDSTables.spin(img, nt.theme, now, done);
-    }
-  }, true);
-})();
-</script>
-</body></html>
+[300,1200,2500].forEach(function(ms){setTimeout(run,ms)})})();</script><style id="tc-no-alias">[data-tc-no-alias]{display:none!important}</style></body></html>
 
 <style id="tc-std">/* same header and page edges on every page */html,body{margin:0}</style>
 <script id="tc-cok4-js">setInterval(function(){document.querySelectorAll(".ckcd[data-at]").forEach(function(e){var s=Math.max(0,Math.floor((+e.dataset.at-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=function(n){return String(n).padStart(2,"0")};
@@ -3445,3 +3389,63 @@ window.addEventListener('click',function(e){
 },true);
 })();
 </script><!--/tc-menuout-->
+<!--tc-table-picture--><style id="tc-table-picture">
+#ntcover .pkw{display:block;width:100%;min-width:0}
+#ntcover .pkimg{display:block;width:100%;max-width:320px;aspect-ratio:40/21;object-fit:cover;border-radius:14px}
+#cpage #ntcover .pkw .cvimg{width:100%;max-width:320px;height:auto!important;aspect-ratio:40/21}
+#ntcover .pkw .cvside{width:100%;max-width:320px;margin-top:8px}
+.pkb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pkb button{border:0;border-radius:10px;padding:10px 16px;font:500 14px/1.2 inherit;font-family:inherit;color:#EEF1FF;background:rgba(238,241,255,.1);cursor:pointer}
+.pkb button:hover{background:rgba(238,241,255,.17)}
+#cpage .opt:has(.pkw){display:block}
+#cpage .opt:has(.pkw) .optl{display:none}
+#ntcover:has(.pkw){display:block;width:100%;margin-top:10px}
+#ntcover .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:264px;grid-auto-rows:max-content;align-content:start;overflow-y:auto;overscroll-behavior:contain;margin-top:10px;padding:2px}
+#ntcover .gal button{all:unset;cursor:pointer;border-radius:9px;overflow:hidden;aspect-ratio:3/2;display:block}
+#ntcover .gal img{display:block;width:100%;height:100%;object-fit:cover}
+#ntcover .gal button[aria-pressed="true"]{outline:2px solid #17C3C8;outline-offset:-2px}
+#ntcover .gal button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+</style>
+<script src="/pictures/list.js"></script>
+<script src="/app/tables.js"></script>
+<script>
+(function () {
+  if (!window.SDSPics || !window.SDSTables) return;
+  var drawCover = coverHTML, preview = ntPreview, take = setCover, slot = {};
+  var box = function () { return document.getElementById("ntcover"); };
+  var buttons = '<div class="pkb"><button type="button" data-pk="ours">Shuffle</button><button type="button" data-pk="all" aria-expanded="false">See all</button><button type="button" data-pk="own">Use my own</button></div>';
+  function redraw() { if (box()) box().innerHTML = coverHTML(); }
+  function use(src) {
+    if (slot[src] == null) { IMGS.push(src); slot[src] = IMGS.length - 1; }
+    if (window.tcSetPos) tcSetPos(); if (window.tcSetZoom) tcSetZoom(1);
+    nt.img = slot[src]; nt.kind = "ours"; nt.ourTopic = nt.theme;
+    redraw();
+  }
+  coverHTML = function () {
+    if (nt.img != null && nt.kind === "own") return '<div class="pkw">' + drawCover() + buttons + "</div>";
+    var src = nt.img != null ? IMGS[nt.img] : "";
+    return '<div class="pkw">' + (src ? '<img class="pkimg" src="' + src + '" alt="Table picture">' : "") + buttons + "</div>";
+  };
+  setCover = function (file) { if (file && /^image\//.test(file.type)) nt.kind = "own"; take(file); };
+  ntPreview = function () {
+    /* no picture yet, their own removed, or the topic changed under one of ours: pick one for the topic */
+    if (nt.img == null || (nt.kind === "ours" && nt.ourTopic !== nt.theme)) { var s = SDSPics.random(nt.theme); if (s) use(s); }
+    preview();
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#ntcover [data-pk]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var kind = b.dataset.pk, now = nt.img != null ? IMGS[nt.img] : "";
+    var done = function (src) { use(src); preview(); };
+    if (kind === "own") document.getElementById("ntfile").click();
+    else if (kind === "all") SDSTables.gallery(b, b.parentNode, nt.theme, now, done);
+    else {
+      var img = box().querySelector(".pkimg");
+      if (!img) { done(SDSPics.random(nt.theme, now)); return; }
+      b.disabled = true; SDSTables.spin(img, nt.theme, now, done);
+    }
+  }, true);
+})();
+</script>
+<!--/tc-table-picture-->
+</body></html>

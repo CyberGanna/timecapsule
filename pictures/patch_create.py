@@ -8,6 +8,8 @@ MARK = "tc-table-picture"
 BLOCK = r"""<!--tc-table-picture--><style id="tc-table-picture">
 #ntcover .pkw{display:block;width:100%;min-width:0}
 #ntcover .pkimg{display:block;width:100%;max-width:320px;aspect-ratio:40/21;object-fit:cover;border-radius:14px}
+#cpage #ntcover .pkw .cvimg{width:100%;max-width:320px;height:auto!important;aspect-ratio:40/21}
+#ntcover .pkw .cvside{width:100%;max-width:320px;margin-top:8px}
 .pkb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pkb button{border:0;border-radius:10px;padding:10px 16px;font:500 14px/1.2 inherit;font-family:inherit;color:#EEF1FF;background:rgba(238,241,255,.1);cursor:pointer}
 .pkb button:hover{background:rgba(238,241,255,.17)}
@@ -61,13 +63,20 @@ BLOCK = r"""<!--tc-table-picture--><style id="tc-table-picture">
   }, true);
 })();
 </script>
+<!--/tc-table-picture-->
 """
 for name in ["help/live-pages/create.html", "invite/pages/create.html"]:
     f = ROOT / name
     s = f.read_text(encoding="utf-8")
-    if "<!--" + MARK + "-->" in s:
-        s = s[:s.index("<!--" + MARK + "-->")].rstrip("\n") + "\n"
-    end = s.rfind("</body>")
-    s = s[:end] + BLOCK + s[end:] if end >= 0 else s.rstrip("\n") + "\n" + BLOCK
+    start, stop = "<!--" + MARK + "-->", "<!--/" + MARK + "-->"
+    if start in s:   # run again: swap the old block for the new one, where it is
+        s = s[:s.index(start)] + BLOCK.strip("\n") + s[s.index(stop) + len(stop):]
+    else:            # first time: at the very end, before the page's own last </body> if the file ends with one
+        tail = s.rstrip()
+        end = tail.rfind("</body>")
+        if end >= 0 and tail[end:].replace(" ", "").replace("\n", "") in ("</body>", "</body></html>"):
+            s = tail[:end] + BLOCK.strip("\n") + "\n" + tail[end:] + "\n"
+        else:
+            s = tail + "\n" + BLOCK.strip("\n") + "\n"
     f.write_text(s, encoding="utf-8")
     print("patched", name)

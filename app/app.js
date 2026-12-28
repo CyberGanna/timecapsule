@@ -515,7 +515,7 @@
       ourBtn.addEventListener("click", function () { own = ""; ourBtn.disabled = true; T.spin(im, $("#tt").value, ours, function (src) { ours = src; ourBtn.disabled = false; preview(); }); });
       allBtn.addEventListener("click", function () { T.gallery(allBtn, allBtn.parentNode, $("#tt").value, own || ours, function (src) { own = ""; ours = src; preview(); }); });
       $('[data-newpic="own"]', tbl).addEventListener("click", function () {
-        T.choosePicture(function (data) { if (!data) { $(".msg", tbl).textContent = "That picture couldn't be read. Try another."; return; } own = data; preview(); });
+        T.choosePicture(this.parentNode, function (data) { if (!data) { $(".msg", tbl).textContent = "That picture couldn't be read. Try another."; return; } own = data; preview(); });
       });
       preview();
       tbl.addEventListener("input", function () { $(".msg", tbl).textContent = ""; });

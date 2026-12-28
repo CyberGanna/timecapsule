@@ -47,25 +47,56 @@ window.SDSTables = (function () {
     };
     Promise.all(loading).then(start); setTimeout(start, 1500); /* a slow line: don't keep the person waiting */
   }
-  /* opens the person's photos; done() gets the chosen one as an 800 x 420 JPEG, or "" when it can't be read */
-  function choosePicture(done) {
+  /* opens the person's photos, then lets them drag and zoom the one they chose, in place under "after" (as on the mock-up).
+     done() gets what they see as an 800 x 420 JPEG, or "" when the file can't be read */
+  function choosePicture(after, done) {
     var i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.hidden = true;
     i.onchange = function () {
       var f = i.files && i.files[0]; i.remove(); if (!f) return;
       var url = URL.createObjectURL(f), im = new Image();
-      im.onload = function () {
-        var out = "";
-        try {
-          var c = document.createElement("canvas"), x = c.getContext("2d"), k = Math.max(800 / im.naturalWidth, 420 / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
-          c.width = 800; c.height = 420; x.fillStyle = "#20264A"; x.fillRect(0, 0, 800, 420); x.drawImage(im, (800 - w) / 2, (420 - h) / 2, w, h);
-          out = c.toDataURL("image/jpeg", 0.82);
-        } catch (e) {}
-        URL.revokeObjectURL(url); done(out);
-      };
+      im.onload = function () { adjust(after, im, url, done); };
       im.onerror = function () { URL.revokeObjectURL(url); done(""); };
       im.src = url;
     };
     document.body.appendChild(i); i.click();
+  }
+  function adjust(after, im, url, done) {
+    var old = after.parentNode.querySelector(".crop"); if (old) old.remove();
+    var box = document.createElement("div"); box.className = "crop";
+    box.innerHTML = '<div class="cropv" tabindex="0" role="group" aria-label="Your picture. Drag it, or use the arrow keys, to choose what shows."></div><p>Drag the picture to choose what shows.</p>' +
+      '<label class="cropz"><span>Zoom</span><input type="range" min="1" max="3" step="0.05" value="1"></label>' +
+      '<div class="crops"><button type="button" data-crop="ok">Use this picture</button><button type="button" data-crop="no">Cancel</button></div>';
+    var view = box.firstChild; im.alt = ""; im.draggable = false; view.appendChild(im);
+    after.insertAdjacentElement("afterend", box);
+    var zoom = 1, x = 0.5, y = 0.5, from = null; /* x, y: which part shows, 0 to 1, like object-position */
+    var size = function () { var W = view.clientWidth, H = view.clientHeight, k = Math.max(W / im.naturalWidth, H / im.naturalHeight) * zoom; return { W: W, H: H, w: im.naturalWidth * k, h: im.naturalHeight * k }; };
+    var draw = function () { var s = size(); im.style.width = s.w + "px"; im.style.height = s.h + "px"; im.style.left = (s.W - s.w) * x + "px"; im.style.top = (s.H - s.h) * y + "px"; };
+    var move = function (dx, dy) {
+      var s = size(), clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+      if (s.w > s.W + 0.5) x = clamp(x - dx / (s.w - s.W)); if (s.h > s.H + 0.5) y = clamp(y - dy / (s.h - s.H)); draw();
+    };
+    view.addEventListener("pointerdown", function (e) { e.preventDefault(); from = { x: e.clientX, y: e.clientY }; view.setPointerCapture(e.pointerId); });
+    view.addEventListener("pointermove", function (e) { if (!from) return; move(e.clientX - from.x, e.clientY - from.y); from = { x: e.clientX, y: e.clientY }; });
+    view.addEventListener("pointerup", function () { from = null; }); view.addEventListener("pointercancel", function () { from = null; });
+    view.addEventListener("keydown", function (e) {
+      var d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (!d) return; e.preventDefault(); move(d[0], d[1]);
+    });
+    box.querySelector("input").addEventListener("input", function (e) { zoom = +e.target.value; draw(); });
+    box.querySelector("input").addEventListener("change", function (e) { e.stopPropagation(); });
+    var close = function () { box.remove(); URL.revokeObjectURL(url); };
+    box.addEventListener("click", function (e) {
+      e.stopPropagation(); var b = e.target.closest("[data-crop]"); if (!b) return; e.preventDefault();
+      if (b.dataset.crop === "no") { close(); return; }
+      var out = "";
+      try {
+        var s = size(), k = 800 / s.W, c = document.createElement("canvas"), g = c.getContext("2d");
+        c.width = 800; c.height = 420; g.fillStyle = "#20264A"; g.fillRect(0, 0, 800, 420);
+        g.drawImage(im, (s.W - s.w) * x * k, (s.H - s.h) * y * k, s.w * k, s.h * k);
+        out = c.toDataURL("image/jpeg", 0.82);
+      } catch (er) {}
+      close(); done(out);
+    });
+    draw();
   }
   /* every picture of the topic, opened in place under "after"; a tap picks one. A second tap on "See all" closes it */
   function gallery(btn, after, topic, current, pick) {
@@ -94,7 +125,7 @@ window.SDSTables = (function () {
     };
     if (kind === "all") { gallery(btn, btn.closest(".cc-hd") || btn.parentNode, t.topic, picture(t), function (src) { busy(true); if (img) img.src = src; save({ pick: src }); }); return; }
     if (kind === "ours") { busy(true); spin(img, t.topic, picture(t), function (src) { save({ pick: src }); }); return; }
-    choosePicture(function (data) { if (!data) { btn.textContent = "Try another picture"; return; } btn.textContent = "Saving…"; busy(true); save({ photo: data }); });
+    choosePicture(btn.closest(".cc-hd") || btn.parentNode, function (data) { if (!data) { btn.textContent = "Try another picture"; return; } btn.textContent = word; busy(true); save({ photo: data }); });
   }
   function act(t, me) {
     if (t.open) return '<a class="b" data-rjoin href="' + door(t) + '" target="_top">Join table</a>';

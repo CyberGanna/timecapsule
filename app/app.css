@@ -558,6 +558,17 @@ main{grid-template-columns:minmax(0,1fr)}
 .gal img{display:block;width:100%;height:100%;object-fit:cover}
 .gal button[aria-pressed="true"]{outline:2px solid var(--teal);outline-offset:-2px}
 .gal button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.crop{width:100%;max-width:400px;margin:10px 0;font-size:13.5px;color:var(--mute)}
+.cc .crop{margin:0;padding:10px;max-width:none;box-sizing:border-box}
+.cropv{position:relative;overflow:hidden;width:100%;aspect-ratio:40/21;border-radius:14px;background:#20264A;cursor:grab;touch-action:none}
+.cropv:active{cursor:grabbing}
+.cropv img{position:absolute;max-width:none;user-select:none}
+.crop p{margin:8px 0 4px}
+.cropz{display:flex;align-items:center;gap:10px}
+.cropz input{flex:1;min-width:0;accent-color:var(--teal)}
+.crops{display:flex;gap:10px;margin-top:8px}
+.crops button{border:0;border-radius:10px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:500;color:var(--text);background:rgba(238,241,255,.1);cursor:pointer}
+.crops button[data-crop="ok"]{background:var(--teal);color:#0F132A}
 .tpic{display:block;width:100%;aspect-ratio:40/21;object-fit:cover;border-radius:14px;margin:2px 0 8px}
 .picf,.cc-hd,.more{overflow:hidden}
 .picf img{display:block;width:100%;max-width:400px;aspect-ratio:40/21;object-fit:cover;border-radius:14px;margin-bottom:8px}
