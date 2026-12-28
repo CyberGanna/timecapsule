@@ -43,12 +43,15 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS tips (table_id TEXT NOT NULL, from_id TEXT NOT NULL, to_id TEXT NOT NULL, n INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (table_id, from_id, to_id))`,
   `CREATE TABLE IF NOT EXISTS ratings (table_id TEXT NOT NULL, user_id TEXT NOT NULL, word TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (table_id, user_id))`,
   `CREATE TABLE IF NOT EXISTS mail_log (email TEXT NOT NULL, ip TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL)`,
+  // what the bell shows a person: today only "your table starts in 30 minutes"
+  `CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, kind TEXT NOT NULL, table_id TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', starts_at INTEGER, at INTEGER NOT NULL, read_at INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS notes_user ON notes (user_id, at)`,
   `CREATE INDEX IF NOT EXISTS mail_log_at ON mail_log (at)`,
   `CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id)`,
 ];
 
 // Columns added after the first people signed up: a database made earlier gets them here.
-const LATER = { users: { bio: "TEXT NOT NULL DEFAULT ''" } };
+const LATER = { users: { bio: "TEXT NOT NULL DEFAULT ''" }, tbls: { reminded_at: "INTEGER" } };
 async function grow(d) {
   for (const [table, cols] of Object.entries(LATER)) {
     const have = (await d.prepare(`PRAGMA table_info(${table})`).all()).results.map((c) => c.name);
@@ -208,13 +211,53 @@ export const LETTERS = {
     lines: ["Open the link to sign in."],
     button: "Sign in", url,
     foot: "The link works once, for 24 hours. If you didn't ask for it, ignore this email." }) }),
+  /* someone who started signing up and never finished: "Welcome back" would be wrong for them (Gabriele 2026-12-27) */
+  resume: (url) => ({ subject: "Your link to SitDownSociety", ...letter({
+    title: "Your chair is waiting.",
+    lines: ["Open the link to carry on setting up your account. It takes about a minute."],
+    button: "Carry on", url,
+    foot: "The link works once, for 24 hours. If you didn't ask for it, ignore this email." }) }),
   /* the words of the sample invitation (emails/templates/invite-join.en.html), without its TimeCoins box: no coins are given in the test */
   invite: (url, from) => ({ subject: (from || "A friend") + " invited you to SitDownSociety", ...letter({
     title: (from || "A friend") + " invited you to SitDownSociety.",
     lines: ["Conversations are better with people you know.", "SitDownSociety is a place for small tables of real people from all over the world, talking about the things that matter.", "It is opening to a few friends first. Setting up takes about a minute."],
     button: "Join SitDownSociety", url,
     foot: (from || "A friend") + " entered your email address to invite you. We won't write to you again unless you join." }) }),
+  /* the words of the sample reminder (emails/templates/reminder.en.html), 30 minutes before (Gabriele 2026-12-27: "just one 30min before") */
+  reminder: (url, t) => ({ subject: "Starts in " + t.mins + " minutes: " + t.title, ...letter({
+    title: "Your table starts in " + t.mins + " minutes.",
+    lines: ["“" + t.title + "”" + (t.host ? ", hosted by " + t.host + "." : ""), "Find a quiet spot, and check your camera and microphone a minute before you join.", "The door opens 10 minutes before the start."],
+    button: "Open the table", url, peek: t.title,
+    foot: "You're getting this email because you " + (t.mine ? "are hosting this table" : "saved a chair at this table") + ". Can't make it? Give your chair back on the Tables page so someone else can sit." }) }),
 };
+
+// ---- reminders ---------------------------------------------------------------
+export const REMIND_BEFORE = 30 * 6e4;   // one reminder, 30 minutes before the table
+let lastRemind = 0;
+/** For every table that starts within 30 minutes and has not been reminded: one line on the bell and one
+    email to the host and to everyone with a chair. Safe to call often and from several places at once:
+    a table is claimed first, so it is only ever done once. Returns how many tables were reminded. */
+export async function remind(env, origin, force) {
+  const t = now();
+  if (!force && t - lastRemind < 30000) return 0;   // one running copy looks at most every 30 seconds
+  lastRemind = t;
+  const d = await db(env); if (!d) return 0;
+  const due = (await d.prepare("SELECT * FROM tbls WHERE ended_at IS NULL AND reminded_at IS NULL AND starts_at > ? AND starts_at <= ?").bind(t + 2 * 6e4, t + REMIND_BEFORE).all()).results;
+  let done = 0;
+  for (const x of due) {
+    const claim = await d.prepare("UPDATE tbls SET reminded_at = ? WHERE id = ? AND reminded_at IS NULL").bind(t, x.id).run();
+    if (!claim.meta.changes) continue;
+    done++;
+    const people = (await d.prepare("SELECT DISTINCT u.id, u.email, u.name, u.confirmed_at FROM users u WHERE u.id = ?1 OR u.id IN (SELECT user_id FROM chairs WHERE table_id = ?2)").bind(x.host_id, x.id).all()).results;
+    const host = people.find((u) => u.id === x.host_id);
+    const mins = Math.max(1, Math.round((x.starts_at - t) / 6e4));
+    for (const u of people) {
+      await d.prepare("INSERT INTO notes (user_id, kind, table_id, title, starts_at, at) VALUES (?, 'soon', ?, ?, ?, ?)").bind(u.id, x.id, x.title, x.starts_at, t).run();
+      if (u.confirmed_at) await sendMail(env, u.email, LETTERS.reminder(origin + "/app/", { title: x.title, mins, host: u.id === x.host_id ? "" : (host && host.name) || "", mine: u.id === x.host_id }));
+    }
+  }
+  return done;
+}
 
 /** Sends one email. Returns true when the mail service took it. */
 export async function sendMail(env, to, letterOf) {
