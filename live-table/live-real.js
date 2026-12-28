@@ -688,7 +688,7 @@
     if (!e.target || !room) return;
     if (e.target.id === "compose") {
       e.preventDefault(); e.stopImmediatePropagation();
-      var i = $("txt"), v = i.value; i.value = ""; say(v); return;
+      var i = $("txt"), v = i.value; i.value = ""; try { i.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} /* the writing box goes back to one line */ say(v); return;
     }
     if (e.target.id !== "lform") return;
     e.preventDefault(); e.stopImmediatePropagation();
