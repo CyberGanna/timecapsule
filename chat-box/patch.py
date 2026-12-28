@@ -5,7 +5,7 @@
 - Messages use almost the whole width of the tab (max 96%, it was 88%), with a little less room at the sides.
 - 8:23 PM ET "maybe decrease the radius of the bubble so it's not so bubbly": corners 8px (they were 14); then "in between": 11px.
 - 8:35 PM ET, his rules for the box: starts 42 to 48px high (44), grows as people type up to about 150px, then
-  scrolls inside; send button stays bottom right; Enter sends, Shift+Enter new line; the box grows UPWARD and the
+  scrolls inside; send button stays bottom right; Enter sends, Shift+Enter new line (8:38 PM ET: Option+Enter too, the one he uses); the box grows UPWARD and the
   chat history keeps its own scrolling area and does not jump.
 Idempotent, marker "tc-chatbox". Both live-table/*.html, after chat-font/, send-quiet/ and host-on-screen/,
 before lang-dormant/ and fouc/.
@@ -34,6 +34,8 @@ BLOCK = ('<style id="tc-chatbox">/* chat-box: writing box that grows upward, wid
          'function fit(){var st=sc?sc.scrollTop:0;x.style.height=MIN+"px";var h=Math.min(MAX,Math.max(MIN,x.scrollHeight+2));x.style.height=h+"px";x.style.overflowY=x.scrollHeight+2>MAX?"auto":"hidden";if(sc&&sc.scrollTop!==st)sc.scrollTop=st}'
          'x.addEventListener("input",fit);'
          'x.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.shiftKey||e.isComposing)return;e.preventDefault();'
+         '/* Option (Alt) + Enter is a new line too */'
+         'if(e.altKey){x.setRangeText("\\n",x.selectionStart,x.selectionEnd,"end");fit();x.scrollTop=x.scrollHeight;return}'
          'var f=x.form;if(!f)return;if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));setTimeout(fit,0)});'
          'if(x.form)x.form.addEventListener("submit",function(){setTimeout(fit,0)});'
          'document.getElementById("to")&&document.getElementById("to").addEventListener("change",function(){setTimeout(fit,0)});fit();'
