@@ -346,6 +346,7 @@
   }
 
   /* ---------- data messages between people ---------- */
+  window.addEventListener("sds-joinsound", function (e) { if (myRole === "host") data({ type: "joinsound", on: !!(e.detail && e.detail.on) }); });
   function data(obj, to) {
     if (!room) return;
     var opts = { reliable: true, topic: obj.type };
@@ -369,6 +370,7 @@
     }
     if (m.type === "screen" && host) onScreen(l, String(m.t).slice(0, 500));
     if (m.type === "screenoff" && host) offScreen();
+    if (m.type === "joinsound" && host) window.SDSJoinOff = !m.on; /* the host switched the join sound for the table */
     if (m.type === "hand") { if (m.up) HANDS[id] = true; else delete HANDS[id]; rerender(); }
     if (m.type === "mb" && m.to && LAB[m.to]) window.mindBlown(LAB[m.to], l, true);
     if (m.type === "floor" && host && myRole !== "listen") { floorPrompt(); }
@@ -521,7 +523,7 @@
         });
         var E = LK.RoomEvent;
         room
-          .on(E.ParticipantConnected, function (q) { learn(q); if (ROLES[q.identity] !== "listen" && window.SDSJoinSound) window.SDSJoinSound(); /* harp: someone took a chair */ var me = room && room.localParticipant.identity; if (me && HANDS[me]) data({ type: "hand", up: true }, [q.identity]); rerender(); })
+          .on(E.ParticipantConnected, function (q) { learn(q); if (ROLES[q.identity] !== "listen" && window.SDSJoinSound) window.SDSJoinSound(); /* harp: someone took a chair */ if (myRole === "host" && window.SDSJoinOff) data({ type: "joinsound", on: false }, [q.identity]); var me = room && room.localParticipant.identity; if (me && HANDS[me]) data({ type: "hand", up: true }, [q.identity]); rerender(); })
           .on(E.ParticipantDisconnected, function (q) { forget(q.identity); rerender(); })
           .on(E.ParticipantMetadataChanged, function (m, q) { learn(q); rerender(); })
           .on(E.TrackSubscribed, function (track, pub, q) { if (track.kind === "audio") { var a = track.attach(); a.dataset.for = q.identity; $("raudio").appendChild(a); } rerender(); })
