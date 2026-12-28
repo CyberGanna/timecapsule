@@ -373,7 +373,10 @@
           (theirs.length ? '<li class="tgrp"><h3>Current tables <span>' + theirs.length + "</span></h3></li>" + theirs.map(curRow).join("") : "") +
           (p.past.length ? '<li class="tgrp"><h3>Past tables <span>' + p.past.length + "</span></h3></li>" + p.past.map(pastRow).join("") : "") + "</ul>"
           : '<p class="pfem">' + (p.me ? 'No tables yet. <a href="#">Save your first chair</a> or <a href="#host">host one</a>.' : "No tables yet.") + "</p>") + "</div>" +
-        '<div data-pp="fb" hidden>' + (said.length ? '<p class="pfem">What guests said about ' + (p.me ? "your" : esc(p.name) + "'s") + ' tables</p><ul class="pfsaid">' + said.map(function (w) { return "<li><b>" + p.words[w[0]] + "</b>" + w[1] + "</li>"; }).join("") + "</ul>"
+        '<div data-pp="fb" hidden>' + (said.length ? '<p class="pfem">What guests said about ' + (p.me ? "your" : esc(p.name) + "'s") + ' tables</p><ul class="pfsaid">' + said.map(function (w) { return "<li><b>" + p.words[w[0]] + "</b>" + w[1] + "</li>"; }).join("") + "</ul>" +
+          /* your own tables, one by one: only you see this part */
+          ((p.said || []).length ? '<div class="pfby">' + p.said.map(function (t) {
+            return '<div class="rt"><b>' + esc(t.title) + "</b><small>" + esc(WORDS.filter(function (w) { return t.words[w[0]]; }).map(function (w) { return t.words[w[0]] + " " + w[1]; }).join(" · ")) + "</small></div>"; }).join("") + "</div>" : "")
           : '<p class="pfem">Kind words people leave after a table will show here.</p>') + "</div>" +
         '<div data-pp="cv" hidden><p class="pfem">' + (p.me ? "After a table, its Conversation appears here for you to revisit." : "No conversations yet.") + "</p></div>" +
         (p.me ? '<div data-pp="fw" hidden><p class="pfem">Nobody yet. <a href="#people">Find your people</a>.</p></div>' : "") + "</section>");
