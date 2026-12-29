@@ -47,7 +47,7 @@ if "tc-byname" not in s:
             "l.querySelector('.fx-sh').hidden=!on;\n"
             "   var w=l.querySelector('.ft-who');if(w)w.remove();\n"
             "   if(on&&window.tcIPK){w=document.createElement('div');w.className='ft-who';\n"
-            "    l.insertBefore(w,l.querySelector('.fx-sh'));tcIPK(w)}")
+            "    l.insertBefore(w,l.querySelector('.fx-sh'));tcIPK(w,{compact:true})}")
     save(f, s)
 
 # source of the picker, so a rebuild keeps the wording
