@@ -903,6 +903,13 @@ try{R=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const K={kind:/(^#|&)films\b/.test(location.hash)?"film":"book"};
 const ofK=b=>(b.k||"book")===K.kind;
 if(!Array.isArray(R))R=seed();
+/*tc-topicsaved*/
+(function(){var M={"energy":["Science & Tech","#8BE38B"],"science":["Science & Tech","#8BE38B"],"art":["Art & Design","#FF6F91"],"work & tech":["Work & Money","#A9B8D9"]},ch=false,out=[];
+  R.forEach(function(t){var m=t&&!t.g&&M[String(t.n).toLowerCase()];if(m){t.n=m[0];t.c=m[1];ch=true}
+    var same=t&&!t.g&&out.filter(function(o){return !o.g&&o.n===t.n})[0];
+    if(same&&ch){(t.b||[]).forEach(function(b){if(!same.b.some(function(x){return x.t===b.t&&x.a===b.a&&(x.k||"book")===(b.k||"book")}))same.b.push(b)})}else out.push(t)});
+  if(ch){R=out;try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}})();
+/*end tc-topicsaved*/
 function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
 let lastNew=null;
 let RT0="";
@@ -922,7 +929,10 @@ function renderRead(){
   $("rlist").innerHTML=html||`<div class="empty"><b>${q?"Nothing matches your search":(K.kind==="film"?"No films yet":"No books yet")}</b><span>${q?"Try another word, or clear the search.":(K.kind==="film"?"Add a film that shaped how you think.":"Add a book that shaped how you think.")}</span></div>`;
   lastNew=null;
 }
-function fillTopics(sel){const f=kind==="film";const o=R.map((t,i)=>(!!t.g===f)?`<option value="${i}">${esc(window.TCI18N?TCI18N.t(t.n):t.n)}</option>`:"").join("")+(f?"":`<option value="new">New topic…</option>`);$("fTop").innerHTML=o;$("fTopL").textContent=f?"Genre":"Topic";$("fNewL").hidden=true;if(sel!=null&&[...$("fTop").options].some(x=>x.value==String(sel)))$("fTop").value=sel}
+/*tc-alltopics*/(function(D,N){if(D)for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Society":["Società","Sociedad"],"Wellbeing":["Benessere","Bienestar"],"Books & Films":["Libri e film","Libros y películas"],"Work & Money":["Lavoro e denaro","Trabajo y dinero"],"Languages":["Lingue","Idiomas"],"Sport":["Sport","Deporte"],"Art & Design":["Arte e design","Arte y diseño"]});
+const TALL=[["Philosophy","#F4A6D7"],["Religion","#C9A7FF"],["Home","#7FF0F2"],["Craft","#FF9E8A"],["Travel","#E9F27A"],["Science & Tech","#8BE38B"],["History","#E8B577"],["Society","#FFD166"],["Wellbeing","#9BE7C4"],["Books & Films","#FFA8A8"],["Work & Money","#A9B8D9"],["Languages","#E8E4D8"],["Sport","#FFA24C"],["Art & Design","#FF6F91"],["Music","#9FA8FF"]];
+function fillTopics(sel){const f=kind==="film";const lab=n=>esc(window.TCI18N?TCI18N.t(n):n),std=n=>TALL.some(x=>x[0]===n);
+  const o=(f?"":TALL.map((x,j)=>{const i=R.findIndex(t=>!t.g&&t.n===x[0]);return `<option value="${i<0?"all"+j:i}">${lab(x[0])}</option>`}).join(""))+R.map((t,i)=>(!!t.g===f&&(f||!std(t.n)))?`<option value="${i}">${esc(window.TCI18N?TCI18N.t(t.n):t.n)}</option>`:"").join("")+(f?"":`<option value="new">New topic…</option>`);$("fTop").innerHTML=o;$("fTopL").textContent=f?"Genre":"Topic";$("fNewL").hidden=true;if(sel!=null&&[...$("fTop").options].some(x=>x.value==String(sel)))$("fTop").value=sel}
 let kind="book",imp=null;const RL={yes:"Mind-blowing",maybe:"Pleasant",no:"Not so inspiring"};
 function setKind(k){kind=k;document.querySelectorAll(".mu .seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("fAl").textContent=k==="film"?"Director":"Author";fillTopics()}
 function openForm(o){const f=$("addForm");f.hidden=!o;$("addBtn").setAttribute("aria-expanded",o);if(o){fillTopics(0);$("fNewL").hidden=true;$("fT").value="";$("fA").value="";$("fNew").value="";setKind(K.kind);setImp(null);$("fImpL").classList.remove("need");$("fT").focus()}}
@@ -934,7 +944,7 @@ document.querySelectorAll("#fImp button").forEach(b=>b.addEventListener("click",
 on("fTop","change",()=>{$("fNewL").hidden=$("fTop").value!=="new";if(!$("fNewL").hidden)$("fNew").focus()});
 on("addForm","submit",e=>{e.preventDefault();const t=$("fT").value.trim();if(!t){$("fT").focus();return}if(!imp){$("fImpL").classList.add("need");document.querySelector("#fImp button").focus();return}
   let ti=$("fTop").value;
-  if(ti==="new"){const nn=$("fNew").value.trim();if(!nn){$("fNew").focus();return}let ex=R.findIndex(x=>x.n.toLowerCase()===nn.toLowerCase());if(ex<0){R.push({n:nn,c:NEWCOL[R.length%NEWCOL.length],b:[]});ex=R.length-1}ti=ex}else ti=+ti;
+  if(ti==="new"){const nn=$("fNew").value.trim();if(!nn){$("fNew").focus();return}let ex=R.findIndex(x=>x.n.toLowerCase()===nn.toLowerCase());if(ex<0){R.push({n:nn,c:NEWCOL[R.length%NEWCOL.length],b:[]});ex=R.length-1}ti=ex}else if(ti.slice(0,3)==="all"){const x=TALL[+ti.slice(3)];R.push({n:x[0],c:x[1],b:[]});ti=R.length-1}else ti=+ti;
   R[ti].b.unshift({t,a:$("fA").value.trim(),k:kind,imp});lastNew=[ti,0];save();openForm(false);if(kind!==K.kind)setKindTab(kind);renderRead();
   const el=document.querySelector(".mu .item.new");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
   toast((kind==="film"?"Film":"Book")+" added",null)});
