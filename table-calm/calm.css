@@ -21,12 +21,17 @@
 .tcalm-more[aria-expanded="true"]{margin-bottom:12px}
 .tdside .facts2.tcalm-open>div.tcalm-x{padding-bottom:12px}
 .tdside .facts2 dd .tcin.tcalm-len{display:block!important;font-size:14.5px!important;color:var(--fg)!important;margin:0!important}
-/* countdown: one quiet line, no ticking seconds */
-.cd .u b{font-size:20px!important;min-width:0!important}
-.cd .u small{font-size:13px}
-.cd .lab{margin-right:8px}
-.cd.tcalm-nos .u:nth-of-type(4),.cd.tcalm-noh .u:nth-of-type(2){display:none}
-.cd .u:nth-of-type(n){margin-right:6px}
+/* countdown: part of the date line, no ticking seconds */
+.cc-top .cd{display:inline!important;margin:0 0 0 6px!important;font-size:13.5px;color:#A9B0D6}
+.cc-top .cd::before{content:"·";margin-right:6px}
+.cc-top .cd .lab{font-size:13.5px!important;color:inherit!important;margin-right:5px!important;text-transform:lowercase}
+.cc-top .cd .u{display:inline!important;margin-right:4px!important;white-space:nowrap}
+.cc-top .cd .u b{margin-right:3px}
+.cc-top .cd .u b{font-family:inherit!important;font-size:13.5px!important;font-weight:500!important;letter-spacing:0!important;min-width:0!important;color:#F2C14E}
+.cc-top .cd .u small{font-size:13.5px!important;color:inherit!important}
+.cd.tcalm-nos .u:nth-of-type(4),.cd.tcalm-noh .u:nth-of-type(2){display:none!important}
+.tda.tcalm-nocd{border-top:0!important;padding-top:0!important;margin-top:26px}
+.tdc2 .tdc .tda.tcalm-nocd{margin-top:auto;padding-top:26px!important}
 /* host tools: two quiet links instead of a labelled box row */
 .htools{margin-top:14px!important;padding-top:0!important;border-top:0!important}
 .htools h4{display:none}

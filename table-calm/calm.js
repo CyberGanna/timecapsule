@@ -29,6 +29,9 @@
       for(var k=dd.childNodes.length-1;k>=0;k--){var nd=dd.childNodes[k];if(nd.nodeType===3||(nd.nodeType===1&&nd!==tin&&!nd.classList.contains("tcx")&&!nd.classList.contains("tcxc")&&!nd.classList.contains("tcxd")&&nd.tagName!=="BUTTON"))dd.removeChild(nd)}
       if(dt)dt.textContent=tr("Length","Durata","Duración");tin.classList.add("tcalm-len")}
     /* countdown: hours only when there are some, seconds only in the last minute */
+    /* the countdown sits in the date line: "Today · 4:10 AM · starts in 29 min" */
+    var cd0=document.getElementById("cd"),top=page.querySelector(".tdm .cc-top .cc-when");
+    if(cd0&&top&&cd0.parentNode!==top){var tda=cd0.parentNode;top.appendChild(cd0);if(tda&&tda.classList)tda.classList.add("tcalm-nocd")}
     var cd=document.getElementById("cd"),h=document.getElementById("cdh"),m=document.getElementById("cdmn");
     if(cd&&h&&m){var hz=+h.textContent===0,last=hz&&+m.textContent===0;
       if(cd.classList.contains("tcalm-noh")!==hz)cd.classList.toggle("tcalm-noh",hz);
