@@ -4,6 +4,7 @@
 - Enter sends; Shift+Enter and Option+Enter start a new line; new lines show in the sent message.
 - The chat history keeps its place while the box grows.
 - Message corners 11px; in the pop-up messages use up to 96% of the width.
+- No ready-made phrases above the box, as at the Live Table (his "yes", 11:16 PM ET); hidden, code kept.
 Same numbers as chat-box/patch.py (Live Table): change both together.
 Idempotent, marker "tc-chatbox2". Every page with the header pop-up, and both chats.html, after chat-font/ and
 chats-noscroll/, before lang-dormant/ and fouc/. Not touched: old home page A and profile-options/ (kept as they were).
@@ -19,6 +20,7 @@ CH_NEW = '<textarea id="txt" rows="1" placeholder="Write a message…" aria-labe
 CSS_POP = '''#tch .tch-cf{align-items:flex-end;flex:none;margin:0}
 #tch .tch-cf textarea{display:block;box-sizing:border-box;height:44px;min-height:44px;max-height:150px;resize:none;line-height:1.4;padding:10px 12px;margin:0;overflow-y:hidden;scrollbar-width:thin}
 #tch .tch-cf button{width:44px;height:44px}
+#tch .tch-quick{display:none!important}
 #tch .tch-b{max-width:96%;border-radius:11px 11px 11px 4px;white-space:pre-wrap}
 #tch .tch-b.mine{border-radius:11px 11px 4px 11px}
 '''
