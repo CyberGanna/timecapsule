@@ -21,7 +21,7 @@ STRINGS = {  # English: [it, es, el]
     'Send invite': ["Invia l'invito", 'Enviar invitación', 'Στείλε την πρόσκληση'],
     'Nobody by that name at your past tables. Send them the link instead.': ['Nessuno con questo nome ai tuoi tavoli passati. Mandagli il link.', 'Nadie con ese nombre en tus mesas pasadas. Envíale el enlace.', 'Κανείς με αυτό το όνομα στα περασμένα τραπέζια σου. Στείλε του τον σύνδεσμο.'],
     'Invited': ['Invitati', 'Invitados', 'Προσκλήθηκαν'],
-    'They get it in their notifications.': ['Lo ricevono nelle notifiche.', 'Lo reciben en sus notificaciones.', 'Το βλέπουν στις ειδοποιήσεις τους.'],
+    'They have been notified.': ['Hanno ricevuto la notifica.', 'Ya se les ha notificado.', 'Έχουν ειδοποιηθεί.'],
     'Or send the link': ['Oppure manda il link', 'O envía el enlace', 'Ή στείλε τον σύνδεσμο'],
     'Remove': ['Togli', 'Quitar', 'Αφαίρεση'],
     'Your table is open!': ['Il tuo tavolo è aperto!', '¡Tu mesa está abierta!', 'Το τραπέζι σου άνοιξε!'],
@@ -73,7 +73,7 @@ window.tcIPK=function(root){
   ul.addEventListener("mousedown",function(e){var li=e.target.closest("li[data-i]");if(li){e.preventDefault();pick(+li.dataset.i)}});
   root.querySelector(".ipb").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(b){e.stopPropagation();sel=sel.filter(function(p){return p[0]!=b.dataset.rm});draw();q.focus();return}q.focus()});
   foot.addEventListener("click",function(e){if(!e.target.closest(".ips"))return;var n=sel.map(function(p){return p[0]});
-    foot.innerHTML='<p class="ipd"><i>✓</i><span>Invited</span> <span data-noi18n>'+esc(n.join(", "))+'</span>. <small>They get it in their notifications.</small></p>';sel=[];chips.innerHTML="";q.placeholder="Type a name"});
+    foot.innerHTML='<p class="ipd"><i>✓</i><span>Invited</span> <span data-noi18n>'+esc(n.join(", "))+'</span>. <small>They have been notified.</small></p>';sel=[];chips.innerHTML="";q.placeholder="Type a name"});
   draw();
 };
 </script>'''
