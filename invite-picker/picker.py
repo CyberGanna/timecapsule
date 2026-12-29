@@ -19,6 +19,7 @@ STRINGS = {  # English: [it, es, el]
     'Met at': ['Conosciuto a', 'Os conocisteis en', 'Γνωριστήκατε στο'],
     'Send invites': ['Invia gli inviti', 'Enviar invitaciones', 'Στείλε τις προσκλήσεις'],
     'Send invite': ["Invia l'invito", 'Enviar invitación', 'Στείλε την πρόσκληση'],
+    'Send a link': ['Manda un link', 'Enviar un enlace', None],
     'Nobody by that name at your past tables. Send them the link instead.': ['Nessuno con questo nome ai tuoi tavoli passati. Mandagli il link.', 'Nadie con ese nombre en tus mesas pasadas. Envíale el enlace.', 'Κανείς με αυτό το όνομα στα περασμένα τραπέζια σου. Στείλε του τον σύνδεσμο.'],
     'Invited': ['Invitati', 'Invitados', 'Προσκλήθηκαν'],
     'They have been notified.': ['Hanno ricevuto la notifica.', 'Ya se les ha notificado.', 'Έχουν ειδοποιηθεί.'],
@@ -37,9 +38,9 @@ CSS = '''<style id="tc-ipk-css">.ipk{text-align:left;margin:0}#ipkw{margin-top:1
 .ipk .ia{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:600;color:#121633;background:var(--a)}
 .ipk ul{list-style:none;margin:6px 0 0;padding:4px;border-radius:12px;border:1px solid #3A4175;background:#20264A}.ipk li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;color:#EEF1FF;font-size:14px}
 .ipk li .ia{width:30px;height:30px;font-size:13px}.ipk li small{display:block;color:#8E96C4;font-size:12px}.ipk li[aria-selected=true],.ipk li:hover{background:rgba(255,255,255,.06)}.ipk li.none{cursor:default;color:#8E96C4;font-size:13px}.ipk li.none:hover{background:none}
-.ipk{display:grid;grid-template-columns:2fr 1fr;column-gap:10px}.ipk .ipl{grid-column:1/-1}.ipk .ipb{grid-column:1;grid-row:2}.ipk .ipf{grid-column:2;grid-row:2;display:flex;align-items:flex-start}.ipk ul{grid-column:1;grid-row:3}.ipk .ipm{grid-column:1/-1;grid-row:4}
+.ipk{display:grid;grid-template-columns:2fr 1fr;column-gap:10px}.ipk .ipl{grid-column:1/-1}.ipk .ipb{grid-column:1;grid-row:2}.ipk .ipf{flex:none;margin-left:auto;align-self:flex-end;display:flex}.ipk .ipo{all:unset;box-sizing:border-box;cursor:pointer;grid-column:2;grid-row:2;align-self:start;height:46px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-radius:12px;border:1px solid #3A4175;color:#EEF1FF;font-size:14px;font-weight:500;white-space:nowrap}.ipk .ipo:hover{border-color:#8E96C4}.ipk .ipo:focus-visible{outline:2px solid #17C3C8;outline-offset:2px}.ipk .ipo svg{width:14px;height:14px;flex:none;transition:transform .2s}.ipk .ipo[aria-expanded=true] svg{transform:rotate(180deg)}.ipk ul{grid-column:1;grid-row:3}.ipk .ipm{grid-column:1/-1;grid-row:4}
 .ipk .ips[disabled]{opacity:.45;cursor:default}
-.ipk .ips{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex:1;align-items:center;justify-content:center;text-align:center;height:46px;padding:0 10px;border-radius:10px;background:#17C3C8;color:#0E1430;font-size:14px;font-weight:600}
+.ipk .ips{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#17C3C8;color:#0E1430}.ipk .ips svg{width:18px;height:18px;display:block}
 .ipk .ips:focus-visible{outline:2px solid #EEF1FF;outline-offset:2px}.ipk .ipd{margin:10px 0 0;font-size:13.5px;color:#EEF1FF}.ipk .ipd i{font-style:normal;color:#3DDC97;margin-right:6px}.ipk .ipd small{color:#8E96C4;font-size:13px}
 .iporl{margin:18px 0 8px!important;font-size:11.5px!important;line-height:1.4!important;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8E96C4;text-align:left}</style>'''
 JS = '''<script id="tc-ipk">
@@ -47,11 +48,11 @@ window.tcIPK=function(root){
   var PP=%s, sel=[], act=-1, list=[];
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var ia=function(p){return '<span class="ia" style="--a:'+p[1]+'" aria-hidden="true">'+p[0][0]+'</span>'};
-  root.innerHTML='<div class="ipk"><label class="ipl" for="ipkq">Invite people you\\'ve met</label><div class="ipb"><span class="ipc"></span><input id="ipkq" autocomplete="off" placeholder="Type a name" role="combobox" aria-expanded="false" aria-controls="ipkl"></div><ul id="ipkl" role="listbox" hidden></ul><div class="ipf"></div><div class="ipm"></div></div>';
+  root.innerHTML='<div class="ipk"><label class="ipl" for="ipkq">Invite people you\\'ve met</label><div class="ipb"><span class="ipc"></span><input id="ipkq" autocomplete="off" placeholder="Type a name" role="combobox" aria-expanded="false" aria-controls="ipkl"><span class="ipf"></span></div><button type="button" class="ipo" aria-expanded="false"><span>Send a link</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><ul id="ipkl" role="listbox" hidden></ul><div class="ipm"></div></div>';
   var q=root.querySelector("input"),ul=root.querySelector("ul"),chips=root.querySelector(".ipc"),foot=root.querySelector(".ipf"),msg=root.querySelector(".ipm");
   function draw(){
     chips.innerHTML=sel.map(function(p){return '<span class="chip">'+ia(p)+'<span data-noi18n>'+esc(p[0])+'</span><button type="button" data-rm="'+esc(p[0])+'" aria-label="Remove">×</button></span>'}).join("");
-    foot.innerHTML='<button type="button" class="ips"'+(sel.length?'':' disabled')+'>'+(sel.length>1?'Send invites':'Send invite')+'</button>';
+    foot.innerHTML='<button type="button" class="ips" aria-label="'+(sel.length>1?'Send invites':'Send invite')+'"'+(sel.length?'':' disabled')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
     q.placeholder=sel.length?"":"Type a name";
   }
   function sug(){
@@ -76,6 +77,10 @@ window.tcIPK=function(root){
   root.querySelector(".ipb").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(b){e.stopPropagation();sel=sel.filter(function(p){return p[0]!=b.dataset.rm});draw();q.focus();return}q.focus()});
   foot.addEventListener("click",function(e){if(!e.target.closest(".ips")||!sel.length)return;var n=sel.map(function(p){return p[0]});
     msg.innerHTML='<p class="ipd"><i>✓</i><span>Invited</span> <span data-noi18n>'+esc(n.join(", "))+'</span>. <small>They have been notified.</small></p>';sel=[];draw()});
+  /* the link options (everything after the picker) stay closed until Send a link is pressed */
+  var opt=root.querySelector(".ipo"),sib=[];for(var n=root.nextElementSibling;n;n=n.nextElementSibling)sib.push(n);
+  function links(v){sib.forEach(function(n){n.style.display=v&&!n.classList.contains("iporl")?"":"none"});opt.setAttribute("aria-expanded",String(v))}
+  opt.addEventListener("click",function(){links(opt.getAttribute("aria-expanded")!=="true")});links(false);
   draw();
 };
 </script>'''

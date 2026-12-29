@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One way to invite a member (Gabriele 2026-12-29): by name, everyone else by link.
 "Send in a chat" / "In a chat" leaves the table invites (the invite button inside a chat stays),
-the Invite page's table rows get the same name box as the table page, and the line after
+the Invite page's table rows get the same name box as the table page (send arrow inside the box,
+"Send a link" beside it opens the link options), and the line after
 sending reads "They have been notified."
 Safe to run twice. Run after invite-nochat/, invite-scroll/ and invite-picker/, before lang-dormant/ and fouc/."""
 import os, re, sys, json
@@ -38,15 +39,15 @@ if "tc-byname" not in s:
     s = rep(s, "['wa','sms','mail','chat'].map(", "['wa','sms','mail'].map(")
     s = add_strings(s)
     css = ("<style>/* tc-byname */#tbls .ft-who{flex:1 0 100%;min-width:0;margin:4px 0 0}#tbls .ft-who[hidden]{display:none}"
-           "#tbls .ft-who .iporl{margin:16px 0 0!important}</style>")
+           "#tbls li>.fx-sh{margin-top:12px}</style>")
     s = rep(s, "</title>", "</title>" + wording(snippet()) + css)
     s = wording(s)
+    s = rep(s, "menu.querySelectorAll('li').forEach(function(l){var on=l===li,", "menu.querySelectorAll('#tbls>li').forEach(function(l){var on=l===li,")
     s = rep(s, "l.querySelector('.fx-sh').hidden=!on;",
             "l.querySelector('.fx-sh').hidden=!on;\n"
             "   var w=l.querySelector('.ft-who');if(w)w.remove();\n"
-            "   if(on&&window.tcIPK){w=document.createElement('div');w.className='ft-who';var box=document.createElement('div');w.appendChild(box);\n"
-            "    var or=document.createElement('p');or.className='iporl';or.textContent='Or send the link';w.appendChild(or);\n"
-            "    l.insertBefore(w,l.querySelector('.fx-sh'));tcIPK(box)}")
+            "   if(on&&window.tcIPK){w=document.createElement('div');w.className='ft-who';\n"
+            "    l.insertBefore(w,l.querySelector('.fx-sh'));tcIPK(w)}")
     save(f, s)
 
 # source of the picker, so a rebuild keeps the wording
