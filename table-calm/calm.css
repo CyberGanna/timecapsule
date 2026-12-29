@@ -1,0 +1,52 @@
+/* Calmer table page (2026-12-29): fewer rows, fewer lines, quieter host tools */
+.tds-who .facts2.tcxw{display:block;margin:0}
+.tds-who .facts2.tcxw .tcx{margin-top:6px}
+.tds-who .facts2.tcxw:has(.tcxc),.tds-who .facts2.tcxw:has(.tcxd){display:block}
+.tdside{gap:34px}
+.tdside .tds-facts>h2{display:none}
+.tdside .facts2,.tds-who .facts2.tcxw{border-top:0!important}
+.tdside .facts2>div{border-bottom:0;padding:0 0 14px}
+.tdside .facts2>div>svg{display:none}
+.tdside .facts2>div>div{grid-template-columns:1fr!important}
+/* When and Length are headings like "Who's coming", with the info underneath */
+.tdside .facts2>div:not(.tcalm-x){padding:0 0 26px}
+.tdside .facts2>div:not(.tcalm-x) dt{font-size:18px!important;font-weight:500;letter-spacing:-.2px;color:var(--fg)!important;margin:0 0 10px!important}
+.tdside .facts2.tcalm-fold>div.tcalm-x{display:none}
+.tdside .facts2.tcalm-fold.tcalm-open>div.tcalm-x{display:flex}
+.tdside .facts2>div.tcalm-x:nth-child(2){display:none!important}
+.tcalm-more{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:13.5px;color:var(--mute)}
+.tcalm-more:hover{color:var(--fg)}
+.tcalm-more:focus-visible{outline:2px solid #17C3C8;outline-offset:3px;border-radius:4px}
+.tcalm-more svg{width:12px!important;height:12px!important;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.tcalm-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tcalm-more[aria-expanded="true"]{margin-bottom:12px}
+.tdside .facts2.tcalm-open>div.tcalm-x{padding-bottom:12px}
+.tdside .facts2>div.tcalm-x dt{margin-bottom:2px}
+.tdside .facts2>div.tcalm-gone{display:none!important}
+.tdside .facts2 dd .tcalm-lenrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-top:6px}
+.tdside .facts2 dd .tcalm-lenrow>*{margin-top:0!important}
+.tdside .facts2 dd .tcalm-lenrow>.tcxc{flex-basis:100%;margin-top:10px!important}
+.tdside .facts2 dd .tcin.tcalm-len{display:inline!important;font-size:inherit!important;font-weight:600;color:var(--fg)!important;margin:0!important}
+.tdside .facts2 dd .tcin.tcalm-len span{display:inline!important;font-size:inherit!important;color:inherit!important;margin:0!important}
+/* countdown: part of the date line, no ticking seconds */
+.cc-top .cd{display:inline!important;margin:0 0 0 6px!important;font-size:13.5px;color:#A9B0D6}
+.cc-when.tcalm-soon .tcalm-date,.cc-when.tcalm-far .cd{display:none!important}
+.cc-when.tcalm-soon .cd{margin-left:0!important}
+.cc-top .cd .lab{font-size:13.5px!important;color:inherit!important;margin-right:5px!important}
+.cc-top .cd .u{display:inline!important;margin-right:4px!important;white-space:nowrap}
+.cc-top .cd .u b{margin-right:3px}
+.cc-top .cd .u b{font-family:inherit!important;font-size:17px!important;font-weight:600!important;letter-spacing:0!important;min-width:0!important;color:#F2C14E}
+.cc-top .cd .u small{font-size:13.5px!important;color:inherit!important}
+.cd.tcalm-nos .u:nth-of-type(4),.cd.tcalm-noh .u:nth-of-type(2){display:none!important}
+.tda.tcalm-nocd{border-top:0!important;padding-top:0!important;margin-top:26px}
+.tdc2 .tdc .tda.tcalm-nocd{margin-top:auto;padding-top:26px!important}
+/* host tools: two quiet links instead of a labelled box row */
+.htools{margin-top:14px!important;padding-top:0!important;border-top:0!important}
+.htools h4{display:none}
+.htools .hb{gap:4px 22px!important}
+.htools>.hb>button{height:auto!important;min-height:32px;padding:0!important;border:0!important;border-radius:4px!important;font-size:13px!important;font-weight:500;color:#17C3C8!important;text-decoration:underline!important;text-underline-offset:3px!important}
+.htools>.hb>button svg{display:none}
+.htools>.hb>button.dz{color:#FF8A8A!important}
+@media(max-width:640px){
+ .tcalm-more,.htools>.hb>button{min-height:44px!important}
+}
