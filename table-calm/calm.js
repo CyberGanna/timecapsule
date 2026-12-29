@@ -19,8 +19,8 @@
     /* every table is in English for now, and the length sits in the When lines: no Language row */
     var tin=page.querySelector(".tds-facts dl.facts2 .tcin");
     if(tin&&!tin.classList.contains("tcalm-len")){var dd=tin.parentNode,row=dd.parentNode.parentNode,wdd=page.querySelector(".tds-facts dl.facts2>div:first-child dd"),sub=wdd&&wdd.querySelector(":scope>span");
-      if(wdd&&sub&&wdd!==dd){tin.classList.add("tcalm-len");var lr=document.createElement("div");lr.className="tcalm-lenrow";wdd.appendChild(lr);
-        Array.prototype.slice.call(dd.children).forEach(function(c){lr.appendChild(c)});row.classList.add("tcalm-gone")}}
+      if(wdd&&sub&&wdd!==dd){tin.classList.add("tcalm-len");sub.appendChild(document.createTextNode(" · "));sub.appendChild(tin);var lr=document.createElement("div");lr.className="tcalm-lenrow";wdd.appendChild(lr);
+        Array.prototype.slice.call(dd.children).forEach(function(c){lr.appendChild(c)});if(!lr.firstChild)lr.remove();row.classList.add("tcalm-gone")}}
     /* the countdown sits in the date line: "Today · 4:10 AM · starts in 29 min" */
     var cd0=document.getElementById("cd"),top=page.querySelector(".tdm .cc-top .cc-when");
     if(cd0&&top&&cd0.parentNode!==top){var tda=cd0.parentNode,sp=document.createElement("span");sp.className="tcalm-date";

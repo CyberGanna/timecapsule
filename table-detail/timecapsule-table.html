@@ -39,10 +39,10 @@
 .tdside .facts2.tcalm-open>div.tcalm-x{padding-bottom:12px}
 .tdside .facts2>div.tcalm-x dt{margin-bottom:2px}
 .tdside .facts2>div.tcalm-gone{display:none!important}
-.tdside .facts2 dd .tcalm-lenrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-top:8px}
+.tdside .facts2 dd .tcalm-lenrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-top:6px}
 .tdside .facts2 dd .tcalm-lenrow>*{margin-top:0!important}
 .tdside .facts2 dd .tcalm-lenrow>.tcxc{flex-basis:100%;margin-top:10px!important}
-.tdside .facts2 dd .tcin.tcalm-len{display:inline!important;font-size:14.5px!important;font-weight:600;color:var(--fg)!important;margin:0!important}
+.tdside .facts2 dd .tcin.tcalm-len{display:inline!important;font-size:inherit!important;font-weight:600;color:var(--fg)!important;margin:0!important}
 .tdside .facts2 dd .tcin.tcalm-len span{display:inline!important;font-size:inherit!important;color:inherit!important;margin:0!important}
 /* countdown: part of the date line, no ticking seconds */
 .cc-top .cd{display:inline!important;margin:0 0 0 6px!important;font-size:13.5px;color:#A9B0D6}
@@ -3674,8 +3674,8 @@ window.addEventListener('click',function(e){
     /* every table is in English for now, and the length sits in the When lines: no Language row */
     var tin=page.querySelector(".tds-facts dl.facts2 .tcin");
     if(tin&&!tin.classList.contains("tcalm-len")){var dd=tin.parentNode,row=dd.parentNode.parentNode,wdd=page.querySelector(".tds-facts dl.facts2>div:first-child dd"),sub=wdd&&wdd.querySelector(":scope>span");
-      if(wdd&&sub&&wdd!==dd){tin.classList.add("tcalm-len");var lr=document.createElement("div");lr.className="tcalm-lenrow";wdd.appendChild(lr);
-        Array.prototype.slice.call(dd.children).forEach(function(c){lr.appendChild(c)});row.classList.add("tcalm-gone")}}
+      if(wdd&&sub&&wdd!==dd){tin.classList.add("tcalm-len");sub.appendChild(document.createTextNode(" · "));sub.appendChild(tin);var lr=document.createElement("div");lr.className="tcalm-lenrow";wdd.appendChild(lr);
+        Array.prototype.slice.call(dd.children).forEach(function(c){lr.appendChild(c)});if(!lr.firstChild)lr.remove();row.classList.add("tcalm-gone")}}
     /* the countdown sits in the date line: "Today · 4:10 AM · starts in 29 min" */
     var cd0=document.getElementById("cd"),top=page.querySelector(".tdm .cc-top .cc-when");
     if(cd0&&top&&cd0.parentNode!==top){var tda=cd0.parentNode,sp=document.createElement("span");sp.className="tcalm-date";
