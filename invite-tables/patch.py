@@ -4,7 +4,9 @@
 Gabriele 2026-12-29: "The link that changes and changes the link above is confusing. Can we
 make it drop down menu that opens tables and its own link to copy?"
 The link, the sentence above it and the friend's page under it now always speak of the
-invitation to SitDownSociety. "Invite them to a table" opens a menu; every row has Copy link.
+invitation to SitDownSociety. "Invite them to a table" opens a menu; every table has Send,
+which opens WhatsApp / Email / In a chat / Copy link for that table (a lone "Copy link" made
+him ask "What do I do with the copied link?").
 "Your invites" shows both kinds in one list, since there is no switch any more.
 On the prototype's "Your friend's link" tab: the page of whichever link was copied last.
 
@@ -40,9 +42,11 @@ once('''   <div class="fo-to" role="group" aria-label="Invite to">
 # the old radio list becomes rows with their own link
 a = s.index("function renderTables(){"); b = s.index("function preview(){", a)
 s = s[:a] + """function renderTables(){
- $('#tbls').innerHTML=T.map(x=>`<li><div class="tt"><b id="ft-${x.id}" data-noi18n>${esc(x.t)}</b><small><span class="dot" style="background:${x.c}"></span><span>${x.when}</span></small></div><button type="button" data-tcopy="${x.id}" aria-describedby="ft-${x.id}">Copy link</button></li>`).join('');
+ $('#tbls').innerHTML=T.map(x=>`<li><div class="tt"><b id="ft-${x.id}" data-noi18n>${esc(x.t)}</b><small><span class="dot" style="background:${x.c}"></span><span>${x.when}</span></small></div><button type="button" class="ft-s" data-tsend="${x.id}" aria-expanded="false" aria-describedby="ft-${x.id}">Send</button><div class="fx-sh" hidden>${['wa','mail','chat'].map(k=>document.querySelector('.fo-send>.fx-sh [data-sh='+k+']').outerHTML.replace('data-sh="'+k+'"','data-tsh="'+k+'"')).join('')}<button type="button" data-tsh="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><span>Copy link</span></button></div></li>`).join('');
 }
 """ + s[b:]
+
+once("toast('Link copied. Paste it wherever you talk.')", "toast('Link copied. Paste it in a message to your friend.')")
 
 # one list of invites, both kinds
 a = s.index("let INV=["); b = s.index("const ST=", a)
@@ -62,6 +66,16 @@ for x, y in ((" const tb=st.to==='table',L=tb?TST:ST;\n", ""),
     R = R.replace(x, y)
 s = s[:a] + R + s[b:]
 
+a = s.index("function sent(how){"); b = s.index("document.addEventListener('click'", a)
+s = s[:a] + """function sent(how){
+ const x=T.find(t=>t.id===window.__ftSend);
+ INV.unshift(x?{n:'Someone with your link',s:'s',tb:1,d:x.t+' \u00b7 '+x.when.split(' \u00b7 ')[0],rem:0}:{n:'Someone with your link',s:'s',d:'Sent just now',rem:0});
+ if(INV.length>10)INV.length=10;
+ window.__ftSend=null;ring(true);rows();toast(how);
+}
+""" + s[b:]
+once("function closeChats(){$('#scrim').hidden=true}", "function closeChats(){$('#scrim').hidden=true;setTimeout(()=>{window.__ftSend=null})}")
+
 # the friend's page: the table version only on the prototype tab, after a table link was copied
 once("const fw=$('#fw'),tb=st.to==='table',x=T.find(t=>t.id===st.tb);", "const fw=$('#fw'),x=T.find(t=>t.id===window.__ftLast),tb=!!x&&st.view==='friend';")
 
@@ -72,13 +86,15 @@ CSS = """<style id="tc-invtables">
 .ft-b[aria-expanded=true] svg{transform:rotate(180deg)}
 .ft-m{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);text-align:left;background:#262C55;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px rgba(5,8,26,.5);padding:6px 18px}
 .ft-m ul{list-style:none;margin:0;padding:0}
-.ft-m li{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.ft-m li{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding:13px 0;border-bottom:1px solid var(--line)}
 .ft-m .tt{flex:1;min-width:0}
 .ft-m .tt b{display:block;font-size:15.5px;font-weight:500;line-height:1.35;color:var(--fg)}
 .ft-m .tt small{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
-.ft-m li button{flex:none;min-width:98px;height:40px;padding:0 14px;border:0;border-radius:10px;background:rgba(23,195,200,.14);color:var(--lamp);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.ft-m li button:hover{background:rgba(23,195,200,.24)}
-.ft-m li button.ok{background:var(--lamp);color:var(--lamp-ink)}
+.ft-m .ft-s{flex:none;min-width:76px;height:40px;padding:0 16px;border:0;border-radius:10px;background:rgba(23,195,200,.14);color:var(--lamp);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.ft-m .ft-s:hover{background:rgba(23,195,200,.24)}
+.ft-m .ft-s[aria-expanded=true]{background:none;color:var(--mute)}
+.ft-m .fx-sh{flex:0 0 100%;margin-top:12px}
+.ft-m .fx-sh button.ok{border-color:var(--lamp);color:var(--lamp)}
 .ft-m p{margin:0;padding:13px 0;font-size:13.5px;color:var(--soft)}
 .ft-m p b{color:var(--gold);font-weight:600;white-space:nowrap}
 </style>"""
@@ -87,20 +103,31 @@ once("</head>", CSS + "\n</head>")
 JS = """<script id="tc-invtables-js">
 (function(){
  var box=document.getElementById('ft'),btn=document.getElementById('ft-b'),menu=document.getElementById('ft-m');
- function open(v){menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
+ function open(v){if(!v)pick(null);menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
  btn.addEventListener('click',function(){open(menu.hidden)});
  document.addEventListener('click',function(e){
-  if(!menu.hidden&&!box.contains(e.target))open(false);
+  if(!menu.hidden&&!box.contains(e.target)&&!e.target.closest('#scrim'))open(false);
   if(e.target.closest('[data-sh=copy]'))window.__ftLast=null;
  });
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus()}});
+ function pick(li){
+  menu.querySelectorAll('li').forEach(function(l){var on=l===li,b=l.querySelector('.ft-s');
+   l.querySelector('.fx-sh').hidden=!on;b.setAttribute('aria-expanded',on);b.textContent=on?'Close':'Send'});
+ }
  menu.addEventListener('click',function(e){
-  var b=e.target.closest('[data-tcopy]');if(!b)return;
-  window.__ftLast=b.dataset.tcopy;
-  try{navigator.clipboard.writeText('https://'+document.getElementById('url').textContent+'/'+b.dataset.tcopy).catch(function(){})}catch(_){}
-  menu.querySelectorAll('.ok').forEach(function(o){o.classList.remove('ok');o.textContent='Copy link'});
-  b.classList.add('ok');b.textContent='Copied';clearTimeout(b._h);
-  b._h=setTimeout(function(){b.classList.remove('ok');b.textContent='Copy link'},2400);
+  var s=e.target.closest('[data-tsend]');
+  if(s){pick(s.getAttribute('aria-expanded')==='true'?null:s.closest('li'));return}
+  var b=e.target.closest('[data-tsh]');if(!b)return;
+  var id=b.closest('li').querySelector('.ft-s').dataset.tsend,k=b.dataset.tsh;
+  window.__ftLast=id;
+  if(k==='copy'){
+   try{navigator.clipboard.writeText('https://'+document.getElementById('url').textContent+'/'+id).catch(function(){})}catch(_){}
+   var t=b.querySelector('span');b.classList.add('ok');t.textContent='Copied';clearTimeout(b._h);
+   b._h=setTimeout(function(){b.classList.remove('ok');t.textContent='Copy link'},2400);
+   toast('Link copied. Paste it in a message to your friend.');return}
+  window.__ftSend=id;
+  if(k==='chat'){openChats();return}
+  sent(k==='wa'?'Opening WhatsApp with your invite':'Opening your email with your invite');
  });
 })();
 </script>"""
@@ -113,6 +140,8 @@ for k, v in {
  "Invite them to a table": ["Invitalo a un tavolo", "Invítale a una mesa", None],
  "Copy link": ["Copia link", "Copiar enlace", None],
  "Copied": ["Copiato", "Copiado", None],
+ "Close": ["Chiudi", "Cerrar", None],
+ "Link copied. Paste it in a message to your friend.": ["Link copiato. Incollalo in un messaggio al tuo amico.", "Enlace copiado. Pégalo en un mensaje a tu amigo.", None],
 }.items():
     d.setdefault(k, v)
 s = s[:m.start(1)] + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + s[m.end(1):]
