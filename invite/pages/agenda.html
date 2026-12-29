@@ -1888,6 +1888,7 @@ render();
 setInterval(()=>document.querySelectorAll(".cdn[data-at]").forEach(el=>{el.textContent=until(+el.dataset.at)}),30000);
 if(location.hash==="#created"){try{const c=JSON.parse(sessionStorage.getItem("tc-created")||"null");if(c){openCreate();Object.assign(nt,c.nt);if(c.img){IMGS.push(c.img);nt.img=IMGS.length-1;tcSetPos(c.pos);tcSetZoom(c.zoom)}else nt.img=null;doCreate(c.link)}else showPage(false,false)}catch(e){}}
 else if(location.hash==="#new")openCreate();
+/*tc-opentable*/{const m=(location.hash||"").match(/[#&]table=(\d+)/),t0=m&&T.find(x=>x.id===+m[1]);if(t0)setTimeout(()=>openSheet(t0),60)}
 </script>
 
 <style id="tc-std">/* same header and page edges on every page */html,body{margin:0}.wrap{max-width:1180px}.hero{padding-top:36px}.hero h1{font-size:48px;letter-spacing:-.04em;line-height:1.05}@media (max-width:640px){.hero{padding-top:22px}.hero h1{font-size:32px}}</style>
