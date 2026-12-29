@@ -1,8 +1,6 @@
 /* Calmer table page (2026-12-29): fewer rows, fewer lines, quieter host tools */
-.tdside .who2 li.free{display:none}
-.tds-who .tcalm-free{display:inline-block;margin:10px 14px 0 0;font-size:13.5px;color:var(--mute)}
-.tds-who .facts2.tcxw{display:inline-block;margin:0;vertical-align:top}
-.tds-who .facts2.tcxw .tcx{margin-top:10px}
+.tds-who .facts2.tcxw{display:block;margin:0}
+.tds-who .facts2.tcxw .tcx{margin-top:6px}
 .tds-who .facts2.tcxw:has(.tcxc),.tds-who .facts2.tcxw:has(.tcxd){display:block}
 .tdside{gap:34px}
 .tdside .tds-facts>h2{display:none}

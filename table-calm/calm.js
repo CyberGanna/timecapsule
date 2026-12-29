@@ -4,13 +4,6 @@
   function tr(en,it,es){var m=((location.hash||"").match(/lang=(it|es)/)||[])[1];return m==="it"?it:m==="es"?es:en}
   var CH='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
   function fix(){
-    /* free chairs: one line instead of a dashed circle each */
-    var ul=page.querySelector(".tdside .who2");
-    if(ul){var n=ul.querySelectorAll("li.free").length,p=ul.parentNode.querySelector(".tcalm-free");
-      var txt=n===1?tr("1 free chair","1 sedia libera","1 silla libre"):n+" "+tr("free chairs","sedie libere","sillas libres");
-      if(n>0){if(!p){p=document.createElement("span");p.className="tcalm-free";ul.insertAdjacentElement("afterend",p)}
-        if(p.textContent!==txt)p.textContent=txt}
-      else if(p)p.remove()}
     /* details: When and Language stay; what is the same at every table folds into one line */
     var dl=page.querySelector(".tds-facts dl.facts2");
     if(dl&&!dl.classList.contains("tcalm-fold")){var rows=dl.querySelectorAll(":scope>div");
