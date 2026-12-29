@@ -3,6 +3,8 @@
 
 Gabriele 2026-12-29 on the three step boxes (Pick / Send / Win): "This page is still
 too complicated, hard to understand. We can do better."
+The three boxes go. On desktop the title, sentence and link are the left half and
+"What they'll see" is the right half, centred against it (his note: "a bit unbalanced").
 The three boxes go. The reward is said once in the opening sentence, the link is the
 page, the table invite is a quiet line under it, and "What they'll see" sits beside it.
 
@@ -23,7 +25,9 @@ CSS = """<style id="tc-invone">
 #v-me .hero h1{margin-bottom:10px}
 #v-me .hero p{font-size:18px;line-height:1.5;max-width:30em}
 #v-me .hero p b{color:var(--gold);font-weight:600;white-space:nowrap}
-.fo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
+.fo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.fo #fx-pv{margin-top:64px}
+.fo .hero{margin-bottom:28px}
 .fo-send{min-width:0}
 .fo .fx-link{margin-top:0;padding:7px 7px 7px 18px;border-radius:14px}
 .fo .fx-link code{font-size:16px}
@@ -39,9 +43,10 @@ CSS = """<style id="tc-invone">
 .fo #pick .tbls label{padding:10px 14px;border:0;background:var(--raise)}
 .fo #pick .tbls label:has(input:checked){background:rgba(23,195,200,.1)}
 .fo #pick .tbls .left{display:none}
-.fo #fx-pv{margin-top:0}
 @media(max-width:900px){
- .fo{grid-template-columns:1fr;gap:28px;margin-top:22px}
+ .fo{grid-template-columns:1fr;gap:28px}
+ .fo #fx-pv{margin-top:0}
+ .fo .hero{margin-bottom:22px}
  #v-me .hero p{font-size:17px}
  .fo .fx-link code{font-size:15px}
  .fo .fx-link button{padding:0 20px}
@@ -59,6 +64,10 @@ pv = re.search(r' <div id="fx-pv">\n.*?\n </div>\n', old, re.S).group(0)
 
 NEW = f""" <div class="fo">
   <div class="fo-send">
+   <section class="hero">
+    <h1>Invite a friend</h1>
+    <p><span>Send them your link.</span> <span id="fx-w1">Once your friend signs in, you each receive</span> <b id="fx-w2">2 free TimeCoins</b></p>
+   </section>
 {link}   <div class="fx-sh">
 {share}
    </div>
@@ -73,9 +82,9 @@ NEW = f""" <div class="fo">
 """
 s = s[:a] + NEW + s[b:]
 
-OLD_H = "  <h1>Invite friends to join SitDownSociety</h1>\n  <p>Three easy steps, and you both receive free TimeCoins.</p>"
+OLD_H = ' <section class="hero">\n  <h1>Invite friends to join SitDownSociety</h1>\n  <p>Three easy steps, and you both receive free TimeCoins.</p>\n </section>\n'
 assert s.count(OLD_H) == 1
-s = s.replace(OLD_H, '  <h1>Invite a friend</h1>\n  <p><span>Send them your link.</span> <span id="fx-w1">Once your friend signs in, you each receive</span> <b id="fx-w2">2 free TimeCoins</b></p>')
+s = s.replace(OLD_H, "")
 
 assert s.count("</head>") == 1
 s = s.replace("</head>", CSS + "\n</head>")
