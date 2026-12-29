@@ -12,8 +12,6 @@
   var box=document.querySelector("#tce .np .np-unibox"),sec=document.querySelector(".lbreads");
   if(!box||!sec||box.contains(sec))return;
   var np=box.closest(".np");if(!np.dataset.me)return; /* after the sign-up details are filled in */
-  var h=sec.querySelector("#uni-h");if(h){[].forEach.call(h.childNodes,function(n){if(n.nodeType===3)n.remove()})}
-  var old=np.querySelector(".np-h2"),q=sec.querySelector("#kq");if(old&&q){old.append(q)}
   box.textContent="";box.append(sec);box.classList.add("np-unime");
   draw();setTimeout(draw,60);
  }

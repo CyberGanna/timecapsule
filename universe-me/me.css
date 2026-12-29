@@ -1,5 +1,5 @@
 /* tc-unime: the real universe inside the member's own profile */
 .np-unibox.np-unime{display:block;padding:0;border:0;background:none;text-align:initial}
 .np-unime .lbreads{display:block;margin:0;padding:0;border:0;background:none;box-shadow:none}
-.np-unime .lbreads #uni-h{display:none}
-.np .np-h2 .qhelp{margin-left:8px;vertical-align:middle}
+/* the map brings its own "Universe" title with the ? help button */
+.np-sec:has(.np-unime)>.np-h2{display:none}
