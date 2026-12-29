@@ -1231,7 +1231,10 @@ const h0=(location.hash||'').replace('#','');go(['friend','where','rule'].includ
 <script id="tc-invtables-js">
 (function(){
  var box=document.getElementById('ft'),btn=document.getElementById('ft-b'),menu=document.getElementById('ft-m');
- function open(v){if(!v)pick(null);menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
+ function open(v){if(!v)pick(null);menu.hidden=!v;btn.setAttribute('aria-expanded',v);
+  /* tc-invscroll */
+  var hd=document.getElementById('tch'),y=v?btn.getBoundingClientRect().top+window.pageYOffset-(hd?hd.offsetHeight:0)-10:0;
+  window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
  btn.addEventListener('click',function(){open(menu.hidden)});
  document.addEventListener('click',function(e){
   if(e.target.closest('[data-sh=copy]'))window.__ftLast=null;
