@@ -31,11 +31,9 @@
 .htools{margin-top:14px!important;padding-top:0!important;border-top:0!important}
 .htools h4{display:none}
 .htools .hb{gap:4px 22px!important}
-.htools .hb>button:not(.dzf):not(.tcalm-keep){height:auto;min-height:32px;padding:0;border:0;border-radius:4px;color:#A9B0D6;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(169,176,214,.45)}
+.htools>.hb>button{height:auto!important;min-height:32px;padding:0!important;border:0!important;border-radius:4px!important;font-size:13px!important;font-weight:500;color:#17C3C8!important;text-decoration:underline!important;text-underline-offset:3px!important}
 .htools>.hb>button svg{display:none}
-.htools>.hb>button.dz{color:#FF8A8A;text-decoration-color:rgba(255,138,138,.45)}
-.htools>.hb>button:hover{color:#EEF1FF}
-.htools>.hb>button.dz:hover{color:#FFB0B0}
+.htools>.hb>button.dz{color:#FF8A8A!important}
 @media(max-width:640px){
  .tdside .facts2>div>div{grid-template-columns:1fr}
  .tdside .facts2 dt{font-size:12.5px}
