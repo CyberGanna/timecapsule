@@ -13,7 +13,51 @@
   var u=new URL(a.href);u.hash="new&me";var same=u.pathname.replace(/\.html$/,"")===location.pathname.replace(/\.html$/,"");
   location.href=u.href;if(same)location.reload()},true);
 })();
-</script><script id="tc-coins-sync">(function(){var K="tc-coins",D=42;try{var m=/[#&]coins=(\d+)/.exec(location.hash);if(m)localStorage.setItem(K,m[1])}catch(e){}window.tcCoinsGet=function(){try{var v=localStorage.getItem(K);return v===null?D:Math.max(0,parseInt(v,10)||0)}catch(e){return D}};function show(){var n=tcCoinsGet();document.querySelectorAll(".tch-coins").forEach(function(a){a.textContent="● "+n+" TimeCoins"})}window.tcCoinsSet=function(n){try{localStorage.setItem(K,String(n))}catch(e){}show()};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();addEventListener("pageshow",show);addEventListener("storage",function(e){if(e.key===K)show()});new MutationObserver(function(){var n="● "+tcCoinsGet()+" TimeCoins";document.querySelectorAll(".tch-coins").forEach(function(a){if(a.textContent!==n)a.textContent=n})}).observe(document.documentElement,{childList:true,subtree:true})})();</script><style id="tc-nogood-host-css">.tds-good:empty{display:none!important}</style></head><body>
+</script><script id="tc-coins-sync">(function(){var K="tc-coins",D=42;try{var m=/[#&]coins=(\d+)/.exec(location.hash);if(m)localStorage.setItem(K,m[1])}catch(e){}window.tcCoinsGet=function(){try{var v=localStorage.getItem(K);return v===null?D:Math.max(0,parseInt(v,10)||0)}catch(e){return D}};function show(){var n=tcCoinsGet();document.querySelectorAll(".tch-coins").forEach(function(a){a.textContent="● "+n+" TimeCoins"})}window.tcCoinsSet=function(n){try{localStorage.setItem(K,String(n))}catch(e){}show()};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();addEventListener("pageshow",show);addEventListener("storage",function(e){if(e.key===K)show()});new MutationObserver(function(){var n="● "+tcCoinsGet()+" TimeCoins";document.querySelectorAll(".tch-coins").forEach(function(a){if(a.textContent!==n)a.textContent=n})}).observe(document.documentElement,{childList:true,subtree:true})})();</script><style id="tc-nogood-host-css">.tds-good:empty{display:none!important}</style><style id="tc-tcalm">
+/* Calmer table page (2026-12-29): fewer rows, fewer lines, quieter host tools */
+.tdside .who2 li.free{display:none}
+.tds-who .tcalm-free{display:inline-block;margin:10px 14px 0 0;font-size:13.5px;color:var(--mute)}
+.tds-who .facts2.tcxw{display:inline-block;margin:0;vertical-align:top}
+.tds-who .facts2.tcxw .tcx{margin-top:10px}
+.tds-who .facts2.tcxw:has(.tcxc),.tds-who .facts2.tcxw:has(.tcxd){display:block}
+.tdside{gap:34px}
+.tdside .tds-facts>h2{display:none}
+.tdside .facts2,.tds-who .facts2.tcxw{border-top:0!important}
+.tdside .facts2>div{border-bottom:0;padding:0 0 14px}
+.tdside .facts2>div>svg{display:none}
+.tdside .facts2>div>div{grid-template-columns:96px minmax(0,1fr)}
+.tdside .facts2.tcalm-fold>div.tcalm-x{display:none}
+.tdside .facts2.tcalm-fold.tcalm-open>div.tcalm-x{display:flex}
+.tdside .facts2>div.tcalm-x:nth-child(2){display:none!important}
+.tcalm-more{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:13.5px;color:var(--mute)}
+.tcalm-more:hover{color:var(--fg)}
+.tcalm-more:focus-visible{outline:2px solid #17C3C8;outline-offset:3px;border-radius:4px}
+.tcalm-more svg{width:12px!important;height:12px!important;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.tcalm-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tcalm-more[aria-expanded="true"]{margin-bottom:12px}
+.tdside .facts2.tcalm-open>div.tcalm-x{padding-bottom:12px}
+/* countdown: one quiet line, no ticking seconds */
+.cd .u b{font-size:20px!important;min-width:0!important}
+.cd .u small{font-size:13px}
+.cd .lab{margin-right:8px}
+.cd.tcalm-nos .u:nth-of-type(4),.cd.tcalm-noh .u:nth-of-type(2){display:none}
+.cd .u:nth-of-type(n){margin-right:6px}
+/* host tools: two quiet links instead of a labelled box row */
+.htools{margin-top:14px!important;padding-top:0!important;border-top:0!important}
+.htools h4{display:none}
+.htools .hb{gap:4px 22px!important}
+.htools .hb>button:not(.dzf):not(.tcalm-keep){height:auto;min-height:32px;padding:0;border:0;border-radius:4px;color:#A9B0D6;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(169,176,214,.45)}
+.htools>.hb>button svg{display:none}
+.htools>.hb>button.dz{color:#FF8A8A;text-decoration-color:rgba(255,138,138,.45)}
+.htools>.hb>button:hover{color:#EEF1FF}
+.htools>.hb>button.dz:hover{color:#FFB0B0}
+@media(max-width:640px){
+ .tdside .facts2>div>div{grid-template-columns:1fr}
+ .tdside .facts2 dt{font-size:12.5px}
+ .tcalm-more,.htools>.hb>button{min-height:44px!important}
+}
+</style>
+</head><body>
 <style>/* Avatar stacks: leftmost circle on top, each next one tucked under the previous */.faces>span,.fc>span,.ppl>span,.dots>i{position:relative}.faces>span:nth-child(1),.fc>span:nth-child(1),.ppl>span:nth-child(1),.dots>i:nth-child(1){z-index:12}.faces>span:nth-child(2),.fc>span:nth-child(2),.ppl>span:nth-child(2),.dots>i:nth-child(2){z-index:11}.faces>span:nth-child(3),.fc>span:nth-child(3),.ppl>span:nth-child(3),.dots>i:nth-child(3){z-index:10}.faces>span:nth-child(4),.fc>span:nth-child(4),.ppl>span:nth-child(4),.dots>i:nth-child(4){z-index:9}.faces>span:nth-child(5),.fc>span:nth-child(5),.ppl>span:nth-child(5),.dots>i:nth-child(5){z-index:8}.faces>span:nth-child(6),.fc>span:nth-child(6),.ppl>span:nth-child(6),.dots>i:nth-child(6){z-index:7}.faces>span:nth-child(7),.fc>span:nth-child(7),.ppl>span:nth-child(7),.dots>i:nth-child(7){z-index:6}.faces>span:nth-child(8),.fc>span:nth-child(8),.ppl>span:nth-child(8),.dots>i:nth-child(8){z-index:5}.faces>span:nth-child(9),.fc>span:nth-child(9),.ppl>span:nth-child(9),.dots>i:nth-child(9){z-index:4}.faces>span:nth-child(10),.fc>span:nth-child(10),.ppl>span:nth-child(10),.dots>i:nth-child(10){z-index:3}.faces>span:nth-child(11),.fc>span:nth-child(11),.ppl>span:nth-child(11),.dots>i:nth-child(11){z-index:2}.faces>span:nth-child(12),.fc>span:nth-child(12),.ppl>span:nth-child(12),.dots>i:nth-child(12){z-index:1}</style>
 <meta charset="utf-8">
 <title>SitDownSociety Table</title><style id="tc-ipk-css">.ipk{text-align:left;margin:0}#ipkw{margin-top:18px}.ipk .ipl{display:block;margin:0 0 8px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8E96C4}
@@ -1358,7 +1402,7 @@ function tdHost(){
 }
 function tdHdImg(){ /* new table: host's picture from Create, else topic icon on topic colour */
   const t=T();if(st.kind==="host"){let im=null,ps="50% 50%";try{const c=JSON.parse(sessionStorage.getItem("tc-created")||"{}");im=c.img;ps=c.pos||ps;var zm=+c.zoom||1}catch(e){}/*tc-pos*/
-   return im?`<img src="${im}" alt="" style="object-position:${ps}${zm>1?`;transform:scale(${zm});transform-origin:${ps}`:""}">`:`<div class="tcplain"><svg viewBox="0 0 24 24" aria-hidden="true">${TICON[t.topic]||TICON.Philosophy}</svg></div>`}
+   return im?`<img src="${im}" alt="" style="object-position:${ps}${zm>1?`;transform:scale(${zm});transform-origin:${ps}`:""}">`:/*tc-tcalm-pic*/(window.SDSPics&&SDSPics.url(t.topic,t.title))?`<img src="${SDSPics.url(t.topic,t.title)}" alt="">`:`<div class="tcplain"><svg viewBox="0 0 24 24" aria-hidden="true">${TICON[t.topic]||TICON.Philosophy}</svg></div>`}
   return `<img src="${TD_IMG[st.kind]||TD_IMG.open}" alt="">`;
 }
 function tdSection(){
@@ -3599,4 +3643,41 @@ window.addEventListener('click',function(e){
   }, true);
   run();
 })();
-</script><!--/tc-pkedit--></body></html>
+</script><!--/tc-pkedit--><script id="tc-tcalm-js">(function(){
+  var page=document.getElementById("page");if(!page)return;
+  var open=false,L=["it","es"];
+  function tr(en,it,es){var m=((location.hash||"").match(/lang=(it|es)/)||[])[1];return m==="it"?it:m==="es"?es:en}
+  var CH='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+  function fix(){
+    /* free chairs: one line instead of a dashed circle each */
+    var ul=page.querySelector(".tdside .who2");
+    if(ul){var n=ul.querySelectorAll("li.free").length,p=ul.parentNode.querySelector(".tcalm-free");
+      var txt=n===1?tr("1 free chair","1 sedia libera","1 silla libre"):n+" "+tr("free chairs","sedie libere","sillas libres");
+      if(n>0){if(!p){p=document.createElement("span");p.className="tcalm-free";ul.insertAdjacentElement("afterend",p)}
+        if(p.textContent!==txt)p.textContent=txt}
+      else if(p)p.remove()}
+    /* details: When and Language stay; what is the same at every table folds into one line */
+    var dl=page.querySelector(".tds-facts dl.facts2");
+    if(dl&&!dl.classList.contains("tcalm-fold")){var rows=dl.querySelectorAll(":scope>div");
+      if(rows.length>=5&&dl.querySelector(".tcin")){
+        for(var i=3;i<rows.length;i++)rows[i].classList.add("tcalm-x");
+        var b=document.createElement("button");b.type="button";b.className="tcalm-more";
+        b.innerHTML="<span>"+tr("Video, transcript and TimeCoins","Video, trascrizione e TimeCoins","Vídeo, transcripción y TimeCoins")+"</span>"+CH;
+        if(dl.querySelector(".tcalm-x:last-child dt")&&!/TimeCoins/.test(rows[rows.length-1].textContent))
+          b.firstChild.textContent=tr("More about this table","Altro su questo tavolo","Más sobre esta mesa");
+        b.setAttribute("aria-expanded",open?"true":"false");
+        b.addEventListener("click",function(){open=!open;dl.classList.toggle("tcalm-open",open);b.setAttribute("aria-expanded",open?"true":"false")});
+        dl.insertBefore(b,rows[3]);dl.classList.add("tcalm-fold");if(open)dl.classList.add("tcalm-open")}}
+    /* countdown: hours only when there are some, seconds only in the last minute */
+    var cd=document.getElementById("cd"),h=document.getElementById("cdh"),m=document.getElementById("cdmn");
+    if(cd&&h&&m){var hz=+h.textContent===0,last=hz&&+m.textContent===0;
+      if(cd.classList.contains("tcalm-noh")!==hz)cd.classList.toggle("tcalm-noh",hz);
+      if(cd.classList.contains("tcalm-nos")===last)cd.classList.toggle("tcalm-nos",!last);
+      if(hz&&/^0\d$/.test(m.textContent))m.textContent=String(+m.textContent)}
+  }
+  var busy=false;
+  new MutationObserver(function(){if(busy)return;busy=true;try{fix()}finally{setTimeout(function(){busy=false},0)}}).observe(page,{childList:true,subtree:true,characterData:true});
+  fix();window.addEventListener("hashchange",function(){setTimeout(fix,0)});
+})();
+</script>
+</body></html>

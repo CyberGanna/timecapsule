@@ -1,0 +1,42 @@
+/* Calmer table page (2026-12-29): fewer rows, fewer lines, quieter host tools */
+.tdside .who2 li.free{display:none}
+.tds-who .tcalm-free{display:inline-block;margin:10px 14px 0 0;font-size:13.5px;color:var(--mute)}
+.tds-who .facts2.tcxw{display:inline-block;margin:0;vertical-align:top}
+.tds-who .facts2.tcxw .tcx{margin-top:10px}
+.tds-who .facts2.tcxw:has(.tcxc),.tds-who .facts2.tcxw:has(.tcxd){display:block}
+.tdside{gap:34px}
+.tdside .tds-facts>h2{display:none}
+.tdside .facts2,.tds-who .facts2.tcxw{border-top:0!important}
+.tdside .facts2>div{border-bottom:0;padding:0 0 14px}
+.tdside .facts2>div>svg{display:none}
+.tdside .facts2>div>div{grid-template-columns:96px minmax(0,1fr)}
+.tdside .facts2.tcalm-fold>div.tcalm-x{display:none}
+.tdside .facts2.tcalm-fold.tcalm-open>div.tcalm-x{display:flex}
+.tdside .facts2>div.tcalm-x:nth-child(2){display:none!important}
+.tcalm-more{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:32px;font-size:13.5px;color:var(--mute)}
+.tcalm-more:hover{color:var(--fg)}
+.tcalm-more:focus-visible{outline:2px solid #17C3C8;outline-offset:3px;border-radius:4px}
+.tcalm-more svg{width:12px!important;height:12px!important;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.tcalm-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tcalm-more[aria-expanded="true"]{margin-bottom:12px}
+.tdside .facts2.tcalm-open>div.tcalm-x{padding-bottom:12px}
+/* countdown: one quiet line, no ticking seconds */
+.cd .u b{font-size:20px!important;min-width:0!important}
+.cd .u small{font-size:13px}
+.cd .lab{margin-right:8px}
+.cd.tcalm-nos .u:nth-of-type(4),.cd.tcalm-noh .u:nth-of-type(2){display:none}
+.cd .u:nth-of-type(n){margin-right:6px}
+/* host tools: two quiet links instead of a labelled box row */
+.htools{margin-top:14px!important;padding-top:0!important;border-top:0!important}
+.htools h4{display:none}
+.htools .hb{gap:4px 22px!important}
+.htools .hb>button:not(.dzf):not(.tcalm-keep){height:auto;min-height:32px;padding:0;border:0;border-radius:4px;color:#A9B0D6;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(169,176,214,.45)}
+.htools>.hb>button svg{display:none}
+.htools>.hb>button.dz{color:#FF8A8A;text-decoration-color:rgba(255,138,138,.45)}
+.htools>.hb>button:hover{color:#EEF1FF}
+.htools>.hb>button.dz:hover{color:#FFB0B0}
+@media(max-width:640px){
+ .tdside .facts2>div>div{grid-template-columns:1fr}
+ .tdside .facts2 dt{font-size:12.5px}
+ .tcalm-more,.htools>.hb>button{min-height:44px!important}
+}
