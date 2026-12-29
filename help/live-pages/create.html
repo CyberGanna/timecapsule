@@ -982,12 +982,12 @@ main.land .tf .jbtn{padding-inline:14px;height:36px;margin-left:auto}
 #tch .tch-quick button{flex:none;border:1px solid var(--tch-line);background:none;border-radius:999px;padding:5px 10px;font-size:12px;color:var(--tch-soft)}
 #tch .tch-quick button:hover{border-color:var(--tch-mute);color:var(--tch-fg)}
 #tch .tch-cf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--tch-line)}
-#tch .tch-cf input{flex:1;min-width:0;height:38px;border-radius:10px;border:1px solid var(--tch-line);background:var(--tch-field);color:var(--tch-fg);padding:0 12px;font:inherit;font-size:14px;outline:none}
-#tch .tch-cf input:focus{border-color:var(--tch-teal)}
+#tch .tch-cf textarea{flex:1;min-width:0;height:38px;border-radius:10px;border:1px solid var(--tch-line);background:var(--tch-field);color:var(--tch-fg);padding:0 12px;font:inherit;font-size:14px;outline:none}
+#tch .tch-cf textarea:focus{border-color:var(--tch-teal)}
 #tch .tch-cf button{flex:none;width:38px;height:38px;border:0;border-radius:10px;background:var(--tch-teal);color:#0E1430;display:grid;place-items:center;padding:0}
 #tch .tch-cf button:disabled{opacity:.4}
 #tch .tch-cf svg{width:17px;height:17px}
-@media (max-width:640px){#tch .tch-cf input{font-size:16px}}
+@media (max-width:640px){#tch .tch-cf textarea{font-size:16px}}
 #tch .tch-pop li[data-href]{cursor:pointer}
 #tch .tch-cta{justify-self:start;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:500;color:#1B2144;background:var(--tch-gold);padding:4px 10px;border-radius:8px}
 #tch .tch-menu{width:236px;padding:6px}
@@ -1090,7 +1090,7 @@ html .pcard .pvc{box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
   <div class="tch-ch"><button class="tch-bk" type="button" data-tch="back" aria-label="Back to chats">←</button><a class="tch-pl2" href="../../profile/timecapsule-profile-v2.html" target="_top" title="Open profile"><i class="tch-av"></i><div class="tch-tx"><b></b><span></span></div></a><button class="tch-x" type="button" data-tch="close" aria-label="Close chat">✕</button></div>
   <div class="tch-log" aria-live="polite"></div>
   <div class="tch-quick"></div>
-  <form class="tch-cf"><input type="text" placeholder="Write a message…" aria-label="Write a message" autocomplete="off"><button type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
+  <form class="tch-cf"><textarea rows="1" placeholder="Write a message…" aria-label="Write a message" autocomplete="off"></textarea><button type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
  </div>
 </div>
 <div class="tch-pop" data-tchp="ntf" hidden>
@@ -1149,7 +1149,7 @@ html .pcard .pvc{box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
     chat.querySelector('.tch-quick').innerHTML=c.quick.map(function(q){return '<button type="button" data-q>'+esc(q)+'</button>'}).join('');
     chat.querySelector('.tch-quick').hidden=!!c.sent;
     list.hidden=true; chat.hidden=false; down();
-    var i=chat.querySelector('.tch-cf input'); i.value=''; chat.querySelector('.tch-cf button').disabled=true;
+    var i=chat.querySelector('.tch-cf textarea'); i.value=''; chat.querySelector('.tch-cf button').disabled=true;
     if(matchMedia('(hover:hover)').matches) i.focus();
   }
   function showList(){if(!list)return;clearTimeout(tmr);cur=null;chat.classList.remove('direct');chat.hidden=true;list.hidden=false}
@@ -1168,12 +1168,12 @@ html .pcard .pvc{box-shadow:0 14px 28px rgba(4,6,20,.5)!important}
   if(pop){
     list.addEventListener('click',function(e){var li=e.target.closest('[data-chat]');if(li)openChat(li.getAttribute('data-chat'))});
     list.addEventListener('keydown',function(e){var li=e.target.closest('[data-chat]');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openChat(li.getAttribute('data-chat'))}});
-    var f=chat.querySelector('.tch-cf'), fi=f.querySelector('input'), fb=f.querySelector('button');
+    var f=chat.querySelector('.tch-cf'), fi=f.querySelector('textarea'), fb=f.querySelector('button');
     fi.addEventListener('input',function(){fb.disabled=!fi.value.trim()});
     f.addEventListener('submit',function(e){e.preventDefault();send(fi.value);fi.value='';fb.disabled=true;fi.focus()});
     chat.querySelector('.tch-quick').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b)send(b.textContent)});
   }
-  window.tchOpenChat=function(k){if(!pop)return;setTimeout(function(){closeAll();sync();var b=H.querySelector('[data-tch="msg"]');pop.hidden=false;b.setAttribute('aria-expanded','true');var x=b.querySelector('.tch-n');if(x)x.remove();openChat(k);chat.classList.add('direct');var i=chat.querySelector('.tch-cf input');if(i)i.focus({preventScroll:true})},0)};
+  window.tchOpenChat=function(k){if(!pop)return;setTimeout(function(){closeAll();sync();var b=H.querySelector('[data-tch="msg"]');pop.hidden=false;b.setAttribute('aria-expanded','true');var x=b.querySelector('.tch-n');if(x)x.remove();openChat(k);chat.classList.add('direct');var i=chat.querySelector('.tch-cf textarea');if(i)i.focus({preventScroll:true})},0)};
   H.querySelectorAll('[data-tchp="ntf"] li[data-href]').forEach(function(li){var go=function(){top.location.href=li.getAttribute('data-href')};li.addEventListener('click',go);li.addEventListener('keydown',function(e){if(e.key==='Enter')go()})});
   document.addEventListener('click',function(e){if(!H.contains(e.target)&&e.target.isConnected)closeAll()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();H.classList.remove('sopen')}});
@@ -3477,4 +3477,26 @@ html.tchost #cpage .hb-topic{order:0}
 })();
 </script>
 <!--/tc-table-picture-->
+<style id="tc-chatbox2">/* chat-box: same writing box as the Live Table chat */
+#tch .tch-cf{align-items:flex-end;flex:none;margin:0}
+#tch .tch-cf textarea{display:block;box-sizing:border-box;height:44px;min-height:44px;max-height:150px;resize:none;line-height:1.4;padding:10px 12px;margin:0;overflow-y:hidden;scrollbar-width:thin}
+#tch .tch-cf button{width:44px;height:44px}
+#tch .tch-quick{display:none!important}
+#tch .tch-b{max-width:96%;border-radius:11px 11px 11px 4px;white-space:pre-wrap}
+#tch .tch-b.mine{border-radius:11px 11px 4px 11px}
+</style>
+<script id="tc-chatbox2-js">(function(){function box(x,sc,MIN,MAX){if(!x||x.tagName!=="TEXTAREA")return;
+/* the box grows upward; the history keeps its own scroll and its place */
+function fit(){var st=sc?sc.scrollTop:0,b=x.offsetHeight-x.clientHeight;x.style.height=MIN+"px";var n=x.scrollHeight+b;x.style.height=Math.min(MAX,Math.max(MIN,n))+"px";x.style.overflowY=n>MAX?"auto":"hidden";if(sc&&sc.scrollTop!==st)sc.scrollTop=st}
+function later(){setTimeout(fit,0)}
+x.addEventListener("input",fit);x.addEventListener("focus",fit);window.addEventListener("resize",fit);
+x.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.shiftKey||e.isComposing)return;e.preventDefault();
+/* Option (Alt) + Enter is a new line too */
+if(e.altKey){x.setRangeText("\n",x.selectionStart,x.selectionEnd,"end");x.dispatchEvent(new Event("input",{bubbles:true}));if(x.selectionEnd===x.value.length)x.scrollTop=x.scrollHeight;return}
+var f=x.form;if(!f)return;if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))});
+x.form&&x.form.addEventListener("submit",later,true);
+/* another chat opened, or a draft sent with its own button */
+document.addEventListener("click",later);fit()}
+try{var t=document.getElementById("tch");if(t)box(t.querySelector(".tch-cf textarea"),t.querySelector(".tch-log"),44,150);
+box(document.querySelector("#composer #txt"),document.getElementById("stream"),36,140)}catch(e){}})();</script>
 </body></html>

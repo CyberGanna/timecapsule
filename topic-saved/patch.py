@@ -35,5 +35,10 @@ if "/*tc-alltopics*/" not in s:
          "ti=ex}else if(ti.slice(0,3)===\"all\"){const x=TALL[+ti.slice(3)];R.push({n:x[0],c:x[1],b:[]});ti=R.length-1}else ti=+ti;")
     # Italian and Spanish names the page does not have yet (languages are asleep, the words stay ready)
     once("/*tc-alltopics*/", """/*tc-alltopics*/(function(D,N){if(D)for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Society":["Società","Sociedad"],"Wellbeing":["Benessere","Bienestar"],"Books & Films":["Libri e film","Libros y películas"],"Work & Money":["Lavoro e denaro","Trabajo y dinero"],"Languages":["Lingue","Idiomas"],"Sport":["Sport","Deporte"],"Art & Design":["Arte e design","Arte y diseño"]});\n""")
+# A topic the person made up is offered only while it holds a book (a test word like "gjgjhg" goes away with its last book)
+old, new = "(!!t.g===f&&(f||!std(t.n)))?", "(!!t.g===f&&(f||(!std(t.n)&&t.b.length)))?"
+if new not in s:
+    assert s.count(old) == 1
+    s = s.replace(old, new)
 f.write_text(s)
 print("ok")
