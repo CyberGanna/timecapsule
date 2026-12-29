@@ -4,9 +4,11 @@
 Gabriele 2026-12-29 on the three step boxes (Pick / Send / Win): "This page is still
 too complicated, hard to understand. We can do better."
 The three boxes go. Everything sits in one centred column, 640 wide (his notes: "a bit unbalanced",
-then "can we center everything?"); "What they'll see" comes under the link.
+then "can we center everything?"); under the link comes the
+friend's real page, small, instead of the old "What they'll see" card, which matched
+neither that page nor the email (his note: "it doesn't look like this at all").
 The three boxes go. The reward is said once in the opening sentence, the link is the
-page, the table invite is a quiet line under it, and "What they'll see" sits beside it.
+page, and the table invite is a quiet line under it.
 
 Patches invite/timecapsule-invite.html in place, after invite-simple/patch.py.
 Idempotent: marker tc-invone. Run before lang-dormant/ and fouc/.
@@ -30,7 +32,10 @@ CSS = """<style id="tc-invone">
 .fo .hero p{margin-left:auto;margin-right:auto}
 .fo-to{text-align:center}
 .fo #pick{text-align:left}
-.fo #fx-pv{margin-top:0}
+.fo-see h2{margin:0 0 14px;text-align:center;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
+.fo-page{border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0 20px}
+.fo-page .fw{zoom:.72;padding:36px 0}
+.fo-page .mini i.you{animation:none}
 #v-me .list{max-width:640px;margin-left:auto;margin-right:auto}
 .fo-send{min-width:0}
 .fo .fx-link{margin-top:0;padding:7px 7px 7px 18px;border-radius:14px}
@@ -80,8 +85,13 @@ NEW = f""" <div class="fo">
     <div id="pick" hidden><ul class="tbls" id="tbls"></ul></div>
    </div>
   </div>
- {pv.strip(chr(10))}
+ <section class="fo-see" aria-labelledby="fo-see-t">
+   <h2 id="fo-see-t">The page your friend opens</h2>
+   <div class="fo-page" inert><div class="fw" id="fo-fw"></div></div>
+  </section>
  </div>
+ <div hidden>
+{pv} </div>
 """
 s = s[:a] + NEW + s[b:]
 
@@ -92,11 +102,28 @@ s = s.replace(OLD_H, "")
 assert s.count("</head>") == 1
 s = s.replace("</head>", CSS + "\n</head>")
 
+JS = """<script id="tc-invone-js">
+/* the preview is the friend's page itself: same function, copied in, so it can never drift */
+(function(){
+ function see(){
+  var f=fstate;fstate='open';friend();
+  document.getElementById('fo-fw').innerHTML=document.getElementById('fw').innerHTML;
+  if(f!=='open'){fstate=f;friend()}
+ }
+ var p0=preview;preview=function(){p0.apply(this,arguments);see()};
+ see();
+})();
+</script>"""
+i = s.index('<script id="tc-invsimple-js">')
+j = s.index("</script>", i) + len("</script>")
+s = s[:j] + "\n" + JS + s[j:]
+
 m = re.search(r'window\.TCI18N_DICT=(\{.*?\});', s, re.S)
 d = json.loads(m.group(1))
 ADD = {
  "Invite a friend": ["Invita un amico", "Invita a un amigo", None],
  "Send them your link.": ["Mandagli il tuo link.", "Envíale tu enlace.", None],
+ "The page your friend opens": ["La pagina che apre il tuo amico", "La página que abre tu amigo", None],
  "Or invite them to a table": ["Oppure invitalo a un tavolo", "O invítale a una mesa", None],
  "Invite them without a table": ["Invitalo senza un tavolo", "Invítale sin una mesa", None],
 }
