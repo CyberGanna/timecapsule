@@ -55,3 +55,26 @@ s = load(f)
 if OLD in s:
     s = re.sub(r"'%s': \[[^\]]*\]" % re.escape(OLD), lambda m: "'%s': %r" % (NEW, TR), s)
     save(f, s.replace(OLD, NEW))
+
+# name box two thirds, Send invite one third, on one line (Gabriele 2026-12-29): refresh the picker block on every page
+import importlib, picker
+importlib.reload(picker)
+BLOCK = re.compile(r'<style id="tc-ipk-css">.*?<script id="tc-ipk">.*?</script>', re.S)
+for f in ["table-detail/timecapsule-table.html", "help/live-pages/create.html", "help/live-pages/agenda.html", "invite/timecapsule-invite.html"]:
+    s = load(f); new = picker.snippet()
+    assert len(BLOCK.findall(s)) == 1, f
+    t = BLOCK.sub(lambda m: new, s)
+    if t != s: save(f, t)
+
+# WhatsApp joins Email and More under "Or send the link" (Gabriele 2026-12-29)
+WA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'
+      '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" stroke-width="1.3"/></svg>')
+f = "table-detail/timecapsule-table.html"; s = load(f)
+if "data-tc-wa" not in s:
+    a = '      <a href="mailto:?subject=${encodeURIComponent(t.title)}&body=${encodeURIComponent("Pull up a chair with me: "+shareURL())}" target="_top">${I.mail}<span>Email</span></a>'
+    save(f, rep(s, a, '      <a data-tc-wa href="https://wa.me/?text=${encodeURIComponent("Pull up a chair with me: "+shareURL())}" target="_blank" rel="noopener">' + WA + '<span>WhatsApp</span></a>\n' + a))
+for f in ["help/live-pages/create.html", "help/live-pages/agenda.html"]:
+    s = load(f)
+    if "data-tc-wa" not in s:
+        a = '<a href="mailto:?subject=${encodeURIComponent(t.title)}&body=${encodeURIComponent("Pull up a chair with me: https://"+link)}" target="_top">Email</a>'
+        save(f, rep(s, a, '<a data-tc-wa href="https://wa.me/?text=${encodeURIComponent("Pull up a chair with me: https://"+link)}" target="_blank" rel="noopener">WhatsApp</a>' + a))
