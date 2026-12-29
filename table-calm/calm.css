@@ -23,8 +23,9 @@
 .tdside .facts2 dd .tcin.tcalm-len{display:block!important;font-size:14.5px!important;color:var(--fg)!important;margin:0!important}
 /* countdown: part of the date line, no ticking seconds */
 .cc-top .cd{display:inline!important;margin:0 0 0 6px!important;font-size:13.5px;color:#A9B0D6}
-.cc-top .cd::before{content:"·";margin-right:6px}
-.cc-top .cd .lab{font-size:13.5px!important;color:inherit!important;margin-right:5px!important;text-transform:lowercase}
+.cc-when.tcalm-soon .tcalm-date,.cc-when.tcalm-far .cd{display:none!important}
+.cc-when.tcalm-soon .cd{margin-left:0!important}
+.cc-top .cd .lab{font-size:13.5px!important;color:inherit!important;margin-right:5px!important}
 .cc-top .cd .u{display:inline!important;margin-right:4px!important;white-space:nowrap}
 .cc-top .cd .u b{margin-right:3px}
 .cc-top .cd .u b{font-family:inherit!important;font-size:13.5px!important;font-weight:500!important;letter-spacing:0!important;min-width:0!important;color:#F2C14E}

@@ -31,7 +31,12 @@
     /* countdown: hours only when there are some, seconds only in the last minute */
     /* the countdown sits in the date line: "Today · 4:10 AM · starts in 29 min" */
     var cd0=document.getElementById("cd"),top=page.querySelector(".tdm .cc-top .cc-when");
-    if(cd0&&top&&cd0.parentNode!==top){var tda=cd0.parentNode;top.appendChild(cd0);if(tda&&tda.classList)tda.classList.add("tcalm-nocd")}
+    if(cd0&&top&&cd0.parentNode!==top){var tda=cd0.parentNode,sp=document.createElement("span");sp.className="tcalm-date";
+      while(top.firstChild)sp.appendChild(top.firstChild);top.appendChild(sp);top.appendChild(cd0);if(tda&&tda.classList)tda.classList.add("tcalm-nocd")}
+    /* under a day away the countdown replaces the date (When is on the right); further away the date stays alone */
+    if(cd0&&top&&cd0.parentNode===top){var soon=+(document.getElementById("cdh")||{}).textContent<24;
+      if(top.classList.contains("tcalm-soon")!==soon)top.classList.toggle("tcalm-soon",soon);
+      if(top.classList.contains("tcalm-far")===soon)top.classList.toggle("tcalm-far",!soon)}
     var cd=document.getElementById("cd"),h=document.getElementById("cdh"),m=document.getElementById("cdmn");
     if(cd&&h&&m){var hz=+h.textContent===0,last=hz&&+m.textContent===0;
       if(cd.classList.contains("tcalm-noh")!==hz)cd.classList.toggle("tcalm-noh",hz);

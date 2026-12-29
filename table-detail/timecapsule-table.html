@@ -39,8 +39,9 @@
 .tdside .facts2 dd .tcin.tcalm-len{display:block!important;font-size:14.5px!important;color:var(--fg)!important;margin:0!important}
 /* countdown: part of the date line, no ticking seconds */
 .cc-top .cd{display:inline!important;margin:0 0 0 6px!important;font-size:13.5px;color:#A9B0D6}
-.cc-top .cd::before{content:"·";margin-right:6px}
-.cc-top .cd .lab{font-size:13.5px!important;color:inherit!important;margin-right:5px!important;text-transform:lowercase}
+.cc-when.tcalm-soon .tcalm-date,.cc-when.tcalm-far .cd{display:none!important}
+.cc-when.tcalm-soon .cd{margin-left:0!important}
+.cc-top .cd .lab{font-size:13.5px!important;color:inherit!important;margin-right:5px!important}
 .cc-top .cd .u{display:inline!important;margin-right:4px!important;white-space:nowrap}
 .cc-top .cd .u b{margin-right:3px}
 .cc-top .cd .u b{font-family:inherit!important;font-size:13.5px!important;font-weight:500!important;letter-spacing:0!important;min-width:0!important;color:#F2C14E}
@@ -3680,7 +3681,12 @@ window.addEventListener('click',function(e){
     /* countdown: hours only when there are some, seconds only in the last minute */
     /* the countdown sits in the date line: "Today · 4:10 AM · starts in 29 min" */
     var cd0=document.getElementById("cd"),top=page.querySelector(".tdm .cc-top .cc-when");
-    if(cd0&&top&&cd0.parentNode!==top){var tda=cd0.parentNode;top.appendChild(cd0);if(tda&&tda.classList)tda.classList.add("tcalm-nocd")}
+    if(cd0&&top&&cd0.parentNode!==top){var tda=cd0.parentNode,sp=document.createElement("span");sp.className="tcalm-date";
+      while(top.firstChild)sp.appendChild(top.firstChild);top.appendChild(sp);top.appendChild(cd0);if(tda&&tda.classList)tda.classList.add("tcalm-nocd")}
+    /* under a day away the countdown replaces the date (When is on the right); further away the date stays alone */
+    if(cd0&&top&&cd0.parentNode===top){var soon=+(document.getElementById("cdh")||{}).textContent<24;
+      if(top.classList.contains("tcalm-soon")!==soon)top.classList.toggle("tcalm-soon",soon);
+      if(top.classList.contains("tcalm-far")===soon)top.classList.toggle("tcalm-far",!soon)}
     var cd=document.getElementById("cd"),h=document.getElementById("cdh"),m=document.getElementById("cdmn");
     if(cd&&h&&m){var hz=+h.textContent===0,last=hz&&+m.textContent===0;
       if(cd.classList.contains("tcalm-noh")!==hz)cd.classList.toggle("tcalm-noh",hz);
