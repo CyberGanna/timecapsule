@@ -167,8 +167,31 @@
   function keepPlaying(v) {
     v.addEventListener("pause", function () { if (v.isConnected && !document.hidden) setTimeout(function () { if (v.isConnected && v.paused) play(v); }, 150); });
   }
+  /* the screen stays awake during a table, where the browser allows it: a locked phone drops the pictures */
+  var awake = null;
+  function stayAwake() {
+    try {
+      if (!room || !live || document.hidden || awake || !navigator.wakeLock) return;
+      navigator.wakeLock.request("screen").then(function (w) { awake = w; w.addEventListener("release", function () { if (awake === w) awake = null; }); }).catch(function () {});
+    } catch (e) {}
+  }
+  function sleepOk() { try { if (awake) awake.release().catch(function () {}); } catch (e) {} awake = null; }
+  /* back from a locked screen or another app: my own camera or microphone may have been ended by the phone */
+  var reviving = false;
+  function reviveMine() {
+    if (!room || !live || reviving || myRole === "listen") return;
+    var lp = room.localParticipant, jobs = [];
+    [LK.Track.Source.Camera, LK.Track.Source.Microphone].forEach(function (src) {
+      var pub = lp.getTrackPublication(src), t = pub && pub.track, m = t && t.mediaStreamTrack;
+      if (t && !pub.isMuted && m && m.readyState === "ended" && t.restartTrack) jobs.push(t.restartTrack());
+    });
+    if (!jobs.length) return;
+    reviving = true;
+    Promise.all(jobs).catch(function () { toast(T("Your camera or microphone stopped. Tap its button below to switch it on again.")); }).then(function () { reviving = false; rerender(); });
+  }
   function wakeMedia() {
     if (!room || !live || document.hidden) return;
+    stayAwake(); reviveMine();
     Object.keys(VIDEOS).forEach(function (k) { var v = VIDEOS[k]; if (v.isConnected && v.paused) play(v); });
     Array.prototype.forEach.call($("raudio").querySelectorAll("audio"), function (a) { if (a.paused) play(a); });
     try { room.startAudio().catch(function () {}); } catch (e) {}
@@ -452,6 +475,10 @@
 
   /* ---------- the "Ready to join?" sheet ---------- */
   var previewTracks = [], preDenied = false;
+  /* a phone sends and asks for lighter video than a computer: six people in HD is too much for an older phone
+     (a guest's iPhone from 2018 froze at a table of six) */
+  var PHONE = /iPhone|iPod|Android.+Mobile/.test(navigator.userAgent) || (window.matchMedia && matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) <= 500);
+  function sendSize() { var P = LK.VideoPresets; return PHONE ? (P.h540 || P.h360 || P.h720) : P.h720; }
   var JMIC = '<svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg>';
   var JCAM = '<svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/><path class="sl" d="M4 4l16 16"/></svg>';
   function lobby(msg) {
@@ -516,7 +543,7 @@
     var pv = $("rpv"); if (!pv || previewTracks.length || !LK) return;
     pv.querySelector(".offt span").textContent = T("Starting your camera…");
     pv.classList.add("off");
-    LK.createLocalTracks({ audio: true, video: { resolution: LK.VideoPresets.h720.resolution, facingMode: "user" } }).then(function (tr) {
+    LK.createLocalTracks({ audio: true, video: { resolution: sendSize().resolution, facingMode: "user" } }).then(function (tr) {
       if (myRole === "listen" || !$("rpv")) { tr.forEach(function (t) { t.stop(); }); return; }
       previewTracks = tr; preDenied = false;
       var v = tr.find(function (t) { return t.kind === "video"; });
@@ -559,9 +586,10 @@
       .then(function (p) {
         pass = p; myRole = p.role; satAsMember = (!!member || hasAccount(p.token)) && p.role !== "listen";
         room = new LK.Room({
-          adaptiveStream: { pixelDensity: "screen" }, dynacast: true,
-          videoCaptureDefaults: { resolution: LK.VideoPresets.h720.resolution, facingMode: "user" },
-          publishDefaults: { videoEncoding: LK.VideoPresets.h720.encoding, videoSimulcastLayers: [LK.VideoPresets.h180, LK.VideoPresets.h360], videoCodec: "vp8" },
+          /* a computer asks for pictures as sharp as its screen; a phone for at most twice its picture size */
+          adaptiveStream: { pixelDensity: PHONE ? Math.min(2, window.devicePixelRatio || 2) : "screen" }, dynacast: true,
+          videoCaptureDefaults: { resolution: sendSize().resolution, facingMode: "user" },
+          publishDefaults: { videoEncoding: sendSize().encoding, videoSimulcastLayers: PHONE ? [LK.VideoPresets.h180] : [LK.VideoPresets.h180, LK.VideoPresets.h360], videoCodec: "vp8" },
         });
         var E = LK.RoomEvent;
         room
@@ -626,6 +654,7 @@
     var sm = document.querySelector("#lbar .lon small");
     if (sm && sm.firstChild && sm.firstChild.nodeType === 3) sm.firstChild.nodeValue = T("live"); /* "about 15 seconds behind live" is not true of the real call */
     if (!watchT) watchT = setInterval(watchPictures, 3000);
+    stayAwake();
     applyRoleReal();
     window.renderStage(); window.renderPeople(); window.renderTo(); window.renderQin(); badge();
     var b = $("raudioon"); if (b) b.hidden = room.canPlaybackAudio;
@@ -671,6 +700,7 @@
     var sc = document.createElement("script"); sc.src = "/app/rate.js"; sc.onload = go; document.head.appendChild(sc);
   }
   function reset() {
+    sleepOk();
     room = null; live = false; S.people = []; S.speaking = null; S.to = "all"; HANDS = {}; ROWS = {}; LAB = {}; IDS = {}; ROLES = {};
     want.cam = want.mic = null; allMuted = false;
     window.renderStage();
