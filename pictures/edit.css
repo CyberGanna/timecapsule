@@ -1,0 +1,12 @@
+.sheet .pk-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.sheet .pk-all{background:none;border:0;padding:0;margin:0;font:inherit;font-size:15px;font-weight:500;color:#17C3C8;cursor:pointer}
+.sheet .pk-all:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.sheet .bg-own .pk-row{display:none}
+.sheet .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:264px;grid-auto-rows:max-content;align-content:start;overflow-y:auto;overscroll-behavior:contain;margin-top:12px;padding:2px}
+@media (max-width:640px){.sheet .gal{max-height:none;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sheet .gal button{all:unset;cursor:pointer;border-radius:9px;overflow:hidden;aspect-ratio:3/2;display:block}
+.sheet .gal img{display:block;width:100%;height:100%;object-fit:cover}
+.sheet .gal button[aria-pressed="true"]{outline:2px solid #17C3C8;outline-offset:-2px}
+.sheet .gal button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.sheet.pk-lib .et-drag,.sheet.pk-lib .et-zoom{display:none!important}
+.sheet.pk-lib #et-th img,.sheet.pk-lib #te-th img{pointer-events:none;cursor:default}
