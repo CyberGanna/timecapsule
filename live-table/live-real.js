@@ -501,7 +501,8 @@
     w.classList.add("rjs");
     var name = myName; try { name = name || localStorage.getItem("tc-video-name") || ""; } catch (e) {}
     w.innerHTML = '<div class="lc"><div><div class="pv" id="rpv"><div class="me"></div><span class="offt"><span>' + esc(T("Camera is off")) + '</span></span></div>' +
-      '<div class="ctl" id="rctl"><button type="button" class="jic" data-rc="mic" aria-label="' + esc(T("Microphone")) + '" title="' + esc(T("Microphone")) + '">' + JMIC + '</button><button type="button" class="jic" data-rc="cam" aria-label="' + esc(T("Camera")) + '" title="' + esc(T("Camera")) + '">' + JCAM + "</button></div></div>" +
+      '<div class="ctl" id="rctl"><button type="button" class="jic" data-rc="mic" aria-label="' + esc(T("Microphone")) + '" title="' + esc(T("Microphone")) + '">' + JMIC + '</button><button type="button" class="jic" data-rc="cam" aria-label="' + esc(T("Camera")) + '" title="' + esc(T("Camera")) + '">' + JCAM + "</button></div>" +
+      '<div class="rmic" id="rmic" hidden><select id="rmicsel" hidden aria-label="' + esc(T("Microphone")) + '"></select><div class="rlvl" id="rlvl" title="' + esc(T("Your microphone's sound level")) + '"><i></i></div><p class="rmich" id="rmich" hidden></p></div></div>' +
       '<div><span class="lv">LIVE</span><h2 id="ljsh">' + esc(T("Ready to join?")) + '</h2><p class="tt" data-noi18n>' + esc(TITLE) + '</p><p class="sub" id="rsub">' + esc(T("A real table with camera and sound.")) + "</p>" +
       /* iPhone browsers other than Safari ask for the camera again and again: one quiet line */
       (/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent) ? '<p class="sub" id="rsaf">' + esc(T("On an iPhone, Safari works best here. It remembers that you allowed the camera.")) + "</p>" : "") +
@@ -551,21 +552,89 @@
     var pv = $("rpv");
     if (r === "listen") { stopPreview(); if (pv) { pv.classList.add("off"); pv.querySelector(".offt span").textContent = T("Listening: your camera and microphone stay off"); } }
     else startPreview();
-    paintPre();
+    paintPre(); micList(); if (r !== "listen" && preMic() && !meter) meterOn();
   }
   function startPreview() {
     var pv = $("rpv"); if (!pv || previewTracks.length || !LK) return;
     pv.querySelector(".offt span").textContent = T("Starting your camera…");
     pv.classList.add("off");
-    LK.createLocalTracks({ audio: true, video: { resolution: sendSize().resolution, facingMode: "user" } }).then(function (tr) {
+    LK.createLocalTracks({ audio: micWish() ? { deviceId: micWish() } : true, video: { resolution: sendSize().resolution, facingMode: "user" } }).then(function (tr) {
       if (myRole === "listen" || !$("rpv")) { tr.forEach(function (t) { t.stop(); }); return; }
       previewTracks = tr; preDenied = false;
       var v = tr.find(function (t) { return t.kind === "video"; });
       if (v) { var el = v.attach(); el.setAttribute("playsinline", ""); pv.insertBefore(el, pv.firstChild); pv.classList.remove("off"); }
-      paintPre();
+      paintPre(); micList(); meterOn();
     }).catch(function () { preDenied = true; var pv = $("rpv"); if (pv) pv.querySelector(".offt span").textContent = T("Camera or microphone not allowed. Check your browser settings."); });
   }
+  /* ---------- which microphone, and whether it hears you (join sheet only) ----------
+     A host once sat at a table on a virtual device of another app and nobody heard him. The sheet now shows
+     the microphones to choose from when there is more than one, and a level that moves when you speak. */
+  function micWish() { try { return localStorage.getItem("tc-video-mic") || ""; } catch (e) { return ""; } }
+  function preMic() { for (var i = 0; i < previewTracks.length; i++) if (previewTracks[i].kind === "audio") return previewTracks[i]; return null; }
+  function micList() {
+    var box = $("rmic"), sel = $("rmicsel"), t = preMic();
+    if (!box || !sel) return;
+    box.hidden = !t || myRole === "listen" || !pre.mic;
+    if (!t || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    navigator.mediaDevices.enumerateDevices().then(function (all) {
+      var mics = all.filter(function (d) { return d.kind === "audioinput" && d.label; });
+      var real = mics.filter(function (d) { return d.deviceId !== "default" && d.deviceId !== "communications"; });
+      if (real.length) mics = real;
+      var cur = ""; try { cur = (t.mediaStreamTrack.getSettings() || {}).deviceId || ""; } catch (e) {}
+      if (cur === "default" || !mics.some(function (d) { return d.deviceId === cur; })) {
+        var lab = ""; try { lab = t.mediaStreamTrack.label || ""; } catch (e) {}
+        var m = mics.filter(function (d) { return lab && (d.label === lab || lab.indexOf(d.label) >= 0); })[0];
+        if (m) cur = m.deviceId;
+      }
+      sel.innerHTML = mics.map(function (d) { return '<option value="' + esc(d.deviceId) + '"' + (d.deviceId === cur ? " selected" : "") + ">" + esc(d.label) + "</option>"; }).join("");
+      sel.hidden = mics.length < 2;   /* one microphone: nothing to choose */
+    }).catch(function () {});
+  }
+  function micPick(id) {
+    var t = preMic(); if (!t || !id) return;
+    try { localStorage.setItem("tc-video-mic", id); } catch (e) {}
+    meterOff();
+    var go = t.setDeviceId ? t.setDeviceId(id) : t.restartTrack ? t.restartTrack({ deviceId: id }) : Promise.resolve();
+    Promise.resolve(go).catch(function () {}).then(function () { paintPre(); micList(); meterOn(); });
+  }
+  var meter = null;
+  function meterOff() {
+    if (!meter) return;
+    try { cancelAnimationFrame(meter.raf); clearTimeout(meter.tm); meter.src.disconnect(); meter.ctx.close(); } catch (e) {}
+    meter = null;
+    var h = $("rmich"); if (h) h.hidden = true;
+  }
+  function meterOn() {
+    meterOff();
+    var t = preMic(), bar = $("rlvl"), C = window.AudioContext || window.webkitAudioContext;
+    if (!t || !bar || !C || !t.mediaStreamTrack || !pre.mic || myRole === "listen") return;
+    try {
+      var ctx = new C(), src = ctx.createMediaStreamSource(new MediaStream([t.mediaStreamTrack])), an = ctx.createAnalyser();
+      an.fftSize = 512; src.connect(an);
+      var buf = new Uint8Array(an.fftSize), fill = bar.firstChild, heard = false, m = meter = { ctx: ctx, src: src, raf: 0, tm: 0 };
+      var tick = function () {
+        if (meter !== m) return;
+        an.getByteTimeDomainData(buf);
+        var pk = 0; for (var i = 0; i < buf.length; i++) { var d = Math.abs(buf[i] - 128); if (d > pk) pk = d; }
+        var lv = Math.min(1, pk / 60);
+        if (pk > 4) { heard = true; var h = $("rmich"); if (h && !h.hidden) h.hidden = true; }
+        fill.style.width = Math.round(lv * 100) + "%";
+        bar.hidden = ctx.state !== "running";   /* a phone starts this only after a tap: no bar is better than a dead one */
+        m.raf = requestAnimationFrame(tick);
+      };
+      tick();
+      /* silence for a while: say so, calmly */
+      m.tm = setTimeout(function () {
+        var h = $("rmich");
+        if (meter === m && h && !heard && ctx.state === "running" && pre.mic) { h.textContent = T($("rmicsel") && !$("rmicsel").hidden ? "No sound from this microphone yet. Say something, or choose another one." : "No sound from your microphone yet. Say something to try it."); h.hidden = false; }
+      }, 5000);
+    } catch (e) { meter = null; }
+  }
+  window.addEventListener("change", function (e) { if (e.target && e.target.id === "rmicsel") micPick(e.target.value); }, true);
+  try { navigator.mediaDevices.addEventListener("devicechange", function () { if ($("rmic")) micList(); }); } catch (e) {}
+
   function stopPreview() {
+    meterOff();
     previewTracks.forEach(function (t) { t.detach().forEach(function (el) { el.remove(); }); t.stop(); });
     previewTracks = [];
   }
@@ -603,6 +672,7 @@
           /* a computer asks for pictures as sharp as its screen; a phone for at most twice its picture size */
           adaptiveStream: { pixelDensity: PHONE ? Math.min(2, window.devicePixelRatio || 2) : "screen" }, dynacast: true,
           videoCaptureDefaults: { resolution: sendSize().resolution, facingMode: "user" },
+          audioCaptureDefaults: micWish() ? { deviceId: micWish() } : {},
           publishDefaults: { videoEncoding: sendSize().encoding, videoSimulcastLayers: PHONE ? [LK.VideoPresets.h180] : [LK.VideoPresets.h180, LK.VideoPresets.h360],
             /* an iPhone packs H.264 with its video chip; VP8 it has to work out in software */
             videoCodec: /iPhone|iPad|iPod/.test(navigator.userAgent) ? "h264" : "vp8" },
@@ -639,6 +709,7 @@
             var pub;
             if (previewTracks.length) {
               /* a camera or microphone switched off on the join sheet is published muted, so nothing goes out first */
+              meterOff();
               var tracks = previewTracks; previewTracks = [];
               pub = Promise.all(tracks.map(function (t) {
                 var on = t.kind === "video" ? pre.cam : pre.mic;
@@ -729,7 +800,7 @@
     if (t.closest("#rgo")) { e.stopImmediatePropagation(); join(); return; }
     if (t.closest("#rcopy")) { e.stopImmediatePropagation(); copyLink(); return; }
     var s = t.closest("#rseat [data-rs]"); if (s) { e.stopImmediatePropagation(); seat(s.dataset.rs); return; }
-    var c = t.closest("#rctl [data-rc]"); if (c) { e.stopImmediatePropagation(); pre[c.dataset.rc] = !pre[c.dataset.rc]; paintPre(); return; }
+    var c = t.closest("#rctl [data-rc]"); if (c) { e.stopImmediatePropagation(); pre[c.dataset.rc] = !pre[c.dataset.rc]; paintPre(); micList(); if (pre.mic) meterOn(); else meterOff(); return; }
     if (t.closest("#rfloor .go")) { e.stopImmediatePropagation(); $("rfloor").hidden = true; if (room && !room.localParticipant.isMicrophoneEnabled) toggle("mic"); return; }
     if (t.closest("#rfloor .no")) { e.stopImmediatePropagation(); $("rfloor").hidden = true; return; }
     if (t.closest("#raudioon")) { e.stopImmediatePropagation(); hearAgain(); return; }

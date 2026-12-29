@@ -1345,6 +1345,14 @@ html.real #msgs .bub.in small{opacity:1;color:var(--mute)}html.real #msgs .bub.i
 #ljs.rjs .ctl[hidden]{display:none}
 @media(max-width:700px){#ljs.rjs .ctl{margin-top:10px}#ljs.rjs .ctl .jic{width:44px;height:44px}}
 #raudioon{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;height:44px;padding:0 20px;border-radius:999px;border:0;background:#17C3C8;color:#0E1430;font:inherit;font-weight:600;cursor:pointer}
+
+.rjs .rmic{margin-top:10px;display:flex;flex-direction:column;gap:8px}.rjs .rmic[hidden]{display:none}
+.rjs .rmic select{width:100%;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--raise);color:var(--fg);font:inherit;font-size:14px;min-width:0;text-overflow:ellipsis}
+.rjs .rmic select[hidden],.rjs .rlvl[hidden],.rjs .rmich[hidden]{display:none}
+.rjs .rlvl{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.rjs .rlvl i{display:block;height:100%;width:0;background:#2CC5C9;border-radius:2px;transition:width .08s linear}
+.rjs .rmich{margin:0;font-size:13px;line-height:1.35;color:var(--soft,#B9C0DE)}
+@media (max-width:640px){.rjs .rmic select{font-size:16px;height:40px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.18.6/dist/livekit-client.umd.js"></script>
 <script src="live-real.js"></script>
