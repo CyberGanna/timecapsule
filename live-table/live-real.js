@@ -160,6 +160,42 @@
     ["loadedmetadata", "resize", "playing"].forEach(function (n) { v.addEventListener(n, again); });
     [300, 1200, 3000].forEach(function (ms) { setTimeout(again, ms); });
   }
+  /* ---------- pictures and sound that stop come back by themselves ----------
+     A phone pauses pictures and sound when the browser is left, the screen locks or a permission question
+     shows, and does not always start them again. Nobody should have to leave and come back for that. */
+  function play(el) { try { var r = el.play(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  function keepPlaying(v) {
+    v.addEventListener("pause", function () { if (v.isConnected && !document.hidden) setTimeout(function () { if (v.isConnected && v.paused) play(v); }, 150); });
+  }
+  function wakeMedia() {
+    if (!room || !live || document.hidden) return;
+    Object.keys(VIDEOS).forEach(function (k) { var v = VIDEOS[k]; if (v.isConnected && v.paused) play(v); });
+    Array.prototype.forEach.call($("raudio").querySelectorAll("audio"), function (a) { if (a.paused) play(a); });
+    try { room.startAudio().catch(function () {}); } catch (e) {}
+  }
+  /* a picture of someone else that stands still for a while is attached afresh; if that does not help, it is asked for again */
+  var STUCK = {};
+  function watchPictures() {
+    if (!room || !live || document.hidden) { STUCK = {}; return; }
+    wakeMedia();
+    var mine = room.localParticipant.identity, redo = false;
+    Object.keys(VIDEOS).forEach(function (id) {
+      var v = VIDEOS[id], q = room.remoteParticipants.get(id);
+      if (id === mine || !q || !v.isConnected || !v.offsetWidth) { delete STUCK[id]; return; }   /* a hidden picture is paused on purpose */
+      var pub = q.getTrackPublication(LK.Track.Source.Camera);
+      if (!pub || !pub.track || pub.isMuted) { delete STUCK[id]; return; }
+      var st = STUCK[id] || (STUCK[id] = { t: -1, n: 0, tries: 0 });
+      if (v.currentTime !== st.t) { st.t = v.currentTime; st.n = 0; if (v.currentTime > 0) st.tries = 0; return; }
+      if (++st.n < 3) return;           /* about nine seconds without a new frame */
+      st.n = 0; st.tries++;
+      if (st.tries === 1) { try { pub.track.detach(v); } catch (e) {} v.remove(); delete VIDEOS[id]; redo = true; }
+      else if (st.tries === 2 && pub.setSubscribed) { try { pub.setSubscribed(false); setTimeout(function () { try { pub.setSubscribed(true); } catch (e) {} }, 400); } catch (e) {} }
+    });
+    if (redo) rerender();
+  }
+  var watchT = 0; /* started on entering: timers set while this file loads are cleared with the sample table's */
+  ["visibilitychange", "pageshow", "focus", "online"].forEach(function (n) { (n === "visibilitychange" ? document : window).addEventListener(n, function () { setTimeout(wakeMedia, 200); setTimeout(wakeMedia, 1500); }); });
+
   function videoFor(p) {
     var pub = p.getTrackPublication(LK.Track.Source.Camera);
     var me = p === room.localParticipant;
@@ -170,7 +206,7 @@
       if (v && v._track) v._track.detach(v);
       v = pub.track.attach(); v._track = pub.track; v.className = "rvid" + (me ? " mine" : "");
       v.setAttribute("playsinline", ""); v.muted = true;
-      fillFix(v);
+      fillFix(v); keepPlaying(v);
       VIDEOS[p.identity] = v;
     }
     return v;
@@ -539,6 +575,12 @@
           .on(E.ActiveSpeakersChanged, function (list) { var s = list.find(function (q) { return ROLES[q.identity] !== "listen"; }); S.speaking = s ? LAB[s.identity] || null : null; window.renderStage(); if (S.tab === "pp") window.renderPeople(); })
           .on(E.DataReceived, onData)
           .on(E.Disconnected, function (reason) { left(reason); })
+          .on(E.Reconnecting, function () { toast(T("The connection dropped. Getting you back to the table…")); })
+          .on(E.Reconnected, function () {
+            /* back after a drop: everyone's picture and sound are attached afresh */
+            Object.keys(VIDEOS).forEach(function (k) { var v = VIDEOS[k]; try { if (v._track) v._track.detach(v); } catch (e) {} v.remove(); delete VIDEOS[k]; });
+            room.remoteParticipants.forEach(learn); rerender(); wakeMedia(); toast(T("You're back at the table."));
+          })
           .on(E.AudioPlaybackStatusChanged, function () { var b = $("raudioon"); if (b) b.hidden = room.canPlaybackAudio; });
         return room.connect(p.url, p.token).then(function () {
           var lp = room.localParticipant;
@@ -583,6 +625,7 @@
     try { if (!NOTES[ME]) NOTES[ME] = []; window.renderNotes(); } catch (e) {}
     var sm = document.querySelector("#lbar .lon small");
     if (sm && sm.firstChild && sm.firstChild.nodeType === 3) sm.firstChild.nodeValue = T("live"); /* "about 15 seconds behind live" is not true of the real call */
+    if (!watchT) watchT = setInterval(watchPictures, 3000);
     applyRoleReal();
     window.renderStage(); window.renderPeople(); window.renderTo(); window.renderQin(); badge();
     var b = $("raudioon"); if (b) b.hidden = room.canPlaybackAudio;
