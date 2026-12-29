@@ -24,7 +24,8 @@
 .tcalm-more[aria-expanded="true"]{margin-bottom:12px}
 .tdside .facts2.tcalm-open>div.tcalm-x{padding-bottom:12px}
 .tdside .facts2>div.tcalm-x dt{margin-bottom:2px}
-.tdside .facts2 dd .tcin.tcalm-len{display:block!important;font-size:14.5px!important;color:var(--fg)!important;margin:0!important}
+.tdside .facts2>div.tcalm-gone{display:none!important}
+.tdside .facts2 dd .tcin.tcalm-len,.tdside .facts2 dd .tcin.tcalm-len span{display:inline!important;font-size:inherit!important;color:inherit!important;margin:0!important}
 /* countdown: part of the date line, no ticking seconds */
 .cc-top .cd{display:inline!important;margin:0 0 0 6px!important;font-size:13.5px;color:#A9B0D6}
 .cc-when.tcalm-soon .tcalm-date,.cc-when.tcalm-far .cd{display:none!important}

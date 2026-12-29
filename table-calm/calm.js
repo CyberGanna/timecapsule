@@ -23,12 +23,11 @@
         b.setAttribute("aria-expanded",open?"true":"false");
         b.addEventListener("click",function(){open=!open;dl.classList.toggle("tcalm-open",open);b.setAttribute("aria-expanded",open?"true":"false")});
         dl.insertBefore(b,rows[3]);dl.classList.add("tcalm-fold");if(open)dl.classList.add("tcalm-open")}}
-    /* every table is in English for now: the Language row shows only the length */
+    /* every table is in English for now, and the length sits in the When lines: no Language row */
     var tin=page.querySelector(".tds-facts dl.facts2 .tcin");
-    if(tin&&!tin.classList.contains("tcalm-len")){var dd=tin.parentNode,dt=dd.parentNode.querySelector("dt");
-      for(var k=dd.childNodes.length-1;k>=0;k--){var nd=dd.childNodes[k];if(nd.nodeType===3||(nd.nodeType===1&&nd!==tin&&!nd.classList.contains("tcx")&&!nd.classList.contains("tcxc")&&!nd.classList.contains("tcxd")&&nd.tagName!=="BUTTON"))dd.removeChild(nd)}
-      if(dt)dt.textContent=tr("Length","Durata","Duración");tin.classList.add("tcalm-len")}
-    /* countdown: hours only when there are some, seconds only in the last minute */
+    if(tin&&!tin.classList.contains("tcalm-len")){var dd=tin.parentNode,row=dd.parentNode.parentNode,wdd=page.querySelector(".tds-facts dl.facts2>div:first-child dd"),sub=wdd&&wdd.querySelector(":scope>span");
+      if(wdd&&sub&&wdd!==dd){tin.classList.add("tcalm-len");sub.appendChild(document.createTextNode(" · "));sub.appendChild(tin);
+        Array.prototype.slice.call(dd.children).forEach(function(c){wdd.appendChild(c)});row.classList.add("tcalm-gone")}}
     /* the countdown sits in the date line: "Today · 4:10 AM · starts in 29 min" */
     var cd0=document.getElementById("cd"),top=page.querySelector(".tdm .cc-top .cc-when");
     if(cd0&&top&&cd0.parentNode!==top){var tda=cd0.parentNode,sp=document.createElement("span");sp.className="tcalm-date";
