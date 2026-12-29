@@ -50,3 +50,8 @@
 @media(max-width:640px){
  .tcalm-more,.htools>.hb>button{min-height:44px!important}
 }
+/* Full and Cancelled tables: the links beside the button are calm links (teal, underlined), like "Add more chairs" */
+.e-v3 .e-lnk,.e-v3 .e-acts .lnk{color:#17C3C8!important;font-size:13.5px!important;font-weight:500!important;text-decoration:underline!important;text-underline-offset:3px!important;background:none!important;border:0!important;padding:0!important;min-height:32px}
+.e-v3 .e-lnk svg{display:none}
+.e-v3 .e-acts{gap:10px 22px!important;align-items:center}
+@media(max-width:640px){.e-v3 .e-lnk,.e-v3 .e-acts .lnk{min-height:44px!important}}

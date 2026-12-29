@@ -16,6 +16,19 @@
         b.setAttribute("aria-expanded",open?"true":"false");
         b.addEventListener("click",function(){open=!open;dl.classList.toggle("tcalm-open",open);b.setAttribute("aria-expanded",open?"true":"false")});
         dl.insertBefore(b,rows[3]);dl.classList.add("tcalm-fold");if(open)dl.classList.add("tcalm-open")}}
+    /* Full and Cancelled tables (Gabriele 2026-12-29: "update full and cancelled tables with new calm link in full table view"):
+       the same calm details: When with the length, no Language row, the rest folded into one line */
+    var edl=document.querySelector(".e-v3 .tds-facts dl");
+    if(edl&&!edl.classList.contains("tcalm-fold")){var er=edl.querySelectorAll(":scope>div");
+      if(er.length>=6){var wsub=er[0].querySelector("dd>span"),len=er[2].querySelector("dd>span"),off=!!document.querySelector(".e-v3 .v3-off");
+        if(wsub&&len&&!off){var bl=document.createElement("b");bl.className="tcin tcalm-len";bl.textContent=len.textContent;wsub.appendChild(document.createTextNode(" · "));wsub.appendChild(bl)}
+        er[2].classList.add("tcalm-gone");
+        for(var j=3;j<er.length;j++)er[j].classList.add("tcalm-x");
+        var eb=document.createElement("button");eb.type="button";eb.className="tcalm-more";
+        eb.innerHTML="<span>"+tr("Video, transcript and TimeCoins","Video, trascrizione e TimeCoins","Vídeo, transcripción y TimeCoins")+"</span>"+CH;
+        eb.setAttribute("aria-expanded",open?"true":"false");
+        eb.addEventListener("click",function(){open=!open;edl.classList.toggle("tcalm-open",open);eb.setAttribute("aria-expanded",open?"true":"false")});
+        edl.insertBefore(eb,er[3]);edl.classList.add("tcalm-fold");if(open)edl.classList.add("tcalm-open")}}
     /* every table is in English for now, and the length sits in the When lines: no Language row */
     var tin=page.querySelector(".tds-facts dl.facts2 .tcin");
     if(tin&&!tin.classList.contains("tcalm-len")){var dd=tin.parentNode,row=dd.parentNode.parentNode,wdd=page.querySelector(".tds-facts dl.facts2>div:first-child dd"),sub=wdd&&wdd.querySelector(":scope>span");
@@ -37,5 +50,6 @@
   }
   var busy=false;
   new MutationObserver(function(){if(busy)return;busy=true;try{fix()}finally{setTimeout(function(){busy=false},0)}}).observe(page,{childList:true,subtree:true,characterData:true});
+  var tce=document.getElementById("tce");if(tce)new MutationObserver(function(){if(busy)return;busy=true;try{fix()}finally{setTimeout(function(){busy=false},0)}}).observe(tce,{childList:true,subtree:true});
   fix();window.addEventListener("hashchange",function(){setTimeout(fix,0)});
 })();
