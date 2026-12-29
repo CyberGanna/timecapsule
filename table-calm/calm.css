@@ -20,6 +20,7 @@
 .tcalm-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .tcalm-more[aria-expanded="true"]{margin-bottom:12px}
 .tdside .facts2.tcalm-open>div.tcalm-x{padding-bottom:12px}
+.tdside .facts2 dd .tcin.tcalm-len{display:block!important;font-size:14.5px!important;color:var(--fg)!important;margin:0!important}
 /* countdown: one quiet line, no ticking seconds */
 .cd .u b{font-size:20px!important;min-width:0!important}
 .cd .u small{font-size:13px}

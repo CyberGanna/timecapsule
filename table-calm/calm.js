@@ -23,6 +23,11 @@
         b.setAttribute("aria-expanded",open?"true":"false");
         b.addEventListener("click",function(){open=!open;dl.classList.toggle("tcalm-open",open);b.setAttribute("aria-expanded",open?"true":"false")});
         dl.insertBefore(b,rows[3]);dl.classList.add("tcalm-fold");if(open)dl.classList.add("tcalm-open")}}
+    /* every table is in English for now: the Language row shows only the length */
+    var tin=page.querySelector(".tds-facts dl.facts2 .tcin");
+    if(tin&&!tin.classList.contains("tcalm-len")){var dd=tin.parentNode,dt=dd.parentNode.querySelector("dt");
+      for(var k=dd.childNodes.length-1;k>=0;k--){var nd=dd.childNodes[k];if(nd.nodeType===3||(nd.nodeType===1&&nd!==tin&&!nd.classList.contains("tcx")&&!nd.classList.contains("tcxc")&&!nd.classList.contains("tcxd")&&nd.tagName!=="BUTTON"))dd.removeChild(nd)}
+      if(dt)dt.textContent=tr("Length","Durata","Duración");tin.classList.add("tcalm-len")}
     /* countdown: hours only when there are some, seconds only in the last minute */
     var cd=document.getElementById("cd"),h=document.getElementById("cdh"),m=document.getElementById("cdmn");
     if(cd&&h&&m){var hz=+h.textContent===0,last=hz&&+m.textContent===0;
