@@ -842,7 +842,7 @@ body .fl[aria-pressed=true] .c{color:#0E7F83}
 <div class="wrap mu">
   <section class="hero">
     <h1>My universe</h1>
-    <p class="intro">The books and films that shape how you think. Books are organized by topic, films by genre. Add a favourite and it becomes part of the map on your profile.</p>
+    <p class="intro">The books and films that shape how you think. Books sit on shelves, like in a bookshop. Films are grouped by genre. What you add helps us find tables and people for you.</p>
     <div class="sw" role="tablist" aria-label="My universe">
       <button type="button" role="tab" id="sw-book" data-k="book" aria-selected="true" aria-controls="p-read">Books</button>
       <button type="button" role="tab" id="sw-film" data-k="film" aria-selected="false" aria-controls="p-read">Films</button>
@@ -870,6 +870,7 @@ body .fl[aria-pressed=true] .c{color:#0E7F83}
       </div></div>
       <div class="full fact"><button type="submit" class="btn go">Add to my universe</button><button type="button" class="btn" id="fCancel">Cancel</button><small>It shows on your profile right away.</small></div>
     </form>
+    <div id="tcsug" hidden></div>
     <div id="rlist"></div>
   </div>
 
@@ -910,6 +911,33 @@ if(!Array.isArray(R))R=seed();
     if(same&&ch){(t.b||[]).forEach(function(b){if(!same.b.some(function(x){return x.t===b.t&&x.a===b.a&&(x.k||"book")===(b.k||"book")}))same.b.push(b)})}else out.push(t)});
   if(ch){R=out;try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}})();
 /*end tc-topicsaved*/
+/*tc-shelves*/
+(function(D,N){if(D)for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"The books and films that shape how you think. Books sit on shelves, like in a bookshop. Films are grouped by genre. What you add helps us find tables and people for you.":["I libri e i film che formano il tuo modo di pensare. I libri stanno sugli scaffali, come in libreria. I film sono raggruppati per genere. Quello che aggiungi ci aiuta a trovare tavoli e persone per te.","Los libros y las películas que forman tu manera de pensar. Los libros están en estantes, como en una librería. Las películas se agrupan por género. Lo que añades nos ayuda a encontrar mesas y personas para ti."],"Shelf":["Scaffale","Estante"],"shelf":["scaffale","estante"],"shelves":["scaffali","estantes"],"Fiction":["Narrativa","Ficción"],"Poetry & plays":["Poesia e teatro","Poesía y teatro"],"Biography & memoir":["Biografie e memorie","Biografías y memorias"],"Religion & spirituality":["Religione e spiritualità","Religión y espiritualidad"],"Science & nature":["Scienza e natura","Ciencia y naturaleza"],"Society & politics":["Società e politica","Sociedad y política"],"Mind & wellbeing":["Mente e benessere","Mente y bienestar"],"Business & money":["Affari e denaro","Negocios y dinero"],"Art & design":["Arte e design","Arte y diseño"],"Home, food & craft":["Casa, cucina e artigianato","Hogar, cocina y oficios"],"A table for you":["Un tavolo per te","Una mesa para ti"],"Because you loved":["Perché hai amato","Porque te encantó"],"Because you read":["Perché hai letto","Porque leíste"],"See the table":["Vedi il tavolo","Ver la mesa"],"Host":["Ospita","Organiza"],"Today":["Oggi","Hoy"],"Tomorrow":["Domani","Mañana"]});
+const SHELF=[["Fiction","#FFA8A8","Books & Films"],["Poetry & plays","#9FA8FF","Books & Films"],["Biography & memoir","#FF9E8A","Books & Films"],["History","#E8B577","History"],["Philosophy","#F4A6D7","Philosophy"],["Religion & spirituality","#C9A7FF","Religion"],["Science & nature","#8BE38B","Science & Tech"],["Society & politics","#FFD166","Society"],["Mind & wellbeing","#9BE7C4","Wellbeing"],["Business & money","#A9B8D9","Work & Money"],["Art & design","#FF6F91","Art & Design"],["Travel","#E9F27A","Travel"],["Home, food & craft","#7FF0F2","Home"]],SOLD={"philosophy":"Philosophy","religion":"Religion & spirituality","home":"Home, food & craft","craft":"Home, food & craft","travel":"Travel","science & tech":"Science & nature","history":"History","society":"Society & politics","wellbeing":"Mind & wellbeing","books & films":"Fiction","work & money":"Business & money","languages":"Society & politics","sport":"Mind & wellbeing","art & design":"Art & design","music":"Art & design"},SBK={"the republic":["Philosophy",["Philosophy","Society"]],"the human condition":["Philosophy",["Philosophy","Society"]],"meditations":["Philosophy",["Philosophy","Wellbeing"]],"fear and trembling":["Philosophy",["Philosophy","Religion"]],"the second sex":["Philosophy",["Philosophy","Society"]],"the myth of sisyphus":["Philosophy",["Philosophy","Wellbeing"]],"the origin of the work of art":["Philosophy",["Philosophy","Art & Design"]],"discipline and punish":["Philosophy",["Philosophy","Society","History"]],"i and thou":["Philosophy",["Philosophy","Religion"]],"the phenomenon of life":["Philosophy",["Philosophy","Science & Tech"]],"the varieties of religious experience":["Religion & spirituality",["Religion","Wellbeing"]],"god without being":["Religion & spirituality",["Religion","Philosophy"]],"the poetics of space":["Philosophy",["Home","Philosophy"]],"the architecture of happiness":["Art & design",["Home","Art & Design"]],"shop class as soulcraft":["Home, food & craft",["Craft","Work & Money"]],"the craftsman":["Society & politics",["Craft","Society"]],"energy and civilization":["History",["Science & Tech","History"]],"sustainable energy without the hot air":["Science & nature",["Science & Tech"]],"in patagonia":["Travel",["Travel"]],"on the road":["Fiction",["Travel","Society"]],"a brief history of time":["Science & nature",["Science & Tech"]],"the selfish gene":["Science & nature",["Science & Tech"]],"the guns of august":["History",["History"]],"bowling alone":["Society & politics",["Society"]],"democracy in america":["Society & politics",["Society","History"]],"man's search for meaning":["Biography & memoir",["Wellbeing","Philosophy"]],"ways of seeing":["Art & design",["Art & Design"]],"the rest is noise":["Art & design",["Music","History"]],"the language instinct":["Science & nature",["Languages","Science & Tech"]],"the shallows":["Science & nature",["Science & Tech","Society"]]},STOP=["Philosophy","Religion","Home","Craft","Travel","Science & Tech","History","Society","Wellbeing","Books & Films","Work & Money","Languages","Sport","Art & Design","Music"],STAB=[[11,"Happiness at work, with Camus","Philosophy","Priya",3,19,0,"Camus"],[20,"Is happiness a skill?","Wellbeing","Mia",0,0,30,""],[14,"Does travel still change us?","Travel","Priya",0,0,20,""],[19,"Learning a craft as an adult","Craft","Ana",0,0,10,""],[9,"Small homes, big lives","Home","Yuki",1,19,0,""],[10,"Who writes history?","History","Omar",2,17,0,""],[15,"Can we be good without God?","Religion","Elif",0,0,45,""],[30,"Can we still disagree without hating each other?","Society","Lena",1,20,0,""],[4,"How do minds make decisions?","Science & Tech","David",0,0,95,""]],STCOL={"Philosophy":"#F4A6D7","Religion":"#C9A7FF","Home":"#7FF0F2","Craft":"#FF9E8A","Travel":"#E9F27A","Science & Tech":"#8BE38B","History":"#E8B577","Society":"#FFD166","Wellbeing":"#9BE7C4"};
+/* the hidden table topics of a book: its own when we know the book, else its shelf's */
+function tcTopics(title,shelf){const k=SBK[String(title).trim().toLowerCase()];if(k)return k[1].slice();const s=SHELF.find(x=>x[0]===shelf);return s?[s[2]]:[]}
+/* shelves in bookshop order, then topics people made up, then film genres */
+function tcOrder(){const rank=t=>t.g?2000:(i=>i<0?1000:i)(SHELF.findIndex(x=>x[0]===t.n));R=R.map((t,i)=>[t,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0])}
+(function(){let ch=false;const get=n=>{let s=R.find(t=>!t.g&&t.n===n);if(!s){const d=SHELF.find(x=>x[0]===n);s={n:n,c:d[1],b:[]};R.push(s)}return s};
+  R.slice().forEach(t=>{if(!t||t.g||!Array.isArray(t.b))return;const here=SHELF.find(x=>x[0]===t.n);if(here&&t.c!==here[1]){t.c=here[1];ch=true}
+    t.b.slice().forEach(b=>{if(!b||(b.k||"book")!=="book"||Array.isArray(b.tp))return;ch=true;const k=SBK[String(b.t).trim().toLowerCase()];
+      const to=k?k[0]:here?t.n:SOLD[String(t.n).toLowerCase()];b.tp=k?k[1].slice():here?[here[2]]:STOP.filter(x=>x.toLowerCase()===String(t.n).toLowerCase());
+      if(to&&to!==t.n){t.b.splice(t.b.indexOf(b),1);const s=get(to);if(!s.b.some(x=>x.t===b.t&&x.a===b.a&&(x.k||"book")==="book"))s.b.push(b)}})});
+  if(ch){R=R.filter(t=>t&&(t.g||t.b.length||SHELF.some(x=>x[0]===t.n)));tcOrder();try{if(localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}})();
+/* one table for you, from your books: same author first, then shared topics; what you loved counts most */
+function tcSug(){const el=$("tcsug");if(!el)return;const tr=x=>esc(window.TCI18N?TCI18N.t(x):x),W={yes:3,maybe:1,no:0};let best=null;
+  if(K.kind==="book")STAB.forEach(([id,title,topic,host,dd,hh,mm,au])=>{let sc=0,bk=null,bw=-1;
+    R.forEach(t=>{if(!t.g)t.b.forEach(b=>{if((b.k||"book")!=="book")return;const w=W[b.imp]==null?1:W[b.imp];if(!w)return;
+      const same=au&&b.a&&b.a.toLowerCase().includes(au.toLowerCase()),tp=(b.tp||[]).includes(topic);if(!same&&!tp)return;const v=same?w*10:w;sc+=v;if(v>bw){bw=v;bk=b}})});
+    if(bk&&(!best||sc>best.sc))best={sc,id,title,topic,host,dd,hh,mm,bk}});
+  if(!best){el.hidden=true;el.innerHTML="";return}
+  const d=new Date();if(best.dd)d.setDate(d.getDate()+best.dd),d.setHours(best.hh,best.mm,0,0);else d.setTime(Math.ceil((d.getTime()+best.mm*60000)/3e5)*3e5);
+  const k=Math.round((new Date(d).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5),day=k===0?tr("Today"):k===1?tr("Tomorrow"):["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+" "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
+  const tm=(d.getHours()%12||12)+":"+String(d.getMinutes()).padStart(2,"0")+" "+(d.getHours()<12?"AM":"PM");
+  el.hidden=false;el.innerHTML=`<a class="tcsug" href="agenda.html#table=${best.id}" target="_top"><span class="l">${tr("A table for you")}</span><b data-noi18n>${esc(best.title)}</b>`
+   +`<span class="m"><i style="background:${STCOL[best.topic]||"#A9B0D6"}"></i><span>${tr(best.topic)}</span> · <span>${tr("Host")}</span> <span data-noi18n>${esc(best.host)}</span> · <span class="tc-noampm">${day} · ${tm}</span></span>`
+   +`<span class="w"><span>${tr(best.bk.imp==="yes"?"Because you loved":"Because you read")}</span> <em data-noi18n>${esc(best.bk.t)}</em></span><span class="go">${tr("See the table")}</span></a>`}
+/*end tc-shelves*/
 function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
 let lastNew=null;
 let RT0="";
@@ -920,19 +948,19 @@ function renderRead(){
   const q=S.q.trim().toLowerCase();
   const vis=R.filter(t=>!RT0||t.n===RT0).map(t=>t.b.filter(b=>ofK(b)&&(!q||(b.t+" "+b.a+" "+t.n).toLowerCase().includes(q))).length);
   const n=vis.reduce((a,x)=>a+x,0),nt=vis.filter(x=>x).length;
-  $("n-items").textContent=n;$("n-items-l").textContent=K.kind==="film"?(n===1?"film":"films"):(n===1?"book":"books");$("n-topics").textContent=nt;$("n-topics-l").textContent=K.kind==="film"?(nt===1?"genre":"genres"):(nt===1?"topic":"topics");
+  $("n-items").textContent=n;$("n-items-l").textContent=K.kind==="film"?(n===1?"film":"films"):(n===1?"book":"books");$("n-topics").textContent=nt;$("n-topics-l").textContent=K.kind==="film"?(nt===1?"genre":"genres"):(nt===1?"shelf":"shelves");
   const html=R.map((t,ti)=>{let items=t.b.map((b,bi)=>({b,bi})).filter(o=>ofK(o.b));
     if(RT0&&t.n!==RT0)return"";
     if(q)items=items.filter(o=>(o.b.t+" "+o.b.a+" "+t.n).toLowerCase().includes(q));
     if(!items.length)return"";
     return `<section class="sec" style="--c:${t.c}"><div class="sh"><h2><i></i><span>${esc(t.n)}</span></h2><span>${items.length}</span></div>${items.map(({b,bi})=>`<div class="item${lastNew&&lastNew[0]===ti&&lastNew[1]===bi?" new":""}" style="--c:${t.c}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${KICON[b.k]||KICON.book}</svg></div><div><h3 data-noi18n>${esc(b.t)}</h3><p>${b.a?`<span data-noi18n>${esc(b.a)}</span>`:""}<span class="rt ${RL[b.imp]?b.imp:"maybe"}"><i></i><span>${RL[b.imp]||RL.maybe}</span></span></p></div><button type="button" class="rm" data-rm="${ti}:${bi}" aria-label="Remove ${esc(b.t)}" title="Remove">${XI}</button></div>`).join("")}</section>`}).join("");
   $("rlist").innerHTML=html||`<div class="empty"><b>${q?"Nothing matches your search":(K.kind==="film"?"No films yet":"No books yet")}</b><span>${q?"Try another word, or clear the search.":(K.kind==="film"?"Add a film that shaped how you think.":"Add a book that shaped how you think.")}</span></div>`;
-  lastNew=null;
+  lastNew=null;tcSug();
 }
 /*tc-alltopics*/(function(D,N){if(D)for(var k in N)if(!(k in D))D[k]=N[k]})(window.TCI18N_DICT,{"Society":["Società","Sociedad"],"Wellbeing":["Benessere","Bienestar"],"Books & Films":["Libri e film","Libros y películas"],"Work & Money":["Lavoro e denaro","Trabajo y dinero"],"Languages":["Lingue","Idiomas"],"Sport":["Sport","Deporte"],"Art & Design":["Arte e design","Arte y diseño"]});
-const TALL=[["Philosophy","#F4A6D7"],["Religion","#C9A7FF"],["Home","#7FF0F2"],["Craft","#FF9E8A"],["Travel","#E9F27A"],["Science & Tech","#8BE38B"],["History","#E8B577"],["Society","#FFD166"],["Wellbeing","#9BE7C4"],["Books & Films","#FFA8A8"],["Work & Money","#A9B8D9"],["Languages","#E8E4D8"],["Sport","#FFA24C"],["Art & Design","#FF6F91"],["Music","#9FA8FF"]];
+const TALL=SHELF;
 function fillTopics(sel){const f=kind==="film";const lab=n=>esc(window.TCI18N?TCI18N.t(n):n),std=n=>TALL.some(x=>x[0]===n);
-  const o=(f?"":TALL.map((x,j)=>{const i=R.findIndex(t=>!t.g&&t.n===x[0]);return `<option value="${i<0?"all"+j:i}">${lab(x[0])}</option>`}).join(""))+R.map((t,i)=>(!!t.g===f&&(f||(!std(t.n)&&t.b.length)))?`<option value="${i}">${esc(window.TCI18N?TCI18N.t(t.n):t.n)}</option>`:"").join("")+(f?"":`<option value="new">New topic…</option>`);$("fTop").innerHTML=o;$("fTopL").textContent=f?"Genre":"Topic";$("fNewL").hidden=true;if(sel!=null&&[...$("fTop").options].some(x=>x.value==String(sel)))$("fTop").value=sel}
+  const o=(f?"":TALL.map((x,j)=>{const i=R.findIndex(t=>!t.g&&t.n===x[0]);return `<option value="${i<0?"all"+j:i}">${lab(x[0])}</option>`}).join(""))+R.map((t,i)=>(!!t.g===f&&(f||(!std(t.n)&&t.b.length)))?`<option value="${i}">${esc(window.TCI18N?TCI18N.t(t.n):t.n)}</option>`:"").join("");$("fTop").innerHTML=o;$("fTopL").textContent=f?"Genre":"Shelf";$("fNewL").hidden=true;if(sel!=null&&[...$("fTop").options].some(x=>x.value==String(sel)))$("fTop").value=sel}
 let kind="book",imp=null;const RL={yes:"Mind-blowing",maybe:"Pleasant",no:"Not so inspiring"};
 function setKind(k){kind=k;document.querySelectorAll(".mu .seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("fAl").textContent=k==="film"?"Director":"Author";fillTopics()}
 function openForm(o){const f=$("addForm");f.hidden=!o;$("addBtn").setAttribute("aria-expanded",o);if(o){fillTopics(0);$("fNewL").hidden=true;$("fT").value="";$("fA").value="";$("fNew").value="";setKind(K.kind);setImp(null);$("fImpL").classList.remove("need");$("fT").focus()}}
@@ -945,7 +973,7 @@ on("fTop","change",()=>{$("fNewL").hidden=$("fTop").value!=="new";if(!$("fNewL")
 on("addForm","submit",e=>{e.preventDefault();const t=$("fT").value.trim();if(!t){$("fT").focus();return}if(!imp){$("fImpL").classList.add("need");document.querySelector("#fImp button").focus();return}
   let ti=$("fTop").value;
   if(ti==="new"){const nn=$("fNew").value.trim();if(!nn){$("fNew").focus();return}let ex=R.findIndex(x=>x.n.toLowerCase()===nn.toLowerCase());if(ex<0){R.push({n:nn,c:NEWCOL[R.length%NEWCOL.length],b:[]});ex=R.length-1}ti=ex}else if(ti.slice(0,3)==="all"){const x=TALL[+ti.slice(3)];R.push({n:x[0],c:x[1],b:[]});ti=R.length-1}else ti=+ti;
-  R[ti].b.unshift({t,a:$("fA").value.trim(),k:kind,imp});lastNew=[ti,0];save();openForm(false);if(kind!==K.kind)setKindTab(kind);renderRead();
+  const nb={t,a:$("fA").value.trim(),k:kind,imp};if(kind==="book")nb.tp=tcTopics(t,R[ti].n);R[ti].b.unshift(nb);{const sx=R[ti];tcOrder();ti=R.indexOf(sx)}lastNew=[ti,0];save();openForm(false);if(kind!==K.kind)setKindTab(kind);renderRead();
   const el=document.querySelector(".mu .item.new");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
   toast((kind==="film"?"Film":"Book")+" added",null)});
 let undoFn=null,undoTimer=0;
@@ -1262,4 +1290,16 @@ x.form&&x.form.addEventListener("submit",later,true);
 document.addEventListener("click",later);fit()}
 try{var t=document.getElementById("tch");if(t)box(t.querySelector(".tch-cf textarea"),t.querySelector(".tch-log"),44,150);
 box(document.querySelector("#composer #txt"),document.getElementById("stream"),36,140)}catch(e){}})();</script>
+<style id="tc-shelves-css">/* book-shelves: one table suggested from your books */
+.mu #tcsug{margin:18px 0 0}
+.mu .tcsug{display:grid;gap:6px;padding:16px 18px;border-radius:14px;background:#20264A;box-shadow:0 8px 22px rgba(6,9,28,.28);text-decoration:none;color:var(--fg);max-width:560px}
+.mu .tcsug .l{font-size:12.5px;color:var(--mute)}
+.mu .tcsug b{font-weight:600;font-size:17px;line-height:1.3}
+.mu .tcsug .m{font-size:13.5px;color:var(--soft,#C9CFF0);display:block}
+.mu .tcsug .m i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.mu .tcsug .w{font-size:14px;color:var(--mute);margin-top:4px}
+.mu .tcsug .w em{font-style:italic;color:var(--fg)}
+.mu .tcsug .go{font-size:14px;font-weight:500;color:#17C3C8;text-decoration:underline;text-underline-offset:3px;margin-top:2px;justify-self:start}
+.mu .tcsug:focus-visible{outline:2px solid #17C3C8;outline-offset:3px}
+</style>
 </body></html>
