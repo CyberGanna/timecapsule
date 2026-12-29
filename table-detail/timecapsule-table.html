@@ -25,7 +25,10 @@
 .tdside .facts2,.tds-who .facts2.tcxw{border-top:0!important}
 .tdside .facts2>div{border-bottom:0;padding:0 0 14px}
 .tdside .facts2>div>svg{display:none}
-.tdside .facts2>div>div{grid-template-columns:96px minmax(0,1fr)}
+.tdside .facts2>div>div{grid-template-columns:1fr!important}
+/* When and Length are headings like "Who's coming", with the info underneath */
+.tdside .facts2>div:not(.tcalm-x){padding:0 0 26px}
+.tdside .facts2>div:not(.tcalm-x) dt{font-size:18px!important;font-weight:500;letter-spacing:-.2px;color:var(--fg)!important;margin:0 0 10px!important}
 .tdside .facts2.tcalm-fold>div.tcalm-x{display:none}
 .tdside .facts2.tcalm-fold.tcalm-open>div.tcalm-x{display:flex}
 .tdside .facts2>div.tcalm-x:nth-child(2){display:none!important}
@@ -36,6 +39,7 @@
 .tcalm-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .tcalm-more[aria-expanded="true"]{margin-bottom:12px}
 .tdside .facts2.tcalm-open>div.tcalm-x{padding-bottom:12px}
+.tdside .facts2>div.tcalm-x dt{margin-bottom:2px}
 .tdside .facts2 dd .tcin.tcalm-len{display:block!important;font-size:14.5px!important;color:var(--fg)!important;margin:0!important}
 /* countdown: part of the date line, no ticking seconds */
 .cc-top .cd{display:inline!important;margin:0 0 0 6px!important;font-size:13.5px;color:#A9B0D6}
@@ -57,8 +61,6 @@
 .htools>.hb>button svg{display:none}
 .htools>.hb>button.dz{color:#FF8A8A!important}
 @media(max-width:640px){
- .tdside .facts2>div>div{grid-template-columns:1fr}
- .tdside .facts2 dt{font-size:12.5px}
  .tcalm-more,.htools>.hb>button{min-height:44px!important}
 }
 </style>
