@@ -382,6 +382,11 @@ body:has(#v-friend:not([hidden])) #tcbn{display:none}
 .ft-m p{margin:0;padding:13px 0;font-size:13.5px;color:var(--soft)}
 .ft-m p b{color:var(--gold);font-weight:600;white-space:nowrap}
 </style>
+<style id="tc-invinline">
+.ft-m{position:static;margin-top:12px;background:none;box-shadow:none}
+.ft-b svg{transition:transform .15s}
+.ft-b[aria-expanded=true] svg{transform:rotate(180deg)}
+</style>
 </head><body>
 <style>
 /* Shared SitDownSociety header */
@@ -1084,7 +1089,7 @@ const earnOf=s=>st.to==='table'?(s==='f'?5:0):(s==='j'?2:0);
 
 /* ---------- invite page ---------- */
 function renderTables(){
- $('#tbls').innerHTML=T.map(x=>`<li><div class="tt"><b id="ft-${x.id}" data-noi18n>${esc(x.t)}</b><small><span class="dot" style="background:${x.c}"></span><span>${x.when}</span></small></div><button type="button" class="ft-s" data-tsend="${x.id}" aria-expanded="false" aria-describedby="ft-${x.id}">Send</button><div class="fx-sh" hidden>${['wa','mail','chat'].map(k=>document.querySelector('.fo-send>.fx-sh [data-sh='+k+']').outerHTML.replace('data-sh="'+k+'"','data-tsh="'+k+'"')).join('')}<button type="button" data-tsh="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><span>Copy link</span></button></div></li>`).join('');
+ $('#tbls').innerHTML=T.map(x=>`<li><div class="tt"><b id="ft-${x.id}" data-noi18n>${esc(x.t)}</b><small><span class="dot" style="background:${x.c}"></span><span>${x.when}</span></small></div><button type="button" class="ft-s" data-tsend="${x.id}" aria-expanded="false" aria-describedby="ft-${x.id}">Invite</button><div class="fx-sh" hidden>${['wa','mail','chat'].map(k=>document.querySelector('.fo-send>.fx-sh [data-sh='+k+']').outerHTML.replace('data-sh="'+k+'"','data-tsh="'+k+'"')).join('')}<button type="button" data-tsh="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><span>Copy link</span></button></div></li>`).join('');
 }
 function preview(){
  const name=st.to==='table'?$('#fname').value.trim():'',note=st.to==='table'?$('#note').value.trim():'';
@@ -1222,13 +1227,12 @@ const h0=(location.hash||'').replace('#','');go(['friend','where','rule'].includ
  function open(v){if(!v)pick(null);menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
  btn.addEventListener('click',function(){open(menu.hidden)});
  document.addEventListener('click',function(e){
-  if(!menu.hidden&&!box.contains(e.target)&&!e.target.closest('#scrim'))open(false);
   if(e.target.closest('[data-sh=copy]'))window.__ftLast=null;
  });
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus()}});
  function pick(li){
   menu.querySelectorAll('li').forEach(function(l){var on=l===li,b=l.querySelector('.ft-s');
-   l.querySelector('.fx-sh').hidden=!on;b.setAttribute('aria-expanded',on);b.textContent=on?'Close':'Send'});
+   l.querySelector('.fx-sh').hidden=!on;b.setAttribute('aria-expanded',on);b.textContent=on?'Close':'Invite'});
  }
  menu.addEventListener('click',function(e){
   var s=e.target.closest('[data-tsend]');
