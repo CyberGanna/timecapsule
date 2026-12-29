@@ -163,7 +163,22 @@
   /* ---------- pictures and sound that stop come back by themselves ----------
      A phone pauses pictures and sound when the browser is left, the screen locks or a permission question
      shows, and does not always start them again. Nobody should have to leave and come back for that. */
-  function play(el) { try { var r = el.play(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  function play(el) {
+    try {
+      var r = el.play();
+      if (r && r.then) r.then(function () { if (el.tagName === "AUDIO") soundAsk(); }, function () { if (el.tagName === "AUDIO") soundAsk(); });
+    } catch (e) {}
+  }
+  /* a phone can refuse to start sound again without a tap: then the "Tap to hear the table" button shows,
+     and any tap on the page starts it too */
+  function silent() { var a = $("raudio").querySelectorAll("audio"), n = 0; for (var i = 0; i < a.length; i++) if (a[i].paused) n++; return n; }
+  function soundAsk() { var b = $("raudioon"); if (b && room && live) b.hidden = !silent() && room.canPlaybackAudio !== false; }
+  function hearAgain() {
+    if (!room || !live) return;
+    Array.prototype.forEach.call($("raudio").querySelectorAll("audio"), function (a) { if (a.paused) play(a); });
+    try { room.startAudio().catch(function () {}); } catch (e) {}
+  }
+  ["pointerdown", "touchend", "keydown"].forEach(function (n) { document.addEventListener(n, function () { if (room && live && silent()) hearAgain(); }, { capture: true, passive: true }); });
   function keepPlaying(v) {
     v.addEventListener("pause", function () { if (v.isConnected && !document.hidden) setTimeout(function () { if (v.isConnected && v.paused) play(v); }, 150); });
   }
@@ -193,8 +208,7 @@
     if (!room || !live || document.hidden) return;
     stayAwake(); reviveMine();
     Object.keys(VIDEOS).forEach(function (k) { var v = VIDEOS[k]; if (v.isConnected && v.paused) play(v); });
-    Array.prototype.forEach.call($("raudio").querySelectorAll("audio"), function (a) { if (a.paused) play(a); });
-    try { room.startAudio().catch(function () {}); } catch (e) {}
+    hearAgain();
   }
   /* a picture of someone else that stands still for a while is attached afresh; if that does not help, it is asked for again */
   var STUCK = {};
@@ -589,14 +603,16 @@
           /* a computer asks for pictures as sharp as its screen; a phone for at most twice its picture size */
           adaptiveStream: { pixelDensity: PHONE ? Math.min(2, window.devicePixelRatio || 2) : "screen" }, dynacast: true,
           videoCaptureDefaults: { resolution: sendSize().resolution, facingMode: "user" },
-          publishDefaults: { videoEncoding: sendSize().encoding, videoSimulcastLayers: PHONE ? [LK.VideoPresets.h180] : [LK.VideoPresets.h180, LK.VideoPresets.h360], videoCodec: "vp8" },
+          publishDefaults: { videoEncoding: sendSize().encoding, videoSimulcastLayers: PHONE ? [LK.VideoPresets.h180] : [LK.VideoPresets.h180, LK.VideoPresets.h360],
+            /* an iPhone packs H.264 with its video chip; VP8 it has to work out in software */
+            videoCodec: /iPhone|iPad|iPod/.test(navigator.userAgent) ? "h264" : "vp8" },
         });
         var E = LK.RoomEvent;
         room
           .on(E.ParticipantConnected, function (q) { learn(q); if (ROLES[q.identity] !== "listen" && window.SDSJoinSound) window.SDSJoinSound(); /* harp: someone took a chair */ if (myRole === "host" && window.SDSJoinOff) data({ type: "joinsound", on: false }, [q.identity]); var me = room && room.localParticipant.identity; if (me && HANDS[me]) data({ type: "hand", up: true }, [q.identity]); rerender(); })
           .on(E.ParticipantDisconnected, function (q) { forget(q.identity); rerender(); })
           .on(E.ParticipantMetadataChanged, function (m, q) { learn(q); rerender(); })
-          .on(E.TrackSubscribed, function (track, pub, q) { if (track.kind === "audio") { var a = track.attach(); a.dataset.for = q.identity; $("raudio").appendChild(a); } rerender(); })
+          .on(E.TrackSubscribed, function (track, pub, q) { if (track.kind === "audio") { var a = track.attach(); a.dataset.for = q.identity; $("raudio").appendChild(a); a.addEventListener("pause", function () { if (a.isConnected) setTimeout(function () { if (a.isConnected && a.paused) play(a); }, 150); }); } rerender(); })
           .on(E.TrackUnsubscribed, function (track) { if (track.kind === "audio") track.detach().forEach(function (a) { a.remove(); }); rerender(); })
           .on(E.TrackMuted, rerender).on(E.TrackUnmuted, rerender)
           .on(E.LocalTrackPublished, rerender).on(E.LocalTrackUnpublished, rerender)
@@ -716,7 +732,7 @@
     var c = t.closest("#rctl [data-rc]"); if (c) { e.stopImmediatePropagation(); pre[c.dataset.rc] = !pre[c.dataset.rc]; paintPre(); return; }
     if (t.closest("#rfloor .go")) { e.stopImmediatePropagation(); $("rfloor").hidden = true; if (room && !room.localParticipant.isMicrophoneEnabled) toggle("mic"); return; }
     if (t.closest("#rfloor .no")) { e.stopImmediatePropagation(); $("rfloor").hidden = true; return; }
-    if (t.closest("#raudioon")) { e.stopImmediatePropagation(); if (room) room.startAudio(); return; }
+    if (t.closest("#raudioon")) { e.stopImmediatePropagation(); hearAgain(); return; }
     if (t.closest(".tabs .rx")) { e.stopImmediatePropagation(); closePanel(); return; }
     if (!room && !t.closest("#goback")) return;
     if (t.closest("#endbtn")) {
