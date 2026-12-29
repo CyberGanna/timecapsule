@@ -563,7 +563,8 @@
       '<section><h2>Invite a friend</h2><form class="form" id="inv" novalidate>' +
       '<div class="field"><label for="in">Friend\'s name</label><input class="inp" id="in" maxlength="60" autocomplete="off"></div>' +
       '<div class="field"><label for="ie">Their email · optional</label><input class="inp" id="ie" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="name@example.com"></div>' +
-      '<p class="fine">With an email, the invitation is sent for you. Without one, you get a link to send yourself. Each invitation is for one person.</p>' +
+      '<div class="field"><label for="is">A line from you · optional</label><textarea class="inp" id="is" rows="2" maxlength="200" style="min-height:72px" placeholder="I think you\'d love this. Come and sit with us!"></textarea></div>' +
+      '<p class="fine">With an email, the invitation is sent for you, with your line at the top. Without one, you get a link to send yourself. Each invitation is for one person.</p>' +
       '<button class="primary" type="submit">Make the invitation</button><p class="msg" role="status"></p></form><div id="made"></div><div id="invs">' + inviteRows() + "</div></section>" +
       "<section><h2>Members · " + ADMIN.members.length + '</h2><div id="mems">' + memberRows() + "</div></section></div>";
   }
@@ -575,7 +576,7 @@
       var msg = $(".msg", inv), email = $("#ie").value.trim(), b = $("button", inv);
       if (email && !validMail(email)) { msg.textContent = SAY.bad_email; return; }
       b.disabled = true; msg.textContent = "";
-      api("invite", { note: $("#in").value, email: email }).then(function (r) {
+      api("invite", { note: $("#in").value, email: email, say: $("#is").value }).then(function (r) {
         b.disabled = false;
         if (!r.ok) { msg.textContent = say(r); return; }
         $("#made").innerHTML = '<div class="made" role="status"><b style="font-weight:500">' + (email ? r.sent ? "Invitation sent to " + esc(email) + "." : "The email could not be sent. Send this link yourself:" : "Here is the link to send:") + "</b><code>" + esc(r.link) + '</code><span><button type="button" class="calm" data-copy="' + esc(r.link) + '">Copy link</button></span></div>';

@@ -335,7 +335,7 @@ async function newInvite({ request, env, d, me, body, url }) {
     .bind(code, line(body.note, 60), email, email ? 1 : max, me.id, now()).run();
   const link = url.origin + "/app/join?i=" + code;
   let sent = null;
-  if (email) sent = mailReady(env) && (await mayMail(env, email, "")) ? await sendMail(env, email, LETTERS.invite(link, me.name)) : false;
+  if (email) sent = mailReady(env) && (await mayMail(env, email, "")) ? await sendMail(env, email, LETTERS.invite(link, me.name, line(body.say, 200))) : false;
   return json({ ok: true, code, link, sent });
 }
 async function revokeInvite({ d, body }) {
