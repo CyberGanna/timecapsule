@@ -3,12 +3,13 @@
 "make the title topics on top of the movies bigger and make topics collapsable").
 Tap a heading to fold or open it; the choice is remembered in the browser. A search, a single genre
 picked above, or a just-added title always shows the list. Books and films alike.
-On wide screens the genres sit in two columns, one list each (8:38 PM "yes").
+On wide screens the genres sit in two columns, one list each, filled left, right, left, right
+(8:47 PM), with more room around the count line.
 Idempotent, marker tc-fold. Run after book-shelves/patch.py, before lang-dormant/ and fouc/."""
 import os, re
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "help", "live-pages", "myuniverse.html")
 CSS = """html body .mu #rlist .sec>.sh{cursor:pointer;user-select:none;-webkit-user-select:none;justify-content:flex-start;align-items:center;gap:10px;min-height:44px}
-html body .mu #rlist .sec>.sh h2{font-size:20px;line-height:1.3;font-weight:600;color:var(--fg,#EEF1FF);margin:0;text-transform:none;letter-spacing:0}
+html body .mu #rlist .sec>.sh h2{font-size:19px;line-height:1.3;font-weight:600;color:var(--fg,#EEF1FF);margin:0;text-transform:none;letter-spacing:0}
 html body .mu #rlist .sec>.sh h2 span{font-size:inherit;color:inherit;font-weight:inherit;text-transform:none;letter-spacing:0}
 html body .mu #rlist .sec>.sh h2 i{width:10px;height:10px}
 html body .mu #rlist .sec>.sh>span{font-size:16px}
@@ -18,21 +19,23 @@ html body .mu #rlist .sec>.sh:focus-visible{outline:2px solid #17C3C8;outline-of
 html body .mu #rlist .sec.shut>.item{display:none}
 html body .mu #rlist .sec.shut>.sh{margin-bottom:0;padding-bottom:0}
 html body .mu #rlist .sec.shut{margin-bottom:0;padding-bottom:0}
+html body .mu .dcnt{margin:28px 0 32px}
 @media(min-width:900px){
-html body .mu #rlist.cols{display:block;columns:2;column-gap:64px;column-fill:auto;padding-top:14px}
-html body .mu #rlist.cols>.sec{display:block;break-inside:avoid;margin:0 0 26px}
-html body .mu #rlist.cols>.sec.shut{margin-bottom:8px}
-html body .mu #rlist.cols>.sec.brk{break-before:column}
+html body .mu #rlist.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:start}
+html body .mu #rlist.cols>.col>.sec{display:block;margin:0 0 26px}
+html body .mu #rlist.cols>.col>.sec.shut{margin-bottom:8px}
 }"""
 JS = r"""(function(){var L=document.getElementById('rlist');if(!L||L.__fold)return;L.__fold=1;var KEY0='tc-myuni-folded',F={},K0;try{K0=K}catch(e){}
 try{F=JSON.parse(localStorage.getItem(KEY0))||{}}catch(e){}
 var save=function(){try{localStorage.setItem(KEY0,JSON.stringify(F))}catch(e){}};
 var kind=function(){try{return K0.kind}catch(e){return 'book'}};
 var key=function(s){return kind()+'|'+s.querySelector('.sh h2').textContent.trim()};
-function split(){var a=[].slice.call(L.querySelectorAll(':scope>.sec'));L.classList.toggle('cols',a.length>1);if(a.length<2)return;
- var w=a.map(function(s){return s.querySelectorAll('.item').length+1}),sum=w.reduce(function(x,y){return x+y},0),l=0,best=1,h=1e9;
- for(var i=1;i<a.length;i++){l+=w[i-1];var m=Math.max(l,sum-l);if(m<h){h=m;best=i}}
- a.forEach(function(s,i){s.classList.toggle('brk',i===best)})}
+var W=matchMedia('(min-width:900px)');W.addEventListener('change',function(){join();split()});
+function join(){var c=L.querySelectorAll(':scope>.col');if(!c.length)return;var x=[].slice.call(c[0].children),y=[].slice.call(c[1].children);
+ for(var i=0;i<x.length;i++){L.appendChild(x[i]);if(y[i])L.appendChild(y[i])}c[0].remove();c[1].remove();L.classList.remove('cols')}
+function split(){var a=[].slice.call(L.querySelectorAll(':scope>.sec'));if(!a.length){if(!L.querySelector(':scope>.col'))L.classList.remove('cols');return}
+ var two=W.matches&&a.length>1;L.classList.toggle('cols',two);if(!two)return;
+ var c=[0,1].map(function(){var d=document.createElement('div');d.className='col';return d});a.forEach(function(s,i){c[i%2].appendChild(s)});L.append(c[0],c[1])}
 function dress(){var all=!document.querySelector('#rpills button[aria-pressed="true"][data-t]:not([data-t=""])'),q=false;try{q=!!S.q.trim()}catch(e){}
  L.querySelectorAll('.sec').forEach(function(s){var h=s.querySelector(':scope>.sh');if(!h||h.__f)return;h.__f=1;var k=key(s);
   if(s.querySelector('.item.new')&&F[k]){delete F[k];save()}
