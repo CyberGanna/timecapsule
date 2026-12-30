@@ -5,6 +5,8 @@
  *   #people               the members, in the look of the People page
  *   #conversations #chats #notifications   there, and empty until they are real
  *   #q=<words>            search in the real tables and members
+ *   #t=<table>            one table, after the mock-up's table page: a chair, who is coming, invite a member by name
+ *   /app/universe         books and films (app/universe.html); the profile shows them as the mock-up's map (app/map.html)
  *   #p=<member>           a member's profile (your own: a few words about you can be written there)
  *                         any member can host a table (three waiting at most) and remove their own
  *   the owner (ADMIN_EMAIL in Cloudflare) also gets: invite a friend, members, removing any table
@@ -71,25 +73,28 @@
   }
 
   /* ---------- signed in ---------- */
+  var TZ = ""; try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var homeUrl = "home?tz=" + encodeURIComponent(TZ);
   function load() {
-    return api("home").then(function (r) {
+    return api(homeUrl).then(function (r) {
       if (r.ok) {
         if (!r.me.onboarded) { location.replace("/app/join#name"); return; }
         DATA = r; ME = r.me;
+        try { var nx = localStorage.getItem("sds-next"); if (nx) { localStorage.removeItem("sds-next"); if (!location.hash) history.replaceState(null, "", nx); } } catch (e) {}
         return (ME.admin ? api("admin").then(function (a) { ADMIN = a.ok ? a : null; }) : Promise.resolve()).then(route);
       }
-      if (r.error === "signed_out") signin();
+      if (r.error === "signed_out") { if (/^#t=/.test(location.hash)) try { localStorage.setItem("sds-next", location.hash); } catch (e) {} signin(); }
       else if (r.error === "not_configured") { bars(false); show('<section class="intro"><h1>Not open yet.</h1><p class="lead">SitDownSociety is being set up. Come back soon.</p></section>', true); }
       else { bars(false); show('<section class="intro"><h1>That didn\'t work.</h1><p class="lead">Check your connection and open the page again.</p></section>', true); }
     });
   }
-  var reload = function () { return api("home").then(function (r) { if (r.ok) { DATA = r; ME = r.me; } }); };
+  var reload = function () { return api(homeUrl).then(function (r) { if (r.ok) { DATA = r; ME = r.me; } }); };
 
   function menu() {
     bars(true); meBox.hidden = false;
     meBox.innerHTML = '<button type="button" id="mb" aria-haspopup="true" aria-expanded="false" aria-label="Your account">' + av(ME) + '</button><div class="menu" id="mm" hidden>' +
       '<div class="who"><b>' + esc(ME.name) + "</b>" + esc(ME.email) + "</div>" +
-      '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="/app/join#name">Edit my profile</a>' + (ME.admin ? '<a href="#people">Invite a friend</a>' : "") + '<a href="/app/terms">Terms &amp; Privacy</a><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+      '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="/app/universe">My universe</a><a href="/app/join#name">Edit my profile</a>' + (ME.admin ? '<a href="#people">Invite a friend</a>' : "") + '<a href="/app/terms">Terms &amp; Privacy</a><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
   }
   document.addEventListener("click", function (e) {
     var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
@@ -208,6 +213,100 @@
           (g.n === "Starting soon" ? '<ul class="cgrid">' + g.t.map(card).join("") + "</ul>" : '<ul class="agenda">' + g.t.map(evRow).join("") + "</ul>") + "</div>";
       }).join("") + "</div>";
   }
+  /* ---------- one table: the mock-up's table page (table-detail/), without what is not real yet ---------- */
+  var TID = "", PICK = [], SAID = "";
+  var UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11.5H5.5V20h13v-8.5H18"/></svg>';
+  var tableById = function (id) { return DATA.tables.filter(function (t) { return t.id === id; })[0]; };
+  var tableUrl = function (t) { return location.origin + "/app/#t=" + t.id; };
+  function startsIn(t) {
+    var m = Math.round((t.starts_at - DATA.now) / 6e4);
+    if (t.live) return '<span class="lv"><i></i>LIVE</span>';
+    if (t.open) return "<span>Door open · starts " + clock(t.starts_at) + "</span>";
+    if (m < 60) return "<span>Starts in <b>" + m + "</b> min</span>";
+    if (m < 24 * 60) return "<span>Starts in <b>" + Math.floor(m / 60) + "</b> h <b>" + (m % 60) + "</b> min</span>";
+    return "<span>" + esc(dayName(t.starts_at)) + " · " + clock(t.starts_at) + "</span>";
+  }
+  function invitePanel(t) {
+    var inv = t.invited.map(function (id) { return DATA.people.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean).map(function (p) { return p.name; });
+    var link = tableUrl(t), words = encodeURIComponent("Sit with me at “" + t.title + "” on SitDownSociety: " + link);
+    return '<div class="inv" id="inv" hidden><label class="ipl" for="ipq">Invite people you\'ve met</label><div class="ipb"><span class="ipc"></span><input id="ipq" autocomplete="off" placeholder="Type a name" role="combobox" aria-expanded="false" aria-controls="ipl"></div>' +
+      '<ul class="ipsug" id="ipl" role="listbox" hidden></ul><button type="button" class="primary ips" disabled>Send invite</button>' +
+      '<p class="ipd" role="status">' + (inv.length ? "<i>✓</i> Invited " + esc(inv.join(", ")) + ". <small>" + (SAID || "They have been notified.") + "</small>" : "") + "</p>" +
+      '<p class="iporl">Or send the link</p><div class="iplink"><code>' + esc(link) + '</code></div><div class="ipways">' +
+      '<a class="calm" href="https://wa.me/?text=' + words + '" target="_blank" rel="noopener">WhatsApp</a><a class="calm" href="mailto:?subject=' + encodeURIComponent(t.title) + "&body=" + words + '">Email</a><button type="button" class="calm" data-copy="' + esc(link) + '">Copy link</button></div><p class="ipm">The link opens for members.</p></div>';
+  }
+  function tablePage(id) {
+    menu();
+    var t = tableById(id), keepOpen = id === TID && !!$("#inv") && !$("#inv").hidden;
+    if (id !== TID) { SAID = ""; } TID = id; PICK = [];
+    if (!t) { show('<section class="intro"><a class="link" href="#">‹ Tables</a><h1>This table is over or was removed.</h1></section>', true); return; }
+    var h = hostOf(t), color = T.TOPICS[t.topic] || "#A9B0D6", d = new Date(t.starts_at);
+    var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
+    var seats = faces.map(function (p) {
+      return '<li><a href="#p=' + esc(p.id) + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + (p.id === t.host ? "<em>Host</em>" + (p.country ? " · " : "") : "") + esc(p.country) + "</small></span></a></li>";
+    }).join("");
+    for (var i = faces.length; i < t.seats; i++) seats += '<li><i aria-hidden="true"></i><span>Free chair</span></li>';
+    var main = t.open ? '<a class="primary" data-pjoin href="' + door(t) + '" target="_top">Join table</a>'
+      : t.host === ME.id ? '<span class="tdon">You host this table</span>'
+      : t.mine ? '<button type="button" class="tdon" data-pchair="0" aria-pressed="true">Chair saved</button>'
+      : t.people.length >= t.seats ? '<span class="tdon">Every chair is taken</span>'
+      : '<button type="button" class="primary" data-pchair="1" aria-pressed="false">Save a chair</button>';
+    var note = t.open ? "" : t.host === ME.id ? "The door opens 10 minutes before the start." : "You can give your chair back anytime before the table starts.";
+    show('<section class="td" data-pid="' + esc(t.id) + '"><div class="tdcard" style="--c:' + color + '"><div class="cc-hd">' + TICON + '</div><div class="tdin">' +
+      '<p class="tdtop"><span class="cc-topic"><i></i>' + esc(t.topic) + "</span>" + startsIn(t) + "</p><h1>" + esc(t.title) + '</h1><p class="tdhost">with <b>' + (h.id === ME.id ? "you" : esc(h.name)) + "</b>" + (h.country ? " · " + esc(h.country) : "") + "</p>" +
+      '<div class="tdacts">' + main + '<button type="button" class="tdinv" aria-expanded="false" aria-controls="inv">' + UP + "Invite</button></div>" +
+      (note ? '<p class="fine">' + note + "</p>" : "") + endLink(t) + invitePanel(t) + "</div></div>" +
+      '<div class="tdside"><section><h2>Who\'s coming <span>' + faces.length + " / " + t.seats + '</span></h2><ul class="tdwho">' + seats + "</ul></section>" +
+      "<section><h2>When</h2><p>" + d.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }) + "</p><small>" + clock(t.starts_at) + " – " + clock(t.starts_at + 36e5) + " · your time · <b>60 minutes</b></small></section></div></section>" +
+      '<section class="tdgood"><h2>Good to know</h2><ul><li><b>Listen first</b>Speak in turns and leave a little silence. Anyone can raise a hand.</li><li><b>Camera on, if you can</b>Faces make it a real table.</li><li><b>One hour</b>Arrive a minute early. Late arrivals wait for a pause to be let in.</li></ul></section>', "wide");
+    wirePicker(t);
+    if (keepOpen) { $("#inv").hidden = false; $(".tdinv").setAttribute("aria-expanded", "true"); }
+  }
+  function wirePicker(t) {
+    var box = $("#inv"), btn = $(".tdinv"), q = $("#ipq"), ul = $("#ipl"), send = $(".ips", box), list = [], act = 0;
+    btn.addEventListener("click", function () { box.hidden = !box.hidden; btn.setAttribute("aria-expanded", !box.hidden); if (!box.hidden) q.focus(); });
+    function chips() {
+      $(".ipc", box).innerHTML = PICK.map(function (p) { return '<span class="chip">' + av(p) + "<span>" + esc(p.name) + '</span><button type="button" data-unpick="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '">×</button></span>'; }).join("");
+      q.placeholder = PICK.length ? "" : "Type a name"; send.disabled = !PICK.length; send.textContent = PICK.length > 1 ? "Send invites" : "Send invite";
+    }
+    var close = function () { ul.hidden = true; q.setAttribute("aria-expanded", "false"); };
+    function suggest() {
+      var v = q.value.trim().toLowerCase(); if (!v) { close(); return; }
+      var taken = t.invited.concat(t.people.map(function (p) { return p.id; }), PICK.map(function (p) { return p.id; }), [ME.id]);
+      list = DATA.people.filter(function (p) { return taken.indexOf(p.id) < 0 && p.name.toLowerCase().indexOf(v) >= 0; }).slice(0, 5); act = 0;
+      ul.innerHTML = list.length ? list.map(function (p, i) { return '<li role="option" data-i="' + i + '" aria-selected="' + !i + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + esc(p.met ? "Met at “" + p.met + "”" : p.city) + "</small></span></li>"; }).join("")
+        : '<li class="none">No member to invite by that name. Send them the link instead.</li>';
+      ul.hidden = false; q.setAttribute("aria-expanded", "true");
+    }
+    function pick(i) { if (!list[i]) return; PICK.push(list[i]); q.value = ""; close(); chips(); q.focus(); }
+    q.addEventListener("input", suggest);
+    q.addEventListener("keydown", function (e) {
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && list.length) { e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : list.length - 1)) % list.length; ul.querySelectorAll("[data-i]").forEach(function (li) { li.setAttribute("aria-selected", +li.dataset.i === act); }); }
+      else if (e.key === "Enter" && !ul.hidden) { e.preventDefault(); pick(act); }
+      else if (e.key === "Backspace" && !q.value && PICK.length) { PICK.pop(); chips(); }
+      else if (e.key === "Escape") close();
+    });
+    q.addEventListener("blur", function () { setTimeout(close, 150); });
+    ul.addEventListener("mousedown", function (e) { var li = e.target.closest("[data-i]"); if (li) { e.preventDefault(); pick(+li.dataset.i); } });
+    box.addEventListener("click", function (e) { var x = e.target.closest("[data-unpick]"); if (x) { PICK = PICK.filter(function (p) { return p.id !== x.dataset.unpick; }); chips(); q.focus(); } });
+    send.addEventListener("click", function () {
+      if (!PICK.length) return;
+      var go = function () {
+        send.disabled = true;
+        api("table-invite", { table: t.id, people: PICK.map(function (p) { return p.id; }) }).then(function (r) {
+          if (!r.ok) { send.disabled = false; $(".ipd", box).textContent = say(r); return; }
+          reload().then(function () { if (location.hash === "#t=" + t.id) tablePage(t.id); });
+        });
+      };
+      if (ME.confirmed) go(); else reload().then(function () { if (ME.confirmed) go(); else $(".ipd", box).textContent = SAY.confirm_email; });
+    });
+  }
+  /* a tap on a table in any list opens its page; its buttons and links keep doing their own thing */
+  view.addEventListener("click", function (e) {
+    if (PAGE === "table" || !e.target.closest || e.target.closest("a,button,input,select,textarea,label")) return;
+    var li = e.target.closest("[data-pid]"); if (li && !getSelection().toString()) location.hash = "#t=" + li.dataset.pid;
+  });
+
   /* ---------- People, in the look of the mock-up's People page ---------- */
   var PF = { f: "all", topic: "", sort: "soon" };
   var hosting = function (p) { return DATA.tables.filter(function (t) { return t.host === p.id; })[0]; };
@@ -286,9 +385,11 @@
   }
   function noteRow(n) {
     var hm = new Date(n.starts_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-    var over = Date.now() > n.starts_at;
-    return '<a class="nrow' + (n.unread ? " new" : "") + '" href="#">' + '<span class="nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>' +
-      '<span class="ntx"><b>' + (over ? "Your table started at " + esc(hm) + "." : "Your table starts at " + esc(hm) + ".") + "</b><span>" + esc(n.title) + '</span></span><span class="nwhen">' + esc(ago(n.at)) + "</span></a>";
+    var asked = n.kind === "invite", over = Date.now() > n.starts_at;
+    var icon = asked ? '<circle cx="9.2" cy="8.4" r="3.3"/><path d="M3.6 19.6c.4-3.4 2.7-5.4 5.6-5.4s5.2 2 5.6 5.4M18 8v6M15 11h6"/>' : '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
+    var head = asked ? esc(n.from || "A member") + " invited you to a table." : (over ? "Your table started at " : "Your table starts at ") + esc(hm) + ".";
+    return '<a class="nrow' + (n.unread ? " new" : "") + '" href="#t=' + esc(n.table) + '"><span class="nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + icon + "</svg></span>" +
+      '<span class="ntx"><b>' + head + "</b><span>" + esc(n.title) + (asked ? " · " + esc(dayOf(n.starts_at)) + ", " + esc(hm) : "") + '</span></span><span class="nwhen">' + esc(ago(n.at)) + "</span></a>";
   }
   function notifications() {
     menu();
@@ -366,7 +467,7 @@
         '<dl class="pfstats">' + stat(p.tables, "Tables") + stat(0, "Conversations") + stat(p.coins, "Tips", true) + "</dl></section>" +
         (p.me && !p.tables ? '<p class="pffill"><span>Your profile fills in as you talk.</span><a href="#">Find your first table</a></p>' : "") +
         /* every section of the Profile page is here; what has nothing real behind it yet stays empty */
-        '<section class="pfuni"><h2 class="pfh2">Universe</h2><p class="pfem">' + (p.me ? "Books and films you love will show here." : "Nothing here yet.") + "</p></section>" +
+        '<section class="pfuni"><h2 class="pfh2">Universe' + (p.me ? '<a href="/app/universe">Add books and films</a>' : "") + '</h2><div id="pfmap"><p class="pfem">' + (p.me ? "Books and films you love will show here." : "Nothing here yet.") + "</p></div></section>" +
         '<section class="pfsec"><div class="pftabs" role="group" aria-label="Profile sections">' +
         [["tb", "Tables"], ["cv", "Conversations"], ["fb", "Feedbacks"]].concat(p.me ? [["fw", "Following"]] : []).map(function (x, i) { return '<button type="button" data-pt="' + x[0] + '" aria-pressed="' + !i + '">' + x[1] + "</button>"; }).join("") + "</div>" +
         '<div data-pp="tb" id="tbs">' + (theirs.length || p.past.length ? '<ul class="list">' +
@@ -381,8 +482,23 @@
         '<div data-pp="cv" hidden><p class="pfem">' + (p.me ? "After a table, its Conversation appears here for you to revisit." : "No conversations yet.") + "</p></div>" +
         (p.me ? '<div data-pp="fw" hidden><p class="pfem">Nobody yet. <a href="#people">Find your people</a>.</p></div>' : "") + "</section>");
       if (keep != null) window.scrollTo({ top: keep });
+      universeMap(p);
     });
   }
+  /* the map of the Profile page (app/map.html), filled with this member's books and films */
+  function universeMap(p) {
+    var id = p.id;
+    api("universe?id=" + encodeURIComponent(id)).then(function (r) {
+      var box = $("#pfmap");
+      if (!box || location.hash !== "#p=" + id || !r.ok || !r.shelves.some(function (s) { return s.b.length; })) return;
+      try { sessionStorage.setItem("sds-map", JSON.stringify({ shelves: r.shelves, photo: p.photo, name: p.name })); } catch (e) { return; }
+      box.innerHTML = '<iframe class="pfmap" src="/app/map" title="Universe"></iframe>';
+    });
+  }
+  addEventListener("message", function (e) {
+    var f = $(".pfmap");
+    if (f && e.origin === location.origin && e.source === f.contentWindow && e.data && e.data.sdsMap > 0) f.style.height = Math.min(3000, e.data.sdsMap) + "px";
+  });
   /* the rows of the Profile page's Tables tab: a date tile, the question, when and chairs, the topic, one button */
   var tile = function (ms, live) { var d = new Date(ms); return live ? '<span class="dtile lv" aria-hidden="true"><b>LIVE</b></span>' : '<span class="dtile" aria-hidden="true"><u>' + d.toLocaleDateString("en-US", { month: "short" }) + "</u><b>" + d.getDate() + "</b></span>"; };
   var dayOf = function (ms) { var d = new Date(ms); return d.toLocaleDateString("en-US", { weekday: "short" }) + " " + d.getDate() + " " + d.toLocaleDateString("en-US", { month: "short" }); };
@@ -443,12 +559,14 @@
     var h = location.hash, m = h.match(/^#p=([a-f0-9]{16})$/), q = h.match(/^#q=(.+)$/), words = "";
     if (q) { try { words = decodeURIComponent(q[1]).trim(); } catch (e) {} }
     PROFILE = null;
-    PAGE = m ? "profile" : words ? "search" : { "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
+    var tb = h.match(/^#t=([a-z0-9-]{3,60})$/);
+    PAGE = m ? "profile" : tb ? "table" : words ? "search" : { "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
     document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     topBar.querySelectorAll(".tic").forEach(function (a) { if (a.getAttribute("href") === "#" + PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     bell();
     if (!words) { topBar.classList.remove("sopen"); topBar.querySelectorAll("[data-q]").forEach(function (i) { i.value = ""; }); }
     if (m) profile(m[1]);
+    else if (tb) tablePage(tb[1]);
     else if (words) search(words);
     else if (PAGE === "people") people();
     else if (PAGE === "conversations") conversations();
