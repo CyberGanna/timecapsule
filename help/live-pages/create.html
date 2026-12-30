@@ -54,7 +54,7 @@ window.tcIPK=function(root,o){
   root.innerHTML='<div class="ipk"><label class="ipl" for="ipkq">Invite people you\'ve met</label><div class="ipb"><span class="ipw"><span class="ipc"></span><input id="ipkq" autocomplete="off" placeholder="Type a name" role="combobox" aria-expanded="false" aria-controls="ipkl"></span></div><ul id="ipkl" role="listbox" hidden></ul><div class="ipf"></div><div class="ipm"></div></div>';
   var K=root.firstChild;
   if(C){K.classList.add("ipk-c");K.querySelector(".ipb").appendChild(K.querySelector(".ipf"));
-    K.querySelector(".ipb").insertAdjacentHTML("afterend",'<span class="ipor">or</span><span class="ipx"><button type="button" class="ipo" aria-haspopup="menu" aria-expanded="false"><span class="ipo-l">Send a link</span><span class="ipo-s">Send link</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></span>')}
+    K.querySelector(".ipb").insertAdjacentHTML("afterend",'<span class="ipor">or</span><span class="ipx"><button type="button" class="ipo" aria-haspopup="menu" aria-expanded="false"><span class="ipo-l">Send the link</span><span class="ipo-s">Send link</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></span>')}
   var q=root.querySelector("input"),ul=root.querySelector("ul"),chips=root.querySelector(".ipc"),foot=root.querySelector(".ipf"),msg=root.querySelector(".ipm");
   function draw(){
     chips.innerHTML=sel.map(function(p){return '<span class="chip">'+ia(p)+'<span data-noi18n>'+esc(p[0])+'</span><button type="button" data-rm="'+esc(p[0])+'" aria-label="Remove">×</button></span>'}).join("");
@@ -84,9 +84,9 @@ window.tcIPK=function(root,o){
   root.querySelector(".ipb").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(b){e.stopPropagation();sel=sel.filter(function(p){return p[0]!=b.dataset.rm});draw();q.focus();return}q.focus()});
   foot.addEventListener("click",function(e){if(!e.target.closest(".ips")||!sel.length)return;var n=sel.map(function(p){return p[0]});
     msg.innerHTML='<p class="ipd"><i>✓</i><span>Invited</span> <span data-noi18n>'+esc(n.join(", "))+'</span>. <small>They have been notified.</small></p>';sel=[];draw()});
-  if(C){ /* the link options (everything after the picker) stay closed until Send a link is pressed */
+  if(C){ /* the link options (everything after the picker) stay closed until Send the link is pressed */
     var opt=root.querySelector(".ipo"),sib=[];for(var n=root.nextElementSibling;n;n=n.nextElementSibling)sib.push(n);
-    /* no row of big buttons and no list in the page: Send a link is a word with a small arrow that opens a small menu
+    /* no row of big buttons and no list in the page: Send the link is a word with a small arrow that opens a small menu
        OVER the page, exactly as wide as the button, the names divided by lines; each name presses the page's own (hidden) button */
     var src=[];sib.forEach(function(n){n.style.display="none";[].push.apply(src,n.querySelectorAll("button,a"))});
     var menu=document.createElement("ul");menu.className="ipn";menu.setAttribute("role","menu");menu.hidden=true;
