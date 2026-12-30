@@ -54,7 +54,7 @@ CSS = '''<style id="tc-ipk-css">.ipk{text-align:left;margin:0}#ipkw{margin-top:1
 .ipk-c .ipn{position:absolute;z-index:25;top:44px;left:0;right:0;margin:0;padding:2px 12px;list-style:none;border:1px solid #3A4175;border-radius:12px;background:#2A3270;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .ipk-c .ipn[hidden]{display:none}.ipk-c .ipn li{display:block;margin:0;padding:0;border-radius:0;background:none;border-bottom:1px solid rgba(255,255,255,.14)}.ipk-c .ipn li:last-child{border-bottom:0}.ipk-c .ipn li:hover{background:none}
 .ipk-c .ipn button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;color:#EEF1FF;font-size:14px;white-space:nowrap}.ipk-c .ipn svg{width:18px;height:18px;flex:none}.ipk-c .ipn button:hover{color:#17C3C8}.ipk-c .ipn button:focus-visible{outline:2px solid #17C3C8;outline-offset:-2px}
-.ipk-c .ipo-s{display:none}@media(max-width:480px){.ipk-c{column-gap:9px}.ipk-c .ipx{min-width:124px}.ipk-c .ipo-l{display:none}.ipk-c .ipo-s{display:inline}.ipk-c .ipo{font-size:16px}.ipk-c .ipn button{font-size:15px}}</style>'''
+.ipk-c .ipo-s{display:none}@media(max-width:480px){.ipk-c{column-gap:9px}.ipk-c .ipx{min-width:106px}.ipk-c .ipn svg{display:none}.ipk-c .ipo-l{display:none}.ipk-c .ipo-s{display:inline}.ipk-c .ipo{font-size:16px}.ipk-c .ipn button{font-size:15px}}</style>'''
 JS = '''<script id="tc-ipk">
 window.tcIPK=function(root,o){
   var C=!!(o&&o.compact); /* compact: the Invite page's one-line layout */
