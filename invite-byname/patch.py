@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """One way to invite a member (Gabriele 2026-12-29): by name, everyone else by link.
 "Send in a chat" / "In a chat" leaves the table invites (the invite button inside a chat stays),
-the Invite page's table rows get the same name box as the table page (send arrow inside the box,
-"Send a link" beside it opens the link options), and the line after
+the Invite page's table rows get the same name box as the table page (send arrow inside the box, "or",
+"Send a link" beside it opens a plain short list: WhatsApp, Text, Email, Copy link; no row of big buttons), and the line after
 sending reads "They have been notified."
 Safe to run twice. Run after invite-nochat/, invite-scroll/ and invite-picker/, before lang-dormant/ and fouc/."""
 import os, re, sys, json

@@ -50,6 +50,8 @@ CSS = '''<style id="tc-ipk-css">.ipk{text-align:left;margin:0}#ipkw{margin-top:1
 .ipk-c .ipor{grid-column:2;grid-row:2;align-self:start;line-height:46px;font-size:13.5px;color:#8E96C4}
 .ipk-c .ipo{all:unset;box-sizing:border-box;cursor:pointer;grid-column:3;grid-row:2;align-self:start;height:46px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-radius:12px;border:1px solid #3A4175;color:#EEF1FF;font-size:14px;font-weight:500;white-space:nowrap}
 .ipk-c .ipo:hover{border-color:#8E96C4}.ipk-c .ipo:focus-visible{outline:2px solid #17C3C8;outline-offset:2px}.ipk-c .ipo svg{width:14px;height:14px;flex:none;transition:transform .2s}.ipk-c .ipo[aria-expanded=true] svg{transform:rotate(180deg)}
+.ipk-c .ipn{grid-column:3;grid-row:3;margin:4px 0 0;padding:0;border:0;border-radius:0;background:none}.ipk-c .ipn li{display:block;padding:0;border-radius:0;border-bottom:1px solid #3A4175;background:none}.ipk-c .ipn li:hover{background:none}
+.ipk-c .ipn button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:11px 4px;color:#EEF1FF;font-size:14px}.ipk-c .ipn button:hover{color:#17C3C8}.ipk-c .ipn button:focus-visible{outline:2px solid #17C3C8;outline-offset:-2px}.ipk-c .ipn svg{width:18px;height:18px;flex:none}
 .ipk-c .ipo-s{display:none}@media(max-width:480px){.ipk-c .ipo-l{display:none}.ipk-c .ipo-s{display:inline}.ipk-c{grid-template-columns:minmax(0,1fr) auto auto;column-gap:9px}.ipk-c .ipo{padding:0 12px}}</style>'''
 JS = '''<script id="tc-ipk">
 window.tcIPK=function(root,o){
@@ -92,8 +94,13 @@ window.tcIPK=function(root,o){
     msg.innerHTML='<p class="ipd"><i>✓</i><span>Invited</span> <span data-noi18n>'+esc(n.join(", "))+'</span>. <small>They have been notified.</small></p>';sel=[];draw()});
   if(C){ /* the link options (everything after the picker) stay closed until Send a link is pressed */
     var opt=root.querySelector(".ipo"),sib=[];for(var n=root.nextElementSibling;n;n=n.nextElementSibling)sib.push(n);
-    var links=function(v){sib.forEach(function(n){n.style.display=v?"":"none"});opt.setAttribute("aria-expanded",String(v))};
-    opt.addEventListener("click",function(){links(opt.getAttribute("aria-expanded")!=="true")});links(false)}
+    /* no row of big buttons: the choices are a plain short list under the button; each line presses the page's own (hidden) button */
+    var src=[];sib.forEach(function(n){n.style.display="none";[].push.apply(src,n.querySelectorAll("button,a"))});
+    var menu=document.createElement("ul");menu.className="ipn";menu.hidden=true;menu.style.display="none";
+    menu.innerHTML=src.map(function(b,i){return '<li><button type="button" data-n="'+i+'">'+b.innerHTML+'</button></li>'}).join("");K.appendChild(menu);
+    var links=function(v){menu.hidden=!v;menu.style.display=v?"":"none";opt.setAttribute("aria-expanded",String(v))};
+    opt.addEventListener("click",function(){links(opt.getAttribute("aria-expanded")!=="true")});
+    menu.addEventListener("click",function(e){var b=e.target.closest("[data-n]");if(b){links(false);src[+b.dataset.n].click()}})}
   draw();
 };
 </script>'''
