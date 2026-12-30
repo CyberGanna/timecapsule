@@ -1345,5 +1345,31 @@ box(document.querySelector("#composer #txt"),document.getElementById("stream"),3
 .mu .tcsug .go{font-size:14px;font-weight:500;color:#17C3C8;text-decoration:underline;text-underline-offset:3px;margin-top:2px;justify-self:start}
 .mu .tcsug:focus-visible{outline:2px solid #17C3C8;outline-offset:3px}
 </style>
-<style id="tc-menucard">html body .bkm,html body .mu .bkm,html body .rpm{background:#20264A;border:1px solid #3A4175;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.5)}</style>
+<style id="tc-menucard">html body .bkm,html body .mu .bkm,html body .rpm{background:#20264A;border:1px solid #3A4175;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.5)}html body .mu .bkm button+button{border-top:1px solid rgba(255,255,255,.07);border-radius:0 0 9px 9px}</style>
+<style id="tc-nosug">html body #tcsug{display:none!important}</style>
+<style id="tc-steady">html{scrollbar-gutter:stable;overflow-y:scroll}</style>
+<!--tc-fold--><style id="tc-fold">html body .mu #rlist .sec>.sh{cursor:pointer;user-select:none;-webkit-user-select:none;justify-content:flex-start;align-items:center;gap:10px;min-height:44px}
+html body .mu #rlist .sec>.sh h2{font-size:20px;line-height:1.3;font-weight:600;color:var(--fg,#EEF1FF);margin:0;text-transform:none;letter-spacing:0}
+html body .mu #rlist .sec>.sh h2 span{font-size:inherit;color:inherit;font-weight:inherit;text-transform:none;letter-spacing:0}
+html body .mu #rlist .sec>.sh h2 i{width:10px;height:10px}
+html body .mu #rlist .sec>.sh>span{font-size:16px}
+html body .mu #rlist .sec>.sh>svg{width:14px;height:14px;flex:none;color:#9AA3CF;transition:transform .2s}
+html body .mu #rlist .sec.shut>.sh>svg{transform:rotate(-90deg)}
+html body .mu #rlist .sec>.sh:focus-visible{outline:2px solid #17C3C8;outline-offset:2px;border-radius:6px}
+html body .mu #rlist .sec.shut>.item{display:none}
+html body .mu #rlist .sec.shut>.sh{margin-bottom:0;padding-bottom:0}
+html body .mu #rlist .sec.shut{margin-bottom:0;padding-bottom:0}</style><script>(function(){var L=document.getElementById('rlist');if(!L||L.__fold)return;L.__fold=1;var KEY0='tc-myuni-folded',F={},K0;try{K0=K}catch(e){}
+try{F=JSON.parse(localStorage.getItem(KEY0))||{}}catch(e){}
+var save=function(){try{localStorage.setItem(KEY0,JSON.stringify(F))}catch(e){}};
+var kind=function(){try{return K0.kind}catch(e){return 'book'}};
+var key=function(s){return kind()+'|'+s.querySelector('.sh h2').textContent.trim()};
+function dress(){var all=!document.querySelector('#rpills button[aria-pressed="true"][data-t]:not([data-t=""])'),q=false;try{q=!!S.q.trim()}catch(e){}
+ L.querySelectorAll('.sec').forEach(function(s){var h=s.querySelector(':scope>.sh');if(!h||h.__f)return;h.__f=1;var k=key(s);
+  if(s.querySelector('.item.new')&&F[k]){delete F[k];save()}
+  var shut=!!F[k]&&all&&!q;s.classList.toggle('shut',shut);h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded',String(!shut));
+  h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>')})}
+function flip(h){var s=h.parentNode,shut=s.classList.toggle('shut');h.setAttribute('aria-expanded',String(!shut));var k=key(s);if(shut)F[k]=1;else delete F[k];save()}
+L.addEventListener('click',function(e){var h=e.target.closest('.sh');if(h)flip(h)});
+L.addEventListener('keydown',function(e){var h=e.target.closest('.sh');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(h)}});
+new MutationObserver(dress).observe(L,{childList:true});dress()})();</script><!--/tc-fold-->
 </body></html>
