@@ -9,7 +9,7 @@ Idempotent, marker tc-fold. Run after book-shelves/patch.py, before lang-dormant
 import os, re
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "help", "live-pages", "myuniverse.html")
 CSS = """html body .mu #rlist .sec>.sh{cursor:pointer;user-select:none;-webkit-user-select:none;justify-content:flex-start;align-items:center;gap:10px;min-height:44px}
-html body .mu #rlist .sec>.sh h2{font-size:20px;line-height:1.3;font-weight:600;color:var(--fg,#EEF1FF);margin:0;text-transform:none;letter-spacing:0}
+html body .mu #rlist .sec>.sh h2{font-size:19px;line-height:1.3;font-weight:600;color:var(--fg,#EEF1FF);margin:0;text-transform:none;letter-spacing:0}
 html body .mu #rlist .sec>.sh h2 span{font-size:inherit;color:inherit;font-weight:inherit;text-transform:none;letter-spacing:0}
 html body .mu #rlist .sec>.sh h2 i{width:10px;height:10px}
 html body .mu #rlist .sec>.sh>span{font-size:16px}
