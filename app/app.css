@@ -603,3 +603,74 @@ main{grid-template-columns:minmax(0,1fr)}
 .pfmap{display:block;width:100%;height:520px;border:0;background:transparent}
 .nrow .ntx{min-width:0}
 .ipm{font-size:12.5px;color:var(--mute)}
+
+/* ---------- Chats, after the mock-up's Chats page ---------- */
+.tic .tn,.bnav .tn{position:absolute;top:2px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--teal);color:#0E1430;font:600 11px/17px Sora,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.bnav a{position:relative}.bnav .tn{top:0;right:calc(50% - 24px)}
+main.chatv{max-width:none;padding:0;display:block}
+.chw{display:grid;grid-template-columns:340px minmax(0,1fr);height:calc(100dvh - 64px)}
+.chl{display:flex;flex-direction:column;gap:14px;min-height:0;padding:18px 8px 0 18px;border-right:1px solid var(--line)}
+.chl h1{margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em}
+.chl .sfield,.chl .pills{margin-right:10px}.chl .sfield input{height:40px;font-size:15px;padding-left:40px}.chl .sfield svg{left:13px;width:16px;height:16px;margin-top:-8px}
+.chl .pills{margin-left:0;padding:0;flex:none}.chl .tp{height:30px;padding:0 12px;border-radius:9px;font-size:13.5px}
+#chul{list-style:none;margin:0 0 0 -10px;padding:0 0 12px;overflow-y:auto;flex:1;min-height:0}
+.chrow{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;color:var(--text);text-decoration:none}
+.chrow:hover,.chrow.cur{background:var(--field)}
+.chrow .av{width:46px;height:46px;font-size:18px}
+.chx{flex:1;min-width:0;display:grid;gap:2px}.chx b{font-weight:500;font-size:16px}.chx span{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chr{display:grid;gap:5px;justify-items:end;align-self:start;padding-top:3px}.chr time{font-size:12px;color:var(--mute)}
+.chn{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--teal);color:#0E1430;font:600 12px/20px Sora,sans-serif;font-style:normal;text-align:center}
+.chgrp{padding:14px 10px 4px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.chnone{margin:0;padding:48px 24px;text-align:center;color:var(--mute);font-size:14.5px;line-height:1.55;list-style:none}
+.chnone b{display:block;margin-bottom:4px;color:var(--text);font-size:17px;font-weight:500}
+.cht{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cht>.chnone{margin:auto}
+.chh{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.chback{display:none;width:36px;height:36px;place-items:center;font-size:26px;color:var(--text);text-decoration:none;margin-left:-8px}
+.chwho{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:var(--text);text-decoration:none}
+.chwho span{display:grid;min-width:0}.chwho b{font-weight:500;font-size:17px}.chwho small{font-size:13px;color:var(--mute)}
+.chpf{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--soft)}.chpf svg{width:18px;height:18px}
+.chms{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:20px max(20px,calc(50% - 400px)) 16px}
+.chctx,.chhi{align-self:center;margin:0 0 8px;padding:7px 14px;border:1px dashed var(--line);border-radius:10px;font-size:13px;color:var(--soft);text-align:center}
+.chctx b{color:var(--text);font-weight:600}.chhi{border:0;color:var(--mute)}
+.chday{align-self:center;margin:10px 0 6px;padding:3px 10px;border-radius:8px;background:var(--panel);font-size:12.5px;color:var(--soft)}
+.chm{display:flex;align-items:flex-end;gap:8px;max-width:min(560px,82%)}
+.chm.me{align-self:flex-end}
+.chm .av{width:28px;height:28px;font-size:12px}
+.chbub,.chinv{padding:9px 13px;border-radius:12px 12px 12px 4px;background:var(--panel);font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.chm.me .chbub,.chm.me .chinv{border-radius:12px 12px 4px 12px}.chm.me .chbub{background:var(--violet);color:#fff}
+.chbub time,.chinv time{display:block;margin-top:2px;font-size:11px;text-align:right;opacity:.7}
+.chinv{display:grid;gap:3px;white-space:normal;border:1px solid var(--line);min-width:220px}
+.chinv small{font-size:12px;color:var(--mute)}.chinv b{font-weight:500;font-size:16px}.chinv span{font-size:13.5px;color:var(--soft)}
+.chinv a{justify-self:start;margin-top:6px;color:var(--teal);font-weight:500;font-size:14px;text-decoration:none}
+.chtl{margin:0 max(20px,calc(50% - 400px));padding:12px 0 4px;border-top:1px solid var(--line)}
+.chtl h3{margin:0 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.chtl ul{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}
+.chtl li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.chtl li:last-child{border-bottom:0}
+.chtl li span{flex:1;min-width:0;display:grid}.chtl li b{font-weight:500;font-size:15px}.chtl small{font-size:13px;color:var(--mute)}
+.chtl p{margin:6px 0 10px;font-size:14px;color:var(--soft)}.chtl a{color:var(--teal)}
+.chtl .tvb,.fwlist .tvb{display:inline-flex;flex:none;align-items:center;height:32px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--teal);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.cherr{margin:0 max(20px,calc(50% - 400px)) 6px;font-size:13.5px;color:var(--gold)}
+.chf{display:flex;align-items:flex-end;gap:8px;padding:12px max(20px,calc(50% - 400px)) 16px;border-top:1px solid var(--line)}
+.chfield{flex:1;min-width:0;display:flex;align-items:flex-end;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.chfield:focus-within{border-color:var(--mute)}
+.chfield textarea{flex:1;min-width:0;border:0;background:none;outline:none;resize:none;color:var(--text);font:inherit;font-size:16px;line-height:1.4;padding:11px 14px;min-height:46px;max-height:140px}
+.chiv{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border:0;background:none;color:var(--soft);font:inherit;font-size:14.5px;cursor:pointer}
+.chiv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.chiv:hover,.chiv[aria-expanded=true]{color:var(--teal)}
+.chgo{flex:none;width:46px;height:46px;border:0;border-radius:12px;background:var(--teal);color:#0E1430;display:grid;place-items:center;cursor:pointer}.chgo svg{width:20px;height:20px}
+@media(max-width:860px){
+ .chw{display:block;height:auto}.chl{border:0;padding:18px 16px 90px}.chl .sfield,.chl .pills{margin-right:0}#chul{overflow:visible;margin:0 -10px}
+ .cht{display:none}.chw.open .chl{display:none}.chw.open .cht{display:flex;height:calc(100dvh - 56px)}
+ .chback{display:grid}.chh{padding:10px 16px}.chiv span{display:none}.chiv{padding:0 10px}
+ .chms,.chf{padding-left:14px;padding-right:14px}.chtl,.cherr{margin-left:14px;margin-right:14px}
+ .chf{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ body.chat-open .bnav{display:none}
+}
+/* ---------- Follow and Message on a profile; the Following tab ---------- */
+.pfacts{display:flex;justify-content:center;gap:10px;margin:4px 0 2px}
+.pfbtn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--teal);background:rgba(27,33,68,.55);color:var(--teal);font:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
+.pfbtn svg{width:17px;height:17px}.pfbtn:hover,.pfbtn[aria-pressed=true]{background:rgba(23,195,200,.16)}
+.fwlist{list-style:none;margin:0;padding:0}
+.fwrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.fwrow a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}
+.fwrow a span{display:grid;min-width:0}.fwrow b{font-weight:500;font-size:15px}.fwrow small{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

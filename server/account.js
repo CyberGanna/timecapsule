@@ -48,6 +48,12 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS notes_user ON notes (user_id, at)`,
   // who was invited to a table by name, and by whom; a person's books and films
   `CREATE TABLE IF NOT EXISTS invited (table_id TEXT NOT NULL, user_id TEXT NOT NULL, by_id TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (table_id, user_id))`,
+  // chats between two members (pair = the two ids in order), how far each has read, and who follows whom
+  `CREATE TABLE IF NOT EXISTS msgs (id INTEGER PRIMARY KEY AUTOINCREMENT, pair TEXT NOT NULL, from_id TEXT NOT NULL, to_id TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', table_id TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS msgs_pair ON msgs (pair, id)`,
+  `CREATE INDEX IF NOT EXISTS msgs_to ON msgs (to_id, id)`,
+  `CREATE TABLE IF NOT EXISTS seen (user_id TEXT NOT NULL, other_id TEXT NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (user_id, other_id))`,
+  `CREATE TABLE IF NOT EXISTS follows (user_id TEXT NOT NULL, other_id TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (user_id, other_id))`,
   `CREATE TABLE IF NOT EXISTS universe (user_id TEXT PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS mail_log_at ON mail_log (at)`,
   `CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id)`,
