@@ -21,7 +21,10 @@ STRINGS = {  # English: [it, es, el]
     'Send invite': ["Invia l'invito", 'Enviar invitación', 'Στείλε την πρόσκληση'],
     'Nobody by that name at your past tables. Send them the link instead.': ['Nessuno con questo nome ai tuoi tavoli passati. Mandagli il link.', 'Nadie con ese nombre en tus mesas pasadas. Envíale el enlace.', 'Κανείς με αυτό το όνομα στα περασμένα τραπέζια σου. Στείλε του τον σύνδεσμο.'],
     'Invited': ['Invitati', 'Invitados', 'Προσκλήθηκαν'],
-    'They get it in their notifications.': ['Lo ricevono nelle notifiche.', 'Lo reciben en sus notificaciones.', 'Το βλέπουν στις ειδοποιήσεις τους.'],
+    'They have been notified.': ['Hanno ricevuto la notifica.', 'Ya se les ha notificado.', 'Έχουν ειδοποιηθεί.'],
+    'Send a link': ['Manda un link', 'Enviar un enlace', None],
+    'or': ['oppure', 'o', None],
+    'Send link': ['Manda link', 'Enviar enlace', None],
     'Or send the link': ['Oppure manda il link', 'O envía el enlace', 'Ή στείλε τον σύνδεσμο'],
     'Remove': ['Togli', 'Quitar', 'Αφαίρεση'],
     'Your table is open!': ['Il tuo tavolo è aperto!', '¡Tu mesa está abierta!', 'Το τραπέζι σου άνοιξε!'],
@@ -39,17 +42,34 @@ CSS = '''<style id="tc-ipk-css">.ipk{text-align:left;margin:0}#ipkw{margin-top:1
 .ipk li .ia{width:30px;height:30px;font-size:13px}.ipk li small{display:block;color:#8E96C4;font-size:12px}.ipk li[aria-selected=true],.ipk li:hover{background:rgba(255,255,255,.06)}.ipk li.none{cursor:default;color:#8E96C4;font-size:13px}.ipk li.none:hover{background:none}
 .ipk .ips{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-top:10px;height:40px;padding:0 18px;border-radius:10px;background:#17C3C8;color:#0E1430;font-size:14px;font-weight:600}
 .ipk .ips:focus-visible{outline:2px solid #EEF1FF;outline-offset:2px}.ipk .ipd{margin:10px 0 0;font-size:13.5px;color:#EEF1FF}.ipk .ipd i{font-style:normal;color:#3DDC97;margin-right:6px}.ipk .ipd small{color:#8E96C4;font-size:13px}
-.iporl{margin:18px 0 8px!important;font-size:11.5px!important;line-height:1.4!important;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8E96C4;text-align:left}</style>'''
+.iporl{margin:18px 0 8px!important;font-size:11.5px!important;line-height:1.4!important;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8E96C4;text-align:left}
+.ipk .ipw{display:contents}
+.ipk-c{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px}.ipk-c .ipl,.ipk-c .ipm{grid-column:1/-1}.ipk-c .ipb{grid-column:1;grid-row:2;flex-wrap:nowrap;box-sizing:border-box;min-height:46px}.ipk-c ul{grid-column:1;grid-row:3}
+.ipk-c .ipw{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ipk-c .ipc{display:contents}.ipk-c input{min-width:30px;width:30px}.ipk-c .ipf{flex:none;align-self:flex-end;display:flex}
+.ipk-c .ips{display:grid;place-items:center;margin:0;width:34px;height:34px;padding:0;border-radius:9px}.ipk-c .ips svg{width:18px;height:18px;display:block}.ipk-c .ips[disabled]{opacity:.45;cursor:default}
+.ipk-c .ipor{grid-column:2;grid-row:2;align-self:start;line-height:46px;font-size:13.5px;color:#8E96C4}
+.ipk-c .ipx{grid-column:3;grid-row:2;align-self:start;position:relative;min-width:136px}
+.ipk-c .ipo{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#EEF1FF;font-size:15px;font-weight:400;white-space:nowrap}
+.ipk-c .ipo:focus-visible{outline:2px solid #17C3C8;outline-offset:3px;border-radius:6px}.ipk-c .ipo svg{width:12px;height:12px;flex:none;color:#9AA3CF;transition:transform .2s}.ipk-c .ipo[aria-expanded=true] svg{transform:rotate(180deg)}
+.ipk-c .ipn{position:absolute;z-index:25;top:44px;left:0;right:0;margin:0;padding:5px;list-style:none;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(74,80,128,.5);-webkit-backdrop-filter:blur(36px) saturate(1.3);backdrop-filter:blur(36px) saturate(1.3);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ipk-c .ipn[hidden]{display:none}.ipk-c .ipn li{display:block;margin:0;padding:0;border-radius:0;background:none;border-bottom:1px solid rgba(255,255,255,.14)}.ipk-c .ipn li:last-child{border-bottom:0}.ipk-c .ipn li:hover{background:none}.ipk-c .ipn li{position:relative}
+.ipk-c .ipn button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:9px 9px;margin:2px 0;border-radius:7px;color:#EEF1FF;font-size:14px;white-space:nowrap}.ipk-c .ipn svg{width:18px;height:18px;flex:none}.ipk-c .ipn button:hover{background:rgba(255,255,255,.2)}.ipk-c .ipn button:focus-visible{outline:2px solid #17C3C8;outline-offset:-2px}
+.ipk-c .ipo-s{display:none}@media(max-width:480px){.ipk-c{column-gap:9px}.ipk-c .ipx{min-width:106px}.ipk-c .ipn svg{display:none}.ipk-c .ipo-l{display:none}.ipk-c .ipo-s{display:inline}.ipk-c .ipo{font-size:16px}.ipk-c .ipn button{font-size:15px}}</style>'''
 JS = '''<script id="tc-ipk">
-window.tcIPK=function(root){
+window.tcIPK=function(root,o){
+  var C=!!(o&&o.compact); /* compact: the Invite page's one-line layout */
   var PP=%s, sel=[], act=-1, list=[];
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var ia=function(p){return '<span class="ia" style="--a:'+p[1]+'" aria-hidden="true">'+p[0][0]+'</span>'};
-  root.innerHTML='<div class="ipk"><label class="ipl" for="ipkq">Invite people you\\'ve met</label><div class="ipb"><span class="ipc"></span><input id="ipkq" autocomplete="off" placeholder="Type a name" role="combobox" aria-expanded="false" aria-controls="ipkl"></div><ul id="ipkl" role="listbox" hidden></ul><div class="ipf"></div></div>';
-  var q=root.querySelector("input"),ul=root.querySelector("ul"),chips=root.querySelector(".ipc"),foot=root.querySelector(".ipf");
+  root.innerHTML='<div class="ipk"><label class="ipl" for="ipkq">Invite people you\\'ve met</label><div class="ipb"><span class="ipw"><span class="ipc"></span><input id="ipkq" autocomplete="off" placeholder="Type a name" role="combobox" aria-expanded="false" aria-controls="ipkl"></span></div><ul id="ipkl" role="listbox" hidden></ul><div class="ipf"></div><div class="ipm"></div></div>';
+  var K=root.firstChild;
+  if(C){K.classList.add("ipk-c");K.querySelector(".ipb").appendChild(K.querySelector(".ipf"));
+    K.querySelector(".ipb").insertAdjacentHTML("afterend",'<span class="ipor">or</span><span class="ipx"><button type="button" class="ipo" aria-haspopup="menu" aria-expanded="false"><span class="ipo-l">Send a link</span><span class="ipo-s">Send link</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></span>')}
+  var q=root.querySelector("input"),ul=root.querySelector("ul"),chips=root.querySelector(".ipc"),foot=root.querySelector(".ipf"),msg=root.querySelector(".ipm");
   function draw(){
     chips.innerHTML=sel.map(function(p){return '<span class="chip">'+ia(p)+'<span data-noi18n>'+esc(p[0])+'</span><button type="button" data-rm="'+esc(p[0])+'" aria-label="Remove">×</button></span>'}).join("");
-    foot.innerHTML=sel.length?'<button type="button" class="ips">'+(sel.length>1?'Send invites':'Send invite')+'</button>':"";
+    var lab=sel.length>1?'Send invites':'Send invite';
+    foot.innerHTML=C?'<button type="button" class="ips" aria-label="'+lab+'"'+(sel.length?'':' disabled')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>':sel.length?'<button type="button" class="ips">'+lab+'</button>':"";
     q.placeholder=sel.length?"":"Type a name";
   }
   function sug(){
@@ -60,7 +80,7 @@ window.tcIPK=function(root){
     ul.innerHTML=list.length?list.map(function(p,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i==act)+'">'+ia(p)+'<span><span data-noi18n>'+esc(p[0])+'</span><small><span>Met at</span> <span data-noi18n>'+esc(p[2])+'</span></small></span></li>'}).join(""):'<li class="none">Nobody by that name at your past tables. Send them the link instead.</li>';
     ul.hidden=false;q.setAttribute("aria-expanded","true");
   }
-  function pick(i){var p=list[i];if(!p)return;sel.push(p);q.value="";ul.hidden=true;foot.querySelector(".ipd")&&(foot.innerHTML="");draw();q.focus()}
+  function pick(i){var p=list[i];if(!p)return;sel.push(p);q.value="";ul.hidden=true;msg.innerHTML="";draw();q.focus()}
   function hi(){ul.querySelectorAll("li[data-i]").forEach(function(li){li.setAttribute("aria-selected",String(+li.dataset.i==act))})}
   q.addEventListener("input",sug);
   q.addEventListener("keydown",function(e){
@@ -72,8 +92,21 @@ window.tcIPK=function(root){
   });
   ul.addEventListener("mousedown",function(e){var li=e.target.closest("li[data-i]");if(li){e.preventDefault();pick(+li.dataset.i)}});
   root.querySelector(".ipb").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(b){e.stopPropagation();sel=sel.filter(function(p){return p[0]!=b.dataset.rm});draw();q.focus();return}q.focus()});
-  foot.addEventListener("click",function(e){if(!e.target.closest(".ips"))return;var n=sel.map(function(p){return p[0]});
-    foot.innerHTML='<p class="ipd"><i>✓</i><span>Invited</span> <span data-noi18n>'+esc(n.join(", "))+'</span>. <small>They get it in their notifications.</small></p>';sel=[];chips.innerHTML="";q.placeholder="Type a name"});
+  foot.addEventListener("click",function(e){if(!e.target.closest(".ips")||!sel.length)return;var n=sel.map(function(p){return p[0]});
+    msg.innerHTML='<p class="ipd"><i>✓</i><span>Invited</span> <span data-noi18n>'+esc(n.join(", "))+'</span>. <small>They have been notified.</small></p>';sel=[];draw()});
+  if(C){ /* the link options (everything after the picker) stay closed until Send a link is pressed */
+    var opt=root.querySelector(".ipo"),sib=[];for(var n=root.nextElementSibling;n;n=n.nextElementSibling)sib.push(n);
+    /* no row of big buttons and no list in the page: Send a link is a word with a small arrow that opens a small menu
+       OVER the page, exactly as wide as the button, the names divided by lines; each name presses the page's own (hidden) button */
+    var src=[];sib.forEach(function(n){n.style.display="none";[].push.apply(src,n.querySelectorAll("button,a"))});
+    var menu=document.createElement("ul");menu.className="ipn";menu.setAttribute("role","menu");menu.hidden=true;
+    menu.innerHTML=src.map(function(b,i){return '<li role="none"><button type="button" role="menuitem" data-n="'+i+'">'+((b.querySelector("svg")||{}).outerHTML||"")+'<span>'+esc(b.textContent.trim())+'</span></button></li>'}).join("");opt.parentNode.appendChild(menu);
+    var links=function(v){menu.hidden=!v;opt.setAttribute("aria-expanded",String(v))};
+    opt.addEventListener("click",function(e){e.stopPropagation();links(menu.hidden)});
+    menu.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest("[data-n]");if(b){links(false);src[+b.dataset.n].click()}});
+    /* a tap outside only closes it; nothing underneath reacts */
+    document.addEventListener("click",function(e){if(!menu.hidden&&!opt.parentNode.contains(e.target)){e.preventDefault();e.stopPropagation();links(false)}},true);
+    document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!menu.hidden){links(false);opt.focus()}})}
   draw();
 };
 </script>'''
