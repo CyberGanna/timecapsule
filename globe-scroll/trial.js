@@ -49,12 +49,42 @@
   }
   if(v==="d"){
     /* Gabriele's spiral: turning the globe sideways also carries it south, little by little;
-       three full turns reach the far south, and turning on brings the north back */
+       three full turns reach the far south, and turning on brings the north back.
+       A swipe sets the globe spinning that way; it keeps spinning until the next tap (his ask, "smooth"). */
     var N=12,S=-42,TURNS=3,span=360*TURNS,acc=0,lon0=0,acc0=0,on=false;
+    var vx=0,lx=0,lt=0,spin=0,aim=0,raf=0,last=0,far=false;
     function lat(a){var t=Math.abs(a)%(2*span);if(t>span)t=2*span-t;return N+(S-N)*t/span}
-    cv.addEventListener("pointerdown",function(e){on=e.pointerType!=="mouse";lon0=rot.lon;acc0=acc});
-    cv.addEventListener("pointermove",function(e){if(!on||e.pointerType==="mouse"||!dragging)return;acc=acc0+(rot.lon-lon0);rot.lat=lat(acc)});
-    cv.addEventListener("pointerup",function(){on=false});cv.addEventListener("pointercancel",function(){on=false});
+    function turn(d){rot.lon+=d;acc+=d;rot.lat=lat(acc)}
+    function tick(now){
+      raf=0;var dt=Math.min(50,now-last);last=now;
+      var busy=false;try{busy=!!FLY}catch(e){}
+      if(busy||window.__lpPause){spin=aim=0;return}              /* a dot was tapped, or the globe is out of sight */
+      spin+=(aim-spin)*(1-Math.pow(.992,dt));                     /* eases towards the cruising speed, or to rest */
+      if(Math.abs(spin)<.0008&&aim===0){spin=0;return}
+      if(!dragging)turn(spin*dt);
+      raf=requestAnimationFrame(tick);
+    }
+    function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+    cv.addEventListener("pointerdown",function(e){
+      on=e.pointerType!=="mouse";lon0=rot.lon;acc0=acc;vx=0;lx=e.clientX;lt=e.timeStamp;far=false;
+      if(on&&Math.abs(spin)>.004){aim=0;go();try{moved=true}catch(x){}}   /* a tap while it spins only stops it */
+      else if(on){aim=0}
+    });
+    cv.addEventListener("pointermove",function(e){
+      if(!on||e.pointerType==="mouse"||!dragging)return;
+      acc=acc0+(rot.lon-lon0);rot.lat=lat(acc);
+      var dt=e.timeStamp-lt;if(dt>0){vx=vx*.7+((e.clientX-lx)*90/R/dt)*.3;lx=e.clientX;lt=e.timeStamp}
+      if(Math.abs(rot.lon-lon0)>6)far=true;
+    });
+    cv.addEventListener("pointerup",function(e){
+      if(!on)return;on=false;
+      if(far&&Math.abs(vx)>.02&&e.timeStamp-lt<120){             /* a real flick, not a slow drag that stopped */
+        spin=Math.max(-.25,Math.min(.25,vx));
+        aim=(vx>0?1:-1)*Math.max(.035,Math.min(.09,Math.abs(vx)*.5));   /* settles to a calm, steady turn */
+        go();
+      }
+    });
+    cv.addEventListener("pointercancel",function(){on=false});
   }
   if(v==="b"){
     /* the whole planet on screen, under the words */
