@@ -5,6 +5,7 @@ like the one for cities; a title that is not in the list can still be typed by h
 Source: Wikidata (https://www.wikidata.org), structured data, CC0: free to use, no credit line needed.
 Well-known works only: a book or film is kept when it has an article in at least MIN[kind]
 languages of Wikipedia, and that number is also the order of the suggestions (best known first).
+A book is also kept when it has an article in the English Wikipedia.
 
 Usage: python3 titles/build.py <empty folder for the downloaded answers>
 The folder keeps every answer of the Wikidata query service, so a stopped run picks up where it was.
@@ -69,7 +70,12 @@ def fetch(folder, kind):
         for r in ask(folder, "SELECT ?w ?n WHERE{?w wdt:P31 wd:%s;wikibase:sitelinks ?n FILTER(?n>=%d)}" % (cls, MIN[kind])):
             i = r["w"]["value"].rsplit("/", 1)[1]; known[i] = int(r["n"]["value"])
             if cls in GENRE_CLASS: sure[i] = GENRE_CLASS[cls]
-    ids = sorted(known, key=lambda i: (-known[i], i)); print(kind, len(ids), "works known in", MIN[kind], "languages or more")
+        # a book with an article in the English Wikipedia is kept whatever the number of languages (Gabriele 2026-12-30:
+        # "books of Thomas Sowell are missing": his best known one has five articles; the launch is in English)
+        if kind == "book":
+            for r in ask(folder, "SELECT ?w ?n WHERE{?w wdt:P31 wd:%s;wikibase:sitelinks ?n FILTER(?n<%d) ?p schema:about ?w;schema:isPartOf <https://en.wikipedia.org/>}" % (cls, MIN[kind])):
+                known[r["w"]["value"].rsplit("/", 1)[1]] = int(r["n"]["value"])
+    ids = sorted(known, key=lambda i: (-known[i], i)); print(kind, len(ids), "works known in", MIN[kind], "languages or more" + (", or with an English article" if kind == "book" else ""))
     works = []
     for i in range(0, len(ids), 250):
         q = """SELECT ?w ?l (MIN(YEAR(?d)) AS ?y) (MIN(YEAR(?i)) AS ?y2) (GROUP_CONCAT(DISTINCT ?ml;separator="|") AS ?m) (GROUP_CONCAT(DISTINCT ?gl;separator="|") AS ?g)
