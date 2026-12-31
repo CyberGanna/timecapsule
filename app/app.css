@@ -549,7 +549,9 @@ main{grid-template-columns:minmax(0,1fr)}
 .lcard,.drow,.cc,.ev,.trow{cursor:pointer}
 .td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
 .tdcard{border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 14px 34px rgba(5,7,20,.45)}
-.tdcard .cc-hd{height:120px;display:grid;place-items:center;background:var(--field);color:var(--c)}
+.tdcard .cc-hd{height:auto;aspect-ratio:1120/380;display:grid;place-items:center;background:var(--field);color:var(--c);overflow:hidden}
+.tdcard .cc-hd{position:relative}
+.tdcard .cc-hd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tdcard .cc-hd svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
 .tdin{display:grid;gap:12px;padding:24px 28px 28px}
 .tdin p{margin:0}

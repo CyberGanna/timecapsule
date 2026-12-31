@@ -246,6 +246,8 @@
     if (id !== TID) { SAID = ""; } TID = id; PICK = [];
     if (!t) { show('<section class="intro"><a class="link" href="#">‹ Tables</a><h1>This table is over or was removed.</h1></section>', true); return; }
     var h = hostOf(t), color = T.TOPICS[t.topic] || "#A9B0D6", d = new Date(t.starts_at);
+    /* the picture of the table's topic, the same one every time for this table, as on the mock-up */
+    var pic = window.SDSPics && SDSPics.url(t.topic, t.title);
     var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
     var seats = faces.map(function (p) {
       return '<li><a href="#p=' + esc(p.id) + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + (p.id === t.host ? "<em>Host</em>" + (p.country ? " · " : "") : "") + esc(p.country) + "</small></span></a></li>";
@@ -257,7 +259,7 @@
       : t.people.length >= t.seats ? '<span class="tdon">Every chair is taken</span>'
       : '<button type="button" class="primary" data-pchair="1" aria-pressed="false">Save a chair</button>';
     var note = t.open ? "" : t.host === ME.id ? "The door opens 10 minutes before the start." : "You can give your chair back anytime before the table starts.";
-    show('<section class="td" data-pid="' + esc(t.id) + '"><div class="tdcard" style="--c:' + color + '"><div class="cc-hd">' + TICON + '</div><div class="tdin">' +
+    show('<section class="td" data-pid="' + esc(t.id) + '"><div class="tdcard" style="--c:' + color + '"><div class="cc-hd">' + (pic ? '<img src="' + esc(pic) + '" alt="">' : TICON) + '</div><div class="tdin">' +
       '<p class="tdtop"><span class="cc-topic"><i></i>' + esc(t.topic) + "</span>" + startsIn(t) + "</p><h1>" + esc(t.title) + '</h1><p class="tdhost">with <b>' + (h.id === ME.id ? "you" : esc(h.name)) + "</b>" + (h.country ? " · " + esc(h.country) : "") + "</p>" +
       '<div class="tdacts">' + main + '<button type="button" class="tdinv" aria-expanded="false" aria-controls="inv">' + UP + "Invite</button></div>" +
       (note ? '<p class="fine">' + note + "</p>" : "") + endLink(t) + invitePanel(t) + "</div></div>" +
