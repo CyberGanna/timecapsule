@@ -24,7 +24,7 @@
 .ipk-c .ipo-s{display:none}@media(max-width:480px){.ipk-c{column-gap:9px}.ipk-c .ipx{min-width:106px}.ipk-c .ipo{padding-left:10px}.ipk-c .ipn svg{display:none}.ipk-c .ipo-l{display:none}.ipk-c .ipo-s{display:inline}.ipk-c .ipo{font-size:16px}.ipk-c .ipn button{font-size:15px}}</style><script id="tc-ipk">
 window.tcIPK=function(root,o){
   var C=!!(o&&o.compact); /* compact: the Invite page's one-line layout */
-  var PP=[["Yuki", "#E07A5F", "Where is home?"], ["Lena", "#17C3C8", "Where is home?"], ["Omar", "#F2C14E", "Where is home?"], ["Ana", "#7C5CFF", "Where is home?"], ["Jonas", "#5FA8E0", "Where is home?"], ["Mia", "#E05FA8", "Is happiness a skill?"], ["Kofi", "#3DBE8B", "Is happiness a skill?"], ["Elif", "#C9A0FF", "Is happiness a skill?"], ["Amara", "#FF8A5C", "Is happiness a skill?"], ["Gregory", "#8E7CFF", "Is happiness a skill?"], ["David", "#4FC3F7", "Green technology versus nuclear"], ["Tom", "#F28C8C", "Stoics at the kitchen table"], ["Priya", "#FFB74D", "Is free will an illusion?"], ["Marco", "#81C784", "Stoicism for hard times"], ["Sofia", "#BA68C8", "Stoicism for hard times"], ["Elena", "#4DB6AC", "Is free will an illusion?"]], sel=[], act=-1, list=[];
+  var PP=[["Yuki", "#E07A5F", "Where is home?"], ["Lena", "#17C3C8", "Where is home?", "f"], ["Omar", "#F2C14E", "Where is home?"], ["Ana", "#7C5CFF", "Where is home?"], ["Jonas", "#5FA8E0", "Where is home?"], ["Mia", "#E05FA8", "Is happiness a skill?", "f"], ["Kofi", "#3DBE8B", "Is happiness a skill?"], ["Elif", "#C9A0FF", "Is happiness a skill?"], ["Amara", "#FF8A5C", "Is happiness a skill?"], ["Gregory", "#8E7CFF", "Is happiness a skill?"], ["David", "#4FC3F7", "Green technology versus nuclear"], ["Tom", "#F28C8C", "Stoics at the kitchen table"], ["Priya", "#FFB74D", "Is free will an illusion?", "f"], ["Tomas", "#9BE7C4", "", "f"], ["Tommy", "#FFD166", ""], ["Marco", "#81C784", "Stoicism for hard times"], ["Sofia", "#BA68C8", "Stoicism for hard times"], ["Elena", "#4DB6AC", "Is free will an illusion?"]], sel=[], act=-1, list=[];
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var ia=function(p){return '<span class="ia" style="--a:'+p[1]+'" aria-hidden="true">'+p[0][0]+'</span>'};
   root.innerHTML='<div class="ipk"><label class="ipl" for="ipkq">Invite people you\'ve met</label><div class="ipb"><span class="ipw"><span class="ipc"></span><input id="ipkq" autocomplete="off" placeholder="Type a name" role="combobox" aria-expanded="false" aria-controls="ipkl"></span></div><ul id="ipkl" role="listbox" hidden></ul><div class="ipf"></div><div class="ipm"></div></div>';
@@ -41,9 +41,9 @@ window.tcIPK=function(root,o){
   function sug(){
     var v=q.value.trim().toLowerCase();
     if(!v){ul.hidden=true;q.setAttribute("aria-expanded","false");return}
-    list=PP.filter(function(p){return sel.indexOf(p)<0&&p[0].toLowerCase().indexOf(v)>=0}).sort(function(a,b){return a[0].toLowerCase().indexOf(v)-b[0].toLowerCase().indexOf(v)}).slice(0,5);
+    list=PP.filter(function(p){return sel.indexOf(p)<0&&p[0].toLowerCase().indexOf(v)>=0}).sort(function(a,b){var k=function(p){return (p[3]?0:p[2]?1:2)*100+p[0].toLowerCase().indexOf(v)};return k(a)-k(b)||a[0].localeCompare(b[0])}).slice(0,5);
     act=list.length?0:-1;
-    ul.innerHTML=list.length?list.map(function(p,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i==act)+'">'+ia(p)+'<span><span data-noi18n>'+esc(p[0])+'</span><small><span>Met at</span> <span data-noi18n>'+esc(p[2])+'</span></small></span></li>'}).join(""):'<li class="none">Nobody by that name at your past tables. Send them the link instead.</li>';
+    ul.innerHTML=list.length?list.map(function(p,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i==act)+'">'+ia(p)+'<span><span data-noi18n>'+esc(p[0])+'</span>'+(p[2]?'<small><span>Met at</span> <span data-noi18n>'+esc(p[2])+'</span></small>':p[3]?'<small>Following</small>':'')+'</span></li>'}).join(""):'<li class="none">Nobody by that name at your past tables. Send them the link instead.</li>';
     ul.hidden=false;q.setAttribute("aria-expanded","true");
   }
   function pick(i){var p=list[i];if(!p)return;sel.push(p);q.value="";ul.hidden=true;msg.innerHTML="";draw();q.focus()}
@@ -1520,6 +1520,8 @@ box(document.querySelector("#composer #txt"),document.getElementById("stream"),3
 
 
 
+
+
 <!--tc-invtwo--><style id="tc-invtwo">
 #v-me .fo-send .hero h1,#v-me .ft2 h2{font-size:34px;line-height:1.15;letter-spacing:-.6px;font-weight:500;margin:0 0 10px;text-align:center}
 #v-me .fo-send .hero{padding-top:72px}
@@ -1568,6 +1570,8 @@ if(h&&!document.querySelector('#v-me .coinst')){var c=document.createElement('di
 var s=document.createElement('section');s.className='hero ft2';
 s.innerHTML='<h2>Invite a friend to your table</h2><p><span>Send them your link.</span> <span>Once your friend signs in and takes part in a table, you each receive</span> <b>5 free TimeCoins</b></p>';
 ft.parentNode.insertBefore(s,ft);m.hidden=false;m.removeAttribute('hidden');
+/* the rule tab: what happens when that table fills up (his "Ok", 2026-12-30 9:19 PM ET) */
+[].forEach.call(document.querySelectorAll('#v-rule .lad small'),function(x){if(/^Replaces the 2/.test(x.textContent)&&!/fills up/.test(x.textContent))x.textContent+=' If that table fills up first, it counts the first time you sit at any table together.'});
 /* no table of yours and no chair saved: say so, with the two ways to get one */
 var ul=document.getElementById('tbls');if(ul&&window.TC_NOTABLES)ul.innerHTML='';
 if(ul&&!ul.children.length){ul.hidden=true;var e=document.createElement('p');e.className='ft-none';
