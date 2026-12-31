@@ -7,8 +7,9 @@
   document.documentElement.classList.add("gs","gs-"+v);
   /* the next section shows at the bottom of the first screen */
   css+=".lp-hero-spacer{height:"+(100-PEEK)+"svh!important;min-height:0!important}";
+  /* phones: the teal "Tap a dot to listen in" line (shown after the first listen) is centred (Gabriele 2026-12-31) */
   /* phones: no statistics (Gabriele 2026-12-30: "on mobile I would lose the statistics") */
-  css+="@media (max-width:760px){html.gs body .count{visibility:hidden!important;pointer-events:none!important}html.gs body #glg{top:calc("+(100-PEEK)+"svh - 92px)!important}}";
+  css+="@media (max-width:760px){html.gs body .count{visibility:hidden!important;pointer-events:none!important}html.gs body #glg{top:calc("+(100-PEEK)+"svh - 96px)!important;justify-items:center!important}}";
   css+=".lp-down{display:none!important}";
   css+=".gs-cue{position:absolute;left:0;right:0;top:-54px;display:flex;justify-content:center;pointer-events:none;z-index:8;transition:opacity .4s}"
      +".gs-cue span{display:flex;align-items:center;gap:8px;padding:11px 20px 11px 22px;border-radius:999px;background:#141936;color:#DDE1F7;font:500 17px Sora,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}"
