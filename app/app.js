@@ -627,10 +627,10 @@
     api("person?id=" + encodeURIComponent(id)).then(function (r) {
       if (location.hash !== "#p=" + id) return; /* the person went somewhere else meanwhile */
       if (!r.ok) { show('<section class="intro"><a class="link" href="#people">‹ Everyone</a><h1>This member isn\'t here any more.</h1></section>', true); return; }
-      var p = r.person, place = [p.city, p.country].filter(Boolean).join(", ");
+      var p = r.person, place = [p.city, ({ "United States": "US", "United States of America": "US", "United Kingdom": "UK", "United Arab Emirates": "UAE" })[p.country] || p.country].filter(Boolean).join(", "); /* short country and month keep this line on one row */
       var theirs = DATA.tables.filter(function (t) { return t.people.some(function (x) { return x.id === p.id; }); });
       var said = WORDS.filter(function (w) { return p.words[w[0]]; });
-      var since = "Member since " + new Date(p.since).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      var since = "Member since " + new Date(p.since).toLocaleDateString("en-US", { month: "short", year: "numeric" });
       var meta = (p.tables ? [place, since] : ["New member", place]).filter(Boolean).map(esc).join(" · ");
       PROFILE = p;
       show('<section class="pf"><div class="pfbk" aria-hidden="true">' + (p.backdrop ? '<i style="background-image:url(' + esc(p.backdrop) + ')"></i>' : "") + "</div>" +
