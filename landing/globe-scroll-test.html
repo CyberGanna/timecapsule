@@ -3135,7 +3135,7 @@ box(document.querySelector("#composer #txt"),document.getElementById("stream"),3
   if(v==="d"){
     /* Gabriele's spiral: turning the globe sideways also carries it south, little by little;
        three full turns reach the far south, and turning on brings the north back.
-       A swipe sets the globe spinning that way; it keeps spinning until the next tap (his ask, "smooth"). */
+       A swipe sets the globe spinning that way; it slows down by itself until it stops, or stops at the next tap (his asks, "smooth"). */
     var N=12,S=-42,TURNS=3,span=360*TURNS,acc=0,lon0=0,acc0=0,on=false;
     var vx=0,lx=0,lt=0,spin=0,aim=0,raf=0,last=0,far=false;
     function lat(a){var t=Math.abs(a)%(2*span);if(t>span)t=2*span-t;return N+(S-N)*t/span}
@@ -3144,8 +3144,8 @@ box(document.querySelector("#composer #txt"),document.getElementById("stream"),3
       raf=0;var dt=Math.min(50,now-last);last=now;
       var busy=false;try{busy=!!FLY}catch(e){}
       if(busy||window.__lpPause){spin=aim=0;return}              /* a dot was tapped, or the globe is out of sight */
-      spin+=(aim-spin)*(1-Math.pow(.992,dt));                     /* eases towards the cruising speed, or to rest */
-      if(Math.abs(spin)<.0008&&aim===0){spin=0;return}
+      spin*=Math.pow(aim?.9996:.992,dt);                         /* slows down by itself like a globe spun by hand (about 12 s); a tap brakes it quickly */
+      if(Math.abs(spin)<.0008){spin=aim=0;return}
       if(!dragging)turn(spin*dt);
       raf=requestAnimationFrame(tick);
     }
@@ -3165,7 +3165,7 @@ box(document.querySelector("#composer #txt"),document.getElementById("stream"),3
       if(!on)return;on=false;
       if(far&&Math.abs(vx)>.02&&e.timeStamp-lt<120){             /* a real flick, not a slow drag that stopped */
         spin=Math.max(-.25,Math.min(.25,vx));
-        aim=(vx>0?1:-1)*Math.max(.035,Math.min(.09,Math.abs(vx)*.5));   /* settles to a calm, steady turn */
+        aim=1;                                                 /* coasting */
         go();
       }
     });
