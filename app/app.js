@@ -3,8 +3,11 @@
  *   #enter=...            the link from the email: confirms the address and signs in
  *   signed in             the Tables page: real tables (save a chair, join); the bars of the mock-up
  *   #people               the members, in the look of the People page
- *   #conversations #chats #notifications   there, and empty until they are real
+ *   #chats  #chat=<member> chats between two members, after the mock-up's Chats page
+ *   #conversations #notifications   Conversations is there, and empty until it is real
  *   #q=<words>            search in the real tables and members
+ *   #t=<table>            one table, after the mock-up's table page: a chair, who is coming, invite a member by name
+ *   /app/universe         books and films (app/universe.html); the profile shows them as the mock-up's map (app/map.html)
  *   #p=<member>           a member's profile (your own: a few words about you can be written there)
  *                         any member can host a table (three waiting at most) and remove their own
  *   the owner (ADMIN_EMAIL in Cloudflare) also gets: invite a friend, members, removing any table
@@ -71,25 +74,28 @@
   }
 
   /* ---------- signed in ---------- */
+  var TZ = ""; try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var homeUrl = "home?tz=" + encodeURIComponent(TZ);
   function load() {
-    return api("home").then(function (r) {
+    return api(homeUrl).then(function (r) {
       if (r.ok) {
         if (!r.me.onboarded) { location.replace("/app/join#name"); return; }
         DATA = r; ME = r.me;
+        try { var nx = localStorage.getItem("sds-next"); if (nx) { localStorage.removeItem("sds-next"); if (!location.hash) history.replaceState(null, "", nx); } } catch (e) {}
         return (ME.admin ? api("admin").then(function (a) { ADMIN = a.ok ? a : null; }) : Promise.resolve()).then(route);
       }
-      if (r.error === "signed_out") signin();
+      if (r.error === "signed_out") { if (/^#t=/.test(location.hash)) try { localStorage.setItem("sds-next", location.hash); } catch (e) {} signin(); }
       else if (r.error === "not_configured") { bars(false); show('<section class="intro"><h1>Not open yet.</h1><p class="lead">SitDownSociety is being set up. Come back soon.</p></section>', true); }
       else { bars(false); show('<section class="intro"><h1>That didn\'t work.</h1><p class="lead">Check your connection and open the page again.</p></section>', true); }
     });
   }
-  var reload = function () { return api("home").then(function (r) { if (r.ok) { DATA = r; ME = r.me; } }); };
+  var reload = function () { return api(homeUrl).then(function (r) { if (r.ok) { DATA = r; ME = r.me; } }); };
 
   function menu() {
     bars(true); meBox.hidden = false;
     meBox.innerHTML = '<button type="button" id="mb" aria-haspopup="true" aria-expanded="false" aria-label="Your account">' + av(ME) + '</button><div class="menu" id="mm" hidden>' +
       '<div class="who"><b>' + esc(ME.name) + "</b>" + esc(ME.email) + "</div>" +
-      '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="/app/join#name">Edit my profile</a>' + (ME.admin ? '<a href="#people">Invite a friend</a>' : "") + '<a href="/app/terms">Terms &amp; Privacy</a><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+      '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="/app/universe">My universe</a><a href="/app/join#name">Edit my profile</a>' + (ME.admin ? '<a href="#people">Invite a friend</a>' : "") + '<a href="/app/terms">Terms &amp; Privacy</a><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
   }
   document.addEventListener("click", function (e) {
     var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
@@ -208,6 +214,100 @@
           (g.n === "Starting soon" ? '<ul class="cgrid">' + g.t.map(card).join("") + "</ul>" : '<ul class="agenda">' + g.t.map(evRow).join("") + "</ul>") + "</div>";
       }).join("") + "</div>";
   }
+  /* ---------- one table: the mock-up's table page (table-detail/), without what is not real yet ---------- */
+  var TID = "", PICK = [], SAID = "";
+  var UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11.5H5.5V20h13v-8.5H18"/></svg>';
+  var tableById = function (id) { return DATA.tables.filter(function (t) { return t.id === id; })[0]; };
+  var tableUrl = function (t) { return location.origin + "/app/#t=" + t.id; };
+  function startsIn(t) {
+    var m = Math.round((t.starts_at - DATA.now) / 6e4);
+    if (t.live) return '<span class="lv"><i></i>LIVE</span>';
+    if (t.open) return "<span>Door open · starts " + clock(t.starts_at) + "</span>";
+    if (m < 60) return "<span>Starts in <b>" + m + "</b> min</span>";
+    if (m < 24 * 60) return "<span>Starts in <b>" + Math.floor(m / 60) + "</b> h <b>" + (m % 60) + "</b> min</span>";
+    return "<span>" + esc(dayName(t.starts_at)) + " · " + clock(t.starts_at) + "</span>";
+  }
+  function invitePanel(t) {
+    var inv = t.invited.map(function (id) { return DATA.people.filter(function (p) { return p.id === id; })[0]; }).filter(Boolean).map(function (p) { return p.name; });
+    var link = tableUrl(t), words = encodeURIComponent("Sit with me at “" + t.title + "” on SitDownSociety: " + link);
+    return '<div class="inv" id="inv" hidden><label class="ipl" for="ipq">Invite people you\'ve met</label><div class="ipb"><span class="ipc"></span><input id="ipq" autocomplete="off" placeholder="Type a name" role="combobox" aria-expanded="false" aria-controls="ipl"></div>' +
+      '<ul class="ipsug" id="ipl" role="listbox" hidden></ul><button type="button" class="primary ips" disabled>Send invite</button>' +
+      '<p class="ipd" role="status">' + (inv.length ? "<i>✓</i> Invited " + esc(inv.join(", ")) + ". <small>" + (SAID || "They have been notified.") + "</small>" : "") + "</p>" +
+      '<p class="iporl">Or send the link</p><div class="iplink"><code>' + esc(link) + '</code></div><div class="ipways">' +
+      '<a class="calm" href="https://wa.me/?text=' + words + '" target="_blank" rel="noopener">WhatsApp</a><a class="calm" href="mailto:?subject=' + encodeURIComponent(t.title) + "&body=" + words + '">Email</a><button type="button" class="calm" data-copy="' + esc(link) + '">Copy link</button></div><p class="ipm">The link opens for members.</p></div>';
+  }
+  function tablePage(id) {
+    menu();
+    var t = tableById(id), keepOpen = id === TID && !!$("#inv") && !$("#inv").hidden;
+    if (id !== TID) { SAID = ""; } TID = id; PICK = [];
+    if (!t) { show('<section class="intro"><a class="link" href="#">‹ Tables</a><h1>This table is over or was removed.</h1></section>', true); return; }
+    var h = hostOf(t), color = T.TOPICS[t.topic] || "#A9B0D6", d = new Date(t.starts_at);
+    var faces = [h].concat(t.people.filter(function (p) { return p.id !== t.host; })).filter(function (p) { return p.id; });
+    var seats = faces.map(function (p) {
+      return '<li><a href="#p=' + esc(p.id) + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + (p.id === t.host ? "<em>Host</em>" + (p.country ? " · " : "") : "") + esc(p.country) + "</small></span></a></li>";
+    }).join("");
+    for (var i = faces.length; i < t.seats; i++) seats += '<li><i aria-hidden="true"></i><span>Free chair</span></li>';
+    var main = t.open ? '<a class="primary" data-pjoin href="' + door(t) + '" target="_top">Join table</a>'
+      : t.host === ME.id ? '<span class="tdon">You host this table</span>'
+      : t.mine ? '<button type="button" class="tdon" data-pchair="0" aria-pressed="true">Chair saved</button>'
+      : t.people.length >= t.seats ? '<span class="tdon">Every chair is taken</span>'
+      : '<button type="button" class="primary" data-pchair="1" aria-pressed="false">Save a chair</button>';
+    var note = t.open ? "" : t.host === ME.id ? "The door opens 10 minutes before the start." : "You can give your chair back anytime before the table starts.";
+    show('<section class="td" data-pid="' + esc(t.id) + '"><div class="tdcard" style="--c:' + color + '"><div class="cc-hd">' + TICON + '</div><div class="tdin">' +
+      '<p class="tdtop"><span class="cc-topic"><i></i>' + esc(t.topic) + "</span>" + startsIn(t) + "</p><h1>" + esc(t.title) + '</h1><p class="tdhost">with <b>' + (h.id === ME.id ? "you" : esc(h.name)) + "</b>" + (h.country ? " · " + esc(h.country) : "") + "</p>" +
+      '<div class="tdacts">' + main + '<button type="button" class="tdinv" aria-expanded="false" aria-controls="inv">' + UP + "Invite</button></div>" +
+      (note ? '<p class="fine">' + note + "</p>" : "") + endLink(t) + invitePanel(t) + "</div></div>" +
+      '<div class="tdside"><section><h2>Who\'s coming <span>' + faces.length + " / " + t.seats + '</span></h2><ul class="tdwho">' + seats + "</ul></section>" +
+      "<section><h2>When</h2><p>" + d.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }) + "</p><small>" + clock(t.starts_at) + " – " + clock(t.starts_at + 36e5) + " · your time · <b>60 minutes</b></small></section></div></section>" +
+      '<section class="tdgood"><h2>Good to know</h2><ul><li><b>Listen first</b>Speak in turns and leave a little silence. Anyone can raise a hand.</li><li><b>Camera on, if you can</b>Faces make it a real table.</li><li><b>One hour</b>Arrive a minute early. Late arrivals wait for a pause to be let in.</li></ul></section>', "wide");
+    wirePicker(t);
+    if (keepOpen) { $("#inv").hidden = false; $(".tdinv").setAttribute("aria-expanded", "true"); }
+  }
+  function wirePicker(t) {
+    var box = $("#inv"), btn = $(".tdinv"), q = $("#ipq"), ul = $("#ipl"), send = $(".ips", box), list = [], act = 0;
+    btn.addEventListener("click", function () { box.hidden = !box.hidden; btn.setAttribute("aria-expanded", !box.hidden); if (!box.hidden) q.focus(); });
+    function chips() {
+      $(".ipc", box).innerHTML = PICK.map(function (p) { return '<span class="chip">' + av(p) + "<span>" + esc(p.name) + '</span><button type="button" data-unpick="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '">×</button></span>'; }).join("");
+      q.placeholder = PICK.length ? "" : "Type a name"; send.disabled = !PICK.length; send.textContent = PICK.length > 1 ? "Send invites" : "Send invite";
+    }
+    var close = function () { ul.hidden = true; q.setAttribute("aria-expanded", "false"); };
+    function suggest() {
+      var v = q.value.trim().toLowerCase(); if (!v) { close(); return; }
+      var taken = t.invited.concat(t.people.map(function (p) { return p.id; }), PICK.map(function (p) { return p.id; }), [ME.id]);
+      list = DATA.people.filter(function (p) { return taken.indexOf(p.id) < 0 && p.name.toLowerCase().indexOf(v) >= 0; }).slice(0, 5); act = 0;
+      ul.innerHTML = list.length ? list.map(function (p, i) { return '<li role="option" data-i="' + i + '" aria-selected="' + !i + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + esc(p.met ? "Met at “" + p.met + "”" : p.city) + "</small></span></li>"; }).join("")
+        : '<li class="none">No member to invite by that name. Send them the link instead.</li>';
+      ul.hidden = false; q.setAttribute("aria-expanded", "true");
+    }
+    function pick(i) { if (!list[i]) return; PICK.push(list[i]); q.value = ""; close(); chips(); q.focus(); }
+    q.addEventListener("input", suggest);
+    q.addEventListener("keydown", function (e) {
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && list.length) { e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : list.length - 1)) % list.length; ul.querySelectorAll("[data-i]").forEach(function (li) { li.setAttribute("aria-selected", +li.dataset.i === act); }); }
+      else if (e.key === "Enter" && !ul.hidden) { e.preventDefault(); pick(act); }
+      else if (e.key === "Backspace" && !q.value && PICK.length) { PICK.pop(); chips(); }
+      else if (e.key === "Escape") close();
+    });
+    q.addEventListener("blur", function () { setTimeout(close, 150); });
+    ul.addEventListener("mousedown", function (e) { var li = e.target.closest("[data-i]"); if (li) { e.preventDefault(); pick(+li.dataset.i); } });
+    box.addEventListener("click", function (e) { var x = e.target.closest("[data-unpick]"); if (x) { PICK = PICK.filter(function (p) { return p.id !== x.dataset.unpick; }); chips(); q.focus(); } });
+    send.addEventListener("click", function () {
+      if (!PICK.length) return;
+      var go = function () {
+        send.disabled = true;
+        api("table-invite", { table: t.id, people: PICK.map(function (p) { return p.id; }) }).then(function (r) {
+          if (!r.ok) { send.disabled = false; $(".ipd", box).textContent = say(r); return; }
+          reload().then(function () { if (location.hash === "#t=" + t.id) tablePage(t.id); });
+        });
+      };
+      if (ME.confirmed) go(); else reload().then(function () { if (ME.confirmed) go(); else $(".ipd", box).textContent = SAY.confirm_email; });
+    });
+  }
+  /* a tap on a table in any list opens its page; its buttons and links keep doing their own thing */
+  view.addEventListener("click", function (e) {
+    if (PAGE === "table" || !e.target.closest || e.target.closest("a,button,input,select,textarea,label")) return;
+    var li = e.target.closest("[data-pid]"); if (li && !getSelection().toString()) location.hash = "#t=" + li.dataset.pid;
+  });
+
   /* ---------- People, in the look of the mock-up's People page ---------- */
   var PF = { f: "all", topic: "", sort: "soon" };
   var hosting = function (p) { return DATA.tables.filter(function (t) { return t.host === p.id; })[0]; };
@@ -227,7 +327,7 @@
     var all = list || others().filter(function (p) {
       var t = hosting(p), f = PF.f;
       if (PF.topic && p.topics.indexOf(PF.topic) < 0) return false;
-      return f === "all" || (f === "live" && DATA.tables.some(function (x) { return x.open && x.people.some(function (y) { return y.id === p.id; }); })) || (f === "today" && t && dayDiff(t.starts_at) <= 0);
+      return f === "all" || (f === "follow" && p.follow) || (f === "live" && DATA.tables.some(function (x) { return x.open && x.people.some(function (y) { return y.id === p.id; }); })) || (f === "today" && t && dayDiff(t.starts_at) <= 0);
     });
     if (!list && PF.sort === "soon") all = all.slice().sort(function (a, b) { var x = hosting(a), y = hosting(b); return (x ? x.starts_at : Infinity) - (y ? y.starts_at : Infinity); });
     if (!list && PF.sort === "new") all = all.slice().reverse();
@@ -268,10 +368,156 @@
       '<section class="page"><label class="sfield">' + GLASS + '<input type="search" placeholder="Search conversations" aria-label="Search conversations" autocomplete="off"></label>' + pillRow(["All"]) +
       '<p class="count"><b>0</b> conversations · <b>0</b> topics</p><p class="pfem">No conversations yet. The first ones will show here after the first tables.</p></section>', "wide");
   }
-  function chats() {
+  /* ---------- Chats: the mock-up's Chats page, between two members ---------- */
+  var CH = { list: null, open: "", last: 0, f: "all", q: "", n: 0, tick: 0 };
+  var wideScreen = function () { return matchMedia("(min-width:861px)").matches; };
+  var sameDay = function (a, b) { return new Date(a).toDateString() === new Date(b).toDateString(); };
+  function chatTime(ms) { var d = dayDiff(ms); return d === 0 ? clock(ms) : d > -7 ? new Date(ms).toLocaleDateString("en-US", { weekday: "short" }) : new Date(ms).toLocaleDateString("en-US", { day: "numeric", month: "short" }); }
+  function dayLabel(ms) { var d = dayDiff(ms); return d === 0 ? "Today" : d === -1 ? "Yesterday" : new Date(ms).toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }); }
+  function chatBadge(n) {
+    CH.n = n;
+    document.querySelectorAll('.tchat, .bnav a[href="#chats"]').forEach(function (a) {
+      var i = a.querySelector(".tn");
+      if (n && !i) a.insertAdjacentHTML("beforeend", '<i class="tn" aria-hidden="true"></i>'), i = a.querySelector(".tn"); else if (!n && i) i.remove();
+      if (n) i.textContent = n > 99 ? "99+" : n;
+      if (a.classList.contains("tchat")) a.setAttribute("aria-label", n ? "Chats, " + n + " unread" : "Chats");
+    });
+  }
+  function chatRows() {
+    var ul = $("#chul"); if (!ul || !CH.list) return;
+    var q = CH.q.trim().toLowerCase(), has = function (p) { return !q || p.name.toLowerCase().indexOf(q) >= 0; };
+    var rows = CH.list.filter(function (c) { return has(c.with) && CH.f !== "tables" && (CH.f !== "unread" || c.unread); });
+    var row = function (p, text, when, n) {
+      return '<li><a class="chrow' + (p.id === CH.open ? " cur" : "") + '" href="#chat=' + esc(p.id) + '">' + av(p) + '<span class="chx"><b>' + esc(p.name) + "</b><span>" + text + '</span></span><span class="chr"><time>' + when + "</time>" + (n ? '<i class="chn">' + n + "</i>" : "") + "</span></a></li>";
+    };
+    var html = rows.map(function (c) {
+      var m = c.last, mine = m.from === ME.id;
+      return row(c.with, m.table ? (mine ? "You: Invited to a table" : "Invited you to a table") : (mine ? "You: " : "") + esc(m.text), esc(chatTime(m.at)), c.unread);
+    }).join("");
+    // typing a name also finds members you have not written to yet
+    if (q && CH.f !== "tables" && CH.f !== "unread") {
+      var known = CH.list.map(function (c) { return c.with.id; });
+      var more = others().filter(function (p) { return has(p) && known.indexOf(p.id) < 0; }).slice(0, 8);
+      if (more.length) html += '<li class="chgrp">Members</li>' + more.map(function (p) { return row(p, esc(p.met ? "Met at “" + p.met + "”" : p.city), "", 0); }).join("");
+    }
+    ul.innerHTML = html || '<li class="chnone">' + (CH.f === "tables" ? "<b>No table chats yet</b>" : CH.f === "unread" && CH.list.length ? "<b>Nothing unread</b>" : q ? "<b>No one by that name</b>"
+      : "<b>No chats yet</b>Conversations often carry on after a table. You can message the people you sat with, or anyone from their profile.") + "</li>";
+  }
+  function chatList() {
+    return api("chats").then(function (r) {
+      if (!r.ok) return;
+      CH.list = r.chats; chatBadge(r.unread); chatRows();
+    });
+  }
+  function bubble(m, prev) {
+    var mine = m.from === ME.id, h = "";
+    if (!prev || !sameDay(prev.at, m.at)) h += '<div class="chday">' + esc(dayLabel(m.at)) + "</div>";
+    var body;
+    if (m.table) {
+      var t = m.table;
+      body = '<div class="chinv"><small>' + (mine ? "You invited " + esc(CH.person.name) + " to a table" : "Invited you to a table") + "</small><b>" + esc(t.title || "A table") + "</b>" +
+        (t.over ? "<span>This table is over.</span>" : "<span>" + esc(dayOf(t.starts_at)) + " · " + clock(t.starts_at) + (t.host ? " · with " + esc(t.host) : "") + '</span><a href="#t=' + esc(t.id) + '">See the table</a>') + "<time>" + clock(m.at) + "</time></div>";
+    } else body = '<div class="chbub">' + esc(m.text) + "<time>" + clock(m.at) + "</time></div>";
+    return h + '<div class="chm' + (mine ? " me" : "") + '">' + (mine ? "" : av(CH.person)) + body + "</div>";
+  }
+  function chatAdd(list) {
+    var box = $("#chms"); if (!box || !list.length) return;
+    var near = box.scrollHeight - box.scrollTop - box.clientHeight < 80, html = "";
+    list.forEach(function (m) { if (m.id <= CH.last) return; html += bubble(m, CH.prev); CH.prev = m; CH.last = m.id; });
+    box.insertAdjacentHTML("beforeend", html);
+    if (near) box.scrollTop = box.scrollHeight;
+  }
+  function chatOpen(id) {
+    var pane = $("#cht"); CH.last = 0; CH.prev = null; CH.person = null;
+    api("chat?with=" + encodeURIComponent(id)).then(function (r) {
+      if (CH.open !== id || !pane.isConnected) return;
+      if (!r.ok) { pane.innerHTML = '<p class="chnone"><b>This member isn\'t here any more.</b></p>'; return; }
+      var p = CH.person = r.with;
+      pane.innerHTML = '<header class="chh"><a class="chback" href="#chats" aria-label="Back to chats">‹</a><a class="chwho" href="#p=' + esc(p.id) + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + esc([p.city, p.country].filter(Boolean).join(", ")) + "</small></span></a>" +
+        '<a class="chpf" href="#p=' + esc(p.id) + '" aria-label="Open profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c.6-3.4 3.1-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/></svg></a></header>' +
+        '<div class="chms" id="chms">' + (r.met ? '<p class="chctx">You met at <b>' + esc(r.met) + "</b></p>" : "") + (r.messages.length ? "" : '<p class="chhi">Say hello to ' + esc(p.name) + ".</p>") + "</div>" +
+        '<div class="chtl" id="chtl" hidden></div><p class="cherr" id="cherr" role="alert" hidden></p>' +
+        '<form class="chf" id="chf"><div class="chfield"><textarea id="chtx" rows="1" maxlength="2000" placeholder="Write a message…" aria-label="Write a message" autocomplete="off"></textarea>' +
+        '<button type="button" class="chiv" id="chiv" aria-expanded="false" aria-controls="chtl">' + TICON + '<span>Invite to a table</span></button></div>' +
+        '<button class="chgo" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>';
+      chatAdd(r.messages); $("#chms").scrollTop = 1e9;
+      chatList();
+      var tx = $("#chtx"), fit = function () { tx.style.height = "auto"; tx.style.height = Math.min(140, tx.scrollHeight) + "px"; };
+      tx.addEventListener("input", fit);
+      // Enter sends; Shift or Option with Enter starts a new line (on a phone Enter is a new line and the arrow sends)
+      tx.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.altKey && !e.isComposing && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); $("#chf").requestSubmit(); } });
+      $("#chf").addEventListener("submit", function (e) { e.preventDefault(); var v = tx.value.trim(); if (!v) return; tx.value = ""; fit(); chatSend({ text: v }, v); });
+      $("#chiv").addEventListener("click", function () {
+        var box = $("#chtl"), mine = DATA.tables.filter(function (t) { return t.mine || t.host === ME.id; });
+        box.hidden = !box.hidden; this.setAttribute("aria-expanded", !box.hidden);
+        box.innerHTML = "<h3>Invite " + esc(p.name) + " to a table</h3>" + (mine.length ? "<ul>" + mine.map(function (t) {
+          return '<li><span><b>' + esc(t.title) + "</b><small>" + esc(dayOf(t.starts_at)) + " · " + clock(t.starts_at) + '</small></span><button type="button" class="tvb" data-chtable="' + esc(t.id) + '">Invite</button></li>'; }).join("") + "</ul>"
+          : '<p>You have no table coming up. <a href="#host">Host a table</a> or <a href="#">save a chair</a> first.</p>');
+      });
+      $("#chtl").addEventListener("click", function (e) { var b = e.target.closest("[data-chtable]"); if (!b) return; $("#chtl").hidden = true; $("#chiv").setAttribute("aria-expanded", "false"); chatSend({ table: b.dataset.chtable }); });
+      if (wideScreen()) tx.focus();
+    });
+  }
+  function chatSend(what, back) {
+    var id = CH.open, err = $("#cherr"); what.to = id; err.hidden = true;
+    var go = function () {
+      api("chat", what).then(function (r) {
+        if (CH.open !== id) return;
+        if (!r.ok) { err.textContent = r.error === "too_many" ? "That is a lot of messages. Wait a minute and try again." : say(r); err.hidden = false; if (back && !$("#chtx").value) $("#chtx").value = back; return; }
+        var hi = $(".chhi"); if (hi) hi.remove();
+        chatPoll(true);
+      });
+    };
+    if (ME.confirmed) go(); else reload().then(function () { if (ME.confirmed) go(); else { err.textContent = SAY.confirm_email; err.hidden = false; if (back) $("#chtx").value = back; } });
+  }
+  function chatPoll(now) {
+    if (PAGE !== "chats" || !ME || (document.hidden && !now)) return;
+    CH.tick++;
+    var id = CH.open;
+    if (id && CH.person) api("chat?with=" + encodeURIComponent(id) + "&after=" + CH.last).then(function (r) {
+      if (r.ok && CH.open === id && r.messages.length) { $("#chms").scrollTop = now ? 1e9 : $("#chms").scrollTop; chatAdd(r.messages); if (now) $("#chms").scrollTop = 1e9; chatList(); }
+    });
+    if (!id || CH.tick % 3 === 0) chatList();
+  }
+  setInterval(chatPoll, 4000);
+  function chats(id) {
     menu();
-    show('<section class="page"><h1 class="sm">Chats</h1><label class="sfield">' + GLASS + '<input type="search" placeholder="Search people and tables" aria-label="Search chats" autocomplete="off"></label>' + pillRow(["All", "People", "Tables", "Unread"]) +
-      '<p class="pfem">No chats yet. Messages with people you meet at a table will show here.</p></section>');
+    CH.open = id || "";
+    var pill = function (k, label) { return '<button type="button" class="tp" data-cf="' + k + '" aria-pressed="' + (CH.f === k) + '">' + label + "</button>"; };
+    show('<div class="chw' + (id ? " open" : "") + '"><aside class="chl"><h1>Chats</h1><label class="sfield">' + GLASS + '<input id="chq" type="search" placeholder="Search people and tables" aria-label="Search chats" autocomplete="off" value="' + esc(CH.q) + '"></label>' +
+      '<div class="pills" role="group" aria-label="Show">' + pill("all", "All") + pill("people", "People") + pill("tables", "Tables") + pill("unread", "Unread") + '</div><ul id="chul"></ul></aside>' +
+      '<section class="cht" id="cht">' + (id ? "" : '<p class="chnone"><b>Your chats</b>Pick a chat, or find a member by name.</p>') + "</section></div>");
+    view.className = "chatv"; document.body.classList.toggle("chat-open", !!id);
+    chatRows();
+    $("#chq").addEventListener("input", function () { CH.q = this.value; chatRows(); });
+    var first = chatList();
+    if (id) chatOpen(id);
+    // on a wide screen the newest chat is open, like on the mock-up
+    else first.then(function () { if (location.hash === "#chats" && wideScreen() && CH.list && CH.list.length) location.replace("#chat=" + CH.list[0].with.id); });
+  }
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-cf]"); if (!b) return;
+    CH.f = b.dataset.cf; view.querySelectorAll("[data-cf]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); chatRows();
+  });
+  /* following: only the one who follows ever sees it */
+  view.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-follow]"); if (!b) return;
+    var id = b.dataset.follow, on = b.getAttribute("aria-pressed") !== "true";
+    b.disabled = true;
+    api("follow", { id: id, on: on }).then(function (r) {
+      b.disabled = false; if (!r.ok) return;
+      DATA.people.forEach(function (p) { if (p.id === id) p.follow = on; });
+      if (b.closest(".fwrow") && !on) { var ul = b.closest("ul"); b.closest(".fwrow").remove(); if (!ul.children.length) ul.outerHTML = FWNONE; return; }
+      b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "Following" : "Follow";
+    });
+  });
+  var FWNONE = '<p class="pfem">Nobody yet. <a href="#people">Find your people</a>.</p>';
+  function followingList() {
+    var all = others().filter(function (p) { return p.follow; });
+    return all.length ? '<ul class="fwlist">' + all.map(function (p) {
+      var t = hosting(p);
+      return '<li class="fwrow"><a href="#p=' + esc(p.id) + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + esc(t ? "Hosts " + dayOf(t.starts_at) + ", " + clock(t.starts_at) + " · " + t.title : [p.city, p.country].filter(Boolean).join(", ")) + "</small></span></a>" +
+        '<button type="button" class="tvb" data-follow="' + esc(p.id) + '" aria-pressed="true" aria-label="Unfollow ' + esc(p.name) + '"><span>Following</span></button></li>'; }).join("") + "</ul>" : FWNONE;
   }
   /* The bell: a teal dot while a line is unread. Today the only line is "your table starts in 30 minutes". */
   function bell() {
@@ -286,9 +532,11 @@
   }
   function noteRow(n) {
     var hm = new Date(n.starts_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-    var over = Date.now() > n.starts_at;
-    return '<a class="nrow' + (n.unread ? " new" : "") + '" href="#">' + '<span class="nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>' +
-      '<span class="ntx"><b>' + (over ? "Your table started at " + esc(hm) + "." : "Your table starts at " + esc(hm) + ".") + "</b><span>" + esc(n.title) + '</span></span><span class="nwhen">' + esc(ago(n.at)) + "</span></a>";
+    var asked = n.kind === "invite", over = Date.now() > n.starts_at;
+    var icon = asked ? '<circle cx="9.2" cy="8.4" r="3.3"/><path d="M3.6 19.6c.4-3.4 2.7-5.4 5.6-5.4s5.2 2 5.6 5.4M18 8v6M15 11h6"/>' : '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
+    var head = asked ? esc(n.from || "A member") + " invited you to a table." : (over ? "Your table started at " : "Your table starts at ") + esc(hm) + ".";
+    return '<a class="nrow' + (n.unread ? " new" : "") + '" href="#t=' + esc(n.table) + '"><span class="nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + icon + "</svg></span>" +
+      '<span class="ntx"><b>' + head + "</b><span>" + esc(n.title) + (asked ? " · " + esc(dayOf(n.starts_at)) + ", " + esc(hm) : "") + '</span></span><span class="nwhen">' + esc(ago(n.at)) + "</span></a>";
   }
   function notifications() {
     menu();
@@ -301,7 +549,7 @@
   /* while the page is open, look once a minute: the bell fills in by itself (and the look also lets a due reminder go out) */
   setInterval(function () {
     if (!ME || document.hidden) return;
-    reload().then(function () { bell(); if (PAGE === "notifications") notifications(); });
+    reload().then(function () { bell(); chatBadge(DATA.chats || 0); if (PAGE === "notifications") notifications(); });
   }, 60000);
   view.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-quiet]"); if (!b) return;
@@ -363,10 +611,12 @@
         av(p, "xl") + "<h1>" + esc(p.name) + "</h1>" + (meta ? '<p class="pfmeta">' + meta + "</p>" : "") +
         (p.topics.length ? '<ul class="tops">' + p.topics.map(function (t) { return '<li><i style="--c:' + T.TOPICS[t] + '"></i>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         bioBlock(p) +
+        (p.me ? "" : '<div class="pfacts"><button type="button" class="pfbtn" data-follow="' + esc(p.id) + '" aria-pressed="' + !!p.follow + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="8.5" r="3.5"/><path d="M3 19.5c.8-3.4 3.2-5 6.5-5s5.7 1.6 6.5 5M19 8v6M16 11h6"/></svg><span>' + (p.follow ? "Following" : "Follow") + '</span></button>' +
+          '<a class="pfbtn" href="#chat=' + esc(p.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9a4 4 0 0 1 4 4v4.5a4 4 0 0 1-4 4H12l-4.5 3.5v-3.5A4 4 0 0 1 3.5 13V8.5a4 4 0 0 1 4-4z"/></svg><span>Message</span></a></div>') +
         '<dl class="pfstats">' + stat(p.tables, "Tables") + stat(0, "Conversations") + stat(p.coins, "Tips", true) + "</dl></section>" +
         (p.me && !p.tables ? '<p class="pffill"><span>Your profile fills in as you talk.</span><a href="#">Find your first table</a></p>' : "") +
         /* every section of the Profile page is here; what has nothing real behind it yet stays empty */
-        '<section class="pfuni"><h2 class="pfh2">Universe</h2><p class="pfem">' + (p.me ? "Books and films you love will show here." : "Nothing here yet.") + "</p></section>" +
+        '<section class="pfuni"><h2 class="pfh2">Universe' + (p.me ? '<a href="/app/universe">Add books and films</a>' : "") + '</h2><div id="pfmap"><p class="pfem">' + (p.me ? "Books and films you love will show here." : "Nothing here yet.") + "</p></div></section>" +
         '<section class="pfsec"><div class="pftabs" role="group" aria-label="Profile sections">' +
         [["tb", "Tables"], ["cv", "Conversations"], ["fb", "Feedbacks"]].concat(p.me ? [["fw", "Following"]] : []).map(function (x, i) { return '<button type="button" data-pt="' + x[0] + '" aria-pressed="' + !i + '">' + x[1] + "</button>"; }).join("") + "</div>" +
         '<div data-pp="tb" id="tbs">' + (theirs.length || p.past.length ? '<ul class="list">' +
@@ -379,10 +629,25 @@
             return '<div class="rt"><b>' + esc(t.title) + "</b><small>" + esc(WORDS.filter(function (w) { return t.words[w[0]]; }).map(function (w) { return t.words[w[0]] + " " + w[1]; }).join(" · ")) + "</small></div>"; }).join("") + "</div>" : "")
           : '<p class="pfem">Kind words people leave after a table will show here.</p>') + "</div>" +
         '<div data-pp="cv" hidden><p class="pfem">' + (p.me ? "After a table, its Conversation appears here for you to revisit." : "No conversations yet.") + "</p></div>" +
-        (p.me ? '<div data-pp="fw" hidden><p class="pfem">Nobody yet. <a href="#people">Find your people</a>.</p></div>' : "") + "</section>");
+        (p.me ? '<div data-pp="fw" hidden>' + followingList() + "</div>" : "") + "</section>");
       if (keep != null) window.scrollTo({ top: keep });
+      universeMap(p);
     });
   }
+  /* the map of the Profile page (app/map.html), filled with this member's books and films */
+  function universeMap(p) {
+    var id = p.id;
+    api("universe?id=" + encodeURIComponent(id)).then(function (r) {
+      var box = $("#pfmap");
+      if (!box || location.hash !== "#p=" + id || !r.ok || !r.shelves.some(function (s) { return s.b.length; })) return;
+      try { sessionStorage.setItem("sds-map", JSON.stringify({ shelves: r.shelves, photo: p.photo, name: p.name })); } catch (e) { return; }
+      box.innerHTML = '<iframe class="pfmap" src="/app/map" title="Universe"></iframe>';
+    });
+  }
+  addEventListener("message", function (e) {
+    var f = $(".pfmap");
+    if (f && e.origin === location.origin && e.source === f.contentWindow && e.data && e.data.sdsMap > 0) f.style.height = Math.min(3000, e.data.sdsMap) + "px";
+  });
   /* the rows of the Profile page's Tables tab: a date tile, the question, when and chairs, the topic, one button */
   var tile = function (ms, live) { var d = new Date(ms); return live ? '<span class="dtile lv" aria-hidden="true"><b>LIVE</b></span>' : '<span class="dtile" aria-hidden="true"><u>' + d.toLocaleDateString("en-US", { month: "short" }) + "</u><b>" + d.getDate() + "</b></span>"; };
   var dayOf = function (ms) { var d = new Date(ms); return d.toLocaleDateString("en-US", { weekday: "short" }) + " " + d.getDate() + " " + d.toLocaleDateString("en-US", { month: "short" }); };
@@ -443,16 +708,20 @@
     var h = location.hash, m = h.match(/^#p=([a-f0-9]{16})$/), q = h.match(/^#q=(.+)$/), words = "";
     if (q) { try { words = decodeURIComponent(q[1]).trim(); } catch (e) {} }
     PROFILE = null;
-    PAGE = m ? "profile" : words ? "search" : { "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
+    var tb = h.match(/^#t=([a-z0-9-]{3,60})$/), ch = h.match(/^#chat=([a-f0-9]{16})$/);
+    if (ch && ME && ch[1] === ME.id) ch = null;
+    document.body.classList.remove("chat-open");
+    PAGE = m ? "profile" : tb ? "table" : ch ? "chats" : words ? "search" : { "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
     document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     topBar.querySelectorAll(".tic").forEach(function (a) { if (a.getAttribute("href") === "#" + PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    bell();
+    bell(); if (PAGE !== "chats") chatBadge((DATA && DATA.chats) || 0);
     if (!words) { topBar.classList.remove("sopen"); topBar.querySelectorAll("[data-q]").forEach(function (i) { i.value = ""; }); }
     if (m) profile(m[1]);
+    else if (tb) tablePage(tb[1]);
     else if (words) search(words);
     else if (PAGE === "people") people();
     else if (PAGE === "conversations") conversations();
-    else if (PAGE === "chats") chats();
+    else if (PAGE === "chats") chats(ch && ch[1]);
     else if (PAGE === "notifications") notifications();
     else {
       home();

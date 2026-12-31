@@ -46,12 +46,21 @@ const SCHEMA = [
   // what the bell shows a person: today only "your table starts in 30 minutes"
   `CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, kind TEXT NOT NULL, table_id TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', starts_at INTEGER, at INTEGER NOT NULL, read_at INTEGER)`,
   `CREATE INDEX IF NOT EXISTS notes_user ON notes (user_id, at)`,
+  // who was invited to a table by name, and by whom; a person's books and films
+  `CREATE TABLE IF NOT EXISTS invited (table_id TEXT NOT NULL, user_id TEXT NOT NULL, by_id TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (table_id, user_id))`,
+  // chats between two members (pair = the two ids in order), how far each has read, and who follows whom
+  `CREATE TABLE IF NOT EXISTS msgs (id INTEGER PRIMARY KEY AUTOINCREMENT, pair TEXT NOT NULL, from_id TEXT NOT NULL, to_id TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', table_id TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS msgs_pair ON msgs (pair, id)`,
+  `CREATE INDEX IF NOT EXISTS msgs_to ON msgs (to_id, id)`,
+  `CREATE TABLE IF NOT EXISTS seen (user_id TEXT NOT NULL, other_id TEXT NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (user_id, other_id))`,
+  `CREATE TABLE IF NOT EXISTS follows (user_id TEXT NOT NULL, other_id TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (user_id, other_id))`,
+  `CREATE TABLE IF NOT EXISTS universe (user_id TEXT PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS mail_log_at ON mail_log (at)`,
   `CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id)`,
 ];
 
 // Columns added after the first people signed up: a database made earlier gets them here.
-const LATER = { users: { bio: "TEXT NOT NULL DEFAULT ''" }, tbls: { reminded_at: "INTEGER" } };
+const LATER = { users: { bio: "TEXT NOT NULL DEFAULT ''", tz: "TEXT NOT NULL DEFAULT ''" }, tbls: { reminded_at: "INTEGER" }, notes: { from_id: "TEXT NOT NULL DEFAULT ''" } };
 async function grow(d) {
   for (const [table, cols] of Object.entries(LATER)) {
     const have = (await d.prepare(`PRAGMA table_info(${table})`).all()).results.map((c) => c.name);
@@ -229,6 +238,13 @@ export const LETTERS = {
     lines: ["Conversations are better with people you know.", "SitDownSociety is a place to **share ideas, brainstorm and learn**.", "Join **live video conversations in small groups**. Host your own or join others.", "We're opening to a small circle of friends first. Setting up takes **about a minute**."],
     button: "Join SitDownSociety", url,
     foot: (from || "A friend") + " entered your email address to invite you. We won't write to you again unless you join." }) }),
+  /* a member invites a member to a table, by name (Gabriele 2026-12-29): after the sample "join a table" email,
+     without its personal note, coins line and non-member footer */
+  table: (url, t) => ({ subject: t.from + " invited you: " + t.title, ...letter({
+    title: t.from + " invited you to a table.",
+    lines: [{ b: t.title, rest: t.host ? ", hosted by " + t.host + "." : "" }, t.when, "A live video conversation in a small group, about an hour."],
+    button: "Take a chair", url, peek: t.title,
+    foot: "You're getting this email because " + t.from + ", a member, invited you to this table." }) }),
   /* the words of the sample reminder (emails/templates/reminder.en.html), 30 minutes before (Gabriele 2026-12-27: "just one 30min before") */
   reminder: (url, t) => ({ subject: "Starts in " + t.mins + " minutes: " + t.title, ...letter({
     title: "Your table starts in " + t.mins + " minutes.",
@@ -236,6 +252,10 @@ export const LETTERS = {
     button: "Open the table", url, peek: t.title,
     foot: "You're getting this email because you " + (t.mine ? "are hosting this table" : "saved a chair at this table") + ". Can't make it? Give your chair back on the Tables page so someone else can sit." }) }),
 };
+
+// "Wednesday, December 30, 7:00 PM EST", in the reader's time zone when we know it
+export function goodZone(z) { try { if (!z || String(z).length > 60) return ""; new Intl.DateTimeFormat("en-US", { timeZone: z }); return String(z); } catch (e) { return ""; } }
+export const sayWhen = (ms, zone) => new Intl.DateTimeFormat("en-US", { timeZone: goodZone(zone) || "UTC", weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(ms));
 
 // ---- reminders ---------------------------------------------------------------
 export const REMIND_BEFORE = 30 * 6e4;   // one reminder, 30 minutes before the table

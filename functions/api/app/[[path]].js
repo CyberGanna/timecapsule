@@ -13,6 +13,11 @@
 //   GET  home                  tables and people, for the members' page
 //   GET  person?id=ID          one member's profile: what they said about themselves and what they did here
 //   POST chair {table, on}     save a chair, or give it back
+//   POST table-invite {table, people}  invite members to a table by name: a line on their bell and an email
+//   GET  chats                 my chats, newest first / GET chat?with=ID&after=N  one chat (and marks it read)
+//   POST chat {to, text | table}   write to a member, or pass them a table
+//   POST follow {id, on}       follow a member, or stop (only the follower ever sees it)
+//   GET  universe?id=ID / POST universe {shelves}   a member's books and films (anyone signed in may read them)
 //   POST table {title, topic, starts_at}   host a table (any member with a confirmed email)
 //   POST table-end {id}        take a table away: its host, or the owner
 //   GET  rate / POST rate      what a person says about a table afterwards: in rate.js, next to this file
@@ -21,7 +26,7 @@
 //   POST signout / POST delete
 //   admin (the owner only): GET admin, POST invite, POST invite-revoke
 import { db, json, now, member, startSession, endSession, makeLink, useLink, mailReady, mayMail, sendMail, LETTERS,
-  remind, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, topicName, TOPICS } from "../../../server/account.js";
+  remind, goodZone, sayWhen, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, topicName, TOPICS } from "../../../server/account.js";
 
 const MAX_PHOTO = 90000; // a 256 x 256 JPEG as text is about 20,000 characters
 
@@ -48,7 +53,7 @@ export async function onRequest(context) {
     if (path !== "tick" && context.waitUntil) context.waitUntil(remind(env, ctx.url.origin).catch((e) => console.log("remind failed", String(e))));
     const key = method + " " + path.replace(/^photo\/.+$/, "photo");
     const open = { "GET setup": () => setup(env), "GET invite": invite, "POST start": start, "POST signin": signin, "POST enter": enter, "POST signout": signout, "GET me": getMe, "GET tick": tick };
-    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable, "POST notes-read": notesRead };
+    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable, "POST notes-read": notesRead, "POST table-invite": inviteToTable, "GET chats": chatList, "GET chat": chatWith, "POST chat": chatSend, "POST follow": follow, "GET universe": getUniverse, "POST universe": saveUniverse };
     const admin = { "GET admin": adminHome, "POST invite": newInvite, "POST invite-revoke": revokeInvite };
     if (open[key]) return await open[key](ctx);
     if (mine[key]) return me ? await mine[key](ctx, path) : json({ error: "signed_out" }, 401);
@@ -239,7 +244,13 @@ async function removeMe({ request, env, d, me }) {
     d.prepare("DELETE FROM sat WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM chairs WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM tbls WHERE host_id = ?").bind(me.id),
-    d.prepare("DELETE FROM notes WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM notes WHERE user_id = ?1 OR from_id = ?1").bind(me.id),
+    d.prepare("DELETE FROM invited WHERE user_id = ?1 OR by_id = ?1").bind(me.id),
+    d.prepare("DELETE FROM invited WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
+    d.prepare("DELETE FROM universe WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM msgs WHERE from_id = ?1 OR to_id = ?1").bind(me.id),
+    d.prepare("DELETE FROM seen WHERE user_id = ?1 OR other_id = ?1").bind(me.id),
+    d.prepare("DELETE FROM follows WHERE user_id = ?1 OR other_id = ?1").bind(me.id),
     d.prepare("DELETE FROM notes WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM photos WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM links WHERE user_id = ?").bind(me.id),
@@ -254,8 +265,13 @@ async function removeMe({ request, env, d, me }) {
 const OPEN_BEFORE = 10 * 6e4;     // the door opens 10 minutes before the hour
 const LASTS = 3 * 36e5;           // a table leaves the list 3 hours after its start
 
-async function home({ env, d, me }) {
+async function home({ env, d, me, url }) {
   const t = now();
+  const zone = goodZone(url.searchParams.get("tz"));
+  if (zone && zone !== me.tz) await d.prepare("UPDATE users SET tz = ? WHERE id = ?").bind(zone, me.id).run();
+  const unread = await d.prepare(UNREAD + ")").bind(me.id).first();
+  const mine = (await d.prepare("SELECT other_id FROM follows WHERE user_id = ?").bind(me.id).all()).results.map((r) => r.other_id);
+  const asked = (await d.prepare("SELECT table_id, user_id FROM invited WHERE by_id = ? ORDER BY at").bind(me.id).all()).results;
   const tables = (await d.prepare("SELECT * FROM tbls WHERE ended_at IS NULL AND starts_at > ? ORDER BY starts_at").bind(t - LASTS).all()).results;
   const people = (await d.prepare("SELECT * FROM users WHERE onboarded_at IS NOT NULL ORDER BY onboarded_at").all()).results;
   const byId = Object.fromEntries(people.map((u) => [u.id, u]));
@@ -266,18 +282,20 @@ async function home({ env, d, me }) {
   const met = Object.fromEntries((await d.prepare("SELECT s.user_id, t.title FROM sat s JOIN sat m ON m.table_id = s.table_id AND m.user_id = ?1 JOIN tbls t ON t.id = s.table_id WHERE s.user_id != ?1 ORDER BY t.starts_at").bind(me.id).all()).results.map((r) => [r.user_id, r.title]));
   // the bell: the last lines for this person, newest first; a month is kept
   await d.prepare("DELETE FROM notes WHERE at < ?").bind(t - 30 * 864e5).run();
-  const notes = (await d.prepare("SELECT id, kind, table_id, title, starts_at, at, read_at FROM notes WHERE user_id = ? ORDER BY at DESC LIMIT 30").bind(me.id).all()).results;
+  const notes = (await d.prepare("SELECT n.id, n.kind, n.table_id, n.title, n.starts_at, n.at, n.read_at, f.name AS from_name FROM notes n LEFT JOIN users f ON f.id = n.from_id WHERE n.user_id = ? ORDER BY n.at DESC LIMIT 30").bind(me.id).all()).results;
   return json({
     ok: true,
     me: own(env, me),
     now: t,
-    notes: notes.map((n) => ({ id: n.id, kind: n.kind, table: n.table_id, title: n.title, starts_at: n.starts_at, at: n.at, unread: !n.read_at })),
+    notes: notes.map((n) => ({ id: n.id, kind: n.kind, table: n.table_id, title: n.title, starts_at: n.starts_at, at: n.at, from: n.from_name || "", unread: !n.read_at })),
     tables: tables.map((x) => {
       const ids = [x.host_id, ...chairs.filter((c) => c.table_id === x.id && c.user_id !== x.host_id).map((c) => c.user_id)].filter((id) => byId[id]);
       return { id: x.id, title: x.title, topic: topicName(x.topic), starts_at: x.starts_at, seats: x.seats, host: x.host_id,
-        people: ids.map((id) => publicPerson(byId[id])), mine: ids.includes(me.id), open: t >= x.starts_at - OPEN_BEFORE, live: t >= x.starts_at };
+        people: ids.map((id) => publicPerson(byId[id])), mine: ids.includes(me.id), open: t >= x.starts_at - OPEN_BEFORE, live: t >= x.starts_at,
+        invited: asked.filter((a) => a.table_id === x.id && byId[a.user_id]).map((a) => a.user_id) };
     }),
-    people: people.map((u) => ({ ...publicPerson(u), tables: sat[u.id] || 0, coins: coins[u.id] || 0, met: met[u.id] || "" })),
+    chats: unread.n,
+    people: people.map((u) => ({ ...publicPerson(u), tables: sat[u.id] || 0, coins: coins[u.id] || 0, met: met[u.id] || "", follow: mine.includes(u.id) })),
   });
 }
 
@@ -299,7 +317,8 @@ async function person({ d, me, url }) {
   const byTable = [];
   for (const r of rows) { let x = byTable.find((b) => b.id === r.id); if (!x) byTable.push(x = { id: r.id, title: r.title, starts_at: r.starts_at, words: {} }); x.words[r.word] = r.n; }
   return json({ ok: true, person: { ...publicPerson(u), since: u.onboarded_at, tables: sat.n, hosted: hosted.n, coins: coins.n, past: past.map((t) => ({ ...t, topic: topicName(t.topic) })), said: byTable.slice(0, 20),
-    words: Object.fromEntries(said.map((r) => [r.word, r.n])), me: u.id === me.id } });
+    words: Object.fromEntries(said.map((r) => [r.word, r.n])), me: u.id === me.id,
+    follow: !!(await d.prepare("SELECT 1 FROM follows WHERE user_id = ? AND other_id = ?").bind(me.id, u.id).first()) } });
 }
 
 async function chair({ d, me, body }) {
@@ -311,6 +330,134 @@ async function chair({ d, me, body }) {
     if (me.id !== t.host_id && n.n + 1 >= t.seats) return json({ error: "table_full" }, 409);
     await d.prepare("INSERT OR IGNORE INTO chairs (table_id, user_id, created_at) VALUES (?, ?, ?)").bind(t.id, me.id, now()).run();
   } else await d.prepare("DELETE FROM chairs WHERE table_id = ? AND user_id = ?").bind(t.id, me.id).run();
+  return json({ ok: true });
+}
+
+// ---- invite a member to a table by name ---------------------------------------
+const INVITES_A_DAY = 40;
+async function inviteToTable({ env, d, me, body, url }) {
+  if (!me.confirmed_at) return json({ error: "confirm_email" }, 403);
+  if (!me.onboarded_at) return json({ error: "no_name" }, 403);
+  const t = await d.prepare("SELECT * FROM tbls WHERE id = ? AND ended_at IS NULL AND starts_at > ?").bind(String(body.table || ""), now() - LASTS).first();
+  if (!t) return json({ error: "no_table" }, 404);
+  const ids = [...new Set(Array.isArray(body.people) ? body.people.map(String) : [])].filter((id) => /^[a-f0-9]{16}$/.test(id) && id !== me.id).slice(0, 8);
+  const sent = await d.prepare("SELECT COUNT(*) AS n FROM invited WHERE by_id = ? AND at > ?").bind(me.id, now() - 864e5).first();
+  if (sent.n + ids.length > INVITES_A_DAY) return json({ error: "too_many" }, 429);
+  const host = await d.prepare("SELECT name FROM users WHERE id = ?").bind(t.host_id).first();
+  const done = [];
+  for (const id of ids) {
+    // only members, and nobody who already has a chair
+    const u = await d.prepare("SELECT u.* FROM users u WHERE u.id = ?1 AND u.onboarded_at IS NOT NULL AND u.id != ?2 AND NOT EXISTS (SELECT 1 FROM chairs c WHERE c.table_id = ?3 AND c.user_id = u.id)").bind(id, t.host_id, t.id).first();
+    if (!u) continue;
+    // once per person and table, whoever asks
+    const put = await d.prepare("INSERT OR IGNORE INTO invited (table_id, user_id, by_id, at) VALUES (?, ?, ?, ?)").bind(t.id, u.id, me.id, now()).run();
+    done.push(u.id);
+    if (!put.meta.changes) continue;
+    await d.prepare("INSERT INTO notes (user_id, kind, table_id, title, starts_at, at, from_id) VALUES (?, 'invite', ?, ?, ?, ?, ?)").bind(u.id, t.id, t.title, t.starts_at, now(), me.id).run();
+    if (u.confirmed_at && mailReady(env) && (await mayMail(env, u.email, "")))
+      await sendMail(env, u.email, LETTERS.table(url.origin + "/app/#t=" + t.id, { from: me.name, title: t.title, host: t.host_id === me.id ? "" : (host && host.name) || "", when: sayWhen(t.starts_at, u.tz || me.tz) }));
+  }
+  return json({ ok: true, invited: done });
+}
+
+// ---- chats between two members ----------------------------------------------------
+const UNREAD = "SELECT COUNT(*) AS n FROM msgs m WHERE m.to_id = ?1 AND m.id > COALESCE((SELECT s.last FROM seen s WHERE s.user_id = ?1 AND s.other_id = m.from_id), 0";
+const pairOf = (a, b) => (a < b ? a + b : b + a);
+const otherMember = async (d, me, id) => (/^[a-f0-9]{16}$/.test(String(id || "")) && id !== me.id ? d.prepare("SELECT * FROM users WHERE id = ? AND onboarded_at IS NOT NULL").bind(id).first() : null);
+// a table passed along in a chat is shown as a card, with what it is now
+async function withTables(d, rows) {
+  const ids = [...new Set(rows.map((m) => m.table_id).filter(Boolean))], by = {};
+  for (const id of ids.slice(0, 50)) {
+    const t = await d.prepare("SELECT t.id, t.title, t.topic, t.starts_at, t.ended_at, u.name AS host FROM tbls t LEFT JOIN users u ON u.id = t.host_id WHERE t.id = ?").bind(id).first();
+    if (t) by[id] = { id: t.id, title: t.title, topic: topicName(t.topic), starts_at: t.starts_at, host: t.host || "", over: !!t.ended_at || t.starts_at < now() - LASTS };
+  }
+  return rows.map((m) => ({ id: m.id, from: m.from_id, text: m.body, at: m.at, table: m.table_id ? by[m.table_id] || { id: "", title: "", over: true } : null }));
+}
+async function chatList({ d, me }) {
+  const last = (await d.prepare("SELECT * FROM msgs WHERE id IN (SELECT MAX(id) FROM msgs WHERE from_id = ?1 OR to_id = ?1 GROUP BY pair) ORDER BY id DESC LIMIT 100").bind(me.id).all()).results;
+  const news = Object.fromEntries((await d.prepare("SELECT m.from_id, COUNT(*) AS n FROM msgs m WHERE m.to_id = ?1 AND m.id > COALESCE((SELECT s.last FROM seen s WHERE s.user_id = ?1 AND s.other_id = m.from_id), 0) GROUP BY m.from_id").bind(me.id).all()).results.map((r) => [r.from_id, r.n]));
+  const out = [];
+  for (const m of await withTables(d, last)) {
+    const row = last.find((x) => x.id === m.id), id = row.from_id === me.id ? row.to_id : row.from_id;
+    const u = await d.prepare("SELECT * FROM users WHERE id = ? AND onboarded_at IS NOT NULL").bind(id).first();
+    if (u) out.push({ with: publicPerson(u), last: m, unread: news[id] || 0 });
+  }
+  return json({ ok: true, chats: out, unread: Object.values(news).reduce((a, b) => a + b, 0) });
+}
+async function chatWith({ d, me, url }) {
+  const u = await otherMember(d, me, url.searchParams.get("with"));
+  if (!u) return json({ error: "no_person" }, 404);
+  const after = Math.max(0, parseInt(url.searchParams.get("after"), 10) || 0);
+  const rows = after
+    ? (await d.prepare("SELECT * FROM msgs WHERE pair = ? AND id > ? ORDER BY id LIMIT 200").bind(pairOf(me.id, u.id), after).all()).results
+    : (await d.prepare("SELECT * FROM msgs WHERE pair = ? ORDER BY id DESC LIMIT 200").bind(pairOf(me.id, u.id)).all()).results.reverse();
+  const top = rows.length ? rows[rows.length - 1].id : 0;
+  if (top) await d.prepare("INSERT INTO seen (user_id, other_id, last) VALUES (?, ?, ?) ON CONFLICT (user_id, other_id) DO UPDATE SET last = MAX(last, excluded.last)").bind(me.id, u.id, top).run();
+  const met = await d.prepare("SELECT t.title FROM sat s JOIN sat m ON m.table_id = s.table_id AND m.user_id = ?1 JOIN tbls t ON t.id = s.table_id WHERE s.user_id = ?2 ORDER BY t.starts_at DESC LIMIT 1").bind(me.id, u.id).first();
+  return json({ ok: true, with: publicPerson(u), met: met ? met.title : "", messages: await withTables(d, rows) });
+}
+const CHAT_A_MINUTE = 30, CHAT_A_DAY = 600;
+async function chatSend({ d, me, body }) {
+  if (!me.confirmed_at) return json({ error: "confirm_email" }, 403);
+  if (!me.onboarded_at) return json({ error: "no_name" }, 403);
+  const u = await otherMember(d, me, body.to);
+  if (!u) return json({ error: "no_person" }, 404);
+  // the words keep their line breaks; nothing else is special
+  const text = String(body.text || "").replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 2000);
+  let table = "";
+  if (body.table) {
+    const t = await d.prepare("SELECT id FROM tbls WHERE id = ? AND ended_at IS NULL AND starts_at > ?").bind(String(body.table), now() - LASTS).first();
+    if (!t) return json({ error: "no_table" }, 404);
+    table = t.id;
+  }
+  if (!text && !table) return json({ error: "no_words" }, 400);
+  const sent = await d.prepare("SELECT SUM(at > ?2) AS minute, COUNT(*) AS day FROM msgs WHERE from_id = ?1 AND at > ?3").bind(me.id, now() - 6e4, now() - 864e5).first();
+  if (sent.minute >= CHAT_A_MINUTE || sent.day >= CHAT_A_DAY) return json({ error: "too_many" }, 429);
+  const put = await d.prepare("INSERT INTO msgs (pair, from_id, to_id, body, table_id, at) VALUES (?, ?, ?, ?, ?, ?)").bind(pairOf(me.id, u.id), me.id, u.id, table ? "" : text, table, now()).run();
+  return json({ ok: true, id: put.meta.last_row_id });
+}
+
+// ---- following: private to the one who follows ---------------------------------
+async function follow({ d, me, body }) {
+  const u = await otherMember(d, me, body.id);
+  if (!u) return json({ error: "no_person" }, 404);
+  if (body.on) await d.prepare("INSERT OR IGNORE INTO follows (user_id, other_id, at) VALUES (?, ?, ?)").bind(me.id, u.id, now()).run();
+  else await d.prepare("DELETE FROM follows WHERE user_id = ? AND other_id = ?").bind(me.id, u.id).run();
+  return json({ ok: true, on: !!body.on });
+}
+
+// ---- a member's books and films ------------------------------------------------
+// The shape the My universe page works with: shelves (books) and genres (films, g), each with its titles.
+function safeShelves(a) {
+  if (!Array.isArray(a)) return null;
+  let room = 600;
+  return a.slice(0, 60).map((s) => {
+    if (!s || !Array.isArray(s.b)) return null;
+    const out = { n: line(s.n, 40), c: /^#[0-9a-fA-F]{6}$/.test(s.c) ? s.c : "#A9B0D6", b: [] };
+    if (s.g) out.g = 1;
+    for (const x of s.b) {
+      if (!x || !line(x.t, 120) || room <= 0) continue;
+      room--;
+      const y = { t: line(x.t, 120), a: line(x.a, 80), k: x.k === "film" ? "film" : "book", imp: ["yes", "maybe", "no"].includes(x.imp) ? x.imp : "maybe" };
+      if (Array.isArray(x.tp)) y.tp = x.tp.map(topicName).filter((v) => TOPICS.includes(v)).slice(0, 3);
+      out.b.push(y);
+    }
+    return out.n ? out : null;
+  }).filter(Boolean);
+}
+async function getUniverse({ d, me, url }) {
+  const id = url.searchParams.get("id") || me.id;
+  const u = /^[a-f0-9]{16}$/.test(id) ? await d.prepare("SELECT id, name FROM users WHERE id = ?").bind(id).first() : null;
+  if (!u) return json({ error: "no_person" }, 404);
+  const row = await d.prepare("SELECT data FROM universe WHERE user_id = ?").bind(u.id).first();
+  let shelves = [];
+  try { shelves = safeShelves(JSON.parse(row.data)) || []; } catch (e) {}
+  return json({ ok: true, shelves, me: u.id === me.id, id: u.id, name: u.name });
+}
+async function saveUniverse({ d, me, body }) {
+  const shelves = safeShelves(body.shelves);
+  if (!shelves) return json({ error: "bad_universe" }, 400);
+  await d.prepare("INSERT INTO universe (user_id, data, at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET data = excluded.data, at = excluded.at").bind(me.id, JSON.stringify(shelves), now()).run();
   return json({ ok: true });
 }
 
