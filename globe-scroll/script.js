@@ -1,9 +1,41 @@
-/* touch screens: the page always scrolls; the globe turns sideways, spirals south, and a flick spins it (globe-scroll/) */
+/* touch screens: the page always scrolls; the globe turns sideways, spirals south, and a flick spins it.
+   computers: a flick with the mouse rolls the globe on, no spiral (globe-scroll/) */
 (function(){
   var v="d";
   if(typeof cv==="undefined")return;
   var touch=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
-  if(!touch)return;                       /* computers scroll with the wheel: unchanged */
+  if(!touch){
+    /* computers (Gabriele 2026-12-31: "do the same swipe and roll on desktop. Not so fast but smooth slowing
+       down. No spiral"): a flick with the mouse lets the globe roll on and slow down by itself; a click stops
+       it. Gentler than on touch, and the tilt stays wherever the hand left it. The wheel scrolls as before. */
+    var mOn=false,mVx=0,mLx=0,mLt=0,mLon=0,mFar=false,mSpin=0,mBrake=false,mRaf=0,mLast=0;
+    function mTick(now){
+      mRaf=0;var dt=Math.min(50,now-mLast);mLast=now;
+      var busy=false;try{busy=!!FLY}catch(e){}
+      if(busy||window.__lpPause){mSpin=0;return}
+      mSpin*=Math.pow(mBrake?.992:.9996,dt);
+      if(Math.abs(mSpin)<.0008){mSpin=0;return}
+      if(!dragging)rot.lon+=mSpin*dt;
+      mRaf=requestAnimationFrame(mTick);
+    }
+    function mGo(){if(!mRaf){mLast=performance.now();mRaf=requestAnimationFrame(mTick)}}
+    cv.addEventListener("pointerdown",function(e){
+      if(e.pointerType!=="mouse"||e.button!==0)return;
+      mOn=true;mVx=0;mLx=e.clientX;mLt=e.timeStamp;mLon=rot.lon;mFar=false;
+      if(Math.abs(mSpin)>.004){mBrake=true;mGo();try{moved=true}catch(x){}}   /* a click while it rolls only stops it */
+    });
+    cv.addEventListener("pointermove",function(e){
+      if(!mOn||!dragging)return;
+      var dt=e.timeStamp-mLt;if(dt>0){mVx=mVx*.7+((e.clientX-mLx)*90/R/dt)*.3;mLx=e.clientX;mLt=e.timeStamp}
+      if(Math.abs(rot.lon-mLon)>4)mFar=true;
+    });
+    cv.addEventListener("pointerup",function(e){
+      if(!mOn)return;mOn=false;
+      if(mFar&&Math.abs(mVx)>.015&&e.timeStamp-mLt<120){mBrake=false;mSpin=Math.max(-.09,Math.min(.09,mVx*.5));mGo()}
+    });
+    cv.addEventListener("pointercancel",function(){mOn=false});
+    return;
+  }
   var PEEK=14, css="";
   document.documentElement.classList.add("gs","gs-"+v);
   /* the next section shows at the bottom of the first screen */
