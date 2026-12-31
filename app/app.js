@@ -99,7 +99,7 @@
       /* the mock-up's menu: picture, name and TimeCoins, the member's pages, a line, then the way out */
       '<div class="who">' + av(ME) + "<div><b>" + esc(ME.name) + '</b><small>● ' + coinsOf() + " TimeCoins</small></div></div>" +
       '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="#conversations">My conversations</a><a href="/app/universe">My universe</a>' + (ME.admin ? '<a href="#people">Invite friends</a>' : "") +
-      '<a href="/app/join#name">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><hr><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+      '<a href="#edit">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><hr><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
   }
   document.addEventListener("click", function (e) {
     var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
@@ -254,14 +254,14 @@
     }).join("");
     for (var i = faces.length; i < t.seats; i++) seats += '<li><i aria-hidden="true"></i><span>Free chair</span></li>';
     var main = t.open ? '<a class="primary" data-pjoin href="' + door(t) + '" target="_top">Join table</a>'
-      : t.host === ME.id ? '<span class="tdon">You host this table</span>'
+      : t.host === ME.id ? ""   /* no box that looks like a button and does nothing (Gabriele 2026-12-30 8:26 PM): the line under Invite says it */
       : t.mine ? '<button type="button" class="tdon" data-pchair="0" aria-pressed="true">Chair saved</button>'
-      : t.people.length >= t.seats ? '<span class="tdon">Every chair is taken</span>'
+      : t.people.length >= t.seats ? ""
       : '<button type="button" class="primary" data-pchair="1" aria-pressed="false">Save a chair</button>';
-    var note = t.open ? "" : t.host === ME.id ? "The door opens 10 minutes before the start." : "You can give your chair back anytime before the table starts.";
+    var note = t.open ? "" : t.host === ME.id ? "You host this table. The door opens 10 minutes before the start." : !t.mine && t.people.length >= t.seats ? "Every chair is taken." : "You can give your chair back anytime before the table starts.";
     show('<section class="td" data-pid="' + esc(t.id) + '"><div class="tdcard" style="--c:' + color + '"><div class="cc-hd">' + (pic ? '<img src="' + esc(pic) + '" alt="">' : TICON) + '</div><div class="tdin">' +
       '<p class="tdtop"><span class="cc-topic"><i></i>' + esc(t.topic) + "</span>" + startsIn(t) + "</p><h1>" + esc(t.title) + '</h1><p class="tdhost">with <b>' + (h.id === ME.id ? "you" : esc(h.name)) + "</b>" + (h.country ? " · " + esc(h.country) : "") + "</p>" +
-      '<div class="tdacts">' + main + '<button type="button" class="tdinv" aria-expanded="false" aria-controls="inv">' + UP + "Invite</button></div>" +
+      '<div class="tdacts' + (main ? "" : " one") + '">' + main + '<button type="button" class="tdinv" aria-expanded="false" aria-controls="inv">' + UP + "Invite</button></div>" +
       (note ? '<p class="fine">' + note + "</p>" : "") + endLink(t) + invitePanel(t) + "</div></div>" +
       '<div class="tdside"><section><h2>Who\'s coming <span>' + faces.length + " / " + t.seats + '</span></h2><ul class="tdwho">' + seats + "</ul></section>" +
       "<section><h2>When</h2><p>" + d.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }) + "</p><small>" + clock(t.starts_at) + " – " + clock(t.starts_at + 36e5) + " · your time · <b>60 minutes</b></small></section></div></section>" +
@@ -317,6 +317,17 @@
   /* ---------- People, in the look of the mock-up's People page ---------- */
   var PF = { f: "all", topic: "", sort: "soon" };
   var hosting = function (p) { return DATA.tables.filter(function (t) { return t.host === p.id; })[0]; };
+  // Crossing universes: why this person shows, as on the mock-up's People page (titles, then authors; topics only when nothing else)
+  function crossLine(p) {
+    var c = p.cross; if (!c) return "";
+    var b = c.t.filter(function (x) { return x[0] === "b"; }).length, f = c.t.length - b, parts = [], only = !c.t.length && !c.a.length;
+    if (b) parts.push("<b>" + b + "</b> " + (b === 1 ? "book" : "books"));
+    if (f) parts.push("<b>" + f + "</b> " + (f === 1 ? "film" : "films"));
+    if (c.a.length) parts.push("<b>" + c.a.length + "</b> " + (c.a.length === 1 ? "author" : "authors"));
+    return '<div class="wl"><div class="wlh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.8-3.4 5-1.5"/></svg>' + (only ? "Reads about the same topics" : parts.join(" · ") + " in common") + "</div><ul>" +
+      c.t.map(function (x) { return '<li class="' + x[0] + '">' + esc(x[1]) + "</li>"; }).join("") + c.a.map(function (x) { return '<li class="a">' + esc(x) + "</li>"; }).join("") +
+      (only ? c.tp.map(function (x) { return '<li class="tp" style="--c:' + (T.TOPICS[x] || "#A9B0D6") + '">' + esc(x) + "</li>"; }).join("") : "") + "</ul></div>";
+  }
   function personCard(p) {
     var t = hosting(p), place = [p.city, p.met ? "Met at “" + p.met + "”" : ""].filter(Boolean).map(esc).join(" · ");
     var next = !t ? '<div class="next idle">No table planned yet</div>'
@@ -326,18 +337,19 @@
     return '<li class="pc' + (t && t.open ? " live" : "") + '"><a class="cover" href="#p=' + esc(p.id) + '" aria-label="Open ' + esc(p.name) + '\'s profile"></a><div class="bd"></div><div class="pb">' + av(p) +
       '<div class="nm">' + esc(p.name) + "</div>" + (place ? '<div class="loc">' + place + "</div>" : "") + (p.bio ? '<p class="bio">' + esc(p.bio) + "</p>" : "") +
       (p.topics.length ? '<div class="tags">' + p.topics.map(function (x) { return '<span><i style="--c:' + T.TOPICS[x] + '"></i>' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
-      '<div class="stats"><span><b>' + p.tables + '</b>tables</span><span class="co"><b>' + p.coins + "</b>TimeCoins</span></div>" + next + "</div></li>";
+      '<div class="stats"><span><b>' + p.tables + '</b>tables</span><span class="co"><b>' + p.coins + "</b>TimeCoins</span></div>" + next + (PF.f === "cross" ? crossLine(p) : "") + "</div></li>";
   }
   var others = function () { return DATA.people.filter(function (p) { return p.id !== ME.id; }); };
   function peopleGrid(list) {
     var all = list || others().filter(function (p) {
       var t = hosting(p), f = PF.f;
       if (PF.topic && p.topics.indexOf(PF.topic) < 0) return false;
-      return f === "all" || (f === "follow" && p.follow) || (f === "live" && DATA.tables.some(function (x) { return x.open && x.people.some(function (y) { return y.id === p.id; }); })) || (f === "today" && t && dayDiff(t.starts_at) <= 0);
+      return f === "all" || (f === "cross" && p.cross) || (f === "follow" && p.follow) || (f === "live" && DATA.tables.some(function (x) { return x.open && x.people.some(function (y) { return y.id === p.id; }); })) || (f === "today" && t && dayDiff(t.starts_at) <= 0);
     });
     if (!list && PF.sort === "soon") all = all.slice().sort(function (a, b) { var x = hosting(a), y = hosting(b); return (x ? x.starts_at : Infinity) - (y ? y.starts_at : Infinity); });
     if (!list && PF.sort === "new") all = all.slice().reverse();
-    var none = { cross: "Nobody yet. People who love the same books and films as you will show here.", trusted: "Nobody is Trusted yet.", follow: "You are not following anyone yet.", live: "Nobody is at a table right now.", today: "Nobody is hosting today." };
+    if (!list && PF.f === "cross") all = all.slice().sort(function (a, b) { return b.cross.score - a.cross.score; });
+    var none = { cross: DATA.people.some(function (p) { return p.id === ME.id && p.hasUniverse; }) ? "Nobody yet. People who love the same books and films as you will show here." : 'Nobody yet. Add the books and films you love in <a href="/app/universe" target="_top">My universe</a>, and people who love them too will show here.', trusted: "Nobody is Trusted yet.", follow: "You are not following anyone yet.", live: "Nobody is at a table right now.", today: "Nobody is hosting today." };
     return '<div class="sh"><h2>' + (list ? "People" : "Hosts and regulars") + "</h2><span>" + all.length + (all.length === 1 ? " person" : " people") + "</span></div>" +
       (all.length ? '<ul class="pgrid">' + all.map(personCard).join("") + "</ul>" : '<p class="pfem">' + (list ? "No member matches." : none[PF.f] || (others().length ? "Nobody here for this topic." : "Nobody else is here yet. Friends you invite will show here.")) + "</p>");
   }
@@ -612,8 +624,8 @@
       var since = "Member since " + new Date(p.since).toLocaleDateString("en-US", { month: "long", year: "numeric" });
       var meta = (p.tables ? [place, since] : ["New member", place]).filter(Boolean).map(esc).join(" · ");
       PROFILE = p;
-      show('<section class="pf"><div class="pfbk" aria-hidden="true"><i></i></div>' +
-        '<a class="pfback" href="#people">‹ Everyone</a>' + (p.me ? '<a class="pfedit" href="/app/join#name">' + PENCIL + "Edit profile</a>" : "") +
+      show('<section class="pf"><div class="pfbk" aria-hidden="true">' + (p.backdrop ? '<i style="background-image:url(' + esc(p.backdrop) + ')"></i>' : "") + "</div>" +
+        '<a class="pfback" href="#people">‹ Everyone</a>' + (p.me ? '<button type="button" class="pfedit" data-editprof>' + PENCIL + "Edit profile</button>" : "") +
         av(p, "xl") + "<h1>" + esc(p.name) + "</h1>" + (meta ? '<p class="pfmeta">' + meta + "</p>" : "") +
         (p.topics.length ? '<ul class="tops">' + p.topics.map(function (t) { return '<li><i style="--c:' + T.TOPICS[t] + '"></i>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         bioBlock(p) +
@@ -689,6 +701,7 @@
   var PROFILE = null, KEEP = null; /* KEEP: where the page was scrolled, when the profile is drawn again after a tap */
   /* your own few words: written and saved in place */
   view.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-editprof]")) { editProfile(); return; }
     var b = e.target.closest && e.target.closest("[data-bio]"); if (!b || !PROFILE || !PROFILE.me) return;
     var box = $("#bio");
     box.innerHTML = '<form class="form" novalidate><div class="field"><label for="bt">A few words about you</label><textarea class="inp" id="bt" rows="3" maxlength="200">' + esc(PROFILE.bio) + '</textarea></div>' +
@@ -711,6 +724,8 @@
     else { KEEP = window.scrollY; route(); }
   }
   function route() {
+    /* "Edit my profile" in the avatar menu: the panel opens over the member's own profile */
+    if (location.hash === "#edit" && ME) { try { history.replaceState(null, "", "#p=" + ME.id); } catch (e) { location.hash = "#p=" + ME.id; return; } setTimeout(editProfile, 0); }
     var h = location.hash, m = h.match(/^#p=([a-f0-9]{16})$/), q = h.match(/^#q=(.+)$/), words = "";
     if (q) { try { words = decodeURIComponent(q[1]).trim(); } catch (e) {} }
     PROFILE = null;
@@ -734,6 +749,91 @@
       /* "Host a table" in the bars: the form opens in place on the Tables page */
       if (h === "#host") { try { history.replaceState(null, "", location.pathname); } catch (e) {} var b = $("[data-host]"); if (b) b.click(); }
     }
+  }
+  /* ---------- Edit profile: the mock-up's panel (profile page, "Edit profile"): close, title and Save on top, the backdrop with the
+     photo on it, Backdrop, Bio, Interests. Name and City follow, because the test has no Settings page to change them on
+     (Gabriele 2026-12-30: "This is the edit profile"). Nothing is saved before Save. ---------- */
+  var BDS = {"deepfield": "Deep field", "nebula": "Nebula", "galaxy": "Milky Way", "eclipse": "Eclipse", "ringed": "Ringed planet", "blackhole": "Black hole", "alps": "Alps", "himalaya": "Alpenglow", "sunset": "Sea sunset", "none": "None"};
+  var CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+  function shrink(file, w, h, q, done) {
+    var im = new Image(), u = URL.createObjectURL(file);
+    im.onload = function () {
+      var d = "";
+      try {
+        var c = document.createElement("canvas"), k = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
+        c.width = w; c.height = h; c.getContext("2d").drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); d = c.toDataURL("image/jpeg", q);
+      } catch (e) {}
+      URL.revokeObjectURL(u); done(d.length > 1000 ? d : "");
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); done(""); };
+    im.src = u;
+  }
+  function editProfile() {
+    var old = $("#vprof"); if (old) old.remove();
+    var E = { photo: null, bd: ME.bd || "deepfield", own: ME.bd === "own" ? ME.backdrop : "", newBd: null, city: ME.city || "", country: ME.country || "", lat: ME.city ? ME.lat : "", lng: ME.city ? ME.lng : "", topics: (ME.topics || []).slice() };
+    var w = document.createElement("div"); w.id = "vprof"; w.className = "dlgwrap";
+    w.innerHTML = '<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="prof-h">' +
+      '<div class="dlghead"><button type="button" class="dlgx" data-ex aria-label="Close without saving">✕</button><h1 id="prof-h" tabindex="-1">Edit profile</h1><button type="button" class="dlgsave" id="pfsave">Save</button></div>' +
+      '<div class="dlgbd"><div class="bdimg" id="bdprev"></div><div class="dlgav"><span id="pfface"></span><label class="avcam" for="pfin" aria-label="Change photo">' + CAM + '</label></div><input id="pfin" type="file" accept="image/*" hidden></div>' +
+      '<div class="dlgbody"><p class="msg" id="pfmsg" role="status"></p>' +
+      '<section class="dlgsec" aria-labelledby="bd-h"><h2 class="elabel" id="bd-h">Backdrop</h2><div class="bdopts" id="bdopts" role="radiogroup" aria-labelledby="bd-h">' +
+        Object.keys(BDS).map(function (k) { return '<button type="button" role="radio" data-bd="' + k + '" aria-label="' + (k === "none" ? "No backdrop" : BDS[k]) + '"><i' + (k === "none" ? ' class="bd-none"' : ' style="background-image:url(/app/bd/' + k + '.jpg)"') + "></i><span>" + BDS[k] + "</span></button>"; }).join("") + "</div>" +
+        '<label class="bdup" for="bdin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Upload your own image</label><input id="bdin" type="file" accept="image/*" hidden></section>' +
+      '<section class="dlgsec"><label class="elabel" for="pfbio">Bio</label><textarea id="pfbio" rows="3" maxlength="200">' + esc(ME.bio || "") + '</textarea><small class="cnt" id="pfcnt"></small></section>' +
+      '<section class="dlgsec" aria-labelledby="tg-h"><h2 class="elabel" id="tg-h">Interests</h2><div class="topics pick" id="pftags" role="group" aria-labelledby="tg-h">' +
+        Object.keys(T.TOPICS).map(function (t) { return '<button type="button" data-et="' + esc(t) + '" style="--c:' + T.TOPICS[t] + '" aria-pressed="' + (E.topics.indexOf(t) >= 0) + '">' + esc(t) + "</button>"; }).join("") + "</div></section>" +
+      '<section class="dlgsec"><label class="elabel" for="pfname">Name</label><input id="pfname" maxlength="30" autocomplete="given-name" value="' + esc(ME.name || "") + '"></section>' +
+      '<section class="dlgsec"><label class="elabel" for="pfcity">City</label><input id="pfcity" maxlength="60" autocomplete="off" placeholder="Search your city" value="' + esc([E.city, E.country].filter(Boolean).join(", ")) + '"><ul class="res" id="pfres"></ul><p class="msg" id="pfcmsg" role="status"></p></section>' +
+      "</div></div>";
+    document.body.appendChild(w); document.documentElement.style.overflow = "hidden";
+    var q = function (x) { return w.querySelector(x); }, msg = function (t) { q("#pfmsg").textContent = t || ""; if (t) q(".dlg").scrollTop = 0; };
+    var face = function () { q("#pfface").innerHTML = av({ name: ME.name, photo: E.photo === null ? ME.photo : E.photo }, "ed"); };
+    var back = function () {
+      var u = E.newBd || (E.bd === "own" ? E.own : E.bd === "none" ? "" : "/app/bd/" + E.bd + ".jpg");
+      q("#bdprev").innerHTML = u ? '<i style="background-image:url(' + u + ')"></i>' : "";
+      w.querySelectorAll("[data-bd]").forEach(function (b) { b.setAttribute("aria-checked", !E.newBd && b.dataset.bd === E.bd); });
+    };
+    var cnt = function () { q("#pfcnt").textContent = q("#pfbio").value.length + " / 200"; };
+    var close = function () { w.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", key); };
+    var key = function (e) { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", key);
+    face(); back(); cnt(); q("#prof-h").focus();
+    q("#pfbio").addEventListener("input", cnt);
+    if (window.TCPlaces) TCPlaces.attach(q("#pfcity"), { list: q("#pfres"), msg: q("#pfcmsg"), picked: !!E.city,
+      pick: function (p) { E.city = p.city; E.country = p.country; E.lat = p.lat; E.lng = p.lng; },
+      clear: function () { E.city = E.country = ""; E.lat = E.lng = ""; } });
+    w.addEventListener("click", function (e) {
+      if (e.target === w || e.target.closest("[data-ex]")) { close(); return; }
+      var b = e.target.closest("[data-bd]");
+      if (b) { E.bd = b.dataset.bd; E.newBd = null; back(); return; }
+      b = e.target.closest("[data-et]");
+      if (b) {
+        var t = b.dataset.et, i = E.topics.indexOf(t);
+        if (i >= 0) E.topics.splice(i, 1); else if (E.topics.length < 8) E.topics.push(t); else { msg("Eight interests at most. Take one off to add another."); return; }
+        msg(""); b.setAttribute("aria-pressed", i < 0);
+      }
+    });
+    q("#pfin").addEventListener("change", function () {
+      var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+      shrink(f, 256, 256, .85, function (d) { if (d) { E.photo = d; face(); msg(""); } else msg("That picture could not be read. Try another one."); });
+    });
+    q("#bdin").addEventListener("change", function () {
+      var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+      shrink(f, 1200, 400, .8, function (d) { if (d) { E.newBd = d; back(); msg(""); } else msg("That picture could not be read. Try another one."); });
+    });
+    q("#pfsave").addEventListener("click", function () {
+      var name = q("#pfname").value.trim(), sb = this;
+      if (!name) { msg("Your name can't be empty."); return; }
+      if (q("#pfcity").value.trim() && !E.city) { msg("Pick your city from the list, or leave the box empty."); return; }
+      var p = { name: name, bio: q("#pfbio").value, topics: E.topics, city: E.city, country: E.country, lat: E.lat, lng: E.lng };
+      if (E.photo !== null) p.photo = E.photo;
+      if (E.newBd) p.backdrop = E.newBd; else if (E.bd !== "own") p.backdrop = E.bd;
+      sb.disabled = true;
+      api("me", p).then(function (r) {
+        if (!r.ok) { sb.disabled = false; msg(say(r)); return; }
+        ME = r.me; reload().then(function () { close(); menu(); if (location.hash === "#p=" + ME.id) route(); else location.hash = "#p=" + ME.id; });
+      });
+    });
   }
   function home() {
     menu();

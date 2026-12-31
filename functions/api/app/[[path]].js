@@ -26,8 +26,9 @@
 //   POST signout / POST delete
 //   admin (the owner only): GET admin, POST invite, POST invite-revoke
 import { db, json, now, member, startSession, endSession, makeLink, useLink, mailReady, mayMail, sendMail, LETTERS,
-  remind, goodZone, sayWhen, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, topicName, TOPICS } from "../../../server/account.js";
+  remind, goodZone, sayWhen, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, BACKDROPS, safeTopics, topicName, TOPICS } from "../../../server/account.js";
 
+const MAX_BACKDROP = 400000; // a 1200 x 400 JPEG as text
 const MAX_PHOTO = 90000; // a 256 x 256 JPEG as text is about 20,000 characters
 
 export async function onRequest(context) {
@@ -51,9 +52,9 @@ export async function onRequest(context) {
     const ctx = { request, env, d, me, body, url: new URL(request.url) };
     // every visit also looks whether a reminder is due, without making the visitor wait
     if (path !== "tick" && context.waitUntil) context.waitUntil(remind(env, ctx.url.origin).catch((e) => console.log("remind failed", String(e))));
-    const key = method + " " + path.replace(/^photo\/.+$/, "photo");
+    const key = method + " " + path.replace(/^(photo|backdrop)\/.+$/, "$1");
     const open = { "GET setup": () => setup(env), "GET invite": invite, "POST start": start, "POST signin": signin, "POST enter": enter, "POST signout": signout, "GET me": getMe, "GET tick": tick };
-    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable, "POST notes-read": notesRead, "POST table-invite": inviteToTable, "GET chats": chatList, "GET chat": chatWith, "POST chat": chatSend, "POST follow": follow, "GET universe": getUniverse, "POST universe": saveUniverse };
+    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET backdrop": backdrop, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable, "POST notes-read": notesRead, "POST table-invite": inviteToTable, "GET chats": chatList, "GET chat": chatWith, "POST chat": chatSend, "POST follow": follow, "GET universe": getUniverse, "POST universe": saveUniverse };
     const admin = { "GET admin": adminHome, "POST invite": newInvite, "POST invite-revoke": revokeInvite };
     if (open[key]) return await open[key](ctx);
     if (mine[key]) return me ? await mine[key](ctx, path) : json({ error: "signed_out" }, 401);
@@ -214,6 +215,15 @@ async function saveMe({ env, d, me, body }) {
       set.push("photo_v = ?"); val.push(Math.floor(now() / 1000));
     } else return json({ error: "bad_photo" }, 400);
   }
+  if ("backdrop" in body) {
+    // a ready-made picture by its name, or the member's own as a JPEG
+    const b = String(body.backdrop || "");
+    if (BACKDROPS.includes(b)) { await d.prepare("DELETE FROM backdrops WHERE user_id = ?").bind(me.id).run(); set.push("backdrop = ?"); val.push(b); }
+    else if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b) && b.length <= MAX_BACKDROP) {
+      await d.prepare("INSERT INTO backdrops (user_id, data) VALUES (?, ?) ON CONFLICT (user_id) DO UPDATE SET data = excluded.data").bind(me.id, b.slice(23)).run();
+      set.push("backdrop = ?"); val.push("own:" + Math.floor(now() / 1000));
+    } else return json({ error: "bad_photo" }, 400);
+  }
   if (body.done) {
     const name = "name" in body ? line(body.name, 30) : me.name;
     if (!name) return json({ error: "no_name" }, 400);
@@ -227,6 +237,15 @@ async function saveMe({ env, d, me, body }) {
 async function photo({ d }, path) {
   const id = path.slice(6);
   const row = /^[a-f0-9]{16}$/.test(id) ? await d.prepare("SELECT data FROM photos WHERE user_id = ?").bind(id).first() : null;
+  if (!row) return new Response("Not found", { status: 404 });
+  const bin = atob(row.data), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Response(bytes, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable" } });
+}
+
+async function backdrop({ d }, path) {
+  const id = path.slice(9);
+  const row = /^[a-f0-9]{16}$/.test(id) ? await d.prepare("SELECT data FROM backdrops WHERE user_id = ?").bind(id).first() : null;
   if (!row) return new Response("Not found", { status: 404 });
   const bin = atob(row.data), bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -253,6 +272,7 @@ async function removeMe({ request, env, d, me }) {
     d.prepare("DELETE FROM follows WHERE user_id = ?1 OR other_id = ?1").bind(me.id),
     d.prepare("DELETE FROM notes WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM photos WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM backdrops WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM links WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM sessions WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM mail_log WHERE email = ?").bind(me.email),
@@ -274,6 +294,7 @@ async function home({ env, d, me, url }) {
   const asked = (await d.prepare("SELECT table_id, user_id FROM invited WHERE by_id = ? ORDER BY at").bind(me.id).all()).results;
   const tables = (await d.prepare("SELECT * FROM tbls WHERE ended_at IS NULL AND starts_at > ? ORDER BY starts_at").bind(t - LASTS).all()).results;
   const people = (await d.prepare("SELECT * FROM users WHERE onboarded_at IS NOT NULL ORDER BY onboarded_at").all()).results;
+  const cross = await crossing(d, me);   // null while I have no book or film
   const byId = Object.fromEntries(people.map((u) => [u.id, u]));
   const chairs = tables.length ? (await d.prepare("SELECT table_id, user_id FROM chairs ORDER BY created_at").all()).results : [];
   // for the People page: tables sat at, tips received, and the last table each one shared with me
@@ -295,7 +316,7 @@ async function home({ env, d, me, url }) {
         invited: asked.filter((a) => a.table_id === x.id && byId[a.user_id]).map((a) => a.user_id) };
     }),
     chats: unread.n,
-    people: people.map((u) => ({ ...publicPerson(u), tables: sat[u.id] || 0, coins: coins[u.id] || 0, met: met[u.id] || "", follow: mine.includes(u.id) })),
+    people: people.map((u) => ({ ...publicPerson(u), tables: sat[u.id] || 0, coins: coins[u.id] || 0, met: met[u.id] || "", follow: mine.includes(u.id), cross: (cross && cross[u.id]) || null })),
   });
 }
 
@@ -444,6 +465,42 @@ function safeShelves(a) {
     }
     return out.n ? out : null;
   }).filter(Boolean);
+}
+// Crossing universes: what each other member's books and films have in common with mine. The rules of the
+// mock-up's People page (book-shelves/patch_people.py): the same book or film counts 10, the same author with
+// another title 3, each times how much I liked mine (Mind-blowing 3, Pleasant 2, Not so inspiring 1); a book
+// on one of the three topics I read most counts 1. The reason is always given: titles, authors, or topics.
+async function crossing(d, me) {
+  const rows = (await d.prepare("SELECT user_id, data FROM universe").all()).results;
+  const flat = {}, key = (v) => String(v || "").trim().toLowerCase(), W = { yes: 3, maybe: 2, no: 1 };
+  for (const r of rows) {
+    try { flat[r.user_id] = (safeShelves(JSON.parse(r.data)) || []).flatMap((s) => s.b); } catch (e) {}
+  }
+  const my = flat[me.id] || [], out = {};
+  if (!my.length) return null;
+  const liked = {}, said = {}, authors = [], weight = {};
+  for (const x of my) {
+    const w = W[x.imp] || 2;
+    liked[x.k + key(x.t)] = Math.max(liked[x.k + key(x.t)] || 0, w); said[x.k + key(x.t)] = x.t;   // the title as I wrote it
+    if (key(x.a)) authors.push([key(x.a), w]);
+    for (const tp of x.tp || []) weight[tp] = (weight[tp] || 0) + w;
+  }
+  const top = Object.keys(weight).sort((x, y) => weight[y] - weight[x]).slice(0, 3);
+  const same = (x, y) => x === y || x.endsWith(" " + y) || y.endsWith(" " + x);
+  for (const id in flat) {
+    if (id === me.id) continue;
+    const t = [], a = [], tp = [];
+    let score = 0;
+    for (const x of flat[id]) {
+      const w = liked[x.k + key(x.t)];
+      if (w) { if (!t.some((y) => y[0] === x.k[0] && key(y[1]) === key(x.t))) { t.push([x.k[0], said[x.k + key(x.t)]]); score += 10 * w; } continue; }
+      const mine = key(x.a) ? authors.filter((m) => same(m[0], key(x.a))) : [];
+      if (mine.length && !a.some((n) => key(n) === key(x.a))) { a.push(x.a); score += 3 * Math.max(...mine.map((m) => m[1])); }
+    }
+    for (const n of top) if (flat[id].some((x) => (x.tp || []).includes(n))) tp.push(n);
+    if (t.length || a.length || tp.length) out[id] = { t: t.slice(0, 6), a: a.slice(0, 4), tp, score: score + tp.length };
+  }
+  return out;
 }
 async function getUniverse({ d, me, url }) {
   const id = url.searchParams.get("id") || me.id;
