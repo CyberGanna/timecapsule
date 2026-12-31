@@ -70,6 +70,8 @@ if(h&&!document.querySelector('#v-me .coinst')){var c=document.createElement('di
 var s=document.createElement('section');s.className='hero ft2';
 s.innerHTML='<h2>Invite a friend to your table</h2><p><span>Send them your link.</span> <span>Once your friend signs in and takes part in a table, you each receive</span> <b>5 free TimeCoins</b></p>';
 ft.parentNode.insertBefore(s,ft);m.hidden=false;m.removeAttribute('hidden');
+/* the rule tab: what happens when that table fills up (his "Ok", 2026-12-30 9:19 PM ET) */
+[].forEach.call(document.querySelectorAll('#v-rule .lad small'),function(x){if(/^Replaces the 2/.test(x.textContent)&&!/fills up/.test(x.textContent))x.textContent+=' If that table fills up first, it counts the first time you sit at any table together.'});
 /* no table of yours and no chair saved: say so, with the two ways to get one */
 var ul=document.getElementById('tbls');if(ul&&window.TC_NOTABLES)ul.innerHTML='';
 if(ul&&!ul.children.length){ul.hidden=true;var e=document.createElement('p');e.className='ft-none';

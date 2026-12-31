@@ -4,11 +4,13 @@ tcIPK(el, {title}) renders a search box; typing suggests people from your past t
 ("Met at ..."), you pick a few as chips, then Send invites. Self-contained CSS + JS.
 """
 PEOPLE = [  # name, colour, last table you shared
-    ('Yuki', '#E07A5F', 'Where is home?'), ('Lena', '#17C3C8', 'Where is home?'), ('Omar', '#F2C14E', 'Where is home?'),
-    ('Ana', '#7C5CFF', 'Where is home?'), ('Jonas', '#5FA8E0', 'Where is home?'), ('Mia', '#E05FA8', 'Is happiness a skill?'),
+    ('Yuki', '#E07A5F', 'Where is home?'), ('Lena', '#17C3C8', 'Where is home?', 'f'), ('Omar', '#F2C14E', 'Where is home?'),
+    ('Ana', '#7C5CFF', 'Where is home?'), ('Jonas', '#5FA8E0', 'Where is home?'), ('Mia', '#E05FA8', 'Is happiness a skill?', 'f'),
     ('Kofi', '#3DBE8B', 'Is happiness a skill?'), ('Elif', '#C9A0FF', 'Is happiness a skill?'), ('Amara', '#FF8A5C', 'Is happiness a skill?'),
     ('Gregory', '#8E7CFF', 'Is happiness a skill?'), ('David', '#4FC3F7', 'Green technology versus nuclear'),
-    ('Tom', '#F28C8C', 'Stoics at the kitchen table'), ('Priya', '#FFB74D', 'Is free will an illusion?'),
+    ('Tom', '#F28C8C', 'Stoics at the kitchen table'), ('Priya', '#FFB74D', 'Is free will an illusion?', 'f'),
+    # tc-nameorder: a 4th value 'f' = someone you follow; an empty table = a member you never sat with
+    ('Tomas', '#9BE7C4', '', 'f'), ('Tommy', '#FFD166', ''),
     ('Marco', '#81C784', 'Stoicism for hard times'), ('Sofia', '#BA68C8', 'Stoicism for hard times'), ('Elena', '#4DB6AC', 'Is free will an illusion?'),
 ]
 STRINGS = {  # English: [it, es, el]
@@ -16,6 +18,7 @@ STRINGS = {  # English: [it, es, el]
     'Invite': ['Invita', 'Invitar', 'Πρόσκληση'],
     "Invite people you've met": ['Invita persone che hai conosciuto', 'Invita a personas que conociste', 'Κάλεσε ανθρώπους που γνώρισες'],
     'Type a name': ['Scrivi un nome', 'Escribe un nombre', 'Γράψε ένα όνομα'],
+    'Following': ['Segui', 'Sigues', None],
     'Met at': ['Conosciuto a', 'Os conocisteis en', 'Γνωριστήκατε στο'],
     'Send invites': ['Invia gli inviti', 'Enviar invitaciones', 'Στείλε τις προσκλήσεις'],
     'Send invite': ["Invia l'invito", 'Enviar invitación', 'Στείλε την πρόσκληση'],
@@ -75,9 +78,9 @@ window.tcIPK=function(root,o){
   function sug(){
     var v=q.value.trim().toLowerCase();
     if(!v){ul.hidden=true;q.setAttribute("aria-expanded","false");return}
-    list=PP.filter(function(p){return sel.indexOf(p)<0&&p[0].toLowerCase().indexOf(v)>=0}).sort(function(a,b){return a[0].toLowerCase().indexOf(v)-b[0].toLowerCase().indexOf(v)}).slice(0,5);
+    list=PP.filter(function(p){return sel.indexOf(p)<0&&p[0].toLowerCase().indexOf(v)>=0}).sort(function(a,b){var k=function(p){return (p[3]?0:p[2]?1:2)*100+p[0].toLowerCase().indexOf(v)};return k(a)-k(b)||a[0].localeCompare(b[0])}).slice(0,5);
     act=list.length?0:-1;
-    ul.innerHTML=list.length?list.map(function(p,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i==act)+'">'+ia(p)+'<span><span data-noi18n>'+esc(p[0])+'</span><small><span>Met at</span> <span data-noi18n>'+esc(p[2])+'</span></small></span></li>'}).join(""):'<li class="none">Nobody by that name at your past tables. Send them the link instead.</li>';
+    ul.innerHTML=list.length?list.map(function(p,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i==act)+'">'+ia(p)+'<span><span data-noi18n>'+esc(p[0])+'</span>'+(p[2]?'<small><span>Met at</span> <span data-noi18n>'+esc(p[2])+'</span></small>':p[3]?'<small>Following</small>':'')+'</span></li>'}).join(""):'<li class="none">Nobody by that name at your past tables. Send them the link instead.</li>';
     ul.hidden=false;q.setAttribute("aria-expanded","true");
   }
   function pick(i){var p=list[i];if(!p)return;sel.push(p);q.value="";ul.hidden=true;msg.innerHTML="";draw();q.focus()}
