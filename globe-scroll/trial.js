@@ -1,0 +1,60 @@
+(function(){
+  var v=(new URLSearchParams(location.search).get("v")||"").toLowerCase();
+  if(!/^[abc]$/.test(v)||typeof cv==="undefined")return;
+  var touch=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+  if(!touch)return;                       /* computers scroll with the wheel: unchanged */
+  var PEEK=v==="b"?16:14, css="";
+  document.documentElement.classList.add("gs","gs-"+v);
+  /* the next section shows at the bottom of the first screen */
+  css+=".lp-hero-spacer{height:"+(100-PEEK)+"svh!important;min-height:0!important}";
+  css+="@media (max-width:760px){html.gs body .count{top:calc("+(100-PEEK)+"svh - 122px)!important}html.gs body #glg{top:calc("+(100-PEEK)+"svh - 158px)!important}}";
+  css+=".lp-down{display:none!important}";
+  css+=".gs-cue{position:absolute;left:0;right:0;top:-46px;display:flex;justify-content:center;pointer-events:none;z-index:8;transition:opacity .4s}"
+     +".gs-cue span{display:flex;align-items:center;gap:8px;padding:9px 16px 9px 18px;border-radius:999px;background:#141936;color:#DDE1F7;font:500 14px Sora,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}"
+     +".gs-cue svg{width:14px;height:14px;animation:gsb 1.6s ease-in-out infinite}@keyframes gsb{50%{transform:translateY(4px)}}"
+     +"@media (prefers-reduced-motion:reduce){.gs-cue svg{animation:none}}.gs-scrolled .gs-cue{opacity:0}";
+  css+=".gs-ns{position:fixed;z-index:6;right:16px;top:calc("+(100-PEEK)+"svh - 190px);display:flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(221,225,247,.32);background:rgba(8,11,28,.72);color:#EEF1FF;font:500 14px Sora,system-ui,sans-serif;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}"
+     +".gs-ns svg{width:14px;height:14px;transition:transform .3s}.gs-ns.up svg{transform:rotate(180deg)}"
+     +"@media (min-width:761px){.gs-ns{right:32px;top:calc("+(100-PEEK)+"svh - 76px);height:44px;font-size:15px}}";
+  if(v!=="c")css+="canvas#c{touch-action:pan-y!important}";
+  else css+="canvas#c{touch-action:pan-y!important}";
+  var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+  /* scroll cue: sits on the top edge of the next section, goes after the first scroll */
+  var lp=document.querySelector(".lp-hero-spacer");lp=lp&&lp.nextElementSibling;
+  if(lp){var cue=document.createElement("div");cue.className="gs-cue";cue.setAttribute("aria-hidden","true");
+    cue.innerHTML='<span>Scroll for more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+    lp.insertBefore(cue,lp.firstChild)}
+  addEventListener("scroll",function(){if(scrollY>40)document.documentElement.classList.add("gs-scrolled")},{passive:true});
+
+  if(v==="c"){window.__gsWide=true;return}   /* today's planet drag, on iPads too */
+  window.__gsOff=true;                       /* a and b: the page scrolls by itself, always */
+
+  if(v==="a"){
+    /* a finger turns the globe sideways only; South / North does the tilt */
+    var lat0=null;
+    cv.addEventListener("pointerdown",function(e){lat0=e.pointerType==="mouse"?null:rot.lat});
+    cv.addEventListener("pointermove",function(e){if(lat0!==null&&e.pointerType!=="mouse")rot.lat=lat0});
+    var b=document.createElement("button");b.type="button";b.className="gs-ns";
+    var ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+    function label(){var south=rot.lat<-12;b.classList.toggle("up",south);b.innerHTML=ic+(south?"North":"South");b.setAttribute("aria-label",south?"Show the north of the globe":"Show the south of the globe")}
+    var raf=0;
+    b.addEventListener("click",function(){
+      var to=rot.lat<-12?12:-42,from=rot.lat,t0=performance.now();cancelAnimationFrame(raf);
+      try{FLY=null}catch(e){}
+      (function go(now){var k=Math.min(1,(now-t0)/700),e=1-Math.pow(1-k,3);rot.lat=from+(to-from)*e;if(k<1)raf=requestAnimationFrame(go);else label()})(t0);
+    });
+    label();setInterval(label,600);document.body.appendChild(b);
+  }
+  if(v==="b"){
+    /* the whole planet on screen, under the words */
+    var orig=resize;
+    function fit(){
+      var hud=document.querySelector(".hud"),top=hud?hud.offsetTop+hud.offsetHeight:0,room=H*(100-PEEK)/100;
+      if(W<760){R=Math.max(90,Math.min(W*.46,(room-top-30-58)/2))}
+      else{R=Math.min(W*.36,(room-top-40)/2+top*.25);CY=room-R-28}
+    }
+    resize=function(){orig();fit()};
+    fit();dispatchEvent(new Event("resize"));addEventListener("load",function(){fit();dispatchEvent(new Event("resize"))});
+  }
+})();
