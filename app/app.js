@@ -399,6 +399,19 @@
   var sameDay = function (a, b) { return new Date(a).toDateString() === new Date(b).toDateString(); };
   function chatTime(ms) { var d = dayDiff(ms); return d === 0 ? clock(ms) : d > -7 ? new Date(ms).toLocaleDateString("en-US", { weekday: "short" }) : new Date(ms).toLocaleDateString("en-US", { day: "numeric", month: "short" }); }
   function dayLabel(ms) { var d = dayDiff(ms); return d === 0 ? "Today" : d === -1 ? "Yesterday" : new Date(ms).toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }); }
+  /* Country names come from the browser's own list (places.js), so the same list gives the two-letter code back. */
+  var CCODE = null;
+  function shortCountry(name) {
+    if (!name) return name;
+    if (!CCODE) {
+      CCODE = { "United States of America": "US", "USA": "US" };
+      try {
+        var dn = new Intl.DisplayNames(["en"], { type: "region" }), A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        for (var i = 0; i < 26; i++) for (var j = 0; j < 26; j++) { var c = A[i] + A[j], n = dn.of(c); if (n && n !== c && !CCODE[n]) CCODE[n] = c === "GB" ? "UK" : c; }
+      } catch (e) {}
+    }
+    return CCODE[name] || name;
+  }
   function chatBadge(n) {
     CH.n = n; if (DATA) DATA.chats = n; /* the page data keeps the same count, so leaving Chats cannot bring an old number back */
     document.querySelectorAll('.tchat, .bnav a[href="#chats"]').forEach(function (a) {
@@ -627,7 +640,7 @@
     api("person?id=" + encodeURIComponent(id)).then(function (r) {
       if (location.hash !== "#p=" + id) return; /* the person went somewhere else meanwhile */
       if (!r.ok) { show('<section class="intro"><a class="link" href="#people">‹ Everyone</a><h1>This member isn\'t here any more.</h1></section>', true); return; }
-      var p = r.person, place = [p.city, ({ "United States": "US", "United States of America": "US", "United Kingdom": "UK", "United Arab Emirates": "UAE" })[p.country] || p.country].filter(Boolean).join(", "); /* short country and month keep this line on one row */
+      var p = r.person, place = [p.city, shortCountry(p.country)].filter(Boolean).join(", "); /* short country and month keep this line on one row */
       var theirs = DATA.tables.filter(function (t) { return t.people.some(function (x) { return x.id === p.id; }); });
       var said = WORDS.filter(function (w) { return p.words[w[0]]; });
       var since = "Member since " + new Date(p.since).toLocaleDateString("en-US", { month: "short", year: "numeric" });
