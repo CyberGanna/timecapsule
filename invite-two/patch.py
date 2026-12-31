@@ -13,6 +13,10 @@ A, Z = "<!--tc-invtwo-->", "<!--/tc-invtwo-->"
 DICT = {"Invite a friend to join": ["Invita un amico a iscriversi", "Invita a un amigo a unirse"],
         "Invite a friend to your table": ["Invita un amico al tuo tavolo", "Invita a un amigo a tu mesa"],
         "You have no table coming up.": ["Non hai tavoli in arrivo.", "No tienes ninguna mesa próxima."],
+        "Every chair is taken": ["Tutte le sedie sono occupate", "Todas las sillas están ocupadas"],
+        "invited you to a table.": ["ti ha invitato a un tavolo.", "te ha invitado a una mesa."],
+        "Every chair at this table is taken.": ["Tutte le sedie di questo tavolo sono occupate.", "Todas las sillas de esta mesa están ocupadas."],
+        "Join, and sit together at the next one.": ["Iscriviti, e sedetevi insieme al prossimo.", "Únete, y sentaos juntos en la próxima."],
         "Host a table": ["Ospita un tavolo", "Organiza una mesa"],
         "or": ["oppure", "o"],
         "take a chair at one": ["prendi una sedia a un tavolo", "toma una silla en una"],
@@ -52,6 +56,8 @@ BLOCK = A + """<style id="tc-invtwo">
 @keyframes coinspark{0%{transform:scale(0);opacity:0}40%{transform:scale(1.6);opacity:1}100%{transform:scale(0) translateY(-10px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#v-me .coinst i,#v-me .coinst b{animation:none}#v-me .coinst b{display:none}}
 @media(max-width:640px){#v-me .fo-send .hero{padding-top:32px}}
+/* a full table: plain words in place of Invite, never a button (prototype: #full) */
+#v-me #tbls .ft-full{flex:none;color:var(--mute,#A9B0D6);font-size:13.5px;white-space:nowrap}
 /* nothing to invite to yet: one calm line (prototype: #notables) */
 #v-me .ft-none{margin:0;padding:22px 0;border-bottom:1px solid var(--line,#3A4175);text-align:center;color:var(--mute,#A9B0D6);font-size:16px;line-height:1.5}
 #v-me .ft-none a{font-weight:500;text-decoration:none}#v-me .ft-none a:hover{text-decoration:underline}
@@ -68,6 +74,17 @@ ft.parentNode.insertBefore(s,ft);m.hidden=false;m.removeAttribute('hidden');
 var ul=document.getElementById('tbls');if(ul&&window.TC_NOTABLES)ul.innerHTML='';
 if(ul&&!ul.children.length){ul.hidden=true;var e=document.createElement('p');e.className='ft-none';
 e.innerHTML='<span>You have no table coming up.</span> <a class="hv" href="../help/live-pages/create.html" target="_top">Host a table</a> <span>or</span> <a class="tl" href="../help/live-pages/agenda.html" target="_top">take a chair at one</a>, <span>and you can invite a friend from here.</span>';ul.parentNode.insertBefore(e,ul)}
+/* the friend's page when the table filled up after the link was sent: no chair to take, the way in stays open */
+var isFull=function(i){var x=(typeof T!=='undefined'&&T[i])||{};return !!(x.full||/^(full|no chairs)/i.test(x.left||'')||(window.TC_FULL&&i===1))};
+if(typeof friend==='function'){var fr0=friend;friend=function(){
+if(window.TC_FULL&&st.view==='friend')window.__ftLast=T[1].id;
+fr0();var i=-1;T.forEach(function(t,k){if(t.id===window.__ftLast)i=k});if(st.view!=='friend'||i<0||!isFull(i))return;
+var fw=document.getElementById('fw'),h=fw.querySelector('h1 span'),pp=fw.querySelector('.fs-p'),go=fw.querySelector('.fs-go');
+if(h)h.textContent='invited you to a table.';if(pp)pp.innerHTML='<span>Every chair at this table is taken.</span> <span>Join, and sit together at the next one.</span>';if(go)go.textContent='Join SitDownSociety'}}
+/* a table with every chair taken cannot be invited to */
+if(ul)[].forEach.call(ul.children,function(li,i){var b=li.querySelector('[data-tsend]');
+if(!b||!isFull(i))return;
+var w=document.createElement('span');w.className='ft-full';w.textContent='Every chair is taken';b.parentNode.replaceChild(w,b)});
 /* "Invite" on a table brings the table section's title to the top */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#tbls [data-tsend]');if(!b)return;
 var li=b.closest('li');
@@ -82,7 +99,7 @@ H1, H2 = "<!--tc-invtwo-h-->", "<!--/tc-invtwo-h-->"
 if H1 in s:
     s = s[:s.index(H1)] + s[s.index(H2) + len(H2):]
 j = s.index("<head>") + len("<head>")
-s = s[:j] + H1 + "<script>window.TC_NOTABLES=/notables/.test(location.hash)</script>" + H2 + s[j:]
+s = s[:j] + H1 + "<script>window.TC_NOTABLES=/notables/.test(location.hash);window.TC_FULL=/full/.test(location.hash)</script>" + H2 + s[j:]
 i = s.rindex("</body>")
 s = s[:i] + BLOCK + "\n" + s[i:]
 open(p, "w", encoding="utf-8").write(s)
