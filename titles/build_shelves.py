@@ -71,6 +71,9 @@ def fetch(folder):
     for c in CLASS["book"].split():
         for r in ask(folder, "SELECT ?w ?n WHERE{?w wdt:P31 wd:%s;wikibase:sitelinks ?n FILTER(?n>=%d)}" % (c, MIN["book"])):
             i = r["w"]["value"].rsplit("/", 1)[1]; known[i] = int(r["n"]["value"]); cls[i].add(c)
+        # and the less known books with an English article, as build.py keeps them (the same question, so the same saved answer)
+        for r in ask(folder, "SELECT ?w ?n WHERE{?w wdt:P31 wd:%s;wikibase:sitelinks ?n FILTER(?n<%d) ?p schema:about ?w;schema:isPartOf <https://en.wikipedia.org/>}" % (c, MIN["book"])):
+            i = r["w"]["value"].rsplit("/", 1)[1]; known[i] = int(r["n"]["value"]); cls[i].add(c)
     ids = sorted(known, key=lambda i: (-known[i], i)); print(len(ids), "books to ask about")
     en = lambda item, var: 'OPTIONAL{%s rdfs:label %s FILTER(LANG(%s)="en")}' % (item, var, var)
     qs = ["""SELECT ?w ?l (GROUP_CONCAT(DISTINCT ?ml;separator="|") AS ?m) (GROUP_CONCAT(DISTINCT ?gl;separator="|") AS ?g) (GROUP_CONCAT(DISTINCT ?sl;separator="|") AS ?s) WHERE{VALUES ?w{%s} %s

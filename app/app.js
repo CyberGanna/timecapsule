@@ -99,7 +99,7 @@
       /* the mock-up's menu: picture, name and TimeCoins, the member's pages, a line, then the way out */
       '<div class="who">' + av(ME) + "<div><b>" + esc(ME.name) + '</b><small>● ' + coinsOf() + " TimeCoins</small></div></div>" +
       '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="#conversations">My conversations</a><a href="/app/universe">My universe</a>' + (ME.admin ? '<a href="#people">Invite friends</a>' : "") +
-      '<a href="#edit">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><hr><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+      '<a href="/app/terms">Terms &amp; Privacy</a><hr><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
   }
   document.addEventListener("click", function (e) {
     var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
@@ -280,7 +280,7 @@
     function suggest() {
       var v = q.value.trim().toLowerCase(); if (!v) { close(); return; }
       var taken = t.invited.concat(t.people.map(function (p) { return p.id; }), PICK.map(function (p) { return p.id; }), [ME.id]);
-      list = DATA.people.filter(function (p) { return taken.indexOf(p.id) < 0 && p.name.toLowerCase().indexOf(v) >= 0; }).slice(0, 5); act = 0;
+      list = nameOrder(DATA.people.filter(function (p) { return taken.indexOf(p.id) < 0 && p.name.toLowerCase().indexOf(v) >= 0; }), v).slice(0, 5); act = 0;
       ul.innerHTML = list.length ? list.map(function (p, i) { return '<li role="option" data-i="' + i + '" aria-selected="' + !i + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + esc(p.met ? "Met at “" + p.met + "”" : p.city) + "</small></span></li>"; }).join("")
         : '<li class="none">No member to invite by that name. Send them the link instead.</li>';
       ul.hidden = false; q.setAttribute("aria-expanded", "true");
@@ -334,12 +334,19 @@
       : t.open ? '<div class="next" data-pid="' + esc(t.id) + '"><div class="w"><small class="lv">Live now</small><span>' + esc(t.title) + '</span></div><a class="jb" data-pjoin href="' + door(t) + '" target="_top">Join</a></div>'
       : '<div class="next" data-pid="' + esc(t.id) + '"><div class="w"><small>Hosting ' + dayName(t.starts_at).replace("Starting soon", "soon") + " · " + clock(t.starts_at) + "</small><span>" + esc(t.title) + "</span></div>" +
         (t.mine ? '<button class="jb save" type="button" data-pchair="0" aria-pressed="true">Saved</button>' : t.people.length >= t.seats ? "" : '<button class="jb save" type="button" data-pchair="1" aria-pressed="false">Save</button>') + "</div>";
-    return '<li class="pc' + (t && t.open ? " live" : "") + '"><a class="cover" href="#p=' + esc(p.id) + '" aria-label="Open ' + esc(p.name) + '\'s profile"></a><div class="bd"></div><div class="pb">' + av(p) +
+    return '<li class="pc' + (t && t.open ? " live" : "") + '"><a class="cover" href="#p=' + esc(p.id) + '" aria-label="Open ' + esc(p.name) + '\'s profile"></a><div class="bd"></div>' +
+      '<button type="button" class="fol" data-follow="' + esc(p.id) + '" aria-pressed="' + !!p.follow + '"><svg class="fa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M19 8v6M16 11h6"/></svg><svg class="fc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>' + (p.follow ? "Following" : "Follow") + '</span></button><div class="pb">' + av(p) +
       '<div class="nm">' + esc(p.name) + "</div>" + (place ? '<div class="loc">' + place + "</div>" : "") + (p.bio ? '<p class="bio">' + esc(p.bio) + "</p>" : "") +
       (p.topics.length ? '<div class="tags">' + p.topics.map(function (x) { return '<span><i style="--c:' + T.TOPICS[x] + '"></i>' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
       '<div class="stats"><span><b>' + p.tables + '</b>tables</span><span class="co"><b>' + p.coins + "</b>TimeCoins</span></div>" + next + (PF.f === "cross" ? crossLine(p) : "") + "</div></li>";
   }
   var others = function () { return DATA.people.filter(function (p) { return p.id !== ME.id; }); };
+  /* a typed name: people you follow first, then people you sat with, then the others (Gabriele 2026-12-30) */
+  function nameOrder(list, typed) {
+    var v = String(typed || "").trim().toLowerCase();
+    var k = function (p) { var n = p.name.toLowerCase(); return (p.follow ? 0 : p.met ? 1 : 2) * 3 + (!v || n.indexOf(v) === 0 ? 0 : n.split(/\s+/).some(function (w) { return w.indexOf(v) === 0; }) ? 1 : 2); };
+    return list.slice().sort(function (x, y) { return k(x) - k(y) || x.name.localeCompare(y.name); });
+  }
   function peopleGrid(list) {
     var all = list || others().filter(function (p) {
       var t = hosting(p), f = PF.f;
@@ -415,7 +422,7 @@
     // typing a name also finds members you have not written to yet
     if (q && CH.f !== "tables" && CH.f !== "unread") {
       var known = CH.list.map(function (c) { return c.with.id; });
-      var more = others().filter(function (p) { return has(p) && known.indexOf(p.id) < 0; }).slice(0, 8);
+      var more = nameOrder(others().filter(function (p) { return has(p) && known.indexOf(p.id) < 0; }), q).slice(0, 8);
       if (more.length) html += '<li class="chgrp">Members</li>' + more.map(function (p) { return row(p, esc(p.met ? "Met at “" + p.met + "”" : p.city), "", 0); }).join("");
     }
     ul.innerHTML = html || '<li class="chnone">' + (CH.f === "tables" ? "<b>No table chats yet</b>" : CH.f === "unread" && CH.list.length ? "<b>Nothing unread</b>" : q ? "<b>No one by that name</b>"
@@ -579,7 +586,8 @@
     menu();
     var w = q.toLowerCase(), has = function (v) { return String(v || "").toLowerCase().indexOf(w) >= 0; };
     var tb = DATA.tables.filter(function (t) { return has(t.title) || has(t.topic) || has(hostOf(t).name); });
-    var pp = DATA.people.filter(function (p) { return has(p.name) || has(p.city) || has(p.country) || has(p.bio) || p.topics.some(has); });
+    var pp = DATA.people.filter(function (p) { return p.id !== ME.id && (has(p.name) || has(p.city) || has(p.country) || has(p.bio) || p.topics.some(has)); });
+    pp = nameOrder(pp.filter(function (p) { return has(p.name); }), w).concat(pp.filter(function (p) { return !has(p.name); }));
     show('<section class="hero"><h1>“' + esc(q) + '”</h1><p>' + (tb.length + pp.length ? "What we found in the tables and among the members." : "Nothing found. Try another word.") + "</p></section>" +
       (tb.length ? '<section class="tps" id="tbs">' + tablesBlock(tb) + "</section>" : "") + (pp.length ? '<section class="sec">' + peopleGrid(pp) + "</section>" : ""), "wide");
   }
@@ -837,7 +845,9 @@
   }
   function home() {
     menu();
-    show('<section class="intro tpi"><h1>Pull up a chair</h1><p class="lead">No feeds, no algorithms. Just people, live.<br><button type="button" class="inl" data-host>Host your table today.</button></p><div id="host"></div>' +
+    show('<section class="intro tpi"><h1>Pull up a chair</h1><p class="lead">No feeds, no algorithms. Just people, live.</p>' +
+      /* no "Host your table today." link under the title (Gabriele 2026-12-30 8:32 PM); "Host a table" in the bars opens the form through this hidden button */
+      '<button type="button" data-host hidden style="display:none"></button><div id="host"></div>' +
       (ME.confirmed ? "" : T.linkNote(ME.email, "to save a chair or join a table")) + "</section>" +
       '<section class="tps"><div id="tfil">' + filterRow() + '</div><div id="tbs">' + tablesBlock() + "</div></section>" +
       /* on the Tables page of the mock-up; nothing real behind it yet, so it is there and empty */
