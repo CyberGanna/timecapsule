@@ -91,11 +91,15 @@
   }
   var reload = function () { return api(homeUrl).then(function (r) { if (r.ok) { DATA = r; ME = r.me; } }); };
 
+  /* the TimeCoins a member has received as tips, as on their profile */
+  function coinsOf() { var me = ((DATA && DATA.people) || []).filter(function (p) { return p.id === ME.id; })[0]; return me ? me.coins : 0; }
   function menu() {
     bars(true); meBox.hidden = false;
     meBox.innerHTML = '<button type="button" id="mb" aria-haspopup="true" aria-expanded="false" aria-label="Your account">' + av(ME) + '</button><div class="menu" id="mm" hidden>' +
-      '<div class="who"><b>' + esc(ME.name) + "</b>" + esc(ME.email) + "</div>" +
-      '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="/app/universe">My universe</a><a href="/app/join#name">Edit my profile</a>' + (ME.admin ? '<a href="#people">Invite a friend</a>' : "") + '<a href="/app/terms">Terms &amp; Privacy</a><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+      /* the mock-up's menu: picture, name and TimeCoins, the member's pages, a line, then the way out */
+      '<div class="who">' + av(ME) + "<div><b>" + esc(ME.name) + '</b><small>● ' + coinsOf() + " TimeCoins</small></div></div>" +
+      '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="#conversations">My conversations</a><a href="/app/universe">My universe</a>' + (ME.admin ? '<a href="#people">Invite friends</a>' : "") +
+      '<a href="/app/join#name">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><hr><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
   }
   document.addEventListener("click", function (e) {
     var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
