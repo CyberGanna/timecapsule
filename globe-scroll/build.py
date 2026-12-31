@@ -21,6 +21,12 @@ s = s.replace(L, L.replace('What it is', 'Learn more'))      # Gabriele 2026-12-
 BIG = '<style id="tc-learn-more-size">.lp-down{font-size:12.8px!important;gap:7px!important}.lp-down svg{width:22px!important;height:22px!important}</style>'
 assert s.count('</head>') == 1
 s = s.replace('</head>', BIG + '</head>')
+# Gabriele 2026-12-31: "center tap a dot to listen in" (phones): words and arrow above the top of the globe,
+# and the globe starts a little lower so they have their own line under Join
+for a, n in [('const th=Math.min(35*rad,', 'const th=(window.__gsCentre&&W<760)?0:Math.min(35*rad,'), ('var GAP=30,', 'var GAP=window.__gsCentre?78:30,')]:
+    assert s.count(a) == 1, a
+    s = s.replace(a, n)
+s = s.replace('<script id="tc-globe-lower">', '<script>try{if(/^[abcd]$/i.test(new URLSearchParams(location.search).get("v")||"")&&matchMedia("(pointer:coarse)").matches)window.__gsCentre=true}catch(e){}</script><script id="tc-globe-lower">', 1)
 JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trial.js'), encoding='utf8').read()
 assert s.count('</body>') == 1
 s = s.replace('</body>', '<script id="tc-globe-scroll-trial">' + JS + '</script></body>')

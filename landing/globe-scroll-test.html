@@ -1120,7 +1120,7 @@ function gcHint(now){
   const low=GC.box.low,d=low?18:46,Q=R+10+d,far=low?W-m-tw/2:GC.box.l-28-tw/2;
   /* one angle from the top of the globe places everything: 35 degrees, less where the screen is narrow.
      Q is the bend of the arrow, out along the radius from the landing point, with the words above the bend */
-  const th=Math.min(35*rad,Math.asin(Math.max(0,Math.min(1,(far-CX)/Q)))),cx=CX+Q*Math.sin(th),ky=CY-Q*Math.cos(th);
+  const th=(window.__gsCentre&&W<760)?0:Math.min(35*rad,Math.asin(Math.max(0,Math.min(1,(far-CX)/Q)))),cx=CX+Q*Math.sin(th),ky=CY-Q*Math.cos(th);
   const ly=ky-(low?28:39);
   const ink=GC.box.ink;ctx.fillStyle=ink;ctx.fillText(tx,cx,ly);
   /* a curved arrow from under the words to the dot, like the onboarding "you're here" */
@@ -2913,10 +2913,10 @@ setInterval(function(){if(document.hidden)return;[].forEach.call(document.queryS
 #lbar .lb-faces .f,#lbar .lb-faces .f:first-child{flex:none;margin-left:0!important}
 #lbar .lb-x:before{width:13px!important;height:13px!important;border-radius:3px!important}
 #lmini .x svg{width:31px!important;height:31px!important;margin:-9px -7px!important}
-</style><script id="tc-globe-lower">/* phones: the planet starts below the words, never under them */
+</style><script>try{if(/^[abcd]$/i.test(new URLSearchParams(location.search).get("v")||"")&&matchMedia("(pointer:coarse)").matches)window.__gsCentre=true}catch(e){}</script><script id="tc-globe-lower">/* phones: the planet starts below the words, never under them */
 (function(){
   if(typeof cv==="undefined"||typeof resize!=="function")return;
-  var GAP=30,off=0,raf=0,last=0;
+  var GAP=window.__gsCentre?78:30,off=0,raf=0,last=0;
   var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
   function base(){return H*.36+R}
   function block(){
