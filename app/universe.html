@@ -1397,4 +1397,18 @@ var ab=document.querySelector('#addForm .seg [data-k=book] svg');if(ab)ab.innerH
 function set(){var t=document.getElementById('sw-film'),film=!!t&&t.getAttribute('aria-selected')==='true';
  s.querySelector('[data-k=book]').toggleAttribute('hidden',film);s.querySelector('[data-k=film]').toggleAttribute('hidden',!film)}
 var m=new MutationObserver(set);m.observe(l,{childList:true,characterData:true,subtree:true});var sw=document.querySelector('.mu .sw');if(sw)m.observe(sw,{attributes:true,subtree:true,attributeFilter:['aria-selected']});set()})();</script><!--/tc-cnticon-->
+
+<!--tc-addsw--><script>(function(){var f=document.getElementById('addForm'),add=document.getElementById('addBtn');if(!f||!add)return;
+var seg=function(k){return f.querySelector('.seg [data-k="'+k+'"]')},tab=function(k){return document.getElementById('sw-'+k)};
+var on=function(el,a){return !!el&&el.getAttribute(a)==='true'},busy=false;
+function both(k){if(busy)return;busy=true;try{
+ if(tab(k)&&!on(tab(k),'aria-selected'))tab(k).click();
+ if(f.hidden)add.click();
+ if(seg(k)&&!on(seg(k),'aria-pressed'))seg(k).click();
+}finally{busy=false}}
+['book','film'].forEach(function(k){
+ if(seg(k))seg(k).addEventListener('click',function(){both(k)});
+ /* the page's own switch closes the box: an open box stays open, on the same kind */
+ if(tab(k))tab(k).addEventListener('click',function(){if(busy||f.hidden)return;setTimeout(function(){both(k)},0)},true);
+});})();</script><!--/tc-addsw-->
 </body></html>
