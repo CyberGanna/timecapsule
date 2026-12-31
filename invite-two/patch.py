@@ -37,7 +37,7 @@ BLOCK = A + """<style id="tc-invtwo">
 @media(max-width:640px){#v-me .fo-send .hero h1,#v-me .ft2 h2{font-size:28px}#v-me .fo-send .hero{padding-top:44px}#v-me .ft2{margin-top:56px;padding-top:52px;scroll-margin-top:70px}#v-me .ft2 p{font-size:17px}}
 /* coins stacking up above the first title (Gabriele 2026-12-30 9:06 PM ET: "a playful animation of coins stacking up") */
 #v-me .fo-send .hero{padding-top:48px}
-#v-me .coinst{position:relative;width:64px;height:76px;margin:0 auto 22px}
+#v-me .coinst{position:relative;width:64px;height:76px;margin:0 auto 40px}
 #v-me .coinst i{position:absolute;left:0;bottom:calc(var(--n)*11px);width:64px;height:22px;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#FFE08A 0 46%,#F2C14E 47% 100%);box-shadow:0 5px 0 #C99622,0 6px 0 rgba(0,0,0,.25);animation:coindrop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--n)*.22s + .25s)}
 #v-me .coinst i::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:8px;margin:-4px 0 0 -13px;border-radius:50%;border:1.5px solid rgba(160,112,10,.55)}
 #v-me .coinst i:nth-child(2){left:3px}#v-me .coinst i:nth-child(4){left:-3px}
