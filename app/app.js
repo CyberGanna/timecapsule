@@ -99,7 +99,7 @@
       /* the mock-up's menu: picture, name and TimeCoins, the member's pages, a line, then the way out */
       '<div class="who">' + av(ME) + "<div><b>" + esc(ME.name) + '</b><small>● ' + coinsOf() + " TimeCoins</small></div></div>" +
       '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="#conversations">My conversations</a><a href="/app/universe">My universe</a>' + (ME.admin ? '<a href="#people">Invite friends</a>' : "") +
-      '<a href="#edit">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><hr><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+      '<a href="/app/terms">Terms &amp; Privacy</a><hr><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
   }
   document.addEventListener("click", function (e) {
     var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
