@@ -11,7 +11,7 @@ import json, os
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "invite", "timecapsule-invite.html")
 A, Z = "<!--tc-invtwo-->", "<!--/tc-invtwo-->"
 DICT = {"Invite a friend to join": ["Invita un amico a iscriversi", "Invita a un amigo a unirse"],
-        "Invite a friend to a table": ["Invita un amico a un tavolo", "Invita a un amigo a una mesa"],
+        "Invite a friend to your table": ["Invita un amico al tuo tavolo", "Invita a un amigo a tu mesa"],
         "Once your friend signs in and takes part in a table, you each receive": ["Quando il tuo amico accede e partecipa a un tavolo, ricevete entrambi", "Cuando tu amigo entra y participa en una mesa, cada uno recibe"]}
 BLOCK = A + """<style id="tc-invtwo">
 #v-me .fo-send .hero h1,#v-me .ft2 h2{font-size:34px;line-height:1.15;letter-spacing:-.6px;font-weight:500;margin:0 0 10px;text-align:center}
@@ -53,7 +53,7 @@ var ft=document.getElementById('ft'),m=document.getElementById('ft-m'),h=documen
 if(h)h.textContent='Invite a friend to join';
 if(h&&!document.querySelector('#v-me .coinst')){var c=document.createElement('div');c.className='coinst';c.setAttribute('aria-hidden','true');c.innerHTML='<i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><b></b><b></b>';h.parentNode.insertBefore(c,h)}
 var s=document.createElement('section');s.className='hero ft2';
-s.innerHTML='<h2>Invite a friend to a table</h2><p><span>Send them your link.</span> <span>Once your friend signs in and takes part in a table, you each receive</span> <b>5 free TimeCoins</b></p>';
+s.innerHTML='<h2>Invite a friend to your table</h2><p><span>Send them your link.</span> <span>Once your friend signs in and takes part in a table, you each receive</span> <b>5 free TimeCoins</b></p>';
 ft.parentNode.insertBefore(s,ft);m.hidden=false;m.removeAttribute('hidden');
 /* "Invite" on a table brings the table section's title to the top */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#tbls [data-tsend]');if(!b)return;

@@ -1512,6 +1512,7 @@ box(document.querySelector("#composer #txt"),document.getElementById("stream"),3
 
 
 
+
 <!--tc-invtwo--><style id="tc-invtwo">
 #v-me .fo-send .hero h1,#v-me .ft2 h2{font-size:34px;line-height:1.15;letter-spacing:-.6px;font-weight:500;margin:0 0 10px;text-align:center}
 #v-me .fo-send .hero{padding-top:72px}
@@ -1547,12 +1548,12 @@ box(document.querySelector("#composer #txt"),document.getElementById("stream"),3
 @media(prefers-reduced-motion:reduce){#v-me .coinst i,#v-me .coinst b{animation:none}#v-me .coinst b{display:none}}
 @media(max-width:640px){#v-me .fo-send .hero{padding-top:32px}}
 </style>
-<script>(function(){var D=window.TCI18N_DICT,N={"Invite a friend to join":["Invita un amico a iscriversi","Invita a un amigo a unirse"],"Invite a friend to a table":["Invita un amico a un tavolo","Invita a un amigo a una mesa"],"Once your friend signs in and takes part in a table, you each receive":["Quando il tuo amico accede e partecipa a un tavolo, ricevete entrambi","Cuando tu amigo entra y participa en una mesa, cada uno recibe"]};if(D)for(var k in N)if(!(k in D))D[k]=N[k];
+<script>(function(){var D=window.TCI18N_DICT,N={"Invite a friend to join":["Invita un amico a iscriversi","Invita a un amigo a unirse"],"Invite a friend to your table":["Invita un amico al tuo tavolo","Invita a un amigo a tu mesa"],"Once your friend signs in and takes part in a table, you each receive":["Quando il tuo amico accede e partecipa a un tavolo, ricevete entrambi","Cuando tu amigo entra y participa en una mesa, cada uno recibe"]};if(D)for(var k in N)if(!(k in D))D[k]=N[k];
 var ft=document.getElementById('ft'),m=document.getElementById('ft-m'),h=document.querySelector('#v-me .fo-send .hero h1');if(!ft||!m||document.querySelector('#v-me .ft2'))return;
 if(h)h.textContent='Invite a friend to join';
 if(h&&!document.querySelector('#v-me .coinst')){var c=document.createElement('div');c.className='coinst';c.setAttribute('aria-hidden','true');c.innerHTML='<i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><b></b><b></b>';h.parentNode.insertBefore(c,h)}
 var s=document.createElement('section');s.className='hero ft2';
-s.innerHTML='<h2>Invite a friend to a table</h2><p><span>Send them your link.</span> <span>Once your friend signs in and takes part in a table, you each receive</span> <b>5 free TimeCoins</b></p>';
+s.innerHTML='<h2>Invite a friend to your table</h2><p><span>Send them your link.</span> <span>Once your friend signs in and takes part in a table, you each receive</span> <b>5 free TimeCoins</b></p>';
 ft.parentNode.insertBefore(s,ft);m.hidden=false;m.removeAttribute('hidden');
 /* "Invite" on a table brings the table section's title to the top */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#tbls [data-tsend]');if(!b)return;
