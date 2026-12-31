@@ -1387,4 +1387,18 @@ function flip(h){var s=h.parentNode,shut=s.classList.toggle('shut');h.setAttribu
 L.addEventListener('click',function(e){var h=e.target.closest('.sh');if(h)flip(h)});
 L.addEventListener('keydown',function(e){var h=e.target.closest('.sh');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(h)}});
 new MutationObserver(dress).observe(L,{childList:true});dress()})();</script><!--/tc-fold-->
+
+
+
+<!--tc-cnticon--><style id="tc-cnticon">html body .mu .dcnt{display:flex;align-items:center;flex-wrap:wrap;gap:0 .3em}
+html body .mu .dcnt .cic{display:inline-grid;margin-right:.35em;color:#A9B0D6}
+html body .mu .dcnt .cic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body .mu .dcnt .cic svg[hidden]{display:none}</style>
+<script>(function(){var l=document.getElementById('n-items-l'),p=l&&l.closest('.dcnt');if(!p||p.querySelector('.cic'))return;
+var s=document.createElement('span');s.className='cic';s.setAttribute('aria-hidden','true');
+s.innerHTML='<svg viewBox="0 0 24 24" data-k="book"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><svg viewBox="0 0 24 24" data-k="film" hidden><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg>';
+p.insertBefore(s,p.firstChild);
+function set(){var t=document.getElementById('sw-film'),film=!!t&&t.getAttribute('aria-selected')==='true';
+ s.querySelector('[data-k=book]').toggleAttribute('hidden',film);s.querySelector('[data-k=film]').toggleAttribute('hidden',!film)}
+var m=new MutationObserver(set);m.observe(l,{childList:true,characterData:true,subtree:true});var sw=document.querySelector('.mu .sw');if(sw)m.observe(sw,{attributes:true,subtree:true,attributeFilter:['aria-selected']});set()})();</script><!--/tc-cnticon-->
 </body></html>
