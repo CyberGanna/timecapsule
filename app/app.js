@@ -837,7 +837,9 @@
   }
   function home() {
     menu();
-    show('<section class="intro tpi"><h1>Pull up a chair</h1><p class="lead">No feeds, no algorithms. Just people, live.<br><button type="button" class="inl" data-host>Host your table today.</button></p><div id="host"></div>' +
+    show('<section class="intro tpi"><h1>Pull up a chair</h1><p class="lead">No feeds, no algorithms. Just people, live.</p>' +
+      /* no "Host your table today." link under the title (Gabriele 2026-12-30 8:32 PM); "Host a table" in the bars opens the form through this hidden button */
+      '<button type="button" data-host hidden style="display:none"></button><div id="host"></div>' +
       (ME.confirmed ? "" : T.linkNote(ME.email, "to save a chair or join a table")) + "</section>" +
       '<section class="tps"><div id="tfil">' + filterRow() + '</div><div id="tbs">' + tablesBlock() + "</div></section>" +
       /* on the Tables page of the mock-up; nothing real behind it yet, so it is there and empty */
