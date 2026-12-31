@@ -274,6 +274,7 @@ async function home({ env, d, me, url }) {
   const asked = (await d.prepare("SELECT table_id, user_id FROM invited WHERE by_id = ? ORDER BY at").bind(me.id).all()).results;
   const tables = (await d.prepare("SELECT * FROM tbls WHERE ended_at IS NULL AND starts_at > ? ORDER BY starts_at").bind(t - LASTS).all()).results;
   const people = (await d.prepare("SELECT * FROM users WHERE onboarded_at IS NOT NULL ORDER BY onboarded_at").all()).results;
+  const cross = await crossing(d, me);   // null while I have no book or film
   const byId = Object.fromEntries(people.map((u) => [u.id, u]));
   const chairs = tables.length ? (await d.prepare("SELECT table_id, user_id FROM chairs ORDER BY created_at").all()).results : [];
   // for the People page: tables sat at, tips received, and the last table each one shared with me
@@ -295,7 +296,7 @@ async function home({ env, d, me, url }) {
         invited: asked.filter((a) => a.table_id === x.id && byId[a.user_id]).map((a) => a.user_id) };
     }),
     chats: unread.n,
-    people: people.map((u) => ({ ...publicPerson(u), tables: sat[u.id] || 0, coins: coins[u.id] || 0, met: met[u.id] || "", follow: mine.includes(u.id) })),
+    people: people.map((u) => ({ ...publicPerson(u), tables: sat[u.id] || 0, coins: coins[u.id] || 0, met: met[u.id] || "", follow: mine.includes(u.id), cross: (cross && cross[u.id]) || null })),
   });
 }
 
@@ -444,6 +445,42 @@ function safeShelves(a) {
     }
     return out.n ? out : null;
   }).filter(Boolean);
+}
+// Crossing universes: what each other member's books and films have in common with mine. The rules of the
+// mock-up's People page (book-shelves/patch_people.py): the same book or film counts 10, the same author with
+// another title 3, each times how much I liked mine (Mind-blowing 3, Pleasant 2, Not so inspiring 1); a book
+// on one of the three topics I read most counts 1. The reason is always given: titles, authors, or topics.
+async function crossing(d, me) {
+  const rows = (await d.prepare("SELECT user_id, data FROM universe").all()).results;
+  const flat = {}, key = (v) => String(v || "").trim().toLowerCase(), W = { yes: 3, maybe: 2, no: 1 };
+  for (const r of rows) {
+    try { flat[r.user_id] = (safeShelves(JSON.parse(r.data)) || []).flatMap((s) => s.b); } catch (e) {}
+  }
+  const my = flat[me.id] || [], out = {};
+  if (!my.length) return null;
+  const liked = {}, said = {}, authors = [], weight = {};
+  for (const x of my) {
+    const w = W[x.imp] || 2;
+    liked[x.k + key(x.t)] = Math.max(liked[x.k + key(x.t)] || 0, w); said[x.k + key(x.t)] = x.t;   // the title as I wrote it
+    if (key(x.a)) authors.push([key(x.a), w]);
+    for (const tp of x.tp || []) weight[tp] = (weight[tp] || 0) + w;
+  }
+  const top = Object.keys(weight).sort((x, y) => weight[y] - weight[x]).slice(0, 3);
+  const same = (x, y) => x === y || x.endsWith(" " + y) || y.endsWith(" " + x);
+  for (const id in flat) {
+    if (id === me.id) continue;
+    const t = [], a = [], tp = [];
+    let score = 0;
+    for (const x of flat[id]) {
+      const w = liked[x.k + key(x.t)];
+      if (w) { if (!t.some((y) => y[0] === x.k[0] && key(y[1]) === key(x.t))) { t.push([x.k[0], said[x.k + key(x.t)]]); score += 10 * w; } continue; }
+      const mine = key(x.a) ? authors.filter((m) => same(m[0], key(x.a))) : [];
+      if (mine.length && !a.some((n) => key(n) === key(x.a))) { a.push(x.a); score += 3 * Math.max(...mine.map((m) => m[1])); }
+    }
+    for (const n of top) if (flat[id].some((x) => (x.tp || []).includes(n))) tp.push(n);
+    if (t.length || a.length || tp.length) out[id] = { t: t.slice(0, 6), a: a.slice(0, 4), tp, score: score + tp.length };
+  }
+  return out;
 }
 async function getUniverse({ d, me, url }) {
   const id = url.searchParams.get("id") || me.id;

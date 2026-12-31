@@ -99,7 +99,7 @@
       /* the mock-up's menu: picture, name and TimeCoins, the member's pages, a line, then the way out */
       '<div class="who">' + av(ME) + "<div><b>" + esc(ME.name) + '</b><small>● ' + coinsOf() + " TimeCoins</small></div></div>" +
       '<a href="#p=' + esc(ME.id) + '">My profile</a><a href="#conversations">My conversations</a><a href="/app/universe">My universe</a>' + (ME.admin ? '<a href="#people">Invite friends</a>' : "") +
-      '<a href="/app/join#name">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><hr><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
+      '<a href="#edit">Edit my profile</a><a href="/app/terms">Terms &amp; Privacy</a><hr><button type="button" data-m="out">Sign out</button><button type="button" data-m="del">Delete my account</button></div>';
   }
   document.addEventListener("click", function (e) {
     var mm = $("#mm"), mb = $("#mb"); if (!mm) return;
@@ -317,6 +317,17 @@
   /* ---------- People, in the look of the mock-up's People page ---------- */
   var PF = { f: "all", topic: "", sort: "soon" };
   var hosting = function (p) { return DATA.tables.filter(function (t) { return t.host === p.id; })[0]; };
+  // Crossing universes: why this person shows, as on the mock-up's People page (titles, then authors; topics only when nothing else)
+  function crossLine(p) {
+    var c = p.cross; if (!c) return "";
+    var b = c.t.filter(function (x) { return x[0] === "b"; }).length, f = c.t.length - b, parts = [], only = !c.t.length && !c.a.length;
+    if (b) parts.push("<b>" + b + "</b> " + (b === 1 ? "book" : "books"));
+    if (f) parts.push("<b>" + f + "</b> " + (f === 1 ? "film" : "films"));
+    if (c.a.length) parts.push("<b>" + c.a.length + "</b> " + (c.a.length === 1 ? "author" : "authors"));
+    return '<div class="wl"><div class="wlh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.8-3.4 5-1.5"/></svg>' + (only ? "Reads about the same topics" : parts.join(" · ") + " in common") + "</div><ul>" +
+      c.t.map(function (x) { return '<li class="' + x[0] + '">' + esc(x[1]) + "</li>"; }).join("") + c.a.map(function (x) { return '<li class="a">' + esc(x) + "</li>"; }).join("") +
+      (only ? c.tp.map(function (x) { return '<li class="tp" style="--c:' + (T.TOPICS[x] || "#A9B0D6") + '">' + esc(x) + "</li>"; }).join("") : "") + "</ul></div>";
+  }
   function personCard(p) {
     var t = hosting(p), place = [p.city, p.met ? "Met at “" + p.met + "”" : ""].filter(Boolean).map(esc).join(" · ");
     var next = !t ? '<div class="next idle">No table planned yet</div>'
@@ -326,18 +337,19 @@
     return '<li class="pc' + (t && t.open ? " live" : "") + '"><a class="cover" href="#p=' + esc(p.id) + '" aria-label="Open ' + esc(p.name) + '\'s profile"></a><div class="bd"></div><div class="pb">' + av(p) +
       '<div class="nm">' + esc(p.name) + "</div>" + (place ? '<div class="loc">' + place + "</div>" : "") + (p.bio ? '<p class="bio">' + esc(p.bio) + "</p>" : "") +
       (p.topics.length ? '<div class="tags">' + p.topics.map(function (x) { return '<span><i style="--c:' + T.TOPICS[x] + '"></i>' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
-      '<div class="stats"><span><b>' + p.tables + '</b>tables</span><span class="co"><b>' + p.coins + "</b>TimeCoins</span></div>" + next + "</div></li>";
+      '<div class="stats"><span><b>' + p.tables + '</b>tables</span><span class="co"><b>' + p.coins + "</b>TimeCoins</span></div>" + next + (PF.f === "cross" ? crossLine(p) : "") + "</div></li>";
   }
   var others = function () { return DATA.people.filter(function (p) { return p.id !== ME.id; }); };
   function peopleGrid(list) {
     var all = list || others().filter(function (p) {
       var t = hosting(p), f = PF.f;
       if (PF.topic && p.topics.indexOf(PF.topic) < 0) return false;
-      return f === "all" || (f === "follow" && p.follow) || (f === "live" && DATA.tables.some(function (x) { return x.open && x.people.some(function (y) { return y.id === p.id; }); })) || (f === "today" && t && dayDiff(t.starts_at) <= 0);
+      return f === "all" || (f === "cross" && p.cross) || (f === "follow" && p.follow) || (f === "live" && DATA.tables.some(function (x) { return x.open && x.people.some(function (y) { return y.id === p.id; }); })) || (f === "today" && t && dayDiff(t.starts_at) <= 0);
     });
     if (!list && PF.sort === "soon") all = all.slice().sort(function (a, b) { var x = hosting(a), y = hosting(b); return (x ? x.starts_at : Infinity) - (y ? y.starts_at : Infinity); });
     if (!list && PF.sort === "new") all = all.slice().reverse();
-    var none = { cross: "Nobody yet. People who love the same books and films as you will show here.", trusted: "Nobody is Trusted yet.", follow: "You are not following anyone yet.", live: "Nobody is at a table right now.", today: "Nobody is hosting today." };
+    if (!list && PF.f === "cross") all = all.slice().sort(function (a, b) { return b.cross.score - a.cross.score; });
+    var none = { cross: DATA.people.some(function (p) { return p.id === ME.id && p.hasUniverse; }) ? "Nobody yet. People who love the same books and films as you will show here." : 'Nobody yet. Add the books and films you love in <a href="/app/universe" target="_top">My universe</a>, and people who love them too will show here.', trusted: "Nobody is Trusted yet.", follow: "You are not following anyone yet.", live: "Nobody is at a table right now.", today: "Nobody is hosting today." };
     return '<div class="sh"><h2>' + (list ? "People" : "Hosts and regulars") + "</h2><span>" + all.length + (all.length === 1 ? " person" : " people") + "</span></div>" +
       (all.length ? '<ul class="pgrid">' + all.map(personCard).join("") + "</ul>" : '<p class="pfem">' + (list ? "No member matches." : none[PF.f] || (others().length ? "Nobody here for this topic." : "Nobody else is here yet. Friends you invite will show here.")) + "</p>");
   }
@@ -613,7 +625,7 @@
       var meta = (p.tables ? [place, since] : ["New member", place]).filter(Boolean).map(esc).join(" · ");
       PROFILE = p;
       show('<section class="pf"><div class="pfbk" aria-hidden="true"><i></i></div>' +
-        '<a class="pfback" href="#people">‹ Everyone</a>' + (p.me ? '<a class="pfedit" href="/app/join#name">' + PENCIL + "Edit profile</a>" : "") +
+        '<a class="pfback" href="#people">‹ Everyone</a>' + (p.me ? '<a class="pfedit" href="#edit">' + PENCIL + "Edit profile</a>" : "") +
         av(p, "xl") + "<h1>" + esc(p.name) + "</h1>" + (meta ? '<p class="pfmeta">' + meta + "</p>" : "") +
         (p.topics.length ? '<ul class="tops">' + p.topics.map(function (t) { return '<li><i style="--c:' + T.TOPICS[t] + '"></i>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         bioBlock(p) +
@@ -717,7 +729,7 @@
     var tb = h.match(/^#t=([a-z0-9-]{3,60})$/), ch = h.match(/^#chat=([a-f0-9]{16})$/);
     if (ch && ME && ch[1] === ME.id) ch = null;
     document.body.classList.remove("chat-open");
-    PAGE = m ? "profile" : tb ? "table" : ch ? "chats" : words ? "search" : { "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
+    PAGE = m ? "profile" : tb ? "table" : ch ? "chats" : words ? "search" : { "#edit": "edit", "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
     document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     topBar.querySelectorAll(".tic").forEach(function (a) { if (a.getAttribute("href") === "#" + PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     bell(); if (PAGE !== "chats") chatBadge((DATA && DATA.chats) || 0);
@@ -725,6 +737,7 @@
     if (m) profile(m[1]);
     else if (tb) tablePage(tb[1]);
     else if (words) search(words);
+    else if (PAGE === "edit") editPage();
     else if (PAGE === "people") people();
     else if (PAGE === "conversations") conversations();
     else if (PAGE === "chats") chats(ch && ch[1]);
@@ -734,6 +747,65 @@
       /* "Host a table" in the bars: the form opens in place on the Tables page */
       if (h === "#host") { try { history.replaceState(null, "", location.pathname); } catch (e) {} var b = $("[data-host]"); if (b) b.click(); }
     }
+  }
+  /* ---------- edit my profile: one page, opened from the avatar menu and the profile (Gabriele 2026-12-30: "Can you also build the Edit Profile page?").
+     The mock-up has no page for it yet (its button only says "Edit profile opens here"), so this one takes the look of the forms here.
+     Photo, name, city (only a place picked from the list), a few words, up to 8 topics. Nothing is saved before Save. ---------- */
+  function editPage() {
+    menu();
+    var E = { photo: ME.photo || "", newPhoto: null, city: ME.city || "", country: ME.country || "", lat: ME.city ? ME.lat : "", lng: ME.city ? ME.lng : "", topics: (ME.topics || []).slice() };
+    var face = function () { return av({ name: ME.name, photo: E.newPhoto === null ? E.photo : E.newPhoto }, "big"); };
+    var chips = function () { return Object.keys(T.TOPICS).map(function (t) { return '<button type="button" class="tp" data-et="' + esc(t) + '" aria-pressed="' + (E.topics.indexOf(t) >= 0) + '"><span class="dot" style="background:' + T.TOPICS[t] + '"></span>' + esc(t) + "</button>"; }).join(""); };
+    show('<section class="edp"><a class="link" href="#p=' + esc(ME.id) + '">‹ My profile</a><h1>Edit profile</h1>' +
+      '<form class="form edf" novalidate>' +
+      '<div class="edph"><span id="edface">' + face() + '</span><span class="edpa"><label class="link" for="edfile">Change photo</label><input type="file" id="edfile" accept="image/*" hidden><button type="button" class="link soft" data-ephoto-no' + (E.photo ? "" : " hidden") + ">Remove</button></span></div>" +
+      '<div class="field"><label for="ednm">Name</label><input class="inp" id="ednm" maxlength="30" autocomplete="given-name" value="' + esc(ME.name || "") + '"></div>' +
+      '<div class="field"><label for="edct">City</label><input class="inp" id="edct" maxlength="60" autocomplete="off" placeholder="Search your city" value="' + esc([E.city, E.country].filter(Boolean).join(", ")) + '"><ul class="res" id="edres"></ul><p class="msg" id="edcmsg" role="status"></p></div>' +
+      '<div class="field"><label for="edbio">A few words about you</label><textarea class="inp" id="edbio" rows="3" maxlength="200">' + esc(ME.bio || "") + "</textarea></div>" +
+      '<div class="field"><span class="lab" id="edtl">Topics <small id="edtn"></small></span><div class="edtp" role="group" aria-labelledby="edtl">' + chips() + "</div></div>" +
+      '<span class="acts"><button class="primary" type="submit">Save</button><a class="calm" href="#p=' + esc(ME.id) + '">Cancel</a></span><p class="msg" id="edmsg" role="status"></p></form></section>', true);
+    var f = $("form", view), count = function () { $("#edtn").textContent = "· " + E.topics.length + " of 8"; };
+    count();
+    if (window.TCPlaces) TCPlaces.attach($("#edct"), { list: $("#edres"), msg: $("#edcmsg"), picked: !!E.city,
+      pick: function (p) { E.city = p.city; E.country = p.country; E.lat = p.lat; E.lng = p.lng; },
+      clear: function () { E.city = E.country = ""; E.lat = E.lng = ""; } });
+    f.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-et]");
+      if (b) {
+        var t = b.dataset.et, i = E.topics.indexOf(t);
+        if (i >= 0) E.topics.splice(i, 1); else if (E.topics.length < 8) E.topics.push(t); else { $("#edmsg").textContent = "Eight topics at most. Take one off to add another."; return; }
+        $("#edmsg").textContent = ""; b.setAttribute("aria-pressed", i < 0); count(); return;
+      }
+      if (e.target.closest("[data-ephoto-no]")) { E.newPhoto = ""; $("#edface").innerHTML = face(); e.target.closest("[data-ephoto-no]").hidden = true; }
+    });
+    $("#edfile").addEventListener("change", function () {
+      var file = this.files && this.files[0]; this.value = ""; if (!file) return;
+      var im = new Image(), u = URL.createObjectURL(file);
+      im.onload = function () {
+        try {
+          var c = document.createElement("canvas"), k = Math.max(256 / im.naturalWidth, 256 / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+          c.width = c.height = 256; c.getContext("2d").drawImage(im, (256 - w) / 2, (256 - h) / 2, w, h);
+          var d = c.toDataURL("image/jpeg", .85);
+          if (d.length > 1000) { E.newPhoto = d; $("#edface").innerHTML = face(); $("[data-ephoto-no]", f).hidden = false; $("#edmsg").textContent = ""; }
+        } catch (err) { $("#edmsg").textContent = "That picture could not be read. Try another one."; }
+        URL.revokeObjectURL(u);
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); $("#edmsg").textContent = "That picture could not be read. Try another one."; };
+      im.src = u;
+    });
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = $("#ednm").value.trim(), sb = $("button[type=submit]", f), typed = $("#edct").value.trim();
+      if (!name) { $("#edmsg").textContent = "Your name can't be empty."; $("#ednm").focus(); return; }
+      if (typed && !E.city) { $("#edmsg").textContent = "Pick your city from the list, or leave the box empty."; $("#edct").focus(); return; }
+      var p = { name: name, bio: $("#edbio").value, topics: E.topics, city: E.city, country: E.country, lat: E.lat, lng: E.lng };
+      if (E.newPhoto !== null) p.photo = E.newPhoto;
+      sb.disabled = true;
+      api("me", p).then(function (r) {
+        if (!r.ok) { sb.disabled = false; $("#edmsg").textContent = say(r); return; }
+        ME = r.me; reload().then(function () { location.hash = "#p=" + ME.id; });
+      });
+    });
   }
   function home() {
     menu();

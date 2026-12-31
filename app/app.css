@@ -680,3 +680,32 @@ main.chatv{max-width:none;padding:0;display:block}
 .fwrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .fwrow a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}
 .fwrow a span{display:grid;min-width:0}.fwrow b{font-weight:500;font-size:15px}.fwrow small{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---------- People, Crossing universes: why this person shows (as on the mock-up's People page) ---------- */
+.pc .wl{align-self:stretch;margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.09)}
+.pc .wlh{display:block;font-size:12.5px;line-height:1.5;color:#C9CFF0}
+.pc .wlh b{color:#EEF1FF;font-weight:600}
+.pc .wlh svg{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;margin-right:6px}
+.pc .wl ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.pc .wl li{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 9px;border-radius:12px;background:rgba(255,255,255,.07);font-size:12px;color:var(--text);font-style:italic;text-align:left}
+.pc .wl li::before{content:"";width:6px;height:6px;border-radius:50%;flex:none;background:#F2C14E}
+.pc .wl li.f::before{background:#17C3C8}
+.pc .wl li.a{font-style:normal}.pc .wl li.a::before{background:#C9A7FF}
+.pc .wl li.tp{font-style:normal}.pc .wl li.tp::before{background:var(--c)}
+.pfem a{color:var(--teal)}
+/* ---------- Edit profile ---------- */
+.edp{max-width:520px;margin:0 auto;display:grid;gap:10px}
+.edp h1{margin:4px 0 14px}
+.edf{max-width:none;gap:20px}
+.edph{display:flex;align-items:center;gap:18px}
+.edph .av.big{width:88px;height:88px;font-size:34px}
+.edpa{display:grid}
+.edf .lab{font-size:13px;color:var(--mute)}
+.edtp{display:flex;flex-wrap:wrap;gap:8px}
+.edf .res{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.edf .res:empty{display:none}
+.edf .res button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:8px 10px;border-radius:12px;cursor:pointer}
+.edf .res button:hover,.edf .res button:focus-visible{background:var(--panel)}
+.edf .res svg{width:22px;height:22px;flex:none;color:var(--teal)}
+.edf .res span{display:grid;gap:2px;min-width:0}
+.edf .res b{font-weight:500;font-size:15px}
+.edf .res small{color:var(--mute);font-size:13px;font-weight:300}
