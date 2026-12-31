@@ -399,8 +399,21 @@
   var sameDay = function (a, b) { return new Date(a).toDateString() === new Date(b).toDateString(); };
   function chatTime(ms) { var d = dayDiff(ms); return d === 0 ? clock(ms) : d > -7 ? new Date(ms).toLocaleDateString("en-US", { weekday: "short" }) : new Date(ms).toLocaleDateString("en-US", { day: "numeric", month: "short" }); }
   function dayLabel(ms) { var d = dayDiff(ms); return d === 0 ? "Today" : d === -1 ? "Yesterday" : new Date(ms).toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }); }
+  /* Country names come from the browser's own list (places.js), so the same list gives the two-letter code back. */
+  var CCODE = null;
+  function shortCountry(name) {
+    if (!name) return name;
+    if (!CCODE) {
+      CCODE = { "United States of America": "US", "USA": "US" };
+      try {
+        var dn = new Intl.DisplayNames(["en"], { type: "region" }), A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        for (var i = 0; i < 26; i++) for (var j = 0; j < 26; j++) { var c = A[i] + A[j], n = dn.of(c); if (n && n !== c && !CCODE[n]) CCODE[n] = c === "GB" ? "UK" : c; }
+      } catch (e) {}
+    }
+    return CCODE[name] || name;
+  }
   function chatBadge(n) {
-    CH.n = n;
+    CH.n = n; if (DATA) DATA.chats = n; /* the page data keeps the same count, so leaving Chats cannot bring an old number back */
     document.querySelectorAll('.tchat, .bnav a[href="#chats"]').forEach(function (a) {
       var i = a.querySelector(".tn");
       if (n && !i) a.insertAdjacentHTML("beforeend", '<i class="tn" aria-hidden="true"></i>'), i = a.querySelector(".tn"); else if (!n && i) i.remove();
@@ -458,6 +471,7 @@
       if (CH.open !== id || !pane.isConnected) return;
       if (!r.ok) { pane.innerHTML = '<p class="chnone"><b>This member isn\'t here any more.</b></p>'; return; }
       var p = CH.person = r.with;
+      chatList(); /* opening a chat reads it: count again at once */
       pane.innerHTML = '<header class="chh"><a class="chback" href="#chats" aria-label="Back to chats">‹</a><a class="chwho" href="#p=' + esc(p.id) + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + esc([p.city, p.country].filter(Boolean).join(", ")) + "</small></span></a>" +
         '<a class="chpf" href="#p=' + esc(p.id) + '" aria-label="Open profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c.6-3.4 3.1-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/></svg></a></header>' +
         '<div class="chms" id="chms">' + (r.met ? '<p class="chctx">You met at <b>' + esc(r.met) + "</b></p>" : "") + (r.messages.length ? "" : '<p class="chhi">Say hello to ' + esc(p.name) + ".</p>") + "</div>" +
@@ -626,11 +640,13 @@
     api("person?id=" + encodeURIComponent(id)).then(function (r) {
       if (location.hash !== "#p=" + id) return; /* the person went somewhere else meanwhile */
       if (!r.ok) { show('<section class="intro"><a class="link" href="#people">‹ Everyone</a><h1>This member isn\'t here any more.</h1></section>', true); return; }
-      var p = r.person, place = [p.city, p.country].filter(Boolean).join(", ");
+      var p = r.person, cc = shortCountry(p.country);
+      /* the code carries the full country name as a tip: hover, keyboard focus or a tap */
+      var place = [p.city ? esc(p.city) : "", cc && cc !== p.country ? '<abbr class="cc" tabindex="0" data-tip="' + esc(p.country) + '" aria-label="' + esc(p.country) + '">' + esc(cc) + "</abbr>" : esc(p.country || "")].filter(Boolean).join(", "); /* short country and month keep this line on one row */
       var theirs = DATA.tables.filter(function (t) { return t.people.some(function (x) { return x.id === p.id; }); });
       var said = WORDS.filter(function (w) { return p.words[w[0]]; });
-      var since = "Member since " + new Date(p.since).toLocaleDateString("en-US", { month: "long", year: "numeric" });
-      var meta = (p.tables ? [place, since] : ["New member", place]).filter(Boolean).map(esc).join(" · ");
+      var since = "Member since " + new Date(p.since).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+      var meta = (p.tables ? [place, esc(since)] : ["New member", place]).filter(Boolean).join(" · ");
       PROFILE = p;
       show('<section class="pf"><div class="pfbk" aria-hidden="true">' + (p.backdrop ? '<i style="background-image:url(' + esc(p.backdrop) + ')"></i>' : "") + "</div>" +
         '<a class="pfback" href="#people">‹ Everyone</a>' + (p.me ? '<button type="button" class="pfedit" data-editprof>' + PENCIL + "Edit profile</button>" : "") +
@@ -638,7 +654,7 @@
         (p.topics.length ? '<ul class="tops">' + p.topics.map(function (t) { return '<li><i style="--c:' + T.TOPICS[t] + '"></i>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         bioBlock(p) +
         (p.me ? "" : '<div class="pfacts"><button type="button" class="pfbtn" data-follow="' + esc(p.id) + '" aria-pressed="' + !!p.follow + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="8.5" r="3.5"/><path d="M3 19.5c.8-3.4 3.2-5 6.5-5s5.7 1.6 6.5 5M19 8v6M16 11h6"/></svg><span>' + (p.follow ? "Following" : "Follow") + '</span></button>' +
-          '<a class="pfbtn" href="#chat=' + esc(p.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9a4 4 0 0 1 4 4v4.5a4 4 0 0 1-4 4H12l-4.5 3.5v-3.5A4 4 0 0 1 3.5 13V8.5a4 4 0 0 1 4-4z"/></svg><span>Message</span></a></div>') +
+          '<a class="pfbtn" href="#chat=' + esc(p.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9a4 4 0 0 1 4 4v4.5a4 4 0 0 1-4 4H12l-4.5 3.5v-3.5A4 4 0 0 1 3.5 13V8.5a4 4 0 0 1 4-4z"/></svg><span>Chat</span></a></div>') +
         '<dl class="pfstats">' + stat(p.tables, "Tables") + stat(0, "Conversations") + stat(p.coins, "Tips", true) + "</dl></section>" +
         (p.me && !p.tables ? '<p class="pffill"><span>Your profile fills in as you talk.</span><a href="#">Find your first table</a></p>' : "") +
         /* every section of the Profile page is here; what has nothing real behind it yet stays empty */
