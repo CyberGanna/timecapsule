@@ -28,6 +28,8 @@ const SCHEMA = [
      topics TEXT NOT NULL DEFAULT '[]', bio TEXT NOT NULL DEFAULT '', photo_v INTEGER NOT NULL DEFAULT 0, coins INTEGER NOT NULL DEFAULT 5,
      invite TEXT, created_at INTEGER NOT NULL, confirmed_at INTEGER, onboarded_at INTEGER)`,
   `CREATE TABLE IF NOT EXISTS photos (user_id TEXT PRIMARY KEY, data TEXT NOT NULL)`,
+  // a member's own picture behind their profile (the ready-made ones are files in app/bd/)
+  `CREATE TABLE IF NOT EXISTS backdrops (user_id TEXT PRIMARY KEY, data TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS invites (
      code TEXT PRIMARY KEY, note TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '',
      max_uses INTEGER NOT NULL DEFAULT 1, uses INTEGER NOT NULL DEFAULT 0,
@@ -60,7 +62,7 @@ const SCHEMA = [
 ];
 
 // Columns added after the first people signed up: a database made earlier gets them here.
-const LATER = { users: { bio: "TEXT NOT NULL DEFAULT ''", tz: "TEXT NOT NULL DEFAULT ''" }, tbls: { reminded_at: "INTEGER" }, notes: { from_id: "TEXT NOT NULL DEFAULT ''" } };
+const LATER = { users: { bio: "TEXT NOT NULL DEFAULT ''", tz: "TEXT NOT NULL DEFAULT ''", backdrop: "TEXT NOT NULL DEFAULT ''" }, tbls: { reminded_at: "INTEGER" }, notes: { from_id: "TEXT NOT NULL DEFAULT ''" } };
 async function grow(d) {
   for (const [table, cols] of Object.entries(LATER)) {
     const have = (await d.prepare(`PRAGMA table_info(${table})`).all()).results.map((c) => c.name);
@@ -300,8 +302,13 @@ export async function sendMail(env, to, letterOf) {
 }
 
 // ---- what other members may see of a person ---------------------------------
+// The picture behind a profile: one of the ready-made ones (app/bd/<name>.jpg), "none", or the member's own ("own:<version>").
+export const BACKDROPS = ["deepfield", "nebula", "galaxy", "eclipse", "ringed", "blackhole", "alps", "himalaya", "sunset", "none"];
 export function publicPerson(u) {
-  return { id: u.id, name: u.name, city: u.city, country: u.country, topics: safeTopics(u.topics), bio: u.bio || "", photo: u.photo_v ? `/api/app/photo/${u.id}?v=${u.photo_v}` : "" };
+  const b = String(u.backdrop || "");
+  return { id: u.id, name: u.name, city: u.city, country: u.country, topics: safeTopics(u.topics), bio: u.bio || "", photo: u.photo_v ? `/api/app/photo/${u.id}?v=${u.photo_v}` : "",
+    backdrop: b.startsWith("own:") ? `/api/app/backdrop/${u.id}?v=${b.slice(4)}` : b === "none" ? "" : `/app/bd/${BACKDROPS.includes(b) ? b : "deepfield"}.jpg`,
+    bd: b.startsWith("own:") ? "own" : BACKDROPS.includes(b) ? b : "deepfield" };
 }
 // Topics renamed or folded on 2026-12-28. Answers and tables saved before that keep the old word in the database:
 // they are read under the new name, so nothing saved is lost. Old names are written in small letters here so that

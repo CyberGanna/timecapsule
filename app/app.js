@@ -624,8 +624,8 @@
       var since = "Member since " + new Date(p.since).toLocaleDateString("en-US", { month: "long", year: "numeric" });
       var meta = (p.tables ? [place, since] : ["New member", place]).filter(Boolean).map(esc).join(" · ");
       PROFILE = p;
-      show('<section class="pf"><div class="pfbk" aria-hidden="true"><i></i></div>' +
-        '<a class="pfback" href="#people">‹ Everyone</a>' + (p.me ? '<a class="pfedit" href="#edit">' + PENCIL + "Edit profile</a>" : "") +
+      show('<section class="pf"><div class="pfbk" aria-hidden="true">' + (p.backdrop ? '<i style="background-image:url(' + esc(p.backdrop) + ')"></i>' : "") + "</div>" +
+        '<a class="pfback" href="#people">‹ Everyone</a>' + (p.me ? '<button type="button" class="pfedit" data-editprof>' + PENCIL + "Edit profile</button>" : "") +
         av(p, "xl") + "<h1>" + esc(p.name) + "</h1>" + (meta ? '<p class="pfmeta">' + meta + "</p>" : "") +
         (p.topics.length ? '<ul class="tops">' + p.topics.map(function (t) { return '<li><i style="--c:' + T.TOPICS[t] + '"></i>' + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
         bioBlock(p) +
@@ -701,6 +701,7 @@
   var PROFILE = null, KEEP = null; /* KEEP: where the page was scrolled, when the profile is drawn again after a tap */
   /* your own few words: written and saved in place */
   view.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-editprof]")) { editProfile(); return; }
     var b = e.target.closest && e.target.closest("[data-bio]"); if (!b || !PROFILE || !PROFILE.me) return;
     var box = $("#bio");
     box.innerHTML = '<form class="form" novalidate><div class="field"><label for="bt">A few words about you</label><textarea class="inp" id="bt" rows="3" maxlength="200">' + esc(PROFILE.bio) + '</textarea></div>' +
@@ -723,13 +724,15 @@
     else { KEEP = window.scrollY; route(); }
   }
   function route() {
+    /* "Edit my profile" in the avatar menu: the panel opens over the member's own profile */
+    if (location.hash === "#edit" && ME) { try { history.replaceState(null, "", "#p=" + ME.id); } catch (e) { location.hash = "#p=" + ME.id; return; } setTimeout(editProfile, 0); }
     var h = location.hash, m = h.match(/^#p=([a-f0-9]{16})$/), q = h.match(/^#q=(.+)$/), words = "";
     if (q) { try { words = decodeURIComponent(q[1]).trim(); } catch (e) {} }
     PROFILE = null;
     var tb = h.match(/^#t=([a-z0-9-]{3,60})$/), ch = h.match(/^#chat=([a-f0-9]{16})$/);
     if (ch && ME && ch[1] === ME.id) ch = null;
     document.body.classList.remove("chat-open");
-    PAGE = m ? "profile" : tb ? "table" : ch ? "chats" : words ? "search" : { "#edit": "edit", "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
+    PAGE = m ? "profile" : tb ? "table" : ch ? "chats" : words ? "search" : { "#people": "people", "#conversations": "conversations", "#chats": "chats", "#notifications": "notifications" }[h] || "tables";
     document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     topBar.querySelectorAll(".tic").forEach(function (a) { if (a.getAttribute("href") === "#" + PAGE) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     bell(); if (PAGE !== "chats") chatBadge((DATA && DATA.chats) || 0);
@@ -737,7 +740,6 @@
     if (m) profile(m[1]);
     else if (tb) tablePage(tb[1]);
     else if (words) search(words);
-    else if (PAGE === "edit") editPage();
     else if (PAGE === "people") people();
     else if (PAGE === "conversations") conversations();
     else if (PAGE === "chats") chats(ch && ch[1]);
@@ -748,62 +750,88 @@
       if (h === "#host") { try { history.replaceState(null, "", location.pathname); } catch (e) {} var b = $("[data-host]"); if (b) b.click(); }
     }
   }
-  /* ---------- edit my profile: one page, opened from the avatar menu and the profile (Gabriele 2026-12-30: "Can you also build the Edit Profile page?").
-     The mock-up has no page for it yet (its button only says "Edit profile opens here"), so this one takes the look of the forms here.
-     Photo, name, city (only a place picked from the list), a few words, up to 8 topics. Nothing is saved before Save. ---------- */
-  function editPage() {
-    menu();
-    var E = { photo: ME.photo || "", newPhoto: null, city: ME.city || "", country: ME.country || "", lat: ME.city ? ME.lat : "", lng: ME.city ? ME.lng : "", topics: (ME.topics || []).slice() };
-    var face = function () { return av({ name: ME.name, photo: E.newPhoto === null ? E.photo : E.newPhoto }, "big"); };
-    var chips = function () { return Object.keys(T.TOPICS).map(function (t) { return '<button type="button" class="tp" data-et="' + esc(t) + '" aria-pressed="' + (E.topics.indexOf(t) >= 0) + '"><span class="dot" style="background:' + T.TOPICS[t] + '"></span>' + esc(t) + "</button>"; }).join(""); };
-    show('<section class="edp"><a class="link" href="#p=' + esc(ME.id) + '">‹ My profile</a><h1>Edit profile</h1>' +
-      '<form class="form edf" novalidate>' +
-      '<div class="edph"><span id="edface">' + face() + '</span><span class="edpa"><label class="link" for="edfile">Change photo</label><input type="file" id="edfile" accept="image/*" hidden><button type="button" class="link soft" data-ephoto-no' + (E.photo ? "" : " hidden") + ">Remove</button></span></div>" +
-      '<div class="field"><label for="ednm">Name</label><input class="inp" id="ednm" maxlength="30" autocomplete="given-name" value="' + esc(ME.name || "") + '"></div>' +
-      '<div class="field"><label for="edct">City</label><input class="inp" id="edct" maxlength="60" autocomplete="off" placeholder="Search your city" value="' + esc([E.city, E.country].filter(Boolean).join(", ")) + '"><ul class="res" id="edres"></ul><p class="msg" id="edcmsg" role="status"></p></div>' +
-      '<div class="field"><label for="edbio">A few words about you</label><textarea class="inp" id="edbio" rows="3" maxlength="200">' + esc(ME.bio || "") + "</textarea></div>" +
-      '<div class="field"><span class="lab" id="edtl">Topics <small id="edtn"></small></span><div class="edtp" role="group" aria-labelledby="edtl">' + chips() + "</div></div>" +
-      '<span class="acts"><button class="primary" type="submit">Save</button><a class="calm" href="#p=' + esc(ME.id) + '">Cancel</a></span><p class="msg" id="edmsg" role="status"></p></form></section>', true);
-    var f = $("form", view), count = function () { $("#edtn").textContent = "· " + E.topics.length + " of 8"; };
-    count();
-    if (window.TCPlaces) TCPlaces.attach($("#edct"), { list: $("#edres"), msg: $("#edcmsg"), picked: !!E.city,
+  /* ---------- Edit profile: the mock-up's panel (profile page, "Edit profile"): close, title and Save on top, the backdrop with the
+     photo on it, Backdrop, Bio, Interests. Name and City follow, because the test has no Settings page to change them on
+     (Gabriele 2026-12-30: "This is the edit profile"). Nothing is saved before Save. ---------- */
+  var BDS = {"deepfield": "Deep field", "nebula": "Nebula", "galaxy": "Milky Way", "eclipse": "Eclipse", "ringed": "Ringed planet", "blackhole": "Black hole", "alps": "Alps", "himalaya": "Alpenglow", "sunset": "Sea sunset", "none": "None"};
+  var CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+  function shrink(file, w, h, q, done) {
+    var im = new Image(), u = URL.createObjectURL(file);
+    im.onload = function () {
+      var d = "";
+      try {
+        var c = document.createElement("canvas"), k = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
+        c.width = w; c.height = h; c.getContext("2d").drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); d = c.toDataURL("image/jpeg", q);
+      } catch (e) {}
+      URL.revokeObjectURL(u); done(d.length > 1000 ? d : "");
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); done(""); };
+    im.src = u;
+  }
+  function editProfile() {
+    var old = $("#vprof"); if (old) old.remove();
+    var E = { photo: null, bd: ME.bd || "deepfield", own: ME.bd === "own" ? ME.backdrop : "", newBd: null, city: ME.city || "", country: ME.country || "", lat: ME.city ? ME.lat : "", lng: ME.city ? ME.lng : "", topics: (ME.topics || []).slice() };
+    var w = document.createElement("div"); w.id = "vprof"; w.className = "dlgwrap";
+    w.innerHTML = '<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="prof-h">' +
+      '<div class="dlghead"><button type="button" class="dlgx" data-ex aria-label="Close without saving">✕</button><h1 id="prof-h" tabindex="-1">Edit profile</h1><button type="button" class="dlgsave" id="pfsave">Save</button></div>' +
+      '<div class="dlgbd"><div class="bdimg" id="bdprev"></div><div class="dlgav"><span id="pfface"></span><label class="avcam" for="pfin" aria-label="Change photo">' + CAM + '</label></div><input id="pfin" type="file" accept="image/*" hidden></div>' +
+      '<div class="dlgbody"><p class="msg" id="pfmsg" role="status"></p>' +
+      '<section class="dlgsec" aria-labelledby="bd-h"><h2 class="elabel" id="bd-h">Backdrop</h2><div class="bdopts" id="bdopts" role="radiogroup" aria-labelledby="bd-h">' +
+        Object.keys(BDS).map(function (k) { return '<button type="button" role="radio" data-bd="' + k + '" aria-label="' + (k === "none" ? "No backdrop" : BDS[k]) + '"><i' + (k === "none" ? ' class="bd-none"' : ' style="background-image:url(/app/bd/' + k + '.jpg)"') + "></i><span>" + BDS[k] + "</span></button>"; }).join("") + "</div>" +
+        '<label class="bdup" for="bdin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Upload your own image</label><input id="bdin" type="file" accept="image/*" hidden></section>' +
+      '<section class="dlgsec"><label class="elabel" for="pfbio">Bio</label><textarea id="pfbio" rows="3" maxlength="200">' + esc(ME.bio || "") + '</textarea><small class="cnt" id="pfcnt"></small></section>' +
+      '<section class="dlgsec" aria-labelledby="tg-h"><h2 class="elabel" id="tg-h">Interests</h2><div class="topics pick" id="pftags" role="group" aria-labelledby="tg-h">' +
+        Object.keys(T.TOPICS).map(function (t) { return '<button type="button" data-et="' + esc(t) + '" style="--c:' + T.TOPICS[t] + '" aria-pressed="' + (E.topics.indexOf(t) >= 0) + '">' + esc(t) + "</button>"; }).join("") + "</div></section>" +
+      '<section class="dlgsec"><label class="elabel" for="pfname">Name</label><input id="pfname" maxlength="30" autocomplete="given-name" value="' + esc(ME.name || "") + '"></section>' +
+      '<section class="dlgsec"><label class="elabel" for="pfcity">City</label><input id="pfcity" maxlength="60" autocomplete="off" placeholder="Search your city" value="' + esc([E.city, E.country].filter(Boolean).join(", ")) + '"><ul class="res" id="pfres"></ul><p class="msg" id="pfcmsg" role="status"></p></section>' +
+      "</div></div>";
+    document.body.appendChild(w); document.documentElement.style.overflow = "hidden";
+    var q = function (x) { return w.querySelector(x); }, msg = function (t) { q("#pfmsg").textContent = t || ""; if (t) q(".dlg").scrollTop = 0; };
+    var face = function () { q("#pfface").innerHTML = av({ name: ME.name, photo: E.photo === null ? ME.photo : E.photo }, "ed"); };
+    var back = function () {
+      var u = E.newBd || (E.bd === "own" ? E.own : E.bd === "none" ? "" : "/app/bd/" + E.bd + ".jpg");
+      q("#bdprev").innerHTML = u ? '<i style="background-image:url(' + u + ')"></i>' : "";
+      w.querySelectorAll("[data-bd]").forEach(function (b) { b.setAttribute("aria-checked", !E.newBd && b.dataset.bd === E.bd); });
+    };
+    var cnt = function () { q("#pfcnt").textContent = q("#pfbio").value.length + " / 200"; };
+    var close = function () { w.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", key); };
+    var key = function (e) { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", key);
+    face(); back(); cnt(); q("#prof-h").focus();
+    q("#pfbio").addEventListener("input", cnt);
+    if (window.TCPlaces) TCPlaces.attach(q("#pfcity"), { list: q("#pfres"), msg: q("#pfcmsg"), picked: !!E.city,
       pick: function (p) { E.city = p.city; E.country = p.country; E.lat = p.lat; E.lng = p.lng; },
       clear: function () { E.city = E.country = ""; E.lat = E.lng = ""; } });
-    f.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-et]");
+    w.addEventListener("click", function (e) {
+      if (e.target === w || e.target.closest("[data-ex]")) { close(); return; }
+      var b = e.target.closest("[data-bd]");
+      if (b) { E.bd = b.dataset.bd; E.newBd = null; back(); return; }
+      b = e.target.closest("[data-et]");
       if (b) {
         var t = b.dataset.et, i = E.topics.indexOf(t);
-        if (i >= 0) E.topics.splice(i, 1); else if (E.topics.length < 8) E.topics.push(t); else { $("#edmsg").textContent = "Eight topics at most. Take one off to add another."; return; }
-        $("#edmsg").textContent = ""; b.setAttribute("aria-pressed", i < 0); count(); return;
+        if (i >= 0) E.topics.splice(i, 1); else if (E.topics.length < 8) E.topics.push(t); else { msg("Eight interests at most. Take one off to add another."); return; }
+        msg(""); b.setAttribute("aria-pressed", i < 0);
       }
-      if (e.target.closest("[data-ephoto-no]")) { E.newPhoto = ""; $("#edface").innerHTML = face(); e.target.closest("[data-ephoto-no]").hidden = true; }
     });
-    $("#edfile").addEventListener("change", function () {
-      var file = this.files && this.files[0]; this.value = ""; if (!file) return;
-      var im = new Image(), u = URL.createObjectURL(file);
-      im.onload = function () {
-        try {
-          var c = document.createElement("canvas"), k = Math.max(256 / im.naturalWidth, 256 / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
-          c.width = c.height = 256; c.getContext("2d").drawImage(im, (256 - w) / 2, (256 - h) / 2, w, h);
-          var d = c.toDataURL("image/jpeg", .85);
-          if (d.length > 1000) { E.newPhoto = d; $("#edface").innerHTML = face(); $("[data-ephoto-no]", f).hidden = false; $("#edmsg").textContent = ""; }
-        } catch (err) { $("#edmsg").textContent = "That picture could not be read. Try another one."; }
-        URL.revokeObjectURL(u);
-      };
-      im.onerror = function () { URL.revokeObjectURL(u); $("#edmsg").textContent = "That picture could not be read. Try another one."; };
-      im.src = u;
+    q("#pfin").addEventListener("change", function () {
+      var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+      shrink(f, 256, 256, .85, function (d) { if (d) { E.photo = d; face(); msg(""); } else msg("That picture could not be read. Try another one."); });
     });
-    f.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var name = $("#ednm").value.trim(), sb = $("button[type=submit]", f), typed = $("#edct").value.trim();
-      if (!name) { $("#edmsg").textContent = "Your name can't be empty."; $("#ednm").focus(); return; }
-      if (typed && !E.city) { $("#edmsg").textContent = "Pick your city from the list, or leave the box empty."; $("#edct").focus(); return; }
-      var p = { name: name, bio: $("#edbio").value, topics: E.topics, city: E.city, country: E.country, lat: E.lat, lng: E.lng };
-      if (E.newPhoto !== null) p.photo = E.newPhoto;
+    q("#bdin").addEventListener("change", function () {
+      var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+      shrink(f, 1200, 400, .8, function (d) { if (d) { E.newBd = d; back(); msg(""); } else msg("That picture could not be read. Try another one."); });
+    });
+    q("#pfsave").addEventListener("click", function () {
+      var name = q("#pfname").value.trim(), sb = this;
+      if (!name) { msg("Your name can't be empty."); return; }
+      if (q("#pfcity").value.trim() && !E.city) { msg("Pick your city from the list, or leave the box empty."); return; }
+      var p = { name: name, bio: q("#pfbio").value, topics: E.topics, city: E.city, country: E.country, lat: E.lat, lng: E.lng };
+      if (E.photo !== null) p.photo = E.photo;
+      if (E.newBd) p.backdrop = E.newBd; else if (E.bd !== "own") p.backdrop = E.bd;
       sb.disabled = true;
       api("me", p).then(function (r) {
-        if (!r.ok) { sb.disabled = false; $("#edmsg").textContent = say(r); return; }
-        ME = r.me; reload().then(function () { location.hash = "#p=" + ME.id; });
+        if (!r.ok) { sb.disabled = false; msg(say(r)); return; }
+        ME = r.me; reload().then(function () { close(); menu(); if (location.hash === "#p=" + ME.id) route(); else location.hash = "#p=" + ME.id; });
       });
     });
   }

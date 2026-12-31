@@ -26,8 +26,9 @@
 //   POST signout / POST delete
 //   admin (the owner only): GET admin, POST invite, POST invite-revoke
 import { db, json, now, member, startSession, endSession, makeLink, useLink, mailReady, mayMail, sendMail, LETTERS,
-  remind, goodZone, sayWhen, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, safeTopics, topicName, TOPICS } from "../../../server/account.js";
+  remind, goodZone, sayWhen, cleanEmail, validEmail, isAdmin, randomToken, randomCode, publicPerson, BACKDROPS, safeTopics, topicName, TOPICS } from "../../../server/account.js";
 
+const MAX_BACKDROP = 400000; // a 1200 x 400 JPEG as text
 const MAX_PHOTO = 90000; // a 256 x 256 JPEG as text is about 20,000 characters
 
 export async function onRequest(context) {
@@ -51,9 +52,9 @@ export async function onRequest(context) {
     const ctx = { request, env, d, me, body, url: new URL(request.url) };
     // every visit also looks whether a reminder is due, without making the visitor wait
     if (path !== "tick" && context.waitUntil) context.waitUntil(remind(env, ctx.url.origin).catch((e) => console.log("remind failed", String(e))));
-    const key = method + " " + path.replace(/^photo\/.+$/, "photo");
+    const key = method + " " + path.replace(/^(photo|backdrop)\/.+$/, "$1");
     const open = { "GET setup": () => setup(env), "GET invite": invite, "POST start": start, "POST signin": signin, "POST enter": enter, "POST signout": signout, "GET me": getMe, "GET tick": tick };
-    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable, "POST notes-read": notesRead, "POST table-invite": inviteToTable, "GET chats": chatList, "GET chat": chatWith, "POST chat": chatSend, "POST follow": follow, "GET universe": getUniverse, "POST universe": saveUniverse };
+    const mine = { "POST again": again, "POST me": saveMe, "GET photo": photo, "GET backdrop": backdrop, "GET home": home, "GET person": person, "POST chair": chair, "POST delete": removeMe, "POST table": newTable, "POST table-end": endTable, "POST notes-read": notesRead, "POST table-invite": inviteToTable, "GET chats": chatList, "GET chat": chatWith, "POST chat": chatSend, "POST follow": follow, "GET universe": getUniverse, "POST universe": saveUniverse };
     const admin = { "GET admin": adminHome, "POST invite": newInvite, "POST invite-revoke": revokeInvite };
     if (open[key]) return await open[key](ctx);
     if (mine[key]) return me ? await mine[key](ctx, path) : json({ error: "signed_out" }, 401);
@@ -214,6 +215,15 @@ async function saveMe({ env, d, me, body }) {
       set.push("photo_v = ?"); val.push(Math.floor(now() / 1000));
     } else return json({ error: "bad_photo" }, 400);
   }
+  if ("backdrop" in body) {
+    // a ready-made picture by its name, or the member's own as a JPEG
+    const b = String(body.backdrop || "");
+    if (BACKDROPS.includes(b)) { await d.prepare("DELETE FROM backdrops WHERE user_id = ?").bind(me.id).run(); set.push("backdrop = ?"); val.push(b); }
+    else if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b) && b.length <= MAX_BACKDROP) {
+      await d.prepare("INSERT INTO backdrops (user_id, data) VALUES (?, ?) ON CONFLICT (user_id) DO UPDATE SET data = excluded.data").bind(me.id, b.slice(23)).run();
+      set.push("backdrop = ?"); val.push("own:" + Math.floor(now() / 1000));
+    } else return json({ error: "bad_photo" }, 400);
+  }
   if (body.done) {
     const name = "name" in body ? line(body.name, 30) : me.name;
     if (!name) return json({ error: "no_name" }, 400);
@@ -227,6 +237,15 @@ async function saveMe({ env, d, me, body }) {
 async function photo({ d }, path) {
   const id = path.slice(6);
   const row = /^[a-f0-9]{16}$/.test(id) ? await d.prepare("SELECT data FROM photos WHERE user_id = ?").bind(id).first() : null;
+  if (!row) return new Response("Not found", { status: 404 });
+  const bin = atob(row.data), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Response(bytes, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable" } });
+}
+
+async function backdrop({ d }, path) {
+  const id = path.slice(9);
+  const row = /^[a-f0-9]{16}$/.test(id) ? await d.prepare("SELECT data FROM backdrops WHERE user_id = ?").bind(id).first() : null;
   if (!row) return new Response("Not found", { status: 404 });
   const bin = atob(row.data), bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -253,6 +272,7 @@ async function removeMe({ request, env, d, me }) {
     d.prepare("DELETE FROM follows WHERE user_id = ?1 OR other_id = ?1").bind(me.id),
     d.prepare("DELETE FROM notes WHERE table_id IN (SELECT id FROM tbls WHERE host_id = ?)").bind(me.id),
     d.prepare("DELETE FROM photos WHERE user_id = ?").bind(me.id),
+    d.prepare("DELETE FROM backdrops WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM links WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM sessions WHERE user_id = ?").bind(me.id),
     d.prepare("DELETE FROM mail_log WHERE email = ?").bind(me.email),
