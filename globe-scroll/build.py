@@ -14,6 +14,9 @@ s = open(os.path.join(ROOT, 'landing/timecapsule-landing.html'), encoding='utf8'
 OLD = 'if(!matchMedia("(max-width:760px)").matches||e.touches.length!==1'
 assert s.count(OLD) == 1
 s = s.replace(OLD, 'if(window.__gsOff||!(window.__gsWide||matchMedia("(max-width:760px)").matches)||e.touches.length!==1')
+L = '<a class="lp-down" href="#what"><span>What it is</span>'
+assert s.count(L) == 1
+s = s.replace(L, L.replace('What it is', 'Learn more'))      # Gabriele 2026-12-30: "Learn more" instead of "What it is"
 JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trial.js'), encoding='utf8').read()
 assert s.count('</body>') == 1
 s = s.replace('</body>', '<script id="tc-globe-scroll-trial">' + JS + '</script></body>')

@@ -23,7 +23,7 @@
   /* scroll cue: sits on the top edge of the next section, goes after the first scroll */
   var lp=document.querySelector(".lp-hero-spacer");lp=lp&&lp.nextElementSibling;
   if(lp){var cue=document.createElement("div");cue.className="gs-cue";cue.setAttribute("aria-hidden","true");
-    cue.innerHTML='<span>Scroll for more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+    cue.innerHTML='<span>Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
     lp.insertBefore(cue,lp.firstChild)}
   addEventListener("scroll",function(){if(scrollY>40)document.documentElement.classList.add("gs-scrolled")},{passive:true});
 
