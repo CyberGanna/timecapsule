@@ -12,6 +12,11 @@ p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "invite", "ti
 A, Z = "<!--tc-invtwo-->", "<!--/tc-invtwo-->"
 DICT = {"Invite a friend to join": ["Invita un amico a iscriversi", "Invita a un amigo a unirse"],
         "Invite a friend to your table": ["Invita un amico al tuo tavolo", "Invita a un amigo a tu mesa"],
+        "You have no table coming up.": ["Non hai tavoli in arrivo.", "No tienes ninguna mesa próxima."],
+        "Host a table": ["Ospita un tavolo", "Organiza una mesa"],
+        "or": ["oppure", "o"],
+        "take a chair at one": ["prendi una sedia a un tavolo", "toma una silla en una"],
+        "and you can invite a friend from here.": ["e potrai invitare un amico da qui.", "y podrás invitar a un amigo desde aquí."],
         "Once your friend signs in and takes part in a table, you each receive": ["Quando il tuo amico accede e partecipa a un tavolo, ricevete entrambi", "Cuando tu amigo entra y participa en una mesa, cada uno recibe"]}
 BLOCK = A + """<style id="tc-invtwo">
 #v-me .fo-send .hero h1,#v-me .ft2 h2{font-size:34px;line-height:1.15;letter-spacing:-.6px;font-weight:500;margin:0 0 10px;text-align:center}
@@ -20,7 +25,7 @@ BLOCK = A + """<style id="tc-invtwo">
 #v-me .ft2 p{margin:12px auto 0;color:var(--mute,#A9B0D6);font-size:18px;line-height:1.5;max-width:30em;text-align:center}
 #v-me .ft2 p b{color:#F2C14E;font-weight:600;white-space:nowrap}
 #v-me #ft{margin-top:26px}
-#v-me #ft-b,#v-me #ft-m>p{display:none!important}
+#v-me #ft-b,#v-me #ft-m>p:not(.ft-none){display:none!important}
 #v-me #ft-m{display:block!important}
 /* no preview of the friend's page here (Gabriele 2026-12-30 9:02 PM ET: it only fits the join invite) */
 #v-me .fo-see{display:none!important}
@@ -47,6 +52,10 @@ BLOCK = A + """<style id="tc-invtwo">
 @keyframes coinspark{0%{transform:scale(0);opacity:0}40%{transform:scale(1.6);opacity:1}100%{transform:scale(0) translateY(-10px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#v-me .coinst i,#v-me .coinst b{animation:none}#v-me .coinst b{display:none}}
 @media(max-width:640px){#v-me .fo-send .hero{padding-top:32px}}
+/* nothing to invite to yet: one calm line (prototype: #notables) */
+#v-me .ft-none{margin:0;padding:22px 0;border-bottom:1px solid var(--line,#3A4175);text-align:center;color:var(--mute,#A9B0D6);font-size:16px;line-height:1.5}
+#v-me .ft-none a{font-weight:500;text-decoration:none}#v-me .ft-none a:hover{text-decoration:underline}
+#v-me .ft-none .hv{color:#A99BFF}#v-me .ft-none .tl{color:var(--teal,#17C3C8)}
 </style>
 <script>(function(){var D=window.TCI18N_DICT,N=""" + json.dumps(DICT, ensure_ascii=False, separators=(",", ":")) + """;if(D)for(var k in N)if(!(k in D))D[k]=N[k];
 var ft=document.getElementById('ft'),m=document.getElementById('ft-m'),h=document.querySelector('#v-me .fo-send .hero h1');if(!ft||!m||document.querySelector('#v-me .ft2'))return;
@@ -55,6 +64,10 @@ if(h&&!document.querySelector('#v-me .coinst')){var c=document.createElement('di
 var s=document.createElement('section');s.className='hero ft2';
 s.innerHTML='<h2>Invite a friend to your table</h2><p><span>Send them your link.</span> <span>Once your friend signs in and takes part in a table, you each receive</span> <b>5 free TimeCoins</b></p>';
 ft.parentNode.insertBefore(s,ft);m.hidden=false;m.removeAttribute('hidden');
+/* no table of yours and no chair saved: say so, with the two ways to get one */
+var ul=document.getElementById('tbls');if(ul&&window.TC_NOTABLES)ul.innerHTML='';
+if(ul&&!ul.children.length){ul.hidden=true;var e=document.createElement('p');e.className='ft-none';
+e.innerHTML='<span>You have no table coming up.</span> <a class="hv" href="../help/live-pages/create.html" target="_top">Host a table</a> <span>or</span> <a class="tl" href="../help/live-pages/agenda.html" target="_top">take a chair at one</a>, <span>and you can invite a friend from here.</span>';ul.parentNode.insertBefore(e,ul)}
 /* "Invite" on a table brings the table section's title to the top */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#tbls [data-tsend]');if(!b)return;
 var li=b.closest('li');
@@ -64,6 +77,12 @@ window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:
 s = open(p, encoding="utf-8").read()
 if A in s:
     s = s[:s.index(A)] + s[s.index(Z) + len(Z):]
+# the page clears its hash on load, so the prototype switch #notables is read first thing in the head
+H1, H2 = "<!--tc-invtwo-h-->", "<!--/tc-invtwo-h-->"
+if H1 in s:
+    s = s[:s.index(H1)] + s[s.index(H2) + len(H2):]
+j = s.index("<head>") + len("<head>")
+s = s[:j] + H1 + "<script>window.TC_NOTABLES=/notables/.test(location.hash)</script>" + H2 + s[j:]
 i = s.rindex("</body>")
 s = s[:i] + BLOCK + "\n" + s[i:]
 open(p, "w", encoding="utf-8").write(s)
