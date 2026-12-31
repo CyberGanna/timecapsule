@@ -10,9 +10,9 @@
   /* phones: no statistics (Gabriele 2026-12-30: "on mobile I would lose the statistics") */
   css+="@media (max-width:760px){html.gs body .count{visibility:hidden!important;pointer-events:none!important}html.gs body #glg{top:calc("+(100-PEEK)+"svh - 92px)!important}}";
   css+=".lp-down{display:none!important}";
-  css+=".gs-cue{position:absolute;left:0;right:0;top:-46px;display:flex;justify-content:center;pointer-events:none;z-index:8;transition:opacity .4s}"
-     +".gs-cue span{display:flex;align-items:center;gap:8px;padding:9px 16px 9px 18px;border-radius:999px;background:#141936;color:#DDE1F7;font:500 14px Sora,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}"
-     +".gs-cue svg{width:14px;height:14px;animation:gsb 1.6s ease-in-out infinite}@keyframes gsb{50%{transform:translateY(4px)}}"
+  css+=".gs-cue{position:absolute;left:0;right:0;top:-54px;display:flex;justify-content:center;pointer-events:none;z-index:8;transition:opacity .4s}"
+     +".gs-cue span{display:flex;align-items:center;gap:8px;padding:11px 20px 11px 22px;border-radius:999px;background:#141936;color:#DDE1F7;font:500 17px Sora,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}"
+     +".gs-cue svg{width:17px;height:17px;animation:gsb 1.6s ease-in-out infinite}@keyframes gsb{50%{transform:translateY(4px)}}"
      +"@media (prefers-reduced-motion:reduce){.gs-cue svg{animation:none}}.gs-scrolled .gs-cue{opacity:0}";
   css+=".gs-ns{position:fixed;z-index:6;right:16px;top:calc("+(100-PEEK)+"svh - 150px);display:flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(221,225,247,.32);background:rgba(8,11,28,.72);color:#EEF1FF;font:500 14px Sora,system-ui,sans-serif;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}"
      +".gs-ns svg{width:14px;height:14px;transition:transform .3s}.gs-ns.up svg{transform:rotate(180deg)}"
