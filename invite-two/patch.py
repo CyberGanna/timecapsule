@@ -14,21 +14,27 @@ DICT = {"Invite a friend to join": ["Invita un amico a iscriversi", "Invita a un
         "Invite a friend to a table": ["Invita un amico a un tavolo", "Invita a un amigo a una mesa"],
         "Once your friend signs in and takes part in a table, you each receive": ["Quando il tuo amico accede e partecipa a un tavolo, ricevete entrambi", "Cuando tu amigo entra y participa en una mesa, cada uno recibe"]}
 BLOCK = A + """<style id="tc-invtwo">
-#v-me .fo-send .hero h1,#v-me .ft2 h2{font-size:26px;line-height:1.2;letter-spacing:-.4px;font-weight:500;margin:0 0 8px}
-#v-me .ft2{margin:44px 0 0;padding-top:34px;border-top:1px solid var(--line,#3A4175);text-align:inherit}
-#v-me .ft2 p{margin:0;color:var(--mute,#A9B0D6);font-size:16px;line-height:1.5}
-#v-me .ft2 p b{color:#F2C14E;font-weight:500}
-#v-me #ft{margin-top:14px}
+#v-me .fo-send .hero h1,#v-me .ft2 h2{font-size:34px;line-height:1.15;letter-spacing:-.6px;font-weight:500;margin:0 0 10px;text-align:center}
+#v-me .fo-send .hero{padding-top:72px}
+#v-me .ft2{margin:84px auto 0;padding:72px 0 0;border-top:1px solid var(--line,#3A4175);text-align:center;scroll-margin-top:84px}
+#v-me .ft2 p{margin:12px auto 0;color:var(--mute,#A9B0D6);font-size:18px;line-height:1.5;max-width:30em;text-align:center}
+#v-me .ft2 p b{color:#F2C14E;font-weight:600;white-space:nowrap}
+#v-me #ft{margin-top:26px}
 #v-me #ft-b,#v-me #ft-m>p{display:none!important}
 #v-me #ft-m{display:block!important}
-/* a table row: only the ways to send its link, as plain rows in the page (no name box, no "or", no floating menu) */
+/* no preview of the friend's page here (Gabriele 2026-12-30 9:02 PM ET: it only fits the join invite) */
+#v-me .fo-see{display:none!important}
+#v-me #ft{margin-bottom:44px}
+/* a table row: no name box, no "or", no floating menu; the ways to send are four buttons like the first section's */
 #v-me .ft-who .ipl,#v-me .ft-who .ipb,#v-me .ft-who .ipor,#v-me .ft-who #ipkl,#v-me .ft-who .ipo{display:none!important}
 #v-me .ft-who .ipk,#v-me .ft-who .ipx{display:block!important;width:auto;position:static}
-#v-me .ft-who .ipn{display:block!important;position:static!important;width:auto!important;min-width:0;margin:6px 0 4px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;list-style:none;text-align:left}
-#v-me .ft-who .ipn li{border-top:1px solid rgba(255,255,255,.08)}
-#v-me .ft-who .ipn button{width:100%;min-height:46px;padding:0 4px;border-radius:0;background:none;display:flex;align-items:center;gap:12px}
-#v-me .ft-who .ipn button:hover{color:var(--teal,#17C3C8);background:none}
-#v-me .ft2{text-align:center}
+#v-me .ft-who .ipn{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px;position:static!important;width:auto!important;min-width:0;margin:10px 0 14px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;list-style:none}
+#v-me .ft-who .ipn li{border:0;margin:0;padding:0;background:none}
+#v-me .ft-who .ipn button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 6px;margin:0;border:1px solid var(--line,#3A4175);border-radius:12px;color:var(--fg,#EEF1FF);font-size:13px;font-weight:500;white-space:nowrap}
+#v-me .ft-who .ipn button svg{width:22px;height:22px}
+#v-me .ft-who .ipn button:hover{border-color:var(--teal,#17C3C8);color:var(--teal,#17C3C8)}
+#v-me .ft-who .ipn button:focus-visible{outline:2px solid var(--teal,#17C3C8);outline-offset:2px}
+@media(max-width:640px){#v-me .fo-send .hero h1,#v-me .ft2 h2{font-size:28px}#v-me .fo-send .hero{padding-top:44px}#v-me .ft2{margin-top:56px;padding-top:52px;scroll-margin-top:70px}#v-me .ft2 p{font-size:17px}}
 </style>
 <script>(function(){var D=window.TCI18N_DICT,N=""" + json.dumps(DICT, ensure_ascii=False, separators=(",", ":")) + """;if(D)for(var k in N)if(!(k in D))D[k]=N[k];
 var ft=document.getElementById('ft'),m=document.getElementById('ft-m'),h=document.querySelector('#v-me .fo-send .hero h1');if(!ft||!m||document.querySelector('#v-me .ft2'))return;
@@ -36,6 +42,11 @@ if(h)h.textContent='Invite a friend to join';
 var s=document.createElement('section');s.className='hero ft2';
 s.innerHTML='<h2>Invite a friend to a table</h2><p><span>Send them your link.</span> <span>Once your friend signs in and takes part in a table, you each receive</span> <b>5 free TimeCoins</b></p>';
 ft.parentNode.insertBefore(s,ft);m.hidden=false;m.removeAttribute('hidden');
+/* "Invite" on a table brings the table section's title to the top */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#tbls [data-tsend]');if(!b)return;
+var li=b.closest('li');
+setTimeout(function(){var n=li&&li.querySelector('.ipn');if(!n||!n.offsetParent)return;var hd=document.getElementById('tch'),top=(hd?hd.getBoundingClientRect().bottom:0)+24,y=s.getBoundingClientRect().top+(window.pageYOffset||0)-top;
+window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},380)});
 })();</script>""" + Z
 s = open(p, encoding="utf-8").read()
 if A in s:
