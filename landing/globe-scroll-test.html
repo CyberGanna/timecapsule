@@ -3085,7 +3085,7 @@ try{var t=document.getElementById("tch");if(t)box(t.querySelector(".tch-cf texta
 box(document.querySelector("#composer #txt"),document.getElementById("stream"),36,140)}catch(e){}})();</script>
 <script id="tc-globe-scroll-trial">(function(){
   var v=(new URLSearchParams(location.search).get("v")||"").toLowerCase();
-  if(!/^[abc]$/.test(v)||typeof cv==="undefined")return;
+  if(!/^[abcd]$/.test(v)||typeof cv==="undefined")return;
   var touch=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
   if(!touch)return;                       /* computers scroll with the wheel: unchanged */
   var PEEK=v==="b"?16:14, css="";
@@ -3130,6 +3130,15 @@ box(document.querySelector("#composer #txt"),document.getElementById("stream"),3
       (function go(now){var k=Math.min(1,(now-t0)/700),e=1-Math.pow(1-k,3);rot.lat=from+(to-from)*e;if(k<1)raf=requestAnimationFrame(go);else label()})(t0);
     });
     label();setInterval(label,600);document.body.appendChild(b);
+  }
+  if(v==="d"){
+    /* Gabriele's spiral: turning the globe sideways also carries it south, little by little;
+       three full turns reach the far south, and turning on brings the north back */
+    var N=12,S=-42,TURNS=3,span=360*TURNS,acc=0,lon0=0,acc0=0,on=false;
+    function lat(a){var t=Math.abs(a)%(2*span);if(t>span)t=2*span-t;return N+(S-N)*t/span}
+    cv.addEventListener("pointerdown",function(e){on=e.pointerType!=="mouse";lon0=rot.lon;acc0=acc});
+    cv.addEventListener("pointermove",function(e){if(!on||e.pointerType==="mouse"||!dragging)return;acc=acc0+(rot.lon-lon0);rot.lat=lat(acc)});
+    cv.addEventListener("pointerup",function(){on=false});cv.addEventListener("pointercancel",function(){on=false});
   }
   if(v==="b"){
     /* the whole planet on screen, under the words */

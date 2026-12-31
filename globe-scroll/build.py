@@ -4,6 +4,7 @@ Builds landing/globe-scroll-test.html, a copy of the home page that reads ?v=a, 
 (no ?v = the page as it is today). Nothing here touches the real home page.
   a  the page always scrolls; a sideways drag turns the globe; a small South / North switch tilts it
   b  the whole globe is on screen (smaller); the page always scrolls; a sideways drag turns it
+  d  like a, without the button: turning the globe sideways spirals it south (3 turns), then back north
   c  today's drag kept (planet tilts, then scrolls), iPad gets it too; next section peeks in + scroll cue
   python3 globe-scroll/build.py
 """
