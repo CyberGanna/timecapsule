@@ -400,7 +400,7 @@
   function chatTime(ms) { var d = dayDiff(ms); return d === 0 ? clock(ms) : d > -7 ? new Date(ms).toLocaleDateString("en-US", { weekday: "short" }) : new Date(ms).toLocaleDateString("en-US", { day: "numeric", month: "short" }); }
   function dayLabel(ms) { var d = dayDiff(ms); return d === 0 ? "Today" : d === -1 ? "Yesterday" : new Date(ms).toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }); }
   function chatBadge(n) {
-    CH.n = n;
+    CH.n = n; if (DATA) DATA.chats = n; /* the page data keeps the same count, so leaving Chats cannot bring an old number back */
     document.querySelectorAll('.tchat, .bnav a[href="#chats"]').forEach(function (a) {
       var i = a.querySelector(".tn");
       if (n && !i) a.insertAdjacentHTML("beforeend", '<i class="tn" aria-hidden="true"></i>'), i = a.querySelector(".tn"); else if (!n && i) i.remove();
@@ -458,6 +458,7 @@
       if (CH.open !== id || !pane.isConnected) return;
       if (!r.ok) { pane.innerHTML = '<p class="chnone"><b>This member isn\'t here any more.</b></p>'; return; }
       var p = CH.person = r.with;
+      chatList(); /* opening a chat reads it: count again at once */
       pane.innerHTML = '<header class="chh"><a class="chback" href="#chats" aria-label="Back to chats">‹</a><a class="chwho" href="#p=' + esc(p.id) + '">' + av(p) + "<span><b>" + esc(p.name) + "</b><small>" + esc([p.city, p.country].filter(Boolean).join(", ")) + "</small></span></a>" +
         '<a class="chpf" href="#p=' + esc(p.id) + '" aria-label="Open profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c.6-3.4 3.1-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/></svg></a></header>' +
         '<div class="chms" id="chms">' + (r.met ? '<p class="chctx">You met at <b>' + esc(r.met) + "</b></p>" : "") + (r.messages.length ? "" : '<p class="chhi">Say hello to ' + esc(p.name) + ".</p>") + "</div>" +
