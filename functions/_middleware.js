@@ -1,4 +1,4 @@
-import { member } from "../server/account.js";
+import { member, isAdmin } from "../server/account.js";
 
 // Simple shared password for the whole site (browser asks once per session).
 // Change it here, or set SITE_PASSWORD in Cloudflare Pages > Settings > Variables.
@@ -88,19 +88,24 @@ export async function onRequest({ request, env, next }) {
       ok = fromHeader = typed === password;
     } catch (e) {}
   }
-  if (ok) {
+  // No site password, but signed in to the real SitDownSociety.
+  let who = null;
+  if (!ok) { try { who = await member(request, env); } catch (e) {} }
+  // The owner opens every page of the mock-up with their own account: without this, once
+  // the 30-day cookie ran out, their bookmarks all led to the members' page and the
+  // password was never asked again.
+  const owner = !ok && isAdmin(env, who);
+  if (ok || owner) {
     let res = await next();
-    if (fromHeader) {
+    const type = res.headers.get("Content-Type") || "";
+    // The cookie is renewed on every page opened, so it lasts 30 days from the last visit.
+    if (fromHeader || owner || type.includes("text/html")) {
       res = new Response(res.body, res);
       res.headers.append("Set-Cookie", "tc_site=" + pass + "; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax");
     }
-    const type = res.headers.get("Content-Type") || "";
     if (!type.includes("text/html")) return res;
     return new HTMLRewriter().on("head", new PrependBase()).transform(res);
   }
-  // No site password, but signed in to the real SitDownSociety.
-  let who = null;
-  try { who = await member(request, env); } catch (e) {}
   if (who) {
     if (MEMBER.test(here.pathname)) {
       const res = await next();
@@ -108,7 +113,10 @@ export async function onRequest({ request, env, next }) {
       if (!type.includes("text/html")) return res;
       return new HTMLRewriter().on("head", new PrependBase()).transform(new Response(res.body, res));
     }
-    if (request.headers.get("Sec-Fetch-Mode") === "navigate") return Response.redirect(here.origin + "/app/", 302);
+    // The list of pages (the site's front door) still asks for the password, so someone
+    // who has it and is also signed in can always get back to the mock-up.
+    const door = here.pathname === "/" || here.pathname === "/index.html" || here.pathname === "/index";
+    if (!door && request.headers.get("Sec-Fetch-Mode") === "navigate") return Response.redirect(here.origin + "/app/", 302);
   }
   // Only a page the visitor opens themselves asks for the password. Anything a
   // page loads in the background (the browser's own /favicon.ico request, for
