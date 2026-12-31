@@ -752,3 +752,12 @@ main.chatv{max-width:none;padding:0;display:block}
  .dlgav{width:86px;height:86px;bottom:-43px;left:14px}
  .dlgbody{padding:6px 14px 28px}
  .bdopts{gap:8px 6px}.bdopts span{font-size:10.5px}}
+
+/* Follow on a People card, as on the mock-up's People page */
+.pc .fol{position:absolute;z-index:2;top:12px;right:12px;height:32px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(14,18,48,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-family:inherit;font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:6px;cursor:pointer}
+.pc .fol svg{width:14px;height:14px}
+.pc .fol:hover{background:rgba(14,18,48,.75)}
+.pc .fol .fc,.pc .fol[aria-pressed=true] .fa{display:none}
+.pc .fol[aria-pressed=true] .fc{display:block}
+.pc .fol[aria-pressed=true]{color:#C9CFF0}
+.pc .fol:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
