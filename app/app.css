@@ -564,6 +564,7 @@ main{grid-template-columns:minmax(0,1fr)}
 .tdhost{color:var(--mute);font-size:15px}.tdhost b{color:var(--soft);font-weight:500}
 .tdacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .tdacts>*{width:100%;min-height:50px}
+.tdacts.one{grid-template-columns:1fr}
 .tdon,.tdinv{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);font-size:16px;font-weight:500;padding:0 14px;text-align:center}
 .tdinv,button.tdon{cursor:pointer}
 .tdinv svg{width:18px;height:18px}

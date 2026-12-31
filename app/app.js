@@ -254,14 +254,14 @@
     }).join("");
     for (var i = faces.length; i < t.seats; i++) seats += '<li><i aria-hidden="true"></i><span>Free chair</span></li>';
     var main = t.open ? '<a class="primary" data-pjoin href="' + door(t) + '" target="_top">Join table</a>'
-      : t.host === ME.id ? '<span class="tdon">You host this table</span>'
+      : t.host === ME.id ? ""   /* no box that looks like a button and does nothing (Gabriele 2026-12-30 8:26 PM): the line under Invite says it */
       : t.mine ? '<button type="button" class="tdon" data-pchair="0" aria-pressed="true">Chair saved</button>'
-      : t.people.length >= t.seats ? '<span class="tdon">Every chair is taken</span>'
+      : t.people.length >= t.seats ? ""
       : '<button type="button" class="primary" data-pchair="1" aria-pressed="false">Save a chair</button>';
-    var note = t.open ? "" : t.host === ME.id ? "The door opens 10 minutes before the start." : "You can give your chair back anytime before the table starts.";
+    var note = t.open ? "" : t.host === ME.id ? "You host this table. The door opens 10 minutes before the start." : !t.mine && t.people.length >= t.seats ? "Every chair is taken." : "You can give your chair back anytime before the table starts.";
     show('<section class="td" data-pid="' + esc(t.id) + '"><div class="tdcard" style="--c:' + color + '"><div class="cc-hd">' + (pic ? '<img src="' + esc(pic) + '" alt="">' : TICON) + '</div><div class="tdin">' +
       '<p class="tdtop"><span class="cc-topic"><i></i>' + esc(t.topic) + "</span>" + startsIn(t) + "</p><h1>" + esc(t.title) + '</h1><p class="tdhost">with <b>' + (h.id === ME.id ? "you" : esc(h.name)) + "</b>" + (h.country ? " · " + esc(h.country) : "") + "</p>" +
-      '<div class="tdacts">' + main + '<button type="button" class="tdinv" aria-expanded="false" aria-controls="inv">' + UP + "Invite</button></div>" +
+      '<div class="tdacts' + (main ? "" : " one") + '">' + main + '<button type="button" class="tdinv" aria-expanded="false" aria-controls="inv">' + UP + "Invite</button></div>" +
       (note ? '<p class="fine">' + note + "</p>" : "") + endLink(t) + invitePanel(t) + "</div></div>" +
       '<div class="tdside"><section><h2>Who\'s coming <span>' + faces.length + " / " + t.seats + '</span></h2><ul class="tdwho">' + seats + "</ul></section>" +
       "<section><h2>When</h2><p>" + d.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }) + "</p><small>" + clock(t.starts_at) + " – " + clock(t.starts_at + 36e5) + " · your time · <b>60 minutes</b></small></section></div></section>" +
