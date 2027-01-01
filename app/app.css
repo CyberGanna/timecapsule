@@ -18,7 +18,7 @@ a{color:var(--teal)}
 .logo svg{width:38px;height:28px}
 .sds{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;font-size:24px}
 .sds b{font-weight:600;letter-spacing:-.024em;line-height:1}
-.sds i{font-style:normal;font-weight:300;font-size:.413em;line-height:1;margin:-.1em -.9678em 0 .1573em;letter-spacing:.9678em;white-space:nowrap}
+.sds i{font-style:normal;font-weight:300;font-size:.5em;line-height:1;margin:-.1907em -.7251em 0 .0163em;letter-spacing:.7251em;white-space:nowrap}
 
 /* the person's own corner: photo, and a small menu under it */
 .me{margin-left:auto;position:relative}
