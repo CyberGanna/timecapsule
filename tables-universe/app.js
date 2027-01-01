@@ -41,7 +41,7 @@ function short(t){if(t.live)return'<span class="bars"><i></i><i></i><i></i><i></
 let W=0,H=0,pos={},cur="";
 function layout(){
  W=sky.clientWidth;const ph=W<=640;H=ph?Math.max(520,Math.min(600,innerHeight-230)):Math.min(600,Math.max(500,innerHeight-240));
- const k=ph?Math.min(29,W/12.4):Math.min(50,W/21),lab=ph?20:22;document.body.classList.toggle('ph',W<900);
+ const k=ph?Math.min(29,W/12.4):Math.min(50,W/21),lab=ph?20:22;document.body.classList.add('ph');document.body.classList.toggle('wide',W>=900);
  const P=order.map((n,i)=>{const r=k*(1+.36*Math.sqrt(by[n].length-1||0)+(by[n].length?0:-.1)),a=i*2.39996,d=14*Math.sqrt(i)*(ph?1:1.5);
   return{n,r,lw:n.length*3.6+3,x:W/2+Math.cos(a)*d*(W/H),y:H/2+Math.sin(a)*d}});
  for(let it=0;it<900;it++){
@@ -79,19 +79,9 @@ function place(){
   b.style.setProperty("--d",2*p.r+"px");b.style.setProperty("--x",(p.x-p.r)+"px");b.style.setProperty("--y",(p.y-p.r)+"px");b.classList.remove("on")});
  if(!cur){sky.style.height=H+"px";inn.innerHTML="";return}
  const b=document.querySelector(`.pl[data-n="${CSS.escape(cur)}"]`),ts=by[cur];b.classList.add("on");
- const orbit=W>=900&&ts.length<=7;let h="";
- if(orbit){ /* wide screen: tables sit on an orbit round the planet */
-  const D=240,HH=660,cx=W/2,cy=HH/2,rx=Math.min(310,W*.28),ry=232,S=92,A=22,all=ts.map(t=>({t})).concat([{host:1}]);
-  const R=all.filter((_,i)=>i%2===0),L=all.filter((_,i)=>i%2===1);
-  const put=(arr,side)=>arr.forEach((o,i)=>{const span=arr.length>3?128:arr.length===3?104:arr.length===2?56:0,th=(arr.length>1?-span/2+span/(arr.length-1)*i:0)*Math.PI/180;
-   const x=cx+side*rx*Math.cos(th),y=cy+ry*Math.sin(th)*1.02;
-   const st=side>0?`left:${x-S/2}px`:`right:${W-x-S/2}px`;
-   h+=(o.host?hostMoon(cur,side>0?"":"r",S,A):moon(o.t,side>0?"":"r",S,A)).replace('class="mn',`style="${st};top:${y-S/2}px;width:${S+14+250}px" class="mn`)});
-  put(R,1);put(L,-1);
-  h=`<svg class="path" width="${W}" height="${HH}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></svg>`+h;
-  b.style.setProperty("--d",D+"px");b.style.setProperty("--x",(cx-D/2)+"px");b.style.setProperty("--y",(cy-D/2)+"px");sky.style.height=HH+"px";
- }else{ /* phone: the orbit winds down the page */
-  const D=Math.max(560,W*1.5),vis=178,S=84,A=20,row=136,col=Math.min(W,520),x0=(W-col)/2,top=vis+44,all=ts.map(t=>({t})).concat([{host:1}]);
+ let h="";
+ { /* the planet is a horizon on top and the orbit winds down the page, on every screen */
+  const wide=W>=900,D=wide?W*1.3:Math.max(560,W*1.5),vis=wide?230:178,S=wide?108:84,A=wide?26:20,row=wide?158:136,col=Math.min(W,wide?700:520),x0=(W-col)/2,top=vis+(wide?60:44),all=ts.map(t=>({t})).concat([{host:1}]);
   const pts=[[W/2,vis]];
   all.forEach((o,i)=>{const r=i%2===1,y=top+i*row,cxm=r?x0+col-S/2-4:x0+S/2+4;pts.push([cxm,y+S/2]);
    h+=(o.host?hostMoon(cur,r?"r":"",S,A):moon(o.t,r?"r":"",S,A)).replace('class="mn',`style="left:${x0+4}px;top:${y}px;width:${col-8}px;min-height:${S}px" class="mn`)});
