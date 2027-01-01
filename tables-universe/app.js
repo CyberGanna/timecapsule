@@ -1,21 +1,25 @@
 const THEMES={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"};
-/* how each planet is drawn: [kind, ring?] ; kinds: gas = banded, rock = mottled, ice = soft swirls */
-const KIND={"Science & Tech":["gas",1],Philosophy:["ice",0],Home:["rock",0],History:["gas",0],Craft:["rock",0],Travel:["ice",0],Religion:["gas",1],Society:["rock",0],Wellbeing:["ice",0],"Books & Films":["gas",0],"Work & Money":["rock",0],Languages:["ice",0],Sport:["gas",0],"Art & Design":["ice",1],Music:["gas",0]};
-function planet(n,i){const c=THEMES[n],[k,ring]=KIND[n]||["rock",0],id="p"+i,tilt=[-14,9,-24,16,-6][i%5],L="#fff",D="#1B2144";
- const rg=(front)=>ring?`<g transform="rotate(${tilt-8} 50 50)" clip-path="url(#${id}${front?"f":"b"})"><ellipse cx="50" cy="50" rx="72" ry="15" fill="none" stroke="${c}" stroke-width="3.2"/><ellipse cx="50" cy="50" rx="72" ry="15" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3.2"/></g>`:"";
- const pill=(x,y,w,h,col,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${col}" fill-opacity="${o}"/>`;
- const art=k==="gas"?pill(-10,20,78,9,L,.3)+pill(38,36,80,7,D,.16)+pill(-6,52,60,10,L,.24)+pill(30,70,70,7,D,.16)+pill(8,84,50,6,L,.22)
-  :k==="rock"?[[30,30,11],[62,24,6],[70,56,13],[36,66,8],[54,84,6],[16,50,5]].map(([x,y,r],q)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${q%2?L:D}" fill-opacity="${q%2?.26:.17}"/>`).join("")
-  :`<path d="M-5 34C20 20 40 48 62 34S95 22 110 34" fill="none" stroke="${L}" stroke-opacity=".32" stroke-width="8" stroke-linecap="round"/><path d="M-5 62C18 50 38 74 60 62S92 50 110 62" fill="none" stroke="${D}" stroke-opacity=".16" stroke-width="7" stroke-linecap="round"/><path d="M10 84C28 76 44 90 62 82" fill="none" stroke="${L}" stroke-opacity=".26" stroke-width="6" stroke-linecap="round"/>`;
- return `<svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="${id}c"><circle cx="50" cy="50" r="50"/></clipPath><clipPath id="${id}b"><rect x="-40" y="-40" width="180" height="90"/></clipPath><clipPath id="${id}f"><rect x="-40" y="50" width="180" height="90"/></clipPath></defs>
- ${rg(0)}<g clip-path="url(#${id}c)"><rect width="100" height="100" fill="${c}"/><rect width="100" height="100" fill="${D}" fill-opacity=".3"/><circle cx="36" cy="36" r="56" fill="${c}"/><g transform="rotate(${tilt} 50 50)">${art}</g>
- <rect class="veil" width="100" height="100" fill="${D}" fill-opacity=".42"/></g>${rg(1)}</svg>`}
-function stars(id,n,seed,spark){const c=document.getElementById(id),d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);
+/* each planet is a small globe drawn like the home page globe: dark sphere, darker land, a thin glowing rim
+   in the topic colour, and one light on it per table (teal = coming up, green = talking now) */
+function planet(n,i){const c=THEMES[n],id="p"+i,ts=by[n];let s=i*7919+13;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ const blob=(cx,cy,R)=>{const k=7+Math.floor(rnd()*3),P=[];for(let q=0;q<k;q++){const a=q/k*6.283+rnd()*.4,r=R*(.55+rnd()*.6);P.push([cx+Math.cos(a)*r*1.25,cy+Math.sin(a)*r])}
+  let d="";for(let q=0;q<k;q++){const p=P[q],nx=P[(q+1)%k],m=[(p[0]+nx[0])/2,(p[1]+nx[1])/2];d+=(q?"":`M${((P[k-1][0]+p[0])/2).toFixed(1)} ${((P[k-1][1]+p[1])/2).toFixed(1)}`)+`Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}return `<path d="${d}Z"/>`};
+ let land="";for(let q=0;q<5;q++)land+=blob(8+rnd()*84,8+rnd()*84,9+rnd()*13);
+ const pts=ts.map((t,q)=>{const a=q/ts.length*6.283+rnd()*1.2,r=ts.length===1?rnd()*10:14+rnd()*20;return[50+Math.cos(a)*r,56+Math.sin(a)*r*.7,t.live]});
+ const hub=pts.find(p=>p[2]);let arcs="",dots="";
+ if(hub)pts.forEach(p=>{if(p===hub)return;const mx=(hub[0]+p[0])/2,my=Math.min(hub[1],p[1])-10-Math.abs(hub[0]-p[0])*.25;arcs+=`<path d="M${hub[0].toFixed(1)} ${hub[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`});
+ pts.forEach(p=>{const col=p[2]?"#3DDC84":"#17C3C8";dots+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.2" fill="${col}" opacity=".22"${p[2]?' class="lv"':""}/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.7" fill="${col}"/>`});
+ return `<svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><defs>
+ <radialGradient id="${id}o" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#2C346E"/><stop offset=".6" stop-color="#1E2450"/><stop offset="1" stop-color="#121634"/></radialGradient>
+ <radialGradient id="${id}r" cx="50%" cy="50%" r="50%"><stop offset=".84" stop-color="${c}" stop-opacity="0"/><stop offset=".97" stop-color="${c}" stop-opacity=".42"/><stop offset=".99" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></radialGradient>
+ <linearGradient id="${id}f" x1="0" y1="0" x2=".35" y2="1"><stop offset=".45" stop-color="#05060F" stop-opacity="0"/><stop offset="1" stop-color="#05060F" stop-opacity=".8"/></linearGradient>
+ <clipPath id="${id}c"><circle cx="50" cy="50" r="50"/></clipPath></defs>
+ <g clip-path="url(#${id}c)"><rect width="100" height="100" fill="url(#${id}o)"/><g fill="#0A0C20" opacity=".9">${land}</g><rect width="100" height="100" fill="url(#${id}f)"/>
+ <g class="lights"><g fill="none" stroke="#3DDC84" stroke-width=".7" stroke-opacity=".75">${arcs}</g>${dots}</g><rect width="100" height="100" fill="url(#${id}r)"/><rect class="veil" width="100" height="100" fill="#05060F" fill-opacity=".3"/></g></svg>`}
+function stars(id,n,seed){const c=document.getElementById(id),d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);
  let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;x.fillStyle="#fff";
- for(let i=0;i<n;i++){x.globalAlpha=.25+rnd()*.5;x.beginPath();x.arc(rnd()*w,rnd()*h,.5+rnd()*.7,0,7);x.fill()}
- for(let i=0;i<spark;i++){const px=rnd()*w,py=rnd()*h,r=3.5+rnd()*3.5;x.globalAlpha=.55+rnd()*.35;x.beginPath(); /* four-point sparkle */
-  x.moveTo(px,py-r);x.quadraticCurveTo(px,py,px+r,py);x.quadraticCurveTo(px,py,px,py+r);x.quadraticCurveTo(px,py,px-r,py);x.quadraticCurveTo(px,py,px,py-r);x.fill()}}
-function sky2(){const n=Math.round(innerWidth*innerHeight/9000);stars("stars",n,11,0);stars("stars2",Math.round(n/4),97,Math.max(8,Math.round(n/9)))} /* topic -> picture number, chosen by eye */
+ for(let i=0;i<n;i++){x.globalAlpha=.2+rnd()*.55;x.beginPath();x.arc(rnd()*w,rnd()*h,.35+rnd()*.6,0,7);x.fill()}}
+function sky2(){const n=Math.round(innerWidth*innerHeight/5200);stars("stars",n,11);stars("stars2",Math.round(n/4),97)} /* topic -> picture number, chosen by eye */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sky=document.getElementById("sky"),inn=document.getElementById("in");
 const names=Object.keys(THEMES);
@@ -57,7 +61,7 @@ function build(){
   const ts=by[n],live=ts.filter(t=>t.live).length;
   b.setAttribute("aria-label",n+", "+ts.length+(ts.length===1?" table":" tables")+(live?", "+live+" talking now":""));
   b.style.cssText=`--c:${THEMES[n]};--bt:${5+(i*1.7)%4}s;--bd:${-(i*1.3)%5}s;--st:${70+(i*13)%50}s`;
-  b.innerHTML=`<span class="bob"><span class="halo"></span>${planet(n,i)}<span class="orbit"></span><span class="ring">${ts.map((t,j)=>`<i class="${t.live?"l":""}" style="--a:${Math.round(360/Math.max(ts.length,3)*j+i*40)}deg"></i>`).join("")}</span>`+
+  b.innerHTML=`<span class="bob"><span class="halo"></span>${planet(n,i)}`+
    `<span class="big"><b>${esc(n)}</b><span>${ts.length} ${ts.length===1?"table":"tables"}${live?` · <em>${live} live</em>`:""}</span></span></span><span class="nm">${esc(n)}</span>`;
   b.onclick=()=>{location.hash="t="+encodeURIComponent(n)};
   sky.appendChild(b)});
