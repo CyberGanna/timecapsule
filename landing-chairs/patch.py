@@ -29,7 +29,7 @@ NEW = (
     '<svg class="sdc" viewBox="0 0 502 420" aria-hidden="true" fill-rule="evenodd">'
     '<path fill="#534BFC" transform="translate(502 0) scale(-1 1)" d="' + CHAIR + HOLE + '"/>'
     '<path fill="#00B0CB" d="' + CHAIR + HOLE + '"/>'
-    '<path fill="#534BFC" d="M245 221A141 141 0 1 1 477 221ZM405 141a44 44 0 1 0-88 0a44 44 0 1 0 88 0Z"/>'
+    '<path fill="#534BFC" d="M245.59 222A141 141 0 1 1 476.41 222ZM405 141a44 44 0 1 0-88 0a44 44 0 1 0 88 0Z"/>'
     "</svg>"
 )
 STYLE = (
