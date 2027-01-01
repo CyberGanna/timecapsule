@@ -8,8 +8,8 @@ signed out homepage"). A trial: no other page is touched, page A of the A/B test
 The mark is the one of the brand identity document: two identical chairs, teal and violet
 mirrored, the violet back in front of the teal back, the teal seat in front of the violet
 one. The two dots are real holes, so the page shows through on any background.
-Size: in his picture the chairs were 1.31 times as tall as the wordmark's ink; 22% smaller
-makes them as tall as the wordmark (sitdown's top to the tail of the y).
+Size: first 22% smaller than in his picture, then fitted to the height of the words, with
+"society" two points bigger (see STYLE).
 
 Idempotent. Run after landing-sitdown/patch.py, before lang-dormant/ and fouc/ on a
 rebuilt page, then landing-share/build.py.
@@ -34,10 +34,18 @@ NEW = (
 )
 STYLE = (
     '<style id="tc-chairs">'
-    "#tch .tch-logo{gap:12px}"
-    "#tch .tch-logo svg.sdc{width:36px;height:30px}"
-    ".tcf-logo{gap:9px}"
-    ".tcf-logo svg.sdc{width:28px;height:23.5px}"
+    # "society" two points bigger (Gabriele, 2026-12-31: "society 1 point bigger", "1 more point"):
+    # half the size of "sitdown" (11.5px beside 23px, was 9.5px), its letters a little closer so
+    # that its ink is still exactly as wide as "sitdown".
+    "html body span.sds i{font-size:.5em!important;letter-spacing:.7251em!important;"
+    "margin:-.1907em -.7251em 0 .0163em!important}"
+    # The chairs fit the height of the words (Gabriele: "make the logo smaller to perfectly fit
+    # in the height of the words"): from the top of sitdown's tall letters down to the line
+    # society stands on. 1.2437 x the size of "sitdown" high; gap = .135 of sitdown's width.
+    "#tch .tch-logo{gap:12.3px}"
+    "#tch .tch-logo svg.sdc{width:34.19px;height:28.6px}"
+    ".tcf-logo{gap:9.6px}"
+    ".tcf-logo svg.sdc{width:26.76px;height:22.39px}"
     "</style>"
 )
 
