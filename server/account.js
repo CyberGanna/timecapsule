@@ -199,7 +199,7 @@ a.btn:hover{background:#6A4BEB!important}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F4F5FC" style="background:#F4F5FC"><tr><td align="center" style="padding:24px 0">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px">
-<tr><td class="hpad card" bgcolor="#1B2144" style="background:#1B2144;padding:18px 40px;border-radius:16px 16px 0 0"><a href="${esc(home)}" style="text-decoration:none"><img src="${esc(logo)}" width="154" height="38" alt="SitDownSociety" style="display:block;border:0;color:#EEF1FF;${F}font-size:20px"></a></td></tr>
+<tr><td class="hpad card" bgcolor="#1B2144" style="background:#1B2144;padding:18px 40px;border-radius:16px 16px 0 0"><a href="${esc(home)}" style="text-decoration:none"><img src="${esc(logo)}" width="169" height="38" alt="SitDownSociety" style="display:block;border:0;color:#EEF1FF;${F}font-size:20px"></a></td></tr>
 <tr><td class="pad card" bgcolor="#FFFFFF" style="background:#FFFFFF;padding:36px 40px 28px;border-radius:0 0 16px 16px">
 <h1 style="margin:0 0 16px;${F}font-size:26px;line-height:1.3;font-weight:400;letter-spacing:-.02em;color:#1B2144">${esc(title)}</h1>
 ${lines.map((l) => `<p style="margin:0 0 16px;${F}font-size:16px;line-height:1.6;font-weight:300;color:#555D86;">${rich(l)}</p>`).join("")}
