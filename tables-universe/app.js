@@ -1,22 +1,21 @@
 const THEMES={Philosophy:"#F29BD0",Religion:"#B99BFF",Home:"#5FE0DE",Craft:"#FF9478",Travel:"#D9E35F","Science & Tech":"#8BE38B",History:"#E8B577",Society:"#FFD166",Wellbeing:"#9BE7C4","Books & Films":"#FFA8A8","Work & Money":"#A9B8D9",Languages:"#E8E4D8",Sport:"#FFA24C","Art & Design":"#FF6F91",Music:"#9FA8FF"};
 /* how each planet is drawn: [kind, ring?] ; kinds: gas = banded, rock = mottled, ice = soft swirls */
 const KIND={"Science & Tech":["gas",1],Philosophy:["ice",0],Home:["rock",0],History:["gas",0],Craft:["rock",0],Travel:["ice",0],Religion:["gas",1],Society:["rock",0],Wellbeing:["ice",0],"Books & Films":["gas",0],"Work & Money":["rock",0],Languages:["ice",0],Sport:["gas",0],"Art & Design":["ice",1],Music:["gas",0]};
-function planet(n,i){const c=THEMES[n],[k,ring]=KIND[n]||["rock",0],id="p"+i,f=k==="gas"?[.004,.045]:k==="rock"?[.05,.056]:[.012,.018],tilt=[-14,9,-24,16,-6][i%5];
- const rg=(front)=>ring?`<g transform="rotate(${tilt-8} 50 50)" clip-path="url(#${id}${front?"f":"b"})"><ellipse cx="50" cy="50" rx="74" ry="15" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="5"/><ellipse cx="50" cy="50" rx="66" ry="12.5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6"/></g>`:"";
- return `<svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><defs>
- <filter id="${id}a" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${f[0]} ${f[1]}" numOctaves="4" seed="${i*7+3}"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.05"/></filter>
- <filter id="${id}d" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${f[0]*1.6} ${f[1]*1.3}" numOctaves="4" seed="${i*13+40}"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .04  0 0 0 0 .2  3 0 0 0 -1.3"/></filter>
- <radialGradient id="${id}s" cx="30%" cy="26%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".55" stop-color="#060820" stop-opacity=".25"/><stop offset="1" stop-color="#04061A" stop-opacity=".96"/></radialGradient>
- <radialGradient id="${id}r" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></radialGradient>
- <clipPath id="${id}c"><circle cx="50" cy="50" r="50"/></clipPath><clipPath id="${id}b"><rect x="-40" y="-40" width="180" height="90"/></clipPath><clipPath id="${id}f"><rect x="-40" y="50" width="180" height="90"/></clipPath></defs>
- ${rg(0)}<g clip-path="url(#${id}c)"><rect width="100" height="100" fill="${c}"/><g transform="rotate(${tilt} 50 50)"><rect x="-25" y="-25" width="150" height="150" filter="url(#${id}d)" opacity=".55"/><rect x="-25" y="-25" width="150" height="150" filter="url(#${id}a)" opacity=".5"/></g>
- <rect width="100" height="100" fill="url(#${id}r)"/><rect width="100" height="100" fill="url(#${id}s)"/><rect class="veil" width="100" height="100" fill="#0A0D24" fill-opacity=".38"/></g>${rg(1)}</svg>`}
-function stars(id,n,seed){const c=document.getElementById(id),d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);
- let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
- for(let i=0;i<n;i++){const r=rnd()<.06?1.1+rnd()*.6:.25+rnd()*.65,px=rnd()*w,py=rnd()*h,t=rnd();
-  x.globalAlpha=.25+rnd()*.7;x.fillStyle=t<.12?"#BFD0FF":t<.2?"#FFE3C2":"#fff";x.beginPath();x.arc(px,py,r,0,7);x.fill();
-  if(r>1.3){x.globalAlpha=.12;x.beginPath();x.arc(px,py,r*3.2,0,7);x.fill()}}}
-function sky2(){const n=Math.round(innerWidth*innerHeight/2600);stars("stars",n,11);stars("stars2",Math.round(n/3),97)} /* topic -> picture number, chosen by eye */
+function planet(n,i){const c=THEMES[n],[k,ring]=KIND[n]||["rock",0],id="p"+i,tilt=[-14,9,-24,16,-6][i%5],L="#fff",D="#1B2144";
+ const rg=(front)=>ring?`<g transform="rotate(${tilt-8} 50 50)" clip-path="url(#${id}${front?"f":"b"})"><ellipse cx="50" cy="50" rx="72" ry="15" fill="none" stroke="${c}" stroke-width="3.2"/><ellipse cx="50" cy="50" rx="72" ry="15" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3.2"/></g>`:"";
+ const pill=(x,y,w,h,col,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${col}" fill-opacity="${o}"/>`;
+ const art=k==="gas"?pill(-10,20,78,9,L,.3)+pill(38,36,80,7,D,.16)+pill(-6,52,60,10,L,.24)+pill(30,70,70,7,D,.16)+pill(8,84,50,6,L,.22)
+  :k==="rock"?[[30,30,11],[62,24,6],[70,56,13],[36,66,8],[54,84,6],[16,50,5]].map(([x,y,r],q)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${q%2?L:D}" fill-opacity="${q%2?.26:.17}"/>`).join("")
+  :`<path d="M-5 34C20 20 40 48 62 34S95 22 110 34" fill="none" stroke="${L}" stroke-opacity=".32" stroke-width="8" stroke-linecap="round"/><path d="M-5 62C18 50 38 74 60 62S92 50 110 62" fill="none" stroke="${D}" stroke-opacity=".16" stroke-width="7" stroke-linecap="round"/><path d="M10 84C28 76 44 90 62 82" fill="none" stroke="${L}" stroke-opacity=".26" stroke-width="6" stroke-linecap="round"/>`;
+ return `<svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="${id}c"><circle cx="50" cy="50" r="50"/></clipPath><clipPath id="${id}b"><rect x="-40" y="-40" width="180" height="90"/></clipPath><clipPath id="${id}f"><rect x="-40" y="50" width="180" height="90"/></clipPath></defs>
+ ${rg(0)}<g clip-path="url(#${id}c)"><rect width="100" height="100" fill="${c}"/><rect width="100" height="100" fill="${D}" fill-opacity=".3"/><circle cx="36" cy="36" r="56" fill="${c}"/><g transform="rotate(${tilt} 50 50)">${art}</g>
+ <rect class="veil" width="100" height="100" fill="${D}" fill-opacity=".42"/></g>${rg(1)}</svg>`}
+function stars(id,n,seed,spark){const c=document.getElementById(id),d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);
+ let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;x.fillStyle="#fff";
+ for(let i=0;i<n;i++){x.globalAlpha=.25+rnd()*.5;x.beginPath();x.arc(rnd()*w,rnd()*h,.5+rnd()*.7,0,7);x.fill()}
+ for(let i=0;i<spark;i++){const px=rnd()*w,py=rnd()*h,r=3.5+rnd()*3.5;x.globalAlpha=.55+rnd()*.35;x.beginPath(); /* four-point sparkle */
+  x.moveTo(px,py-r);x.quadraticCurveTo(px,py,px+r,py);x.quadraticCurveTo(px,py,px,py+r);x.quadraticCurveTo(px,py,px-r,py);x.quadraticCurveTo(px,py,px,py-r);x.fill()}}
+function sky2(){const n=Math.round(innerWidth*innerHeight/9000);stars("stars",n,11,0);stars("stars2",Math.round(n/4),97,Math.max(8,Math.round(n/9)))} /* topic -> picture number, chosen by eye */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sky=document.getElementById("sky"),inn=document.getElementById("in");
 const names=Object.keys(THEMES);
