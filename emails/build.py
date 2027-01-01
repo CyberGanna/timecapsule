@@ -129,7 +129,7 @@ a.btn:hover{{background:#6A4BEB!important}}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background:{PAPER}"><tr><td align="center" style="padding:24px 0">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px">
-<tr><td class="hpad card" bgcolor="{NAVY}" style="background:{NAVY};padding:22px 40px;border-radius:16px 16px 0 0"><a href="{url("home")}" style="text-decoration:none"><img src="{logo_src}" width="152" height="24" alt="timecapsule" style="display:block;border:0;color:#EEF1FF;font-family:{FONT};font-size:20px"></a></td></tr>
+<tr><td class="hpad card" bgcolor="{NAVY}" style="background:{NAVY};padding:18px 40px;border-radius:16px 16px 0 0"><a href="{url("home")}" style="text-decoration:none"><img src="{logo_src}" width="169" height="38" alt="SitDownSociety" style="display:block;border:0;color:#EEF1FF;font-family:{FONT};font-size:20px"></a></td></tr>
 <tr><td class="pad card" bgcolor="#FFFFFF" style="background:#FFFFFF;padding:36px 40px 28px;border-radius:0 0 16px 16px">
 {inner}
 </td></tr>
