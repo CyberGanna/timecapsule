@@ -5,17 +5,29 @@ no or few books"). Opening a shelf, a genre or the list of all shelves, however 
 map had, so what is below does not jump up. A longer list still grows.
 The established mock-up profile already held its height against its tabs (profile-options/a9.js, fit()); the
 "My profile" of a new member (#new&me) and the real profile (app/map.html, in a frame, no tabs) did not.
+6:51 PM, with a picture of Books | Films under the Universe line: "keep this distance too. Don't come down with
+titles": Books | Films stays at the same place in every state, and the list starts right under it (the held height
+used to stretch the rows and push them down). 6:53 PM: "make the orbit line a bit lower from BOOK FILM" (12px).
 Idempotent, marker tc-unimin. Run after universe-me/patch.py, before lang-dormant/ and fouc/.
 Then run app/build.py, which builds the real profile's map (app/map.html) from this page."""
 import os
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "profile", "timecapsule-profile-v2.html")
 A, Z = "<!--tc-unimin-->", "<!--/tc-unimin-->"
-BLOCK = A + """<script>(function(){var v=document.getElementById('uniview'),svg=document.getElementById('uni'),box=v&&v.parentNode;if(!box||!svg)return;
-var base=0,baseW=0,c=document.body.classList;
+BLOCK = A + """<style id="tc-unimin">/* the open shelf's orbit line sits a little lower under Books | Films (Gabriele 2027-01-01 6:53 PM) */
+#uniview .uni svg.opt-strip{padding-top:12px;box-sizing:content-box}</style>
+<script>(function(){var v=document.getElementById('uniview'),svg=document.getElementById('uni'),box=v&&v.parentNode;if(!box||!svg)return;
+var base=0,baseW=0,tab0=null,c=document.body.classList;
 function onMap(){return svg.style.display!=='none'&&svg.getBoundingClientRect().height>0&&!c.contains('opt-lineopen')&&!c.contains('opt-allrows')}
+function tabY(){var tabs=document.querySelector('.unitog.opt-kind');return tabs?tabs.getBoundingClientRect().top-box.getBoundingClientRect().top:0}
 function keep(){var w=box.getBoundingClientRect().width;if(!w)return;
- if(onMap()){box.style.removeProperty('min-height');base=box.getBoundingClientRect().height;baseW=w}
- else if(base)box.style.setProperty('min-height',Math.round(base*(baseW&&w<baseW?w/baseW:1))+'px','important')}
+ box.style.removeProperty('padding-top');
+ if(onMap()){box.style.removeProperty('min-height');box.style.removeProperty('align-content');base=box.getBoundingClientRect().height;baseW=w;tab0=tabY();return}
+ if(!base)return;
+ /* the list starts at the top (no stretched rows), and Books | Films stays where it was over the map */
+ box.style.setProperty('align-content','start','important');
+ var d=Math.max(0,tab0-tabY()),h=Math.round(base*(baseW&&w<baseW?w/baseW:1));
+ if(d>.5)box.style.setProperty('padding-top',d+'px','important');
+ box.style.setProperty('min-height',(getComputedStyle(box).boxSizing==='border-box'?h:h-d)+'px','important')}
 new MutationObserver(keep).observe(document.body,{attributes:true,attributeFilter:['class']});
 new MutationObserver(keep).observe(svg,{attributes:true,attributeFilter:['style']});
 if(window.ResizeObserver)new ResizeObserver(keep).observe(box);
