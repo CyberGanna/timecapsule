@@ -14,3 +14,12 @@ body.vs #vp-nt .notes li .nmo:focus-visible{outline:2px solid var(--lamp,#17C3C8
 body.vs #vp-nt .notes li .nctx{flex:1;min-width:0}
 body.vs #vp-nt .nchint{margin:-2px 0 0;font-size:13px;color:var(--mute,#A9B0D6)}
 @media(max-width:760px){body.vs #vp-nt .notes li,body.vs #vp-my .notes li{gap:12px;padding:13px 2px 14px!important}}
+/* bigger heading icons, each in a soft round disc (2027-01-02) */
+body.vs #vp-nt .notes .by,body.vs #vp-nt .notes h2{position:relative;display:flex;align-items:center;min-height:40px;padding:0 0 0 54px!important;margin:0 0 10px!important;font-size:13px}
+body.vs #vp-nt .notes .by::before,body.vs #vp-nt .notes h2::before{position:absolute;left:9px;top:9px;width:22px!important;height:22px!important;margin:0;z-index:1}
+body.vs #vp-nt .notes .by::after,body.vs #vp-nt .notes h2::after{content:"";position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:rgba(23,195,200,.13)}
+body.vs #vp-nt .notes h2::after{background:rgba(242,193,78,.14)}
+body.vs #vp-my .notes .by.privnote{display:flex;align-items:center;gap:14px;font-size:13px;padding:0!important;margin:0 0 10px!important}
+body.vs #vp-my .notes .by.privnote svg{box-sizing:content-box;flex:none;width:20px!important;height:20px!important;padding:10px;border-radius:50%;background:rgba(23,195,200,.13);color:#9EE7E9}
+body.vs #vp-my .notes li{padding-left:38px!important}
+@media(max-width:760px){body.vs #vp-my .notes li{padding-left:32px!important}}
