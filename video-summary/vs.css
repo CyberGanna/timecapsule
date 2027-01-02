@@ -1,0 +1,55 @@
+/* video-summary mock-up: Conversation page as video + summary + chapters (no transcript to read) */
+body.vs #cBar,body.vs #rTx,body.vs #vp-tx>.xdl,body.vs #cEnd{display:none!important}
+body.vs #vidBox{margin:18px 0 0}
+body.vs #vrec .sum{margin-top:26px}
+.vsc{margin:0 0 8px}
+.vsf{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;margin:0 0 14px;border-radius:12px;background:var(--surface,#20264A);color:var(--mute,#A9B0D6)}
+.vsf svg{width:17px;height:17px;flex:none}
+.vsf input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:16px;color:var(--fg,#EEF1FF)}
+.vsf input::placeholder{color:var(--mute,#A9B0D6);opacity:.85}
+.vsf input::-webkit-search-cancel-button{filter:invert(1) opacity(.6)}
+.vsl{list-style:none;margin:0;padding:0}
+.vsl li+li{border-top:1px solid rgba(58,65,117,.55)}
+.vsrow{all:unset;box-sizing:border-box;display:flex;gap:16px;width:100%;padding:15px 10px 16px;cursor:pointer;border-radius:10px;position:relative;-webkit-tap-highlight-color:transparent}
+.vsrow:hover{background:rgba(255,255,255,.035)}
+.vsrow:focus-visible{outline:2px solid var(--lamp,#17C3C8);outline-offset:-2px}
+.vsrow time{flex:none;min-width:52px;height:26px;padding:0 9px;border-radius:99px;display:inline-grid;place-items:center;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:#9EE7E9;background:rgba(23,195,200,.12);margin-top:1px}
+.vsrow .vsb{flex:1;min-width:0;display:block}
+.vsrow b{display:block;font-weight:500;font-size:15.5px;line-height:1.35;color:var(--fg,#EEF1FF)}
+.vsrow .vss{display:block;margin-top:4px;font-family:"Newsreader",Georgia,serif;font-size:16.5px;line-height:1.5;color:var(--soft,#C9CFF0)}
+.vsrow .vsn{display:block;margin-top:7px;font-size:12.5px;line-height:1.4;color:var(--mute,#A9B0D6)}
+.vsrow .vsn:empty{display:none}
+.vsrow .vsd{flex:none;font-size:12.5px;color:var(--mute,#A9B0D6);margin-top:4px;font-variant-numeric:tabular-nums}
+.vsrow.cur time{background:#17C3C8;color:#0E1430}
+.vsrow.cur b{color:#9EE7E9}
+.vsrow .vsp{position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:transparent;overflow:hidden}
+.vsrow.cur .vsp{background:rgba(23,195,200,.18)}
+.vsrow .vsp i{display:block;height:100%;width:0;background:#17C3C8}
+.vsres .vsrow{padding:12px 10px 13px}
+.vsres .vss{margin-top:2px;font-size:16px}
+.vsres mark{background:none;color:#9EE7E9;font-weight:600}
+.vsres .vsw{font-size:13px;color:var(--mute,#A9B0D6);display:block}
+.vsempty{margin:6px 10px 18px;font-size:14px;color:var(--mute,#A9B0D6)}
+/* chapter marks on the player line */
+#vProg .vstk{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--bg,#1B2144);pointer-events:none}
+/* Anonymous, three ways */
+body.vs .vtile.out .vx>span{font-size:0}
+body.vs .vtile.out .vx>span::after{font-size:11.5px;content:"Anonymous"}
+body.vs.vs-an-a .vtile.out .vx>span::after{content:"Anonymous \00B7  words only"}
+body.vs.vs-an-b .vtile.out .vx>span::after{content:"Anonymous \00B7  voice only"}
+body.vs.vs-an-b .vtile.out .vx::before{content:"";display:block;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:rgba(169,176,214,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23C9CFF0' d='M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-2.1A7 7 0 0019 12z'/%3E%3C/svg%3E") center/18px no-repeat}
+body.vs.vs-an-c .vtile.out{display:none}
+body.vs.vs-an-c .vgrid{grid-template-columns:repeat(2,1fr)}
+body.vs.vs-anspk:not(.vs-an-c) .vgrid .vtile.out:not(.vtile.out ~ .vtile.out){box-shadow:0 0 0 2px #17C3C8;border-color:transparent}
+body.vs.vs-an-a.vs-anspk .vplay.nocc .vcap{display:block}
+@media(max-width:760px){
+ body.vs .vtile.out .vx>span::after{font-size:10px}
+ body.vs.vs-an-b .vtile.out .vx::before{width:22px;height:22px;margin-bottom:3px;background-size:13px}
+ body.vs #vidBox.on{position:sticky;top:var(--vs-top,0px);z-index:25;background:var(--bg,#1B2144);margin-left:-16px;margin-right:-16px;padding:8px 16px 10px;box-shadow:0 10px 18px -12px rgba(0,0,0,.6)}
+ body.vs #vidBox>.vcap{position:static;transform:none;display:block;max-width:none;width:auto;margin:8px 2px 0;padding:0;background:none;text-align:left;font-size:13.5px;line-height:1.4;height:57px;overflow:hidden;-webkit-line-clamp:unset}
+ body.vs #vidBox>.vcap:empty,body.vs #vidBox:not(.on)>.vcap,body.vs:not(.vs-an-a):not(.vs-anspk) #vidBox.nocc>.vcap,body.vs.vs-an-b #vidBox.nocc>.vcap,body.vs.vs-an-c #vidBox.nocc>.vcap{display:none}
+ body.vs #vidBox.on>.vcap:empty{display:block}
+ .vsrow{gap:12px;padding:14px 2px 15px}
+ .vsrow .vsp{left:2px;right:2px}
+ .vsrow .vsd{display:none}
+}
