@@ -58,3 +58,6 @@ html.mesheet-on,html.mesheet-on body{overflow:visible!important}
  .apdone{width:100%}
  .apacts button{flex:1;padding:0 12px}
 }
+.app .apd{font-size:14.5px;color:var(--soft,#C9CFF0);margin:2px 0 6px}
+.apsee{all:unset;color:#9EE7E9;font-weight:500;cursor:pointer;white-space:nowrap}
+.apsee:hover{text-decoration:underline;text-underline-offset:3px}

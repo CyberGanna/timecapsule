@@ -29,6 +29,9 @@ var T={
    "Una conversaci\u00f3n crece una voz sobre otra. Alguien te respondi\u00f3. Alguien quiz\u00e1 cambi\u00f3 de idea gracias a ti. Y quien vuelva a esta mesa querr\u00e1 saber d\u00f3nde empez\u00f3 la idea."]),
  p2:t("Without your words, the thread breaks where you stood.",["Senza le tue parole, il filo si spezza dove eri tu.","Sin tus palabras, el hilo se rompe donde estabas t\u00fa."]),
  pa:t("If you would rather not be seen, choose Anonymous above. Your voice stays, without your name or your face.",["Se preferisci non essere visto, scegli Anonimo qui sopra. La tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","Si prefieres que no te vean, elige An\u00f3nimo arriba. Tu voz sigue, sin tu nombre ni tu rostro."]),
+ dk:t("Did you know you can leave out only some of your words?",["Sapevi che puoi escludere solo alcune delle tue parole?","\u00bfSab\u00edas que puedes dejar fuera solo algunas de tus palabras?"]),
+ see:t("See all your words",["Vedi tutte le tue parole","Ver todas tus palabras"]),
+ pa2:t("Or choose Anonymous above: your voice stays, without your name or your face.",["Oppure scegli Anonimo qui sopra: la tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","O elige An\u00f3nimo arriba: tu voz sigue, sin tu nombre ni tu rostro."]),
  keep:t("Stay in the conversation",["Resta nella conversazione","Quedarme en la conversaci\u00f3n"]),
  stay:t("Stay as Anonymous",["Resta come Anonimo","Seguir como An\u00f3nimo"]),
  go:t("Remove all my words",["Togli tutte le mie parole","Quitar todas mis palabras"]),
@@ -61,7 +64,7 @@ function draw(){
  var ps=st=="out"?[]:passages(),n=ps.filter(function(x){return x.on}).length;
  function opt(k,l,d){var on=(plea&&k=="out")||(!plea&&st==k);return '<button type="button" class="apo'+(on?" on":"")+'" role="radio" aria-checked="'+on+'" data-ap="pick" data-k="'+k+'"><span class="api">'+IC[k]+'</span><span class="apw"><b>'+l+'</b><small>'+d+'</small></span><i class="apr"></i></button>'}
  var h='<div class="aph"><b>'+T.h+'</b><small>'+T.sub+'</small></div><div class="apos" role="radiogroup" aria-label="'+esc(T.h)+'">'+opt("in",T.inL,T.inD)+opt("anon",T.anL,T.anD)+opt("out",T.outL,T.outD)+'</div>';
- if(plea)h+='<div class="app"><b>'+T.ph+'</b><p>'+T.p1+'</p><p class="apk">'+T.p2+'</p>'+(st=="anon"?'':'<p class="apa">'+T.pa+'</p>')+
+ if(plea)h+='<div class="app"><b>'+T.ph+'</b><p>'+T.p1+'</p><p class="apk">'+T.p2+'</p>'+'<p class="apa apd">'+T.dk+' <button type="button" class="apsee" data-ap="words">'+T.see+'</button></p>'+(st=="anon"?'':'<p class="apa">'+T.pa2+'</p>')+
   '<div class="apacts"><button type="button" class="apkeep" data-ap="keep">'+T.keep+'</button>'+'<button type="button" class="apstay" data-ap="go">'+T.go+'</button></div></div>';
  else{
   if(st!="out"&&ps.length)h+='<button type="button" class="apone" data-ap="list" aria-expanded="'+listOpen+'"><span>'+T.one+(n?' \u00b7 '+n:'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true" '+S+'><path d="M6 9l6 6 6-6"/></svg></button>';
@@ -77,6 +80,7 @@ box.addEventListener("click",function(e){var x=e.target.closest("[data-ap]");if(
  else if(a=="done"){flash=true;done.click();setTimeout(draw,0)}
  else if(a=="pick")pick(x.dataset.k);
  else if(a=="keep"){plea=false;draw()}
+ else if(a=="words"){plea=false;listOpen=true;draw();var l=box.querySelector(".aplist");if(l){var r=l.getBoundingClientRect();if(r.bottom>innerHeight-70)scrollBy({top:Math.min(r.top-120,r.bottom-innerHeight+110),behavior:"smooth"})}}
  else if(a=="stay"){pick("anon")}
  else if(a=="go"){plea=false;var all=rec.querySelector('[data-rm="all"]');if(all&&all.onclick)all.onclick();draw()}
  else if(a=="list"){listOpen=!listOpen;draw()}
