@@ -1,0 +1,16 @@
+/* notes-calm (2027-01-02): Table notes and My notes read like Chapters: time first, the row jumps the video, no boxes */
+body.vs #vp-nt .notes>div,body.vs #vp-my .notes>div{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+body.vs #vp-nt .notes,body.vs #vp-my .notes{gap:30px}
+body.vs #vp-nt .notes .by,body.vs #vp-nt .notes h2,body.vs #vp-my .notes .by{margin:0 0 4px!important;padding:0 0 10px!important;border:0!important}
+body.vs #vp-nt .notes ul,body.vs #vp-my .notes ul{list-style:none;margin:0;padding:0;display:block;border:0}
+body.vs #vp-nt .notes li,body.vs #vp-my .notes li{display:flex;align-items:flex-start;gap:16px;margin:0!important;padding:14px 10px 15px!important;border:0;border-top:1px solid rgba(58,65,117,.55);border-radius:0;font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.5;color:var(--fg,#EEF1FF)}
+body.vs #vp-nt .notes li::marker,body.vs #vp-my .notes li::marker{content:""}
+body.vs #vp-nt .notes li::before,body.vs #vp-my .notes li::before{content:none}
+body.vs #vp-nt .notes li.ncgo{cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+body.vs #vp-nt .notes li.ncgo:hover{background:rgba(255,255,255,.035)}
+body.vs #vp-nt .notes li .nmo{all:unset;order:-1;flex:none;box-sizing:border-box;min-width:52px;height:26px;padding:0 9px;margin-top:1px;border-radius:99px;display:inline-grid;place-items:center;font-family:"Sora",system-ui,sans-serif;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:#9EE7E9;background:rgba(23,195,200,.12);cursor:pointer}
+body.vs #vp-nt .notes li.ncgo:hover .nmo{background:#17C3C8;color:#0E1430}
+body.vs #vp-nt .notes li .nmo:focus-visible{outline:2px solid var(--lamp,#17C3C8);outline-offset:2px}
+body.vs #vp-nt .notes li .nctx{flex:1;min-width:0}
+body.vs #vp-nt .nchint{margin:-2px 0 0;font-size:13px;color:var(--mute,#A9B0D6)}
+@media(max-width:760px){body.vs #vp-nt .notes li,body.vs #vp-my .notes li{gap:12px;padding:13px 2px 14px!important}}
