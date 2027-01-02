@@ -1,0 +1,14 @@
+/* save-simple: the host's "Save this table to Conversations" screen, shorter.
+   No transcript to read (the saved page is video + chapters), chapters folded into one line. */
+.s-host #hForm.ss #sTxBox,.s-host #hForm.ss #sTxMore,.s-host #hForm.ss .tcch .tcl,.s-host #hForm.ss .ssgone{display:none!important}
+.s-host #hForm.ss .tcch{display:none;margin:12px 0 0}
+.s-host #hForm.ss.ssopen .tcch{display:block}
+.s-host #hForm.ss .tcch button{pointer-events:none}
+.s-host #hForm.ss .sec{padding:20px 0}
+.s-host #hForm.ss .sec>.hint{margin:6px 0 0}
+.s-host #hForm.ss .status{margin:0}
+.ssch{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;font-size:15px;color:var(--fg,#EEF1FF);-webkit-tap-highlight-color:transparent}
+.ssch em{margin-left:auto;font-style:normal;font-size:13.5px;color:#5EDAD3}
+.ssch svg{width:16px;height:16px;color:#5EDAD3;transition:transform .15s;flex:none}
+.ssch[aria-expanded=true] svg{transform:rotate(180deg)}
+.ssch:focus-visible{outline:2px solid #17C3C8;outline-offset:4px;border-radius:6px}
