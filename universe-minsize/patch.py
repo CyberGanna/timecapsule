@@ -12,18 +12,27 @@ used to stretch the rows and push them down). 6:53 PM: "make the orbit line a bi
 the orbit (svg.opt-morph of profile-options/a9.js) now slides those 12px while it unrolls, and back when it closes.
 7:05 PM: "in films it still does it": after a switch of Books | Films with a shelf open, the next opening was taken
 for a closing. Now a closing is only when the resting line leaves and the moving one comes in the same moment.
+9:56 PM, picture of "All shelves": "can you move back to universe on the same line as books films?": the link
+of the list's heading row (profile-options/a7.js) is moved into the Books | Films row, at its right end.
 Idempotent, marker tc-unimin. Run after universe-me/patch.py, before lang-dormant/ and fouc/.
 Then run app/build.py, which builds the real profile's map (app/map.html) from this page."""
 import os
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "profile", "timecapsule-profile-v2.html")
 A, Z = "<!--tc-unimin-->", "<!--/tc-unimin-->"
 BLOCK = A + """<style id="tc-unimin">/* the open shelf's orbit line sits a little lower under Books | Films (Gabriele 2027-01-01 6:53 PM) */
-#uniview .uni svg.opt-strip{padding-top:12px;box-sizing:content-box}</style>
+#uniview .uni svg.opt-strip{padding-top:12px;box-sizing:content-box}
+/* "Back to universe" sits on the line of Books | Films, at the right (Gabriele 2027-01-01 9:56 PM) */
+html body .unitog.opt-kind>button.tc-back{display:none!important}
+html body .unitog.opt-kind.opt-kind-all>button.tc-back{all:unset;display:block!important;margin-left:auto;align-self:center;cursor:pointer;color:var(--teal)!important;font-size:13px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;padding:6px 4px!important;border:0!important;background:none!important}
+html body .unitog.opt-kind.opt-kind-all>button.tc-back::after{display:none!important}
+html body .unitog.opt-kind.opt-kind-all>button.tc-back:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+html body .unitog.opt-kind.opt-kind-all{width:100%;box-sizing:border-box}</style>
 <script>(function(){var v=document.getElementById('uniview'),svg=document.getElementById('uni'),box=v&&v.parentNode;if(!box||!svg)return;
 var base=0,baseW=0,tab0=null,c=document.body.classList;
 function onMap(){return svg.style.display!=='none'&&svg.getBoundingClientRect().height>0&&!c.contains('opt-lineopen')&&!c.contains('opt-allrows')}
 function tabY(){var tabs=document.querySelector('.unitog.opt-kind');return tabs?tabs.getBoundingClientRect().top-box.getBoundingClientRect().top:0}
-function keep(){var w=box.getBoundingClientRect().width;if(!w)return;
+function back(){var t=document.querySelector('.unitog.opt-kind'),b=document.querySelector('.opt-allhead button');if(t&&b){b.classList.add('tc-back');t.appendChild(b)}}
+function keep(){back();var w=box.getBoundingClientRect().width;if(!w)return;
  box.style.removeProperty('padding-top');
  if(onMap()){box.style.removeProperty('min-height');box.style.removeProperty('align-content');base=box.getBoundingClientRect().height;baseW=w;tab0=tabY();return}
  if(!base)return;
