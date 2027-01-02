@@ -1,0 +1,60 @@
+/* appear-calm: the "how you appear" section as one calm card with three choices */
+#mineLine,#mePanel,.mescrim{display:none!important}
+html.mesheet-on,html.mesheet-on body{overflow:visible!important}
+.apx{margin:0 0 18px}
+.apx[hidden]{display:none}
+.apl{display:flex;align-items:center;gap:10px;margin:0;font-size:14.5px;line-height:1.4;color:var(--soft,#C9CFF0)}
+.api{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface,#20264A);color:#9EE7E9}
+.api svg{width:17px;height:17px}
+.apt small{font-size:inherit;color:var(--mute,#A9B0D6)}
+.apc{all:unset;color:#9EE7E9;font-weight:500;cursor:pointer;padding:6px 2px}
+.apc:hover{text-decoration:underline;text-underline-offset:3px}
+.aps{font-size:13px;color:#9EE7E9;animation:apfade 2.4s forwards}
+@keyframes apfade{0%,70%{opacity:1}100%{opacity:0}}
+.apx.open{padding:20px 20px 18px;border-radius:16px;background:var(--surface,#20264A)}
+.aph b{display:block;font-size:16px;font-weight:600;color:var(--fg,#EEF1FF)}
+.aph small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--mute,#A9B0D6)}
+.apos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.apo{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:10px;padding:14px 14px 15px;border-radius:13px;background:var(--raise,#252B52);box-shadow:inset 0 0 0 1px rgba(58,65,117,.7);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s,background .15s}
+.apo:hover{box-shadow:inset 0 0 0 1px #5A639E}
+.apo .api{background:rgba(169,176,214,.12);color:var(--soft,#C9CFF0)}
+.apo b{display:block;font-size:15px;font-weight:600;color:var(--fg,#EEF1FF)}
+.apo small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--mute,#A9B0D6)}
+.apr{position:absolute;right:13px;top:14px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #5A639E}
+.apo.on{background:rgba(23,195,200,.09);box-shadow:inset 0 0 0 1.5px #17C3C8}
+.apo.on .api{background:rgba(23,195,200,.16);color:#9EE7E9}
+.apo.on .apr{box-shadow:inset 0 0 0 1.5px #17C3C8;background:radial-gradient(circle,#17C3C8 0 4.5px,transparent 5px)}
+.apx button:focus-visible{outline:2px solid var(--lamp,#17C3C8);outline-offset:2px}
+.apone{all:unset;display:inline-flex;align-items:center;gap:6px;margin:16px 0 0;font-size:14px;color:var(--soft,#C9CFF0);cursor:pointer}
+.apone svg{width:16px;height:16px;transition:transform .15s}
+.apone[aria-expanded=true] svg{transform:rotate(180deg)}
+.apa{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute,#A9B0D6)}
+.apls{margin-top:6px}
+.aplist{list-style:none;margin:10px 0 0;padding:0;max-height:300px;overflow-y:auto;overscroll-behavior:contain;border-radius:12px;background:var(--raise,#252B52)}
+.aplist li{display:flex;align-items:flex-start;gap:12px;padding:12px 14px}
+.aplist li+li{border-top:1px solid rgba(58,65,117,.55)}
+.aplist time{flex:none;min-width:40px;font-size:12.5px;line-height:24px;color:#9EE7E9;font-variant-numeric:tabular-nums}
+.aplist q{flex:1;min-width:0;quotes:none;font-family:"Newsreader",Georgia,serif;font-size:16px;line-height:1.5;color:var(--soft,#C9CFF0);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.aplist li.off q{text-decoration:line-through;opacity:.5}
+.aplist button{all:unset;flex:none;font-size:13.5px;line-height:24px;color:var(--soft,#C9CFF0);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.aplist li.off button{color:#9EE7E9}
+.apf{display:flex;justify-content:flex-end;margin-top:16px}
+.apdone{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;height:42px;padding:0 24px;border-radius:11px;background:#17C3C8;color:#0E1430;font-size:14.5px;font-weight:600;cursor:pointer}
+.app{margin:16px 0 0;padding:18px 18px 16px;border-radius:13px;background:rgba(23,195,200,.07)}
+.app b{display:block;font-size:15.5px;font-weight:600;color:var(--fg,#EEF1FF);margin:0 0 8px}
+.app p{margin:0 0 10px;font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.5;color:var(--soft,#C9CFF0)}
+.app .apk{color:var(--fg,#EEF1FF)}
+.app .apa{font-family:inherit;font-size:13.5px;margin:0}
+.apacts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.apacts button{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;height:42px;padding:0 18px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer}
+.apacts .apkeep{background:#17C3C8;color:#0E1430}
+.apacts .apstay{box-shadow:inset 0 0 0 1.5px rgba(23,195,200,.6);color:#9EE7E9}
+.apgo{all:unset;color:var(--soft,#C9CFF0);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+@media(max-width:760px){
+ .apx.open{padding:18px 16px 16px}
+ .apos{grid-template-columns:1fr;gap:8px}
+ .apo{flex-direction:row;align-items:center;gap:12px;padding:12px 40px 12px 12px}
+ .apr{top:50%;margin-top:-9px}
+ .apdone{width:100%}
+ .apacts button{flex:1;padding:0 12px}
+}

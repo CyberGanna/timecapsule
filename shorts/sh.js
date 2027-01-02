@@ -21,6 +21,7 @@ var T={
  ctx:t("The link opens this moment in the full conversation.",["Il link apre questo momento nella conversazione completa.","El enlace abre este momento en la conversaci\u00f3n completa."]),
  other:t("Choose other words",["Scegli altre parole","Elegir otras palabras"]),
  anon:t("You appear as Anonymous in this conversation, so there is no short to make. A short shows your face and your name.",["In questa conversazione appari come Anonimo, quindi non c\u2019\u00e8 uno short da creare. Uno short mostra il tuo volto e il tuo nome.","En esta conversaci\u00f3n apareces como An\u00f3nimo, as\u00ed que no hay short que crear. Un short muestra tu rostro y tu nombre."]),
+ gone:t("Your words are left out of this conversation, so there is no short to make.",["Le tue parole sono escluse da questa conversazione, quindi non c\u2019\u00e8 uno short da creare.","Tus palabras est\u00e1n fuera de esta conversaci\u00f3n, as\u00ed que no hay short que crear."]),
  chg:t("Change how you appear",["Cambia come appari","Cambiar c\u00f3mo apareces"]),
  host:t("Host",["Host","Anfitri\u00f3n"]),
  play:t("Play",["Riproduci","Reproducir"]),
@@ -59,7 +60,7 @@ function close(){var c=$("vsChap");stop();cur=null;if(c){c.classList.remove("sh-
 function stopMain(){var p=$("vPlay");if(p&&p.getAttribute("aria-label")=="Pause")p.click()}
 function head(inner){return '<div class="shhd"><button type="button" class="shback" data-sh="'+(inner?"list":"close")+'">'+BACK+'<span>'+(inner?T.words:T.back)+'</span></button><b>'+T.make+'</b></div>'}
 function list(){stop();cur=null;var bx=$("shBox");
- if(!MINE.length){bx.innerHTML=head(0)+'<p class="shnote">'+T.anon+'</p><button type="button" class="shlink" data-sh="appear">'+T.chg+'</button>';return}
+ if(!MINE.length){bx.innerHTML=head(0)+'<p class="shnote">'+(document.querySelector('#mineBox [data-mine="anon"][aria-pressed="true"]')?T.anon:T.gone)+'</p><button type="button" class="shlink" data-sh="appear">'+T.chg+'</button>';return}
  bx.innerHTML=head(0)+'<p class="shsub">'+T.sub+'</p><ol class="vsl shl">'+MINE.map(function(m,i){var q=m.tx.length>150?m.tx.slice(0,m.tx.lastIndexOf(" ",150))+"\u2026":m.tx;
   return '<li><button type="button" class="shrow" data-shi="'+i+'"><time>'+fmt(m.t)+'</time><span class="vsb">'+(m.chap?'<span class="vsw">'+esc(m.chap)+'</span>':'')+'<span class="vss">\u201c'+esc(q)+'\u201d</span></span><span class="vsd">'+Math.round(Math.min(MAX,m.secs))+' '+T.sec+'</span></button></li>'}).join("")+'</ol>'}
 function sdur(m,i){return m.secs*m.ss[i].length/m.ss.join("").length}

@@ -24,7 +24,8 @@ function read(){LN=[];CH=[];
  [].forEach.call(document.querySelectorAll("#rTx>li"),function(li,i){
   var out=li.classList.contains("out"),sm=li.querySelector(".who small"),p=li.querySelector("p");
   var tm=sm?sm.textContent:((li.textContent.match(/(\d+:\d\d)\s*$/)||li.textContent.match(/(\d+:\d\d)/)||[0,"0:00"])[1]);
-  var nb=li.querySelector(".who b");LN.push({t:mins(tm),who:out?"":(li.dataset.cwho||""),name:nb?nb.textContent.trim():"",out:out,tx:out||!p?"":p.textContent});
+  var nb=li.querySelector(".who b"),pv=LN[LN.length-1];if(out)tm=null;
+  LN.push({t:out?(pv?(pv.out?pv.t:pv.t+Math.min(.4,pv.tx.length*.0011)):0):mins(tm),who:out?"":(li.dataset.cwho||""),name:nb?nb.textContent.trim():"",out:out,tx:out||!p?"":p.textContent});
   var h=li.querySelector(".cchd");if(h)CH.push({t:mins(h.querySelector("time").textContent),title:h.querySelector("b").textContent.replace(/'/g,"\u2019"),i:i})});
  if(CH.length>1&&/^arriving$/i.test(CH[0].title))CH.shift();
  if(!CH.length&&LN.length)CH.push({t:LN[0].t,title:"From the start",i:0});
@@ -69,7 +70,9 @@ var skipping=false,mine="";
 function frame(){var on=$("vidBox").classList.contains("on"),t=now(),L=null,idx=-1;
  if(on)for(var j=0;j<LN.length;j++){if(LN[j].t<=t+.002){L=LN[j];idx=j}else break}
  var an=!!L&&(isAnon(L.who)||L.out);
- if(mode=="c"&&an&&!skipping){var nx=null;for(var k=idx+1;k<LN.length;k++)if(!LN[k].out&&!isAnon(LN[k].who)){nx=LN[k];break}
+ /* removed words are gone from the video: it jumps over them (2027-01-02) */
+ if(((mode=="c"&&an)||(L&&L.out))&&!skipping){var nx=null;for(var k=idx+1;k<LN.length;k++)if(!LN[k].out&&!(mode=="c"&&isAnon(LN[k].who))){nx=LN[k];break}
+  if(!nx&&L.out){$("vCap").innerHTML="";setPlay(false);mark();return}
   if(nx){skipping=true;seek(nx.t);skipping=false;return}}
  var h=!L?"":L.out?"<span>A participant\u2019s words are left out</span>":"<b>"+esc(L.name)+"</b><span>"+esc(piece(L,idx,t))+"</span>";
  if($("vCap").innerHTML!=h){mine=h;$("vCap").innerHTML=h}

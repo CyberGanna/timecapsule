@@ -1,0 +1,2 @@
+/* full-removal: a removed person leaves the video entirely; the message before "Remove all my words" */
+.vgrid:has(.vtile:nth-child(4)):not(:has(.vtile:nth-child(5))){grid-template-columns:repeat(2,1fr)}
