@@ -19,7 +19,7 @@ var T={
  inL:t("As myself",["Con il mio nome","Con mi nombre"]),inD:t("Your name and your face, in the video.",["Il tuo nome e il tuo volto, nel video.","Tu nombre y tu rostro, en el v\u00eddeo."]),
  anL:t("Anonymous",["Anonimo","An\u00f3nimo"]),anD:t("Your voice stays, without your name or your face.",["La tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","Tu voz sigue, sin tu nombre ni tu rostro."]),
  outL:t("Not in it",["Non ci sono","No estoy"]),outD:t("Your face and your voice leave the video.",["Il tuo volto e la tua voce escono dal video.","Tu rostro y tu voz salen del v\u00eddeo."]),
- one:t("Leave out one moment",["Escludi un momento","Dejar fuera un momento"]),
+ one:t("Edit my words",["Modifica le mie parole","Editar mis palabras"]),
  oneS:t("The video skips what you leave out.",["Il video salta ci\u00f2 che escludi.","El v\u00eddeo salta lo que dejas fuera."]),
  rm:t("Leave out",["Escludi","Dejar fuera"]),undo:t("Undo",["Annulla","Deshacer"]),
  done:t("Done",["Fatto","Listo"]),saved:t("Saved",["Salvato","Guardado"]),
