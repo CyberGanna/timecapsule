@@ -28,8 +28,8 @@ var T={
   ["Una conversazione cresce una voce sull\u2019altra. Qualcuno ti ha risposto. Qualcuno forse ha cambiato idea grazie a te. E chi torner\u00e0 a questo tavolo vorr\u00e0 sapere dove \u00e8 nato il pensiero.",
    "Una conversaci\u00f3n crece una voz sobre otra. Alguien te respondi\u00f3. Alguien quiz\u00e1 cambi\u00f3 de idea gracias a ti. Y quien vuelva a esta mesa querr\u00e1 saber d\u00f3nde empez\u00f3 la idea."]),
  p2:t("Without your words, the thread breaks where you stood.",["Senza le tue parole, il filo si spezza dove eri tu.","Sin tus palabras, el hilo se rompe donde estabas t\u00fa."]),
- pa:t("You can stay without being seen. As Anonymous your voice remains, without your name or your face.",["Puoi restare senza essere visto. Come Anonimo la tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","Puedes quedarte sin que te vean. Como An\u00f3nimo tu voz sigue, sin tu nombre ni tu rostro."]),
- keep:t("Keep my words",["Tieni le mie parole","Conservar mis palabras"]),
+ pa:t("If you would rather not be seen, choose Anonymous above. Your voice stays, without your name or your face.",["Se preferisci non essere visto, scegli Anonimo qui sopra. La tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","Si prefieres que no te vean, elige An\u00f3nimo arriba. Tu voz sigue, sin tu nombre ni tu rostro."]),
+ keep:t("Stay in the conversation",["Resta nella conversazione","Quedarme en la conversaci\u00f3n"]),
  stay:t("Stay as Anonymous",["Resta come Anonimo","Seguir como An\u00f3nimo"]),
  go:t("Remove all my words",["Togli tutte le mie parole","Quitar todas mis palabras"]),
  pw:t("If you remove them, the video skips those moments.",["Se le togli, il video salta quei momenti.","Si las quitas, el v\u00eddeo salta esos momentos."])
@@ -62,8 +62,7 @@ function draw(){
  function opt(k,l,d){var on=(plea&&k=="out")||(!plea&&st==k);return '<button type="button" class="apo'+(on?" on":"")+'" role="radio" aria-checked="'+on+'" data-ap="pick" data-k="'+k+'"><span class="api">'+IC[k]+'</span><span class="apw"><b>'+l+'</b><small>'+d+'</small></span><i class="apr"></i></button>'}
  var h='<div class="aph"><b>'+T.h+'</b><small>'+T.sub+'</small></div><div class="apos" role="radiogroup" aria-label="'+esc(T.h)+'">'+opt("in",T.inL,T.inD)+opt("anon",T.anL,T.anD)+opt("out",T.outL,T.outD)+'</div>';
  if(plea)h+='<div class="app"><b>'+T.ph+'</b><p>'+T.p1+'</p><p class="apk">'+T.p2+'</p>'+(st=="anon"?'':'<p class="apa">'+T.pa+'</p>')+
-  '<div class="apacts"><button type="button" class="apkeep" data-ap="keep">'+T.keep+'</button>'+(st=="anon"?'':'<button type="button" class="apstay" data-ap="stay">'+T.stay+'</button>')+'</div>'+
-  '<p class="apa">'+T.pw+' <button type="button" class="apgo" data-ap="go">'+T.go+'</button></p></div>';
+  '<div class="apacts"><button type="button" class="apkeep" data-ap="keep">'+T.keep+'</button>'+'<button type="button" class="apstay" data-ap="go">'+T.go+'</button></div></div>';
  else{
   if(st!="out"&&ps.length)h+='<button type="button" class="apone" data-ap="list" aria-expanded="'+listOpen+'"><span>'+T.one+(n?' \u00b7 '+n:'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true" '+S+'><path d="M6 9l6 6 6-6"/></svg></button>';
   if(listOpen)h+='<p class="apa apls">'+T.oneS+'</p><ul class="aplist">'+ps.map(function(x,i){return '<li class="'+(x.on?"off":"")+'">'+(TM[x.tx]?'<time>'+TM[x.tx]+'</time>':'<time></time>')+'<q>'+esc(x.tx)+'</q><button type="button" data-ap="rm" data-i="'+i+'">'+(x.on?T.undo:T.rm)+'</button></li>'}).join("")+'</ul>';
