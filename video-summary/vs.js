@@ -42,7 +42,7 @@ function build(){read();words();var old=$("vsChap");if(old)old.remove();if(!CH.l
  var d=document.createElement("div");d.id="vsChap";d.className="vsc";d.setAttribute("data-noi18n","");
  d.innerHTML='<label class="vsf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="vsQ" placeholder="Find a moment" autocomplete="off" aria-label="Find a moment in this conversation"></label><ol class="vsl" id="vsList">'+rows()+'</ol><div id="vsRes" class="vsres" hidden></div>';
  $("vp-tx").insertBefore(d,$("cBar")||$("rTx"));
- $("vsQ").oninput=search;ticks();frame();window.__vs={CH:CH,LN:LN}}
+ $("vsQ").oninput=search;ticks();frame();window.__vs={CH:CH,LN:LN,go:go}}
 function ticks(){[].forEach.call(document.querySelectorAll("#vProg .vstk"),function(x){x.remove()});
  CH.forEach(function(c){var s=document.createElement("span");s.className="vstk";s.style.left=(c.t/DUR*100)+"%";$("vProg").appendChild(s)})}
 function search(){var q=$("vsQ").value.trim().toLowerCase(),res=$("vsRes"),list=$("vsList");

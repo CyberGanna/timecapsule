@@ -2692,7 +2692,7 @@ function build(){read();words();var old=$("vsChap");if(old)old.remove();if(!CH.l
  var d=document.createElement("div");d.id="vsChap";d.className="vsc";d.setAttribute("data-noi18n","");
  d.innerHTML='<label class="vsf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" id="vsQ" placeholder="Find a moment" autocomplete="off" aria-label="Find a moment in this conversation"></label><ol class="vsl" id="vsList">'+rows()+'</ol><div id="vsRes" class="vsres" hidden></div>';
  $("vp-tx").insertBefore(d,$("cBar")||$("rTx"));
- $("vsQ").oninput=search;ticks();frame();window.__vs={CH:CH,LN:LN}}
+ $("vsQ").oninput=search;ticks();frame();window.__vs={CH:CH,LN:LN,go:go}}
 function ticks(){[].forEach.call(document.querySelectorAll("#vProg .vstk"),function(x){x.remove()});
  CH.forEach(function(c){var s=document.createElement("span");s.className="vstk";s.style.left=(c.t/DUR*100)+"%";$("vProg").appendChild(s)})}
 function search(){var q=$("vsQ").value.trim().toLowerCase(),res=$("vsRes"),list=$("vsList");
@@ -2982,13 +2982,13 @@ html.mesheet-on,html.mesheet-on body{overflow:visible!important}
 .apdone{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;height:42px;padding:0 24px;border-radius:11px;background:#17C3C8;color:#0E1430;font-size:14.5px;font-weight:600;cursor:pointer}
 .app{margin:16px 0 0;padding:18px 18px 16px;border-radius:13px;background:rgba(23,195,200,.07)}
 .app b{display:block;font-size:15.5px;font-weight:600;color:var(--fg,#EEF1FF);margin:0 0 8px}
-.app p{margin:0 0 10px;font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.5;color:var(--soft,#C9CFF0)}
+.app p{margin:0 0 10px;font-size:15px;line-height:1.6;color:var(--soft,#C9CFF0)}
 .app .apk{color:var(--fg,#EEF1FF)}
 .app .apa{font-family:inherit;font-size:13.5px;margin:0}
-.apacts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.apacts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 2px}
 .apacts button{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;height:42px;padding:0 18px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer}
 .apacts .apkeep{background:#17C3C8;color:#0E1430}
-.apacts .apstay{box-shadow:inset 0 0 0 1.5px rgba(23,195,200,.6);color:#9EE7E9}
+.apacts .apstay{box-shadow:inset 0 0 0 1.5px rgba(169,176,214,.45);color:var(--soft,#C9CFF0);font-weight:500}
 .apgo{all:unset;color:var(--soft,#C9CFF0);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
 @media(max-width:760px){
  .apx.open{padding:18px 16px 16px}
@@ -2997,6 +2997,23 @@ html.mesheet-on,html.mesheet-on body{overflow:visible!important}
  .apr{top:50%;margin-top:-9px}
  .apdone{width:100%}
  .apacts button{flex:1;padding:0 12px}
+}
+.app .apd{font-size:14.5px;color:var(--soft,#C9CFF0);margin:2px 0 6px}
+.apsee{all:unset;color:#9EE7E9;font-weight:500;cursor:pointer;white-space:nowrap}
+.apsee:hover{text-decoration:underline;text-underline-offset:3px}
+/* After the table: the two choices are two boxes side by side, like the card on the Conversation page */
+@media(min-width:761px){
+ .s-guest #gForm .choice{grid-template-columns:1fr 1fr;gap:10px}
+ .s-guest #gForm .choice label{position:relative;flex-direction:column;gap:10px;padding:14px 14px 15px;border:0;border-radius:13px;background:var(--raise,#252B52);box-shadow:inset 0 0 0 1px rgba(58,65,117,.7);transition:box-shadow .15s,background .15s}
+ .s-guest #gForm .choice label:hover{box-shadow:inset 0 0 0 1px #5A639E}
+ .s-guest #gForm .choice label:has(input:checked){background:rgba(23,195,200,.09);box-shadow:inset 0 0 0 1.5px #17C3C8}
+ .s-guest #gForm .choice input{position:absolute;top:14px;right:14px;margin:0}
+ .s-guest #gForm .choice label::before{content:"";width:30px;height:30px;border-radius:50%;flex:none;background:rgba(169,176,214,.12) center/16px no-repeat}
+ .s-guest #gForm .choice label:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9CFF0' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.5' r='3.6'/%3E%3Cpath d='M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6'/%3E%3C/svg%3E")}
+ .s-guest #gForm .choice label:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9CFF0' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3.5' width='6' height='10.5' rx='3'/%3E%3Cpath d='M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.7V21'/%3E%3C/svg%3E")}
+ .s-guest #gForm .choice label:has(input:checked)::before{background-color:rgba(23,195,200,.16)}
+ .s-guest #gForm .choice label>span{font-weight:600;color:var(--fg,#EEF1FF)}
+ .s-guest #gForm .choice small{font-weight:400;line-height:1.45}
 }
 </style>
 <script id="tc-full-removal-js">
@@ -3021,7 +3038,7 @@ var T={
  inL:t("As myself",["Con il mio nome","Con mi nombre"]),inD:t("Your name and your face, in the video.",["Il tuo nome e il tuo volto, nel video.","Tu nombre y tu rostro, en el v\u00eddeo."]),
  anL:t("Anonymous",["Anonimo","An\u00f3nimo"]),anD:t("Your voice stays, without your name or your face.",["La tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","Tu voz sigue, sin tu nombre ni tu rostro."]),
  outL:t("Not in it",["Non ci sono","No estoy"]),outD:t("Your face and your voice leave the video.",["Il tuo volto e la tua voce escono dal video.","Tu rostro y tu voz salen del v\u00eddeo."]),
- one:t("Leave out one moment",["Escludi un momento","Dejar fuera un momento"]),
+ one:t("Edit my words",["Modifica le mie parole","Editar mis palabras"]),
  oneS:t("The video skips what you leave out.",["Il video salta ci\u00f2 che escludi.","El v\u00eddeo salta lo que dejas fuera."]),
  rm:t("Leave out",["Escludi","Dejar fuera"]),undo:t("Undo",["Annulla","Deshacer"]),
  done:t("Done",["Fatto","Listo"]),saved:t("Saved",["Salvato","Guardado"]),
@@ -3030,8 +3047,11 @@ var T={
   ["Una conversazione cresce una voce sull\u2019altra. Qualcuno ti ha risposto. Qualcuno forse ha cambiato idea grazie a te. E chi torner\u00e0 a questo tavolo vorr\u00e0 sapere dove \u00e8 nato il pensiero.",
    "Una conversaci\u00f3n crece una voz sobre otra. Alguien te respondi\u00f3. Alguien quiz\u00e1 cambi\u00f3 de idea gracias a ti. Y quien vuelva a esta mesa querr\u00e1 saber d\u00f3nde empez\u00f3 la idea."]),
  p2:t("Without your words, the thread breaks where you stood.",["Senza le tue parole, il filo si spezza dove eri tu.","Sin tus palabras, el hilo se rompe donde estabas t\u00fa."]),
- pa:t("You can stay without being seen. As Anonymous your voice remains, without your name or your face.",["Puoi restare senza essere visto. Come Anonimo la tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","Puedes quedarte sin que te vean. Como An\u00f3nimo tu voz sigue, sin tu nombre ni tu rostro."]),
- keep:t("Keep my words",["Tieni le mie parole","Conservar mis palabras"]),
+ pa:t("If you would rather not be seen, choose Anonymous above. Your voice stays, without your name or your face.",["Se preferisci non essere visto, scegli Anonimo qui sopra. La tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","Si prefieres que no te vean, elige An\u00f3nimo arriba. Tu voz sigue, sin tu nombre ni tu rostro."]),
+ dk:t("Did you know you can leave out only some of your words?",["Sapevi che puoi escludere solo alcune delle tue parole?","\u00bfSab\u00edas que puedes dejar fuera solo algunas de tus palabras?"]),
+ see:t("Edit my words",["Modifica le mie parole","Editar mis palabras"]),
+ pa2:t("Or choose Anonymous above: your voice stays, without your name or your face.",["Oppure scegli Anonimo qui sopra: la tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","O elige An\u00f3nimo arriba: tu voz sigue, sin tu nombre ni tu rostro."]),
+ keep:t("Stay in the conversation",["Resta nella conversazione","Quedarme en la conversaci\u00f3n"]),
  stay:t("Stay as Anonymous",["Resta come Anonimo","Seguir como An\u00f3nimo"]),
  go:t("Remove all my words",["Togli tutte le mie parole","Quitar todas mis palabras"]),
  pw:t("If you remove them, the video skips those moments.",["Se le togli, il video salta quei momenti.","Si las quitas, el v\u00eddeo salta esos momentos."])
@@ -3063,9 +3083,8 @@ function draw(){
  var ps=st=="out"?[]:passages(),n=ps.filter(function(x){return x.on}).length;
  function opt(k,l,d){var on=(plea&&k=="out")||(!plea&&st==k);return '<button type="button" class="apo'+(on?" on":"")+'" role="radio" aria-checked="'+on+'" data-ap="pick" data-k="'+k+'"><span class="api">'+IC[k]+'</span><span class="apw"><b>'+l+'</b><small>'+d+'</small></span><i class="apr"></i></button>'}
  var h='<div class="aph"><b>'+T.h+'</b><small>'+T.sub+'</small></div><div class="apos" role="radiogroup" aria-label="'+esc(T.h)+'">'+opt("in",T.inL,T.inD)+opt("anon",T.anL,T.anD)+opt("out",T.outL,T.outD)+'</div>';
- if(plea)h+='<div class="app"><b>'+T.ph+'</b><p>'+T.p1+'</p><p class="apk">'+T.p2+'</p>'+(st=="anon"?'':'<p class="apa">'+T.pa+'</p>')+
-  '<div class="apacts"><button type="button" class="apkeep" data-ap="keep">'+T.keep+'</button>'+(st=="anon"?'':'<button type="button" class="apstay" data-ap="stay">'+T.stay+'</button>')+'</div>'+
-  '<p class="apa">'+T.pw+' <button type="button" class="apgo" data-ap="go">'+T.go+'</button></p></div>';
+ if(plea)h+='<div class="app"><b>'+T.ph+'</b><p>'+T.p1+'</p><p class="apk">'+T.p2+'</p>'+'<p class="apa apd">'+T.dk+' <button type="button" class="apsee" data-ap="words">'+T.see+'</button></p>'+(st=="anon"?'':'<p class="apa">'+T.pa2+'</p>')+
+  '<div class="apacts"><button type="button" class="apkeep" data-ap="keep">'+T.keep+'</button>'+'<button type="button" class="apstay" data-ap="go">'+T.go+'</button></div></div>';
  else{
   if(st!="out"&&ps.length)h+='<button type="button" class="apone" data-ap="list" aria-expanded="'+listOpen+'"><span>'+T.one+(n?' \u00b7 '+n:'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true" '+S+'><path d="M6 9l6 6 6-6"/></svg></button>';
   if(listOpen)h+='<p class="apa apls">'+T.oneS+'</p><ul class="aplist">'+ps.map(function(x,i){return '<li class="'+(x.on?"off":"")+'">'+(TM[x.tx]?'<time>'+TM[x.tx]+'</time>':'<time></time>')+'<q>'+esc(x.tx)+'</q><button type="button" data-ap="rm" data-i="'+i+'">'+(x.on?T.undo:T.rm)+'</button></li>'}).join("")+'</ul>';
@@ -3080,6 +3099,7 @@ box.addEventListener("click",function(e){var x=e.target.closest("[data-ap]");if(
  else if(a=="done"){flash=true;done.click();setTimeout(draw,0)}
  else if(a=="pick")pick(x.dataset.k);
  else if(a=="keep"){plea=false;draw()}
+ else if(a=="words"){plea=false;listOpen=true;draw();var l=box.querySelector(".aplist");if(l){var r=l.getBoundingClientRect();if(r.bottom>innerHeight-70)scrollBy({top:Math.min(r.top-120,r.bottom-innerHeight+110),behavior:"smooth"})}}
  else if(a=="stay"){pick("anon")}
  else if(a=="go"){plea=false;var all=rec.querySelector('[data-rm="all"]');if(all&&all.onclick)all.onclick();draw()}
  else if(a=="list"){listOpen=!listOpen;draw()}
@@ -3089,6 +3109,50 @@ new MutationObserver(later).observe(line,{attributes:true,childList:true,subtree
 new MutationObserver(later).observe(panel,{attributes:true,attributeFilter:["hidden","aria-pressed"],subtree:true});
 var rs=$("roleSeg");if(rs)rs.addEventListener("click",function(){setTimeout(draw,150)});
 setTimeout(draw,120);
+})();
+</script>
+<style id="tc-notes-calm">
+/* notes-calm (2027-01-02): Table notes and My notes read like Chapters: time first, the row jumps the video, no boxes */
+body.vs #vp-nt .notes>div,body.vs #vp-my .notes>div{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+body.vs #vp-nt .notes,body.vs #vp-my .notes{gap:30px}
+body.vs #vp-nt .notes .by,body.vs #vp-nt .notes h2,body.vs #vp-my .notes .by{margin:0 0 4px!important;padding:0 0 10px!important;border:0!important}
+body.vs #vp-nt .notes ul,body.vs #vp-my .notes ul{list-style:none;margin:0;padding:0;display:block;border:0}
+body.vs #vp-nt .notes li,body.vs #vp-my .notes li{display:flex;align-items:flex-start;gap:16px;margin:0!important;padding:14px 10px 15px!important;border:0;border-top:1px solid rgba(58,65,117,.55);border-radius:0;font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.5;color:var(--fg,#EEF1FF)}
+body.vs #vp-nt .notes li::marker,body.vs #vp-my .notes li::marker{content:""}
+body.vs #vp-nt .notes li::before,body.vs #vp-my .notes li::before{content:none}
+body.vs #vp-nt .notes li.ncgo{cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+body.vs #vp-nt .notes li.ncgo:hover{background:rgba(255,255,255,.035)}
+body.vs #vp-nt .notes li .nmo{all:unset;order:-1;flex:none;box-sizing:border-box;min-width:52px;height:26px;padding:0 9px;margin-top:1px;border-radius:99px;display:inline-grid;place-items:center;font-family:"Sora",system-ui,sans-serif;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:#9EE7E9;background:rgba(23,195,200,.12);cursor:pointer}
+body.vs #vp-nt .notes li.ncgo:hover .nmo{background:#17C3C8;color:#0E1430}
+body.vs #vp-nt .notes li .nmo:focus-visible{outline:2px solid var(--lamp,#17C3C8);outline-offset:2px}
+body.vs #vp-nt .notes li .nctx{flex:1;min-width:0}
+body.vs #vp-nt .nchint{margin:-2px 0 0;font-size:13px;color:var(--mute,#A9B0D6)}
+@media(max-width:760px){body.vs #vp-nt .notes li,body.vs #vp-my .notes li{gap:12px;padding:13px 2px 14px!important}}
+/* bigger heading icons, each in a soft round disc (2027-01-02) */
+body.vs #vp-nt .notes .by,body.vs #vp-nt .notes h2{position:relative;display:flex;align-items:center;min-height:40px;padding:0 0 0 54px!important;margin:0 0 10px!important;font-size:13px}
+body.vs #vp-nt .notes .by::before,body.vs #vp-nt .notes h2::before{position:absolute;left:9px;top:9px;width:22px!important;height:22px!important;margin:0;z-index:1}
+body.vs #vp-nt .notes .by::after,body.vs #vp-nt .notes h2::after{content:"";position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:rgba(23,195,200,.13)}
+body.vs #vp-nt .notes h2::after{background:rgba(242,193,78,.14)}
+body.vs #vp-my .notes .by.privnote{display:flex;align-items:center;gap:14px;font-size:13px;padding:0!important;margin:0 0 10px!important}
+body.vs #vp-my .notes .by.privnote svg{box-sizing:content-box;flex:none;width:20px!important;height:20px!important;padding:10px;border-radius:50%;background:rgba(23,195,200,.13);color:#9EE7E9}
+body.vs #vp-my .notes li{padding-left:38px!important}
+@media(max-width:760px){body.vs #vp-my .notes li{padding-left:32px!important}}
+</style>
+<script id="tc-notes-calm-js">
+/* notes-calm: a note or an open question with a time jumps the video to that moment */
+(function(){
+var $=function(i){return document.getElementById(i)};
+if(!$("vp-nt"))return;
+function mins(s){var p=String(s).trim().split(":");return +p[0]+(+p[1])/60}
+function fix(){["rNotes","rOpen"].forEach(function(id){var u=$(id);if(!u)return;
+ [].forEach.call(u.children,function(li){var b=li.querySelector(".nmo");
+  if(b&&/^\s*\u25b8/.test(b.textContent))b.textContent=b.textContent.replace(/^\s*\u25b8\s*/,"");
+  if(b){li.classList.add("ncgo");b.setAttribute("aria-label","Play from "+b.textContent.trim())}
+  if(!li.querySelector(".nctx")){var sp=document.createElement("span");sp.className="nctx";[].slice.call(li.childNodes).forEach(function(n){if(n!==b)sp.appendChild(n)});li.insertBefore(sp,li.firstChild)}})})}
+document.addEventListener("click",function(e){var li=e.target.closest&&e.target.closest("#vp-nt li.ncgo");if(!li||!window.__vs||!__vs.go)return;
+ var b=li.querySelector(".nmo"),m=(b.textContent.match(/\d+:\d\d/)||[])[0];if(!m)return;e.stopPropagation();e.preventDefault();__vs.go(mins(m))},true);
+var tm;["rNotes","rOpen"].forEach(function(id){var u=$(id);if(u)new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(fix,30)}).observe(u,{childList:true})});
+fix();
 })();
 </script>
 </body></html>
