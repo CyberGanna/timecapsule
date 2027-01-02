@@ -22,6 +22,6 @@ document.addEventListener("keydown",function(e){if(e.key=="Escape"&&box.classLis
 paint();
 /* More from: the link says what it opens */
 var sa=document.getElementById("seeAll");
-function more(){if(!sa)return;var n=(sa.textContent.match(/\d+/)||[])[0],tx=(n?t("See all "+n+" conversations",["Vedi tutte le "+n+" conversazioni","Ver las "+n+" conversaciones"]):t("See all conversations",["Vedi tutte le conversazioni","Ver todas las conversaciones"]))+" \u203a";if(sa.textContent!=tx)sa.textContent=tx}
+function more(){if(!sa)return;var n=(sa.textContent.match(/\d+/)||[])[0],tx=(n?t("See all "+n,["Vedi tutte e "+n,"Ver las "+n]):t("See all conversations",["Vedi tutte le conversazioni","Ver todas las conversaciones"]))+" \u203a";if(sa.textContent!=tx)sa.textContent=tx}
 if(sa){more();new MutationObserver(more).observe(sa,{childList:true,characterData:true,subtree:true})}
 })();
