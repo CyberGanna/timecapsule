@@ -27,6 +27,7 @@ function read(){LN=[];CH=[];
   var nb=li.querySelector(".who b");LN.push({t:mins(tm),who:out?"":(li.dataset.cwho||""),name:nb?nb.textContent.trim():"",out:out,tx:out||!p?"":p.textContent});
   var h=li.querySelector(".cchd");if(h)CH.push({t:mins(h.querySelector("time").textContent),title:h.querySelector("b").textContent.replace(/'/g,"\u2019"),i:i})});
  if(CH.length>1&&/^arriving$/i.test(CH[0].title))CH.shift();
+ if(!CH.length&&LN.length)CH.push({t:LN[0].t,title:"From the start",i:0});
  CH.forEach(function(c,k){c.end=k<CH.length-1?CH[k+1].t:DUR;c.iend=k<CH.length-1?CH[k+1].i:LN.length;
   var an=0;for(var j=c.i;j<c.iend;j++){var e=j<LN.length-1?LN[j+1].t:DUR;if(isAnon(LN[j].who)||LN[j].out)an+=e-LN[j].t}c.an=an})}
 function note(c){var share=c.an/(c.end-c.t);
