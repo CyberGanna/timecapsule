@@ -10,6 +10,8 @@ titles": Books | Films stays at the same place in every state, and the list star
 used to stretch the rows and push them down). 6:53 PM: "make the orbit line a bit lower from BOOK FILM" (12px).
 7:01 PM: "The line goes to the original position and then the new adjusted position. Fix": the moving picture of
 the orbit (svg.opt-morph of profile-options/a9.js) now slides those 12px while it unrolls, and back when it closes.
+7:05 PM: "in films it still does it": after a switch of Books | Films with a shelf open, the next opening was taken
+for a closing. Now a closing is only when the resting line leaves and the moving one comes in the same moment.
 Idempotent, marker tc-unimin. Run after universe-me/patch.py, before lang-dormant/ and fouc/.
 Then run app/build.py, which builds the real profile's map (app/map.html) from this page."""
 import os
@@ -35,12 +37,14 @@ new MutationObserver(keep).observe(svg,{attributes:true,attributeFilter:['style'
 if(window.ResizeObserver)new ResizeObserver(keep).observe(box);
 addEventListener('load',keep);keep()})();
 /* the orbit unrolls straight to where the line rests (12px lower), and rolls back up from there: no jump at the end */
-(function(){var box=document.querySelector('#uniview .uni');if(!box)return;var open=false,D=12;
-new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType!==1||!n.classList)return;
- if(n.classList.contains('opt-strip')){open=true;return}
- if(!n.classList.contains('opt-morph'))return;var up=open;open=false;
- n.style.transform='translateY('+(up?D:0)+'px)';void n.getBoundingClientRect();
- n.style.transition='transform .65s cubic-bezier(.65,0,.35,1)';n.style.transform='translateY('+(up?0:D)+'px)'})})}).observe(box,{childList:true})})();</script>""" + Z
+(function(){var box=document.querySelector('#uniview .uni');if(!box)return;var D=12;
+/* closing = the resting line is taken away and the moving one put in, in one go; a switch of Books | Films only takes the line away */
+new MutationObserver(function(ms){var up=false,mo=null;ms.forEach(function(m){
+ [].forEach.call(m.removedNodes,function(n){if(n.classList&&n.classList.contains('opt-strip'))up=true});
+ [].forEach.call(m.addedNodes,function(n){if(n.classList&&n.classList.contains('opt-morph'))mo=n})});
+ if(!mo||!mo.isConnected)return;
+ mo.style.transform='translateY('+(up?D:0)+'px)';void mo.getBoundingClientRect();
+ mo.style.transition='transform .65s cubic-bezier(.65,0,.35,1)';mo.style.transform='translateY('+(up?0:D)+'px)'}).observe(box,{childList:true})})();</script>""" + Z
 s = open(p, encoding="utf-8").read()
 if A in s:
     s = s[:s.index(A)] + s[s.index(Z) + len(Z):]
