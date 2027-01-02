@@ -11,6 +11,7 @@ var T={
  in1:t("You appear as yourself",["Appari con il tuo nome","Apareces con tu nombre"]),
  an1:t("You appear as Anonymous",["Appari come Anonimo","Apareces como An\u00f3nimo"]),
  out1:t("You are not in this conversation",["Non sei in questa conversazione","No est\u00e1s en esta conversaci\u00f3n"]),
+ priv:t("Privacy",["Privacy","Privacidad"]),
  ask1:t("Choose how you appear",["Scegli come appari","Elige c\u00f3mo apareces"]),
  m1:t("moment left out",["momento escluso","momento fuera"]),mN:t("moments left out",["momenti esclusi","momentos fuera"]),
  chg:t("Change",["Cambia","Cambiar"]),
@@ -24,12 +25,13 @@ var T={
  rm:t("Leave out",["Escludi","Dejar fuera"]),undo:t("Undo",["Annulla","Deshacer"]),
  done:t("Done",["Fatto","Listo"]),saved:t("Saved",["Salvato","Guardado"]),
  ph:t("Before you take your words away",["Prima di togliere le tue parole","Antes de quitar tus palabras"]),
- p1:t("A conversation grows one voice on another. Someone answered you. Someone may have changed their mind because of you. And whoever comes back to this table will want to know where the thought began.",
-  ["Una conversazione cresce una voce sull\u2019altra. Qualcuno ti ha risposto. Qualcuno forse ha cambiato idea grazie a te. E chi torner\u00e0 a questo tavolo vorr\u00e0 sapere dove \u00e8 nato il pensiero.",
-   "Una conversaci\u00f3n crece una voz sobre otra. Alguien te respondi\u00f3. Alguien quiz\u00e1 cambi\u00f3 de idea gracias a ti. Y quien vuelva a esta mesa querr\u00e1 saber d\u00f3nde empez\u00f3 la idea."]),
+ p1:t("Someone answered you. Someone may have changed their mind because of you.",["Qualcuno ti ha risposto. Qualcuno forse ha cambiato idea grazie a te.","Alguien te respondi\u00f3. Alguien quiz\u00e1 cambi\u00f3 de idea gracias a ti."]),
  p2:t("Without your words, the thread breaks where you stood.",["Senza le tue parole, il filo si spezza dove eri tu.","Sin tus palabras, el hilo se rompe donde estabas t\u00fa."]),
+ p3:t("To you it sounds worse than it is, like your own recorded voice. Sorry to insist :)",["A te suona sempre peggio che agli altri, come la tua voce registrata. Scusa se insistiamo :)","A ti siempre te suena peor que a los dem\u00e1s, como tu propia voz grabada. Perdona que insistamos :)"]),
+ ps:t("Sorry to insist :) We only do it out of love for a good conversation. The choice is always yours.",["Scusa se insistiamo :) Lo facciamo solo per amore di una bella conversazione. La scelta resta sempre tua.","Perdona que insistamos :) Lo hacemos solo por amor a una buena conversaci\u00f3n. La decisi\u00f3n siempre es tuya."]),
+ pn:t("Never sold. Never used to train AI.",["Mai venduto. Mai usato per addestrare l'IA.","Nunca se vende. Nunca se usa para entrenar IA."]),
  pa:t("If you would rather not be seen, choose Anonymous above. Your voice stays, without your name or your face.",["Se preferisci non essere visto, scegli Anonimo qui sopra. La tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","Si prefieres que no te vean, elige An\u00f3nimo arriba. Tu voz sigue, sin tu nombre ni tu rostro."]),
- dk:t("Did you know you can leave out only some of your words?",["Sapevi che puoi escludere solo alcune delle tue parole?","\u00bfSab\u00edas que puedes dejar fuera solo algunas de tus palabras?"]),
+ dk:t("Rather leave out just a part?",["Preferisci escludere solo una parte?","\u00bfPrefieres dejar fuera solo una parte?"]),
  see:t("Edit my words",["Modifica le mie parole","Editar mis palabras"]),
  pa2:t("Or choose Anonymous above: your voice stays, without your name or your face.",["Oppure scegli Anonimo qui sopra: la tua voce resta, senza il tuo nome n\u00e9 il tuo volto.","O elige An\u00f3nimo arriba: tu voz sigue, sin tu nombre ni tu rostro."]),
  keep:t("Stay in the conversation",["Resta nella conversazione","Quedarme en la conversaci\u00f3n"]),
@@ -58,19 +60,31 @@ function draw(){
  if(st=="out"){listOpen=false;plea=false}
  if(!open){listOpen=false;plea=false;
   var ps=st=="out"?[]:passages(),n=ps.filter(function(x){return x.on}).length;
-  box.className="apx";
+  box.className="apx";LS=st;LN=n;LF=flash;
   box.innerHTML='<p class="apl"><span class="api">'+IC[st||"in"]+'</span><span class="apt">'+(st=="in"?T.in1:st=="anon"?T.an1:st=="out"?T.out1:T.ask1)+(n?'<small> \u00b7 '+n+' '+(n==1?T.m1:T.mN)+'</small>':'')+'</span><button type="button" class="apc" data-ap="open">'+T.chg+'</button>'+(flash?'<span class="aps">'+T.saved+'</span>':'')+'</p>';
-  flash=false;return}
+  flash=false;side();return}
  var ps=st=="out"?[]:passages(),n=ps.filter(function(x){return x.on}).length;
  function opt(k,l,d){var on=(plea&&k=="out")||(!plea&&st==k);return '<button type="button" class="apo'+(on?" on":"")+'" role="radio" aria-checked="'+on+'" data-ap="pick" data-k="'+k+'"><span class="api">'+IC[k]+'</span><span class="apw"><b>'+l+'</b><small>'+d+'</small></span><i class="apr"></i></button>'}
  var h='<div class="aph"><b>'+T.h+'</b><small>'+T.sub+'</small></div><div class="apos" role="radiogroup" aria-label="'+esc(T.h)+'">'+opt("in",T.inL,T.inD)+opt("anon",T.anL,T.anD)+opt("out",T.outL,T.outD)+'</div>';
- if(plea)h+='<div class="app"><b>'+T.ph+'</b><p>'+T.p1+'</p><p class="apk">'+T.p2+'</p>'+'<p class="apa apd">'+T.dk+' <button type="button" class="apsee" data-ap="words">'+T.see+'</button></p>'+(st=="anon"?'':'<p class="apa">'+T.pa2+'</p>')+
+ if(plea)h+='<div class="app"><b>'+T.ph+'</b><p>'+T.p1+'</p><p class="apk">'+T.p2+'</p><p>'+T.p3+'</p>'+'<p class="apa apd">'+T.dk+' <button type="button" class="apsee" data-ap="words">'+T.see+'</button></p>'+
+  '<p class="apa apn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>'+T.pn+'</span></p>'+
   '<div class="apacts"><button type="button" class="apkeep" data-ap="keep">'+T.keep+'</button>'+'<button type="button" class="apstay" data-ap="go">'+T.go+'</button></div></div>';
  else{
   if(st!="out"&&ps.length)h+='<button type="button" class="apone" data-ap="list" aria-expanded="'+listOpen+'"><span>'+T.one+(n?' \u00b7 '+n:'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true" '+S+'><path d="M6 9l6 6 6-6"/></svg></button>';
   if(listOpen)h+='<p class="apa apls">'+T.oneS+'</p><ul class="aplist">'+ps.map(function(x,i){return '<li class="'+(x.on?"off":"")+'">'+(TM[x.tx]?'<time>'+TM[x.tx]+'</time>':'<time></time>')+'<q>'+esc(x.tx)+'</q><button type="button" data-ap="rm" data-i="'+i+'">'+(x.on?T.undo:T.rm)+'</button></li>'}).join("")+'</ul>';
   h+='<div class="apf"><button type="button" class="apdone" data-ap="done">'+T.done+'</button></div>'}
- box.className="apx open";var sc=box.querySelector(".aplist"),y=sc?sc.scrollTop:0;box.innerHTML=h;if(y&&box.querySelector(".aplist"))box.querySelector(".aplist").scrollTop=y;box._ps=ps}
+ LS=plea?"out":st;LN=n;LF=false;box.className="apx open";var sc=box.querySelector(".aplist"),y=sc?sc.scrollTop:0;box.innerHTML=h;if(y&&box.querySelector(".aplist"))box.querySelector(".aplist").scrollTop=y;box._ps=ps;side()}
+var LS="",LN=0,LF=false,sd=null;
+function side(){var nx=$("nxSide"),wide=nx&&nx.offsetParent&&nx.parentNode.classList.contains("nxwide")&&getComputedStyle(nx).position=="absolute"&&!box.hidden;
+ if(!wide){if(sd){sd.remove();sd=null}box.classList.remove("apside");return}
+ if(!sd||sd.parentNode!=nx.parentNode){if(sd)sd.remove();sd=document.createElement("aside");sd.id="apxSide";sd.setAttribute("data-noi18n","");nx.parentNode.appendChild(sd);
+  sd.addEventListener("click",function(e){if(!e.target.closest("[data-aps]"))return;if(panel.hidden)chg.click();setTimeout(function(){draw();box.scrollIntoView({behavior:"smooth",block:"center"})},0)})}
+ box.classList.add("apside");
+ sd.style.top=(nx.offsetTop+nx.offsetHeight+12)+"px";sd.style.left=nx.offsetLeft+"px";sd.style.width=nx.offsetWidth+"px";
+ var h='<p class="apsl">'+T.priv+'</p><p class="apsr"><span class="api">'+IC[LS||"in"]+'</span><span class="apt">'+(LS=="in"?T.in1:LS=="anon"?T.an1:LS=="out"?T.out1:T.ask1)+(LN?'<small> \u00b7 '+LN+' '+(LN==1?T.m1:T.mN)+'</small>':'')+'</span></p><button type="button" class="apc" data-aps="open">'+T.chg+'</button>'+(LF?'<span class="aps">'+T.saved+'</span>':'');
+ if(sd._h!=h){sd.innerHTML=h;sd._h=h}}
+addEventListener("resize",function(){side()});
+document.addEventListener("click",function(){setTimeout(side,80);setTimeout(side,400)});
 function pick(k){var st=state();
  if(k=="out"){if(st!="out"){plea=true;listOpen=false}draw();return}
  plea=false;if(st=="out"){var u=rec.querySelector("[data-rmundo]");if(u&&u.onclick)u.onclick()}

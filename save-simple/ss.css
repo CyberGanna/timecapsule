@@ -1,0 +1,24 @@
+/* save-simple: the host's "Save this table to Conversations" screen, shorter.
+   No transcript to read (the saved page is video + chapters), chapters folded into one line. */
+.s-host #hForm.ss #sTxBox,.s-host #hForm.ss #sTxMore,.s-host #hForm.ss .tcch .tcl,.s-host #hForm.ss .ssgone{display:none!important}
+.s-host #hForm.ss .tcch{display:none;margin:12px 0 0}
+.s-host #hForm.ss.ssopen .tcch{display:block}
+.s-host #hForm.ss .tcch button{pointer-events:none}
+.s-host #hForm.ss .sec{padding:20px 0}
+.s-host #hForm.ss .sec>.hint{margin:6px 0 0}
+.s-host #hForm.ss .status{margin:0}
+.ssch{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;font-size:15px;color:var(--fg,#EEF1FF);-webkit-tap-highlight-color:transparent}
+.ssch em{margin-left:auto;font-style:normal;font-size:13.5px;color:#5EDAD3}
+.ssch svg{width:16px;height:16px;color:#5EDAD3;transition:transform .15s;flex:none}
+.ssch[aria-expanded=true] svg{transform:rotate(180deg)}
+.ssch:focus-visible{outline:2px solid #17C3C8;outline-offset:4px;border-radius:6px}
+/* the ticks become whole boxes you can tap: lit in teal when kept */
+.s-host #hForm.ss label.chk,.s-guest #gForm label.chk{position:relative;display:block;margin:10px 0 0;padding:14px 52px 14px 16px;border-radius:13px;background:var(--raise,#252B52);box-shadow:inset 0 0 0 1px rgba(58,65,117,.7);cursor:pointer;opacity:.78;transition:box-shadow .15s,background .15s,opacity .15s;-webkit-tap-highlight-color:transparent}
+.s-host #hForm.ss label.chk:hover,.s-guest #gForm label.chk:hover{box-shadow:inset 0 0 0 1px #5A639E}
+.s-host #hForm.ss label.chk:has(input:checked),.s-guest #gForm label.chk:has(input:checked){background:rgba(23,195,200,.09);box-shadow:inset 0 0 0 1.5px #17C3C8;opacity:1}
+.s-host #hForm.ss label.chk input,.s-guest #gForm label.chk input{-webkit-appearance:none;appearance:none;position:absolute;top:50%;right:16px;transform:translateY(-50%);width:24px;height:24px;margin:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(169,176,214,.5);background:none center/14px no-repeat;cursor:pointer}
+.s-host #hForm.ss label.chk input:checked,.s-guest #gForm label.chk input:checked{box-shadow:none;background-color:#17C3C8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1430' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.s-host #hForm.ss label.chk input:focus-visible,.s-guest #gForm label.chk input:focus-visible{outline:2px solid #17C3C8;outline-offset:3px}
+.s-host #hForm.ss label.chk>span,.s-guest #gForm label.chk>span{display:block}
+.s-host #hForm.ss .sec>.hint+label.chk{margin-top:14px}
+.s-host #hForm.ss #whereNow{margin-top:14px}

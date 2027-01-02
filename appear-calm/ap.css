@@ -75,3 +75,19 @@ html.mesheet-on,html.mesheet-on body{overflow:visible!important}
  .s-guest #gForm .choice label>span{font-weight:600;color:var(--fg,#EEF1FF)}
  .s-guest #gForm .choice small{font-weight:400;line-height:1.45}
 }
+.app .apn{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid rgba(169,176,214,.16);color:var(--mute,#A9B0D6)}
+.app .apn svg{width:16px;height:16px;flex:none;color:#5EDAD3}
+@media(max-width:520px){.app .apacts{flex-direction:column;align-items:stretch}.app .apacts button{flex:none;text-align:center;justify-content:center;white-space:nowrap}.app .apn{align-items:flex-start}.app .apn svg{margin-top:3px}}
+.app .aps{margin:10px 0 0;font-size:14.5px;color:var(--fg,#EEF1FF)}
+/* wide screens: a quiet Privacy box under Rounds in the right margin; the line in the column is hidden */
+.apx.apside:not(.open){display:none}
+#apxSide{position:absolute;box-sizing:border-box;border:1px solid var(--line,#3A4175);border-radius:16px;padding:16px;background:var(--surface,#20264A)}
+#apxSide .apsl{margin:0 0 12px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute,#A9B0D6);font-weight:600}
+#apxSide .apsr{display:flex;align-items:center;gap:10px;margin:0;font-size:14.5px;line-height:1.4;color:var(--fg,#EEF1FF)}
+#apxSide .api{background:rgba(169,176,214,.12)}
+#apxSide .apc{display:inline-block;margin:8px 0 0 40px;padding:2px 0;font-size:14.5px}
+#apxSide .aps{margin-left:10px}
+@media(min-width:761px){
+ .s-guest #gForm .choice input{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(169,176,214,.5);background:none}
+ .s-guest #gForm .choice input:checked{box-shadow:inset 0 0 0 1.5px #17C3C8;background:radial-gradient(circle,#17C3C8 0 4.5px,transparent 5px)}
+}
