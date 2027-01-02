@@ -11,7 +11,7 @@ T = "Preserve it, or let it go"
 P1 = "Often, when people sit together, something worth preserving emerges. On the rare day it doesn't, letting it go is a fine answer too."
 P2A = "At the end of each table, everyone who took part answers one question:"
 Q = "Is this conversation worth preserving?"   # already in the page dictionary
-P2B = ("Those who say yes can have their contributions included in Conversations, alongside the transcript and video, joining a growing collection "
+P2B = ("Those who say yes can have their contributions included in Conversations, alongside the video and its summary, joining a growing collection "
        "of ideas and perspectives, ready to inspire others and spark new conversations. "
        "It's also there for you to revisit and pick up again in a new round.")
 P3 = ("And you stay in control of your words. You choose how you appear, as yourself or anonymously. "
@@ -23,10 +23,10 @@ D = {"Learn more": ["Scopri di più", "Más información"],
           "A menudo, cuando la gente se sienta junta, surge algo que merece preservarse. Las raras veces en que no ocurre, dejarla ir también es una buena respuesta."],
      P2A: ["Alla fine di ogni tavolo, chi ha partecipato risponde a una sola domanda:",
            "Al final de cada mesa, quienes participaron responden a una sola pregunta:"],
-     P2B: ["Chi dice sì può avere i propri contributi inclusi in Conversazioni, insieme alla trascrizione e al video, in una raccolta di idee e "
+     P2B: ["Chi dice sì può avere i propri contributi inclusi in Conversazioni, insieme al video e al suo riassunto, in una raccolta di idee e "
            "prospettive che cresce, pronta a ispirare altre persone e ad accendere nuove conversazioni. "
            "È lì anche per te, da rivedere e riprendere in un nuovo giro.",
-           "Quienes dicen sí pueden tener sus aportaciones incluidas en Conversaciones, junto con la transcripción y el vídeo, en una colección de ideas y "
+           "Quienes dicen sí pueden tener sus aportaciones incluidas en Conversaciones, junto con el vídeo y su resumen, en una colección de ideas y "
            "perspectivas que crece, lista para inspirar a otras personas y encender nuevas conversaciones. "
            "También está ahí para ti, para volver a ella y retomarla en una nueva ronda."],
      P3: ["E le tue parole restano nelle tue mani. Scegli come apparire, come te o in forma anonima. "

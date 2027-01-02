@@ -39,7 +39,7 @@ MT2 = {
              desc='Habits, character, the stories others tell about us. We ask how much of who we are is ours to change, and what it takes.'),
 }
 STRINGS = {  # English: [it, es, el]
-    'No transcript was kept at this table.': ['A questo tavolo non è stata tenuta nessuna trascrizione.', 'En esta mesa no se guardó transcripción.', 'Σε αυτό το τραπέζι δεν κρατήθηκε απομαγνητοφώνηση.'],
+    'This conversation wasn't preserved.': ['Questa conversazione non è stata preservata.', 'Esta conversación no se preservó.', 'Σε αυτό το τραπέζι δεν κρατήθηκε απομαγνητοφώνηση.'],
     'Ended': ['Concluso', 'Terminada', 'Ολοκληρώθηκε'],
     'Who was there': ["Chi c'era", 'Quién estuvo', 'Ποιοι ήταν εκεί'],
     'Your kept notes': ['Le tue note tenute', 'Tus notas guardadas', 'Οι σημειώσεις που κράτησες'],
@@ -112,7 +112,7 @@ def patch_table():
     return `<dl class="facts2">
    <div>${I.cal}<div><dt>${tt("Took place")}</dt><dd>${longDate(d)}<span>${hhmm(d)} – ${hhmm(e)}</span></dd></div></div>
    <div>${I.seat}<div><dt>${tt("People")}</dt><dd><b style="font-weight:inherit">${people().length}</b> <b style="font-weight:inherit">${tt("were at the table")}</b><span>${t.lang}</span></dd></div></div>
-   <div>${I.doc}<div><dt>Transcript</dt>${tr}</div></div>
+   <div>${I.doc}<div><dt>Conversation</dt>${tr}</div></div>
    <div>${I.coin}<div><dt>TimeCoins</dt>${co}</div></div>
   </dl>`}
 ''')
@@ -121,7 +121,7 @@ def patch_table():
     const again=host?`<button class="btn" data-act="edit">${tt("Host again")}</button>`:"";
     if(host&&t.transcript&&!p.saved) return `<div class="acts2"><a class="btn go" href="${U("../library/timecapsule-library.html#save&as=host&q="+encodeURIComponent(t.title))}" target="_top">${tt("Save to Conversations")}</a>${again}</div><p class="hint"><span class="amb">${tt("Not saved yet.")}</span> <span>${tt("6 days left to save it. We'll remind you the day before.")}</span></p>`;
     const conv=t.transcript&&p.saved?`<a class="btn${!host&&!st.rated?"":" go"}" href="${U(p.conv?"../library/timecapsule-library.html#r="+p.conv+"&as="+(host?"host":"guest"):"../help/live-pages/myuniverse.html#discussions")}" target="_top">${tt("Open the conversation")}</a>`:"";
-    if(!host&&!st.rated) return `<div class="acts2"><a class="btn gold" href="${U("../help/live-pages/mytables.html#rate")}" target="_top">${tt("Rate and tip")}</a>${conv}</div><p class="hint">${tt("Last day to rate. Your 8 TimeCoins expire tomorrow.")}${conv?"":` <span>${tt("No transcript was kept at this table.")}</span>`}</p>`;
+    if(!host&&!st.rated) return `<div class="acts2"><a class="btn gold" href="${U("../help/live-pages/mytables.html#rate")}" target="_top">${tt("Rate and tip")}</a>${conv}</div><p class="hint">${tt("Last day to rate. Your 8 TimeCoins expire tomorrow.")}${conv?"":` <span>${tt("This conversation wasn't preserved.")}</span>`}</p>`;
     return `<div class="acts2">${conv}${again}</div><p class="hint">${host?(p.saved?tt("Saved to your Conversations."):""):tt("You rated it. Thank you.")}</p>`;
   }
   if(st.wait&&!isOut()){
