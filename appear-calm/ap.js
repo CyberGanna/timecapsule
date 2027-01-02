@@ -11,6 +11,7 @@ var T={
  in1:t("You appear as yourself",["Appari con il tuo nome","Apareces con tu nombre"]),
  an1:t("You appear as Anonymous",["Appari come Anonimo","Apareces como An\u00f3nimo"]),
  out1:t("You are not in this conversation",["Non sei in questa conversazione","No est\u00e1s en esta conversaci\u00f3n"]),
+ priv:t("Privacy",["Privacy","Privacidad"]),
  ask1:t("Choose how you appear",["Scegli come appari","Elige c\u00f3mo apareces"]),
  m1:t("moment left out",["momento escluso","momento fuera"]),mN:t("moments left out",["momenti esclusi","momentos fuera"]),
  chg:t("Change",["Cambia","Cambiar"]),
@@ -59,9 +60,9 @@ function draw(){
  if(st=="out"){listOpen=false;plea=false}
  if(!open){listOpen=false;plea=false;
   var ps=st=="out"?[]:passages(),n=ps.filter(function(x){return x.on}).length;
-  box.className="apx";
+  box.className="apx";LS=st;LN=n;LF=flash;
   box.innerHTML='<p class="apl"><span class="api">'+IC[st||"in"]+'</span><span class="apt">'+(st=="in"?T.in1:st=="anon"?T.an1:st=="out"?T.out1:T.ask1)+(n?'<small> \u00b7 '+n+' '+(n==1?T.m1:T.mN)+'</small>':'')+'</span><button type="button" class="apc" data-ap="open">'+T.chg+'</button>'+(flash?'<span class="aps">'+T.saved+'</span>':'')+'</p>';
-  flash=false;return}
+  flash=false;side();return}
  var ps=st=="out"?[]:passages(),n=ps.filter(function(x){return x.on}).length;
  function opt(k,l,d){var on=(plea&&k=="out")||(!plea&&st==k);return '<button type="button" class="apo'+(on?" on":"")+'" role="radio" aria-checked="'+on+'" data-ap="pick" data-k="'+k+'"><span class="api">'+IC[k]+'</span><span class="apw"><b>'+l+'</b><small>'+d+'</small></span><i class="apr"></i></button>'}
  var h='<div class="aph"><b>'+T.h+'</b><small>'+T.sub+'</small></div><div class="apos" role="radiogroup" aria-label="'+esc(T.h)+'">'+opt("in",T.inL,T.inD)+opt("anon",T.anL,T.anD)+opt("out",T.outL,T.outD)+'</div>';
@@ -72,7 +73,18 @@ function draw(){
   if(st!="out"&&ps.length)h+='<button type="button" class="apone" data-ap="list" aria-expanded="'+listOpen+'"><span>'+T.one+(n?' \u00b7 '+n:'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true" '+S+'><path d="M6 9l6 6 6-6"/></svg></button>';
   if(listOpen)h+='<p class="apa apls">'+T.oneS+'</p><ul class="aplist">'+ps.map(function(x,i){return '<li class="'+(x.on?"off":"")+'">'+(TM[x.tx]?'<time>'+TM[x.tx]+'</time>':'<time></time>')+'<q>'+esc(x.tx)+'</q><button type="button" data-ap="rm" data-i="'+i+'">'+(x.on?T.undo:T.rm)+'</button></li>'}).join("")+'</ul>';
   h+='<div class="apf"><button type="button" class="apdone" data-ap="done">'+T.done+'</button></div>'}
- box.className="apx open";var sc=box.querySelector(".aplist"),y=sc?sc.scrollTop:0;box.innerHTML=h;if(y&&box.querySelector(".aplist"))box.querySelector(".aplist").scrollTop=y;box._ps=ps}
+ LS=plea?"out":st;LN=n;LF=false;box.className="apx open";var sc=box.querySelector(".aplist"),y=sc?sc.scrollTop:0;box.innerHTML=h;if(y&&box.querySelector(".aplist"))box.querySelector(".aplist").scrollTop=y;box._ps=ps;side()}
+var LS="",LN=0,LF=false,sd=null;
+function side(){var nx=$("nxSide"),wide=nx&&nx.offsetParent&&nx.parentNode.classList.contains("nxwide")&&getComputedStyle(nx).position=="absolute"&&!box.hidden;
+ if(!wide){if(sd){sd.remove();sd=null}box.classList.remove("apside");return}
+ if(!sd||sd.parentNode!=nx.parentNode){if(sd)sd.remove();sd=document.createElement("aside");sd.id="apxSide";sd.setAttribute("data-noi18n","");nx.parentNode.appendChild(sd);
+  sd.addEventListener("click",function(e){if(!e.target.closest("[data-aps]"))return;if(panel.hidden)chg.click();setTimeout(function(){draw();box.scrollIntoView({behavior:"smooth",block:"center"})},0)})}
+ box.classList.add("apside");
+ sd.style.top=(nx.offsetTop+nx.offsetHeight+12)+"px";sd.style.left=nx.offsetLeft+"px";sd.style.width=nx.offsetWidth+"px";
+ var h='<p class="apsl">'+T.priv+'</p><p class="apsr"><span class="api">'+IC[LS||"in"]+'</span><span class="apt">'+(LS=="in"?T.in1:LS=="anon"?T.an1:LS=="out"?T.out1:T.ask1)+(LN?'<small> \u00b7 '+LN+' '+(LN==1?T.m1:T.mN)+'</small>':'')+'</span></p><button type="button" class="apc" data-aps="open">'+T.chg+'</button>'+(LF?'<span class="aps">'+T.saved+'</span>':'');
+ if(sd._h!=h){sd.innerHTML=h;sd._h=h}}
+addEventListener("resize",function(){side()});
+document.addEventListener("click",function(){setTimeout(side,80);setTimeout(side,400)});
 function pick(k){var st=state();
  if(k=="out"){if(st!="out"){plea=true;listOpen=false}draw();return}
  plea=false;if(st=="out"){var u=rec.querySelector("[data-rmundo]");if(u&&u.onclick)u.onclick()}
