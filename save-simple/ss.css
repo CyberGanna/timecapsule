@@ -22,3 +22,12 @@
 .s-host #hForm.ss label.chk>span,.s-guest #gForm label.chk>span{display:block}
 .s-host #hForm.ss .sec>.hint+label.chk{margin-top:14px}
 .s-host #hForm.ss #whereNow{margin-top:14px}
+/* on a computer the boxes sit side by side, like the "how you appear" choices */
+@media(min-width:761px){
+ .s-host #hForm.ss .sec:has(label.chk~label.chk){display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+ .s-host #hForm.ss .sec:has(label.chk~label.chk)>:not(label.chk){grid-column:1/-1}
+ .s-host #hForm.ss .sec:has(label.chk~label.chk)>.hint{margin:-4px 0 4px}
+ .s-host #hForm.ss .sec:has(label.chk~label.chk) label.chk{margin:0;padding:16px 50px 18px 16px;min-height:104px}
+ .s-host #hForm.ss .sec:has(label.chk~label.chk) label.chk input{top:16px;right:14px;transform:none}
+ .s-host #hForm.ss label.chk small{margin-top:6px}
+}
