@@ -10,7 +10,7 @@
       if(rows.length>=5&&dl.querySelector(".tcin")){
         for(var i=3;i<rows.length;i++)rows[i].classList.add("tcalm-x");
         var b=document.createElement("button");b.type="button";b.className="tcalm-more";
-        b.innerHTML="<span>"+tr("Video, transcript and TimeCoins","Video, trascrizione e TimeCoins","Vídeo, transcripción y TimeCoins")+"</span>"+CH;
+        b.innerHTML="<span>"+tr("Video, summary and TimeCoins","Video, riassunto e TimeCoins","Vídeo, resumen y TimeCoins")+"</span>"+CH;
         if(dl.querySelector(".tcalm-x:last-child dt")&&!/TimeCoins/.test(rows[rows.length-1].textContent))
           b.firstChild.textContent=tr("More about this table","Altro su questo tavolo","Más sobre esta mesa");
         b.setAttribute("aria-expanded",open?"true":"false");
@@ -25,7 +25,7 @@
         er[2].classList.add("tcalm-gone");
         for(var j=3;j<er.length;j++)er[j].classList.add("tcalm-x");
         var eb=document.createElement("button");eb.type="button";eb.className="tcalm-more";
-        eb.innerHTML="<span>"+tr("Video, transcript and TimeCoins","Video, trascrizione e TimeCoins","Vídeo, transcripción y TimeCoins")+"</span>"+CH;
+        eb.innerHTML="<span>"+tr("Video, summary and TimeCoins","Video, riassunto e TimeCoins","Vídeo, resumen y TimeCoins")+"</span>"+CH;
         eb.setAttribute("aria-expanded",open?"true":"false");
         eb.addEventListener("click",function(){open=!open;edl.classList.toggle("tcalm-open",open);eb.setAttribute("aria-expanded",open?"true":"false")});
         edl.insertBefore(eb,er[3]);edl.classList.add("tcalm-fold");if(open)edl.classList.add("tcalm-open")}}

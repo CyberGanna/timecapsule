@@ -32,9 +32,9 @@ REPS = [
   "<li>" + t("Don't record, film or screenshot a table yourself. TimeCapsule films every table, and when it ends the people who sat there decide together whether to preserve the conversation.",
              "Non registrare, filmare o fotografare lo schermo di un tavolo per conto tuo. TimeCapsule filma ogni tavolo e, quando finisce, chi si è seduto decide insieme se preservare la conversazione.",
              "No grabes, filmes ni hagas capturas de una mesa por tu cuenta. TimeCapsule graba en vídeo todas las mesas y, cuando terminan, quienes se sentaron deciden juntos si preservar la conversación.") + "</li>\n"
-  "<li>" + t("If it is preserved, it goes to Conversations with its transcript and video, and you choose how you appear: as yourself, or anonymously, with no name on your words and your face and voice left out of the video.",
-             "Se viene preservata, va in Conversazioni con trascrizione e video, e scegli come apparire: con il tuo nome oppure in forma anonima, senza nome sulle tue parole e con volto e voce esclusi dal video.",
-             "Si se preserva, va a Conversaciones con su transcripción y su vídeo, y eliges cómo apareces: con tu nombre o de forma anónima, sin nombre en tus palabras y con tu rostro y tu voz fuera del vídeo.") + "</li>\n"
+  "<li>" + t("If it is preserved, it goes to Conversations as a video with a summary and chapters, and you choose how you appear: as yourself, or anonymously, with your voice in the video but no name and no face.",
+             "Se viene preservata, va in Conversazioni come video con un riassunto e i capitoli, e scegli come apparire: con il tuo nome oppure in forma anonima, con la tua voce nel video ma senza nome e senza volto.",
+             "Si se preserva, va a Conversaciones como vídeo con un resumen y capítulos, y eliges cómo apareces: con tu nombre o de forma anónima, con tu voz en el vídeo pero sin nombre ni rostro.") + "</li>\n"
   "<li>" + t("You can change that choice at any time, or leave out anything you said, one passage or all of it. What you leave out is removed, not just hidden.",
              "Puoi cambiare questa scelta in qualsiasi momento, o togliere qualcosa che hai detto, un passaggio o tutto. Ciò che togli viene rimosso, non solo nascosto.",
              "Puedes cambiar esa elección cuando quieras, o dejar fuera algo que dijiste, un pasaje o todo. Lo que dejas fuera se elimina, no solo se oculta.") + "</li>\n"

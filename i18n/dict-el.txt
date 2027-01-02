@@ -1381,7 +1381,7 @@ On your profile, tap the badge next to your name. Only you can see your progress
 Who can see which tables I join?|Ποιος βλέπει σε ποια τραπέζια μπαίνω;
 Visitors to your profile see only the open tables you host. Tables you join as a guest, private tables and when you were last online are never shown.|Όσοι επισκέπτονται το προφίλ σου βλέπουν μόνο τα ανοιχτά τραπέζια που φιλοξενείς. Τα τραπέζια όπου μπαίνεις ως καλεσμένος, τα ιδιωτικά τραπέζια και πότε ήσουν τελευταία online δεν φαίνονται ποτέ.
 Is my data sold?|Πωλούνται τα δεδομένα μου;
-Never. Your data isn't sold, and it isn't mined for advertising.|Ποτέ. Τα δεδομένα σου δεν πωλούνται και δεν εκμεταλλεύονται για διαφημίσεις.
+Never. Your data isn't sold, it isn't mined for advertising, and your conversations are never used to train AI.|Ποτέ. Τα δεδομένα σου δεν πωλούνται και δεν εκμεταλλεύονται για διαφημίσεις.
 How do I block or report someone?|Πώς αποκλείω ή αναφέρω κάποιον;
 Open their profile, tap the three dots next to the Follow button and choose Block or Report. Blocking is silent: they aren't told. You can see and undo blocks in Settings.|Άνοιξε το προφίλ του, πάτησε τις τρεις τελείες δίπλα στο κουμπί Ακολούθησε και διάλεξε Αποκλεισμός ή Αναφορά. Ο αποκλεισμός είναι αθόρυβος: δεν ενημερώνεται. Βλέπεις και αναιρείς αποκλεισμούς στις Ρυθμίσεις.
 Who can chat with me?|Ποιος μπορεί να μου γράψει;
@@ -2024,7 +2024,7 @@ said|είπε
 Nothing matches.|Δεν βρέθηκε τίποτα.
 Try another word or topic.|Δοκίμασε άλλη λέξη ή θέμα.
 Missed a table? Pick it up here|Έχασες ένα τραπέζι; Πιάσ' το ξανά εδώ
-When a table ends, its video, transcript and notes land here, ready to revisit and pick up again. Everyone chooses to appear as themselves or anonymously.|Όταν τελειώνει ένα τραπέζι, το βίντεο, η απομαγνητοφώνηση και οι σημειώσεις έρχονται εδώ, έτοιμα να τα ξαναδείς και να τα πιάσεις ξανά. Ο καθένας επιλέγει αν θα εμφανίζεται ως ο εαυτός του ή ανώνυμα.
+When a table ends, its video, summary and notes land here, ready to revisit and pick up again. Everyone chooses to appear as themselves or anonymously.|Όταν τελειώνει ένα τραπέζι, το βίντεο, η απομαγνητοφώνηση και οι σημειώσεις έρχονται εδώ, έτοιμα να τα ξαναδείς και να τα πιάσεις ξανά. Ο καθένας επιλέγει αν θα εμφανίζεται ως ο εαυτός του ή ανώνυμα.
 Notes by the host|Σημειώσεις του οικοδεσπότη
 Ask the host for another round|Ζήτα από τον οικοδεσπότη άλλον έναν γύρο
 This conversation is still going. Ask the host for a chair at the next round.|Αυτή η συζήτηση συνεχίζεται. Ζήτα από τον οικοδεσπότη μια θέση στον επόμενο γύρο.
@@ -2113,7 +2113,7 @@ You tipped the people who inspired you.|Φιλοδώρησες όσους σε �
 Tip the people who inspired you.|Φιλοδώρησε όσους σε ενέπνευσαν.
 2nd in line. We'll tell you as soon as a chair opens up.|Είσαι 2ος στη σειρά. Θα σε ειδοποιήσουμε μόλις αδειάσει μια θέση.
 The table is full. Join the waitlist and we tell you when a chair opens up.|Το τραπέζι είναι γεμάτο. Μπες στη λίστα αναμονής και θα σε ειδοποιήσουμε όταν αδειάσει μια θέση.
-No transcript was kept at this table.|Σε αυτό το τραπέζι δεν κρατήθηκε απομαγνητοφώνηση.
+This conversation wasn't preserved.|Σε αυτό το τραπέζι δεν κρατήθηκε απομαγνητοφώνηση.
 Download transcript|Λήψη απομαγνητοφώνησης
 Download my notes|Λήψη των σημειώσεών μου
 Invite people you've met|Κάλεσε ανθρώπους που γνώρισες
@@ -2253,7 +2253,7 @@ Your face and voice are in the video.|Το πρόσωπο και η φωνή σ�
 Your voice is in the video.|Η φωνή σου είναι στο βίντεο.
 You are not in the video.|Δεν είσαι στο βίντεο.
 How do you appear in this Conversation?|Πώς εμφανίζεσαι σε αυτή τη Συζήτηση;
-as a Conversation, with its transcript and video.|ως Συζήτηση, με την απομαγνητοφώνηση και το βίντεο.
+as a Conversation, with its video, summary and chapters.|ως Συζήτηση, με την απομαγνητοφώνηση και το βίντεο.
 as a Conversation, with its transcript.|ως Συζήτηση, με την απομαγνητοφώνησή της.
 As myself|Με το όνομά μου
 Your name is on your words, and you're in the video.|Το όνομά σου είναι στα λόγια σου και εμφανίζεσαι στο βίντεο.
