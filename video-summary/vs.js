@@ -2,8 +2,8 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
 if(!$("vidBox")||!$("vp-tx"))return;
-document.body.classList.add("vs","vs-an-a");
-var DUR=58.2,mode="a",CH=[],LN=[];
+document.body.classList.add("vs","vs-an-b");
+var DUR=58.2,mode="b" /* Anonymous = voice, no face (chosen 2027-01-01) */,CH=[],LN=[];
 var SUM={
 "What luck hands us":"One participant says the things that shaped them most, like parents who read to them every night, were never chosen, and are handed out unevenly.",
 "Freedom as a language":"Gabriele suggests freedom is not where we start but something we grow into, like a first language we end up saying new things in.",
@@ -96,8 +96,6 @@ top();addEventListener("resize",top);
 /* on phones the captions sit under the faces, not over them */
 var mq=matchMedia("(max-width:760px)");function capPlace(){if(mq.matches)$("vidBox").insertBefore($("vCap"),$("vidBox").querySelector(".vbar"));else $("vStage").insertBefore($("vCap"),$("vBig"))}
 capPlace();(mq.addEventListener?mq.addEventListener("change",capPlace):mq.addListener(capPlace));
-/* prototype switch */
-var rs=$("roleSeg");if(rs){var l=document.createElement("label");l.innerHTML='Anonymous person <span class="pseg" id="vsAnon"><button type="button" data-an="a" aria-pressed="true">Words as captions</button><button type="button" data-an="b" aria-pressed="false">Voice, no face</button><button type="button" data-an="c" aria-pressed="false">Left out</button></span>';rs.closest("label").parentNode.appendChild(l)}
 var tmr;new MutationObserver(function(){clearTimeout(tmr);tmr=setTimeout(build,30)}).observe($("rTx"),{childList:true});
 [["vTime",1],["vCap",1],["vGrid",0]].forEach(function(o){new MutationObserver(frame).observe($(o[0]),{childList:true,characterData:!!o[1],subtree:!!o[1]})});
 build();
