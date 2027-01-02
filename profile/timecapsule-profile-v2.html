@@ -3160,6 +3160,7 @@ box(document.querySelector("#composer #txt"),document.getElementById("stream"),3
 
 
 
+
 <!--tc-unimin--><style id="tc-unimin">/* the open shelf's orbit line sits a little lower under Books | Films (Gabriele 2027-01-01 6:53 PM) */
 #uniview .uni svg.opt-strip{padding-top:12px;box-sizing:content-box}</style>
 <script>(function(){var v=document.getElementById('uniview'),svg=document.getElementById('uni'),box=v&&v.parentNode;if(!box||!svg)return;
@@ -3178,5 +3179,12 @@ function keep(){var w=box.getBoundingClientRect().width;if(!w)return;
 new MutationObserver(keep).observe(document.body,{attributes:true,attributeFilter:['class']});
 new MutationObserver(keep).observe(svg,{attributes:true,attributeFilter:['style']});
 if(window.ResizeObserver)new ResizeObserver(keep).observe(box);
-addEventListener('load',keep);keep()})();</script><!--/tc-unimin-->
+addEventListener('load',keep);keep()})();
+/* the orbit unrolls straight to where the line rests (12px lower), and rolls back up from there: no jump at the end */
+(function(){var box=document.querySelector('#uniview .uni');if(!box)return;var open=false,D=12;
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType!==1||!n.classList)return;
+ if(n.classList.contains('opt-strip')){open=true;return}
+ if(!n.classList.contains('opt-morph'))return;var up=open;open=false;
+ n.style.transform='translateY('+(up?D:0)+'px)';void n.getBoundingClientRect();
+ n.style.transition='transform .65s cubic-bezier(.65,0,.35,1)';n.style.transform='translateY('+(up?0:D)+'px)'})})}).observe(box,{childList:true})})();</script><!--/tc-unimin-->
 </body></html>
