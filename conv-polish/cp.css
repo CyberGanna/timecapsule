@@ -1,0 +1,16 @@
+/* conv-polish (2027-01-02): full screen for the video; "More from the host" as one calm line */
+.vfsb{flex:none;border:1px solid var(--line,#3A4175);background:var(--surface,#20264A);color:var(--fg,#EEF1FF);border-radius:9px;height:34px;width:34px;display:grid;place-items:center;cursor:pointer;padding:0}
+.vfsb svg{width:17px;height:17px}
+.vfsb:focus-visible{outline:2px solid #17C3C8;outline-offset:2px}
+html body #vidBox:fullscreen,html body #vidBox.vfs{position:fixed!important;inset:0!important;top:0!important;z-index:9999!important;margin:0!important;padding:14px 18px 16px!important;box-sizing:border-box;width:100vw;height:100vh;height:100dvh;background:#0B1028;display:flex;flex-direction:column;box-shadow:none!important}
+#vidBox:fullscreen .vstage,#vidBox.vfs .vstage{flex:1;min-height:0;aspect-ratio:auto;width:auto;max-width:calc((100dvh - 120px)*16/9);margin:0 auto;align-self:stretch;border:0;border-radius:12px}
+#vidBox:fullscreen .vstage,#vidBox.vfs .vstage{width:100%}
+#vidBox:fullscreen .vbar,#vidBox.vfs .vbar{flex:none;width:100%;max-width:1100px;margin:12px auto 0}
+#vidBox:fullscreen>.vcap,#vidBox.vfs>.vcap{flex:none;width:100%;max-width:1100px;margin:10px auto 0;text-align:center;font-size:17px;height:auto;min-height:48px}
+#vidBox:fullscreen .mine,#vidBox.vfs .mine{display:none}
+html.vfs-on,html.vfs-on body{overflow:hidden!important}
+/* More from the host: no box, one quiet line */
+#moreCard{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:26px 0 0!important;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;max-width:none!important;width:auto!important}
+#moreCard .mlist{display:none!important}
+#moreCard h3{margin:0!important;font:400 14.5px/1.4 Sora,system-ui,sans-serif!important;color:var(--mute,#A9B0D6)!important}
+#moreCard .seeall{margin:0!important;font-size:14.5px!important;font-weight:500!important;color:#5EDAD3!important}
